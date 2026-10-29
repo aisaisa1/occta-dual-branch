@@ -1,0 +1,809 @@
+{
+  "source": "ImageNet train WNIDs (clean) as old/known classes; shifted-known test = ImageNet-C stream samples with these labels",
+  "classes": [
+    "n01530575",
+    "n01631663",
+    "n01632458",
+    "n01695060",
+    "n01704323",
+    "n01737021",
+    "n01742172",
+    "n01796340",
+    "n01798484",
+    "n01806567",
+    "n01817953",
+    "n01855672",
+    "n01873310",
+    "n01981276",
+    "n02002724",
+    "n02086240",
+    "n02086910",
+    "n02092002",
+    "n02093428",
+    "n02096294",
+    "n02096585",
+    "n02097130",
+    "n02097298",
+    "n02107574",
+    "n02108422",
+    "n02109047",
+    "n02109525",
+    "n02111129",
+    "n02113186",
+    "n02113712",
+    "n02114548",
+    "n02132136",
+    "n02229544",
+    "n02280649",
+    "n02422106",
+    "n02443484",
+    "n02504013",
+    "n02509815",
+    "n02777292",
+    "n02795169",
+    "n02814860",
+    "n02859443",
+    "n02879718",
+    "n03032252",
+    "n03124043",
+    "n03187595",
+    "n03196217",
+    "n03207743",
+    "n03347037",
+    "n03444034",
+    "n03450230",
+    "n03478589",
+    "n03532672",
+    "n03584829",
+    "n03623198",
+    "n03658185",
+    "n03680355",
+    "n03710193",
+    "n03721384",
+    "n03743016",
+    "n03763968",
+    "n03775071",
+    "n03785016",
+    "n03788195",
+    "n03854065",
+    "n03868863",
+    "n03871628",
+    "n03888257",
+    "n03899768",
+    "n03920288",
+    "n04009552",
+    "n04039381",
+    "n04044716",
+    "n04074963",
+    "n04081281",
+    "n04086273",
+    "n04204238",
+    "n04229816",
+    "n04235860",
+    "n04243546",
+    "n04252077",
+    "n04263257",
+    "n04270147",
+    "n04277352",
+    "n04317175",
+    "n04344873",
+    "n04347754",
+    "n04366367",
+    "n04389033",
+    "n04418357",
+    "n04515003",
+    "n04523525",
+    "n04525038",
+    "n04540053",
+    "n04542943",
+    "n04552348",
+    "n04596742",
+    "n07742313",
+    "n07802026",
+    "n15075141"
+  ],
+  "supports": {
+    "n01530575": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01530575\\n01530575_10336.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01530575\\n01530575_2012.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01530575\\n01530575_3007.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01530575\\n01530575_5707.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01530575\\n01530575_850.JPEG"
+    ],
+    "n01631663": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01631663\\n01631663_17207.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01631663\\n01631663_20333.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01631663\\n01631663_4060.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01631663\\n01631663_4995.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01631663\\n01631663_8165.JPEG"
+    ],
+    "n01632458": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01632458\\n01632458_11093.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01632458\\n01632458_2991.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01632458\\n01632458_3388.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01632458\\n01632458_56.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01632458\\n01632458_9048.JPEG"
+    ],
+    "n01695060": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01695060\\n01695060_14483.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01695060\\n01695060_16740.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01695060\\n01695060_28746.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01695060\\n01695060_3440.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01695060\\n01695060_9985.JPEG"
+    ],
+    "n01704323": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01704323\\n01704323_1228.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01704323\\n01704323_4694.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01704323\\n01704323_4878.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01704323\\n01704323_8973.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01704323\\n01704323_9670.JPEG"
+    ],
+    "n01737021": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01737021\\n01737021_17188.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01737021\\n01737021_21791.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01737021\\n01737021_2283.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01737021\\n01737021_9267.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01737021\\n01737021_976.JPEG"
+    ],
+    "n01742172": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01742172\\n01742172_10079.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01742172\\n01742172_1107.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01742172\\n01742172_20051.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01742172\\n01742172_2007.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01742172\\n01742172_5225.JPEG"
+    ],
+    "n01796340": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01796340\\n01796340_23465.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01796340\\n01796340_3847.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01796340\\n01796340_625.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01796340\\n01796340_8796.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01796340\\n01796340_946.JPEG"
+    ],
+    "n01798484": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01798484\\n01798484_1157.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01798484\\n01798484_2364.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01798484\\n01798484_6459.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01798484\\n01798484_68.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01798484\\n01798484_9249.JPEG"
+    ],
+    "n01806567": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01806567\\n01806567_1762.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01806567\\n01806567_2109.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01806567\\n01806567_287.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01806567\\n01806567_4895.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01806567\\n01806567_8960.JPEG"
+    ],
+    "n01817953": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01817953\\n01817953_12994.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01817953\\n01817953_16500.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01817953\\n01817953_1742.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01817953\\n01817953_25358.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01817953\\n01817953_8304.JPEG"
+    ],
+    "n01855672": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01855672\\n01855672_15780.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01855672\\n01855672_288.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01855672\\n01855672_32956.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01855672\\n01855672_6503.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01855672\\n01855672_6679.JPEG"
+    ],
+    "n01873310": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01873310\\n01873310_10590.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01873310\\n01873310_11573.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01873310\\n01873310_12638.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01873310\\n01873310_13219.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01873310\\n01873310_8240.JPEG"
+    ],
+    "n01981276": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01981276\\n01981276_10314.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01981276\\n01981276_13258.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01981276\\n01981276_2036.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01981276\\n01981276_26507.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n01981276\\n01981276_2741.JPEG"
+    ],
+    "n02002724": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02002724\\n02002724_16688.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02002724\\n02002724_18695.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02002724\\n02002724_4963.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02002724\\n02002724_6766.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02002724\\n02002724_693.JPEG"
+    ],
+    "n02086240": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086240\\n02086240_12991.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086240\\n02086240_146.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086240\\n02086240_363.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086240\\n02086240_6363.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086240\\n02086240_9183.JPEG"
+    ],
+    "n02086910": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086910\\n02086910_10523.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086910\\n02086910_15596.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086910\\n02086910_2098.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086910\\n02086910_2307.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02086910\\n02086910_5037.JPEG"
+    ],
+    "n02092002": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02092002\\n02092002_12719.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02092002\\n02092002_14064.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02092002\\n02092002_15847.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02092002\\n02092002_24454.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02092002\\n02092002_6518.JPEG"
+    ],
+    "n02093428": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02093428\\n02093428_12652.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02093428\\n02093428_17557.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02093428\\n02093428_2377.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02093428\\n02093428_5439.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02093428\\n02093428_8166.JPEG"
+    ],
+    "n02096294": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096294\\n02096294_1546.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096294\\n02096294_4342.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096294\\n02096294_445.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096294\\n02096294_6026.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096294\\n02096294_7602.JPEG"
+    ],
+    "n02096585": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096585\\n02096585_11535.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096585\\n02096585_1265.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096585\\n02096585_1898.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096585\\n02096585_2384.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02096585\\n02096585_6536.JPEG"
+    ],
+    "n02097130": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097130\\n02097130_12826.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097130\\n02097130_4615.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097130\\n02097130_4833.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097130\\n02097130_5109.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097130\\n02097130_6170.JPEG"
+    ],
+    "n02097298": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097298\\n02097298_15525.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097298\\n02097298_2747.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097298\\n02097298_6005.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097298\\n02097298_6404.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02097298\\n02097298_9498.JPEG"
+    ],
+    "n02107574": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02107574\\n02107574_2222.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02107574\\n02107574_3473.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02107574\\n02107574_3739.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02107574\\n02107574_3855.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02107574\\n02107574_4043.JPEG"
+    ],
+    "n02108422": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02108422\\n02108422_1605.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02108422\\n02108422_2819.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02108422\\n02108422_3446.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02108422\\n02108422_4670.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02108422\\n02108422_7007.JPEG"
+    ],
+    "n02109047": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109047\\n02109047_1469.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109047\\n02109047_26356.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109047\\n02109047_322.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109047\\n02109047_740.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109047\\n02109047_8287.JPEG"
+    ],
+    "n02109525": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109525\\n02109525_15579.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109525\\n02109525_15798.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109525\\n02109525_50686.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109525\\n02109525_65666.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02109525\\n02109525_67279.JPEG"
+    ],
+    "n02111129": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02111129\\n02111129_2241.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02111129\\n02111129_4453.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02111129\\n02111129_5672.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02111129\\n02111129_7676.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02111129\\n02111129_7766.JPEG"
+    ],
+    "n02113186": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113186\\n02113186_10195.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113186\\n02113186_12060.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113186\\n02113186_15014.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113186\\n02113186_3793.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113186\\n02113186_6814.JPEG"
+    ],
+    "n02113712": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113712\\n02113712_18808.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113712\\n02113712_3258.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113712\\n02113712_3530.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113712\\n02113712_3790.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02113712\\n02113712_9965.JPEG"
+    ],
+    "n02114548": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02114548\\n02114548_11198.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02114548\\n02114548_16052.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02114548\\n02114548_2285.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02114548\\n02114548_2807.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02114548\\n02114548_3954.JPEG"
+    ],
+    "n02132136": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02132136\\n02132136_18953.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02132136\\n02132136_3562.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02132136\\n02132136_4817.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02132136\\n02132136_8913.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02132136\\n02132136_9666.JPEG"
+    ],
+    "n02229544": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02229544\\n02229544_18862.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02229544\\n02229544_2932.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02229544\\n02229544_7050.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02229544\\n02229544_8882.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02229544\\n02229544_9002.JPEG"
+    ],
+    "n02280649": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02280649\\n02280649_15138.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02280649\\n02280649_262.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02280649\\n02280649_330.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02280649\\n02280649_7352.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02280649\\n02280649_7837.JPEG"
+    ],
+    "n02422106": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02422106\\n02422106_10340.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02422106\\n02422106_1203.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02422106\\n02422106_1851.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02422106\\n02422106_259.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02422106\\n02422106_5069.JPEG"
+    ],
+    "n02443484": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02443484\\n02443484_12919.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02443484\\n02443484_13989.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02443484\\n02443484_3097.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02443484\\n02443484_3188.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02443484\\n02443484_4040.JPEG"
+    ],
+    "n02504013": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02504013\\n02504013_2728.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02504013\\n02504013_4102.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02504013\\n02504013_4180.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02504013\\n02504013_5271.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02504013\\n02504013_639.JPEG"
+    ],
+    "n02509815": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02509815\\n02509815_13295.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02509815\\n02509815_1653.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02509815\\n02509815_26611.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02509815\\n02509815_32424.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02509815\\n02509815_8819.JPEG"
+    ],
+    "n02777292": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02777292\\n02777292_1222.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02777292\\n02777292_13449.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02777292\\n02777292_17244.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02777292\\n02777292_25177.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02777292\\n02777292_26738.JPEG"
+    ],
+    "n02795169": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02795169\\n02795169_11613.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02795169\\n02795169_2808.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02795169\\n02795169_32729.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02795169\\n02795169_40312.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02795169\\n02795169_47856.JPEG"
+    ],
+    "n02814860": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02814860\\n02814860_1031.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02814860\\n02814860_13173.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02814860\\n02814860_14985.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02814860\\n02814860_20092.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02814860\\n02814860_3180.JPEG"
+    ],
+    "n02859443": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02859443\\n02859443_1538.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02859443\\n02859443_20856.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02859443\\n02859443_4462.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02859443\\n02859443_5200.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02859443\\n02859443_682.JPEG"
+    ],
+    "n02879718": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02879718\\n02879718_13767.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02879718\\n02879718_3790.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02879718\\n02879718_62.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02879718\\n02879718_8595.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n02879718\\n02879718_8749.JPEG"
+    ],
+    "n03032252": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03032252\\n03032252_18754.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03032252\\n03032252_20080.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03032252\\n03032252_30279.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03032252\\n03032252_46482.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03032252\\n03032252_4910.JPEG"
+    ],
+    "n03124043": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03124043\\n03124043_1252.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03124043\\n03124043_25959.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03124043\\n03124043_4552.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03124043\\n03124043_4957.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03124043\\n03124043_778.JPEG"
+    ],
+    "n03187595": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03187595\\n03187595_1225.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03187595\\n03187595_1666.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03187595\\n03187595_1809.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03187595\\n03187595_6568.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03187595\\n03187595_9698.JPEG"
+    ],
+    "n03196217": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03196217\\n03196217_170.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03196217\\n03196217_2695.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03196217\\n03196217_3536.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03196217\\n03196217_3875.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03196217\\n03196217_8719.JPEG"
+    ],
+    "n03207743": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03207743\\n03207743_10382.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03207743\\n03207743_14076.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03207743\\n03207743_24532.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03207743\\n03207743_3909.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03207743\\n03207743_9409.JPEG"
+    ],
+    "n03347037": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03347037\\n03347037_10950.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03347037\\n03347037_12968.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03347037\\n03347037_18537.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03347037\\n03347037_5454.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03347037\\n03347037_6444.JPEG"
+    ],
+    "n03444034": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03444034\\n03444034_11413.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03444034\\n03444034_21910.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03444034\\n03444034_3954.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03444034\\n03444034_55882.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03444034\\n03444034_943.JPEG"
+    ],
+    "n03450230": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03450230\\n03450230_10557.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03450230\\n03450230_13009.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03450230\\n03450230_1371.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03450230\\n03450230_18567.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03450230\\n03450230_23543.JPEG"
+    ],
+    "n03478589": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03478589\\n03478589_10265.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03478589\\n03478589_12919.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03478589\\n03478589_4532.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03478589\\n03478589_6826.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03478589\\n03478589_8744.JPEG"
+    ],
+    "n03532672": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03532672\\n03532672_16694.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03532672\\n03532672_19434.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03532672\\n03532672_23127.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03532672\\n03532672_2345.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03532672\\n03532672_3917.JPEG"
+    ],
+    "n03584829": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03584829\\n03584829_23125.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03584829\\n03584829_26968.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03584829\\n03584829_35083.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03584829\\n03584829_37540.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03584829\\n03584829_45560.JPEG"
+    ],
+    "n03623198": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03623198\\n03623198_10276.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03623198\\n03623198_13802.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03623198\\n03623198_2494.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03623198\\n03623198_497.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03623198\\n03623198_6293.JPEG"
+    ],
+    "n03658185": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03658185\\n03658185_17958.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03658185\\n03658185_18693.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03658185\\n03658185_19124.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03658185\\n03658185_4423.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03658185\\n03658185_9770.JPEG"
+    ],
+    "n03680355": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03680355\\n03680355_1302.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03680355\\n03680355_2134.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03680355\\n03680355_22343.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03680355\\n03680355_24539.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03680355\\n03680355_2542.JPEG"
+    ],
+    "n03710193": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03710193\\n03710193_11155.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03710193\\n03710193_12133.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03710193\\n03710193_18665.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03710193\\n03710193_3457.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03710193\\n03710193_5844.JPEG"
+    ],
+    "n03721384": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03721384\\n03721384_12215.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03721384\\n03721384_18532.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03721384\\n03721384_2655.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03721384\\n03721384_27142.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03721384\\n03721384_28275.JPEG"
+    ],
+    "n03743016": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03743016\\n03743016_15234.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03743016\\n03743016_23881.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03743016\\n03743016_5142.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03743016\\n03743016_5201.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03743016\\n03743016_796.JPEG"
+    ],
+    "n03763968": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03763968\\n03763968_10439.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03763968\\n03763968_4313.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03763968\\n03763968_5468.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03763968\\n03763968_5891.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03763968\\n03763968_8925.JPEG"
+    ],
+    "n03775071": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03775071\\n03775071_10133.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03775071\\n03775071_11905.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03775071\\n03775071_20084.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03775071\\n03775071_2096.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03775071\\n03775071_5812.JPEG"
+    ],
+    "n03785016": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03785016\\n03785016_13962.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03785016\\n03785016_2396.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03785016\\n03785016_24764.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03785016\\n03785016_27034.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03785016\\n03785016_5140.JPEG"
+    ],
+    "n03788195": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03788195\\n03788195_24419.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03788195\\n03788195_2946.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03788195\\n03788195_6342.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03788195\\n03788195_7488.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03788195\\n03788195_9281.JPEG"
+    ],
+    "n03854065": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03854065\\n03854065_13648.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03854065\\n03854065_47087.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03854065\\n03854065_47846.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03854065\\n03854065_5090.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03854065\\n03854065_65236.JPEG"
+    ],
+    "n03868863": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03868863\\n03868863_1449.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03868863\\n03868863_25913.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03868863\\n03868863_4646.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03868863\\n03868863_7211.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03868863\\n03868863_972.JPEG"
+    ],
+    "n03871628": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03871628\\n03871628_10788.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03871628\\n03871628_13601.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03871628\\n03871628_13626.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03871628\\n03871628_31820.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03871628\\n03871628_6573.JPEG"
+    ],
+    "n03888257": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03888257\\n03888257_17690.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03888257\\n03888257_23339.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03888257\\n03888257_30382.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03888257\\n03888257_36317.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03888257\\n03888257_9667.JPEG"
+    ],
+    "n03899768": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03899768\\n03899768_100750.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03899768\\n03899768_105902.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03899768\\n03899768_28650.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03899768\\n03899768_39605.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03899768\\n03899768_986.JPEG"
+    ],
+    "n03920288": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03920288\\n03920288_2374.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03920288\\n03920288_2619.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03920288\\n03920288_4234.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03920288\\n03920288_4500.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n03920288\\n03920288_4998.JPEG"
+    ],
+    "n04009552": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04009552\\n04009552_13290.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04009552\\n04009552_14568.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04009552\\n04009552_3227.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04009552\\n04009552_5630.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04009552\\n04009552_685.JPEG"
+    ],
+    "n04039381": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04039381\\n04039381_14318.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04039381\\n04039381_14468.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04039381\\n04039381_20289.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04039381\\n04039381_4067.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04039381\\n04039381_53358.JPEG"
+    ],
+    "n04044716": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04044716\\n04044716_12456.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04044716\\n04044716_12483.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04044716\\n04044716_307.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04044716\\n04044716_6215.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04044716\\n04044716_7211.JPEG"
+    ],
+    "n04074963": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04074963\\n04074963_1847.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04074963\\n04074963_20716.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04074963\\n04074963_34425.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04074963\\n04074963_8314.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04074963\\n04074963_8903.JPEG"
+    ],
+    "n04081281": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04081281\\n04081281_10447.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04081281\\n04081281_122307.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04081281\\n04081281_2780.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04081281\\n04081281_32999.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04081281\\n04081281_87742.JPEG"
+    ],
+    "n04086273": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04086273\\n04086273_18768.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04086273\\n04086273_24014.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04086273\\n04086273_26021.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04086273\\n04086273_31297.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04086273\\n04086273_4437.JPEG"
+    ],
+    "n04204238": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04204238\\n04204238_11322.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04204238\\n04204238_14409.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04204238\\n04204238_3772.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04204238\\n04204238_6501.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04204238\\n04204238_6701.JPEG"
+    ],
+    "n04229816": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04229816\\n04229816_2058.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04229816\\n04229816_2777.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04229816\\n04229816_5143.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04229816\\n04229816_6327.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04229816\\n04229816_651.JPEG"
+    ],
+    "n04235860": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04235860\\n04235860_11753.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04235860\\n04235860_1558.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04235860\\n04235860_232.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04235860\\n04235860_3528.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04235860\\n04235860_6912.JPEG"
+    ],
+    "n04243546": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04243546\\n04243546_16918.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04243546\\n04243546_23565.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04243546\\n04243546_28394.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04243546\\n04243546_8068.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04243546\\n04243546_8166.JPEG"
+    ],
+    "n04252077": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04252077\\n04252077_4838.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04252077\\n04252077_5280.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04252077\\n04252077_5692.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04252077\\n04252077_5966.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04252077\\n04252077_7982.JPEG"
+    ],
+    "n04263257": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04263257\\n04263257_5161.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04263257\\n04263257_5241.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04263257\\n04263257_5520.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04263257\\n04263257_8026.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04263257\\n04263257_8160.JPEG"
+    ],
+    "n04270147": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04270147\\n04270147_2141.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04270147\\n04270147_3282.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04270147\\n04270147_4188.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04270147\\n04270147_6631.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04270147\\n04270147_8803.JPEG"
+    ],
+    "n04277352": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04277352\\n04277352_19058.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04277352\\n04277352_2330.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04277352\\n04277352_5667.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04277352\\n04277352_8242.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04277352\\n04277352_8291.JPEG"
+    ],
+    "n04317175": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04317175\\n04317175_10851.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04317175\\n04317175_2479.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04317175\\n04317175_2696.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04317175\\n04317175_3225.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04317175\\n04317175_5176.JPEG"
+    ],
+    "n04344873": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04344873\\n04344873_10486.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04344873\\n04344873_16462.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04344873\\n04344873_17106.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04344873\\n04344873_4954.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04344873\\n04344873_967.JPEG"
+    ],
+    "n04347754": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04347754\\n04347754_10397.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04347754\\n04347754_16228.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04347754\\n04347754_26262.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04347754\\n04347754_36898.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04347754\\n04347754_95959.JPEG"
+    ],
+    "n04366367": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04366367\\n04366367_1362.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04366367\\n04366367_15327.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04366367\\n04366367_18722.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04366367\\n04366367_18789.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04366367\\n04366367_34620.JPEG"
+    ],
+    "n04389033": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04389033\\n04389033_10008.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04389033\\n04389033_11108.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04389033\\n04389033_17795.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04389033\\n04389033_23949.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04389033\\n04389033_31881.JPEG"
+    ],
+    "n04418357": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04418357\\n04418357_20153.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04418357\\n04418357_21886.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04418357\\n04418357_2904.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04418357\\n04418357_7669.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04418357\\n04418357_8443.JPEG"
+    ],
+    "n04515003": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04515003\\n04515003_1539.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04515003\\n04515003_213.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04515003\\n04515003_713.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04515003\\n04515003_7990.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04515003\\n04515003_9632.JPEG"
+    ],
+    "n04523525": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04523525\\n04523525_19055.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04523525\\n04523525_44290.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04523525\\n04523525_5417.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04523525\\n04523525_7923.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04523525\\n04523525_8649.JPEG"
+    ],
+    "n04525038": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04525038\\n04525038_2154.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04525038\\n04525038_29488.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04525038\\n04525038_8328.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04525038\\n04525038_8486.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04525038\\n04525038_8589.JPEG"
+    ],
+    "n04540053": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04540053\\n04540053_11891.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04540053\\n04540053_14897.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04540053\\n04540053_4842.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04540053\\n04540053_7563.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04540053\\n04540053_8002.JPEG"
+    ],
+    "n04542943": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04542943\\n04542943_1551.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04542943\\n04542943_4308.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04542943\\n04542943_5608.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04542943\\n04542943_5870.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04542943\\n04542943_6271.JPEG"
+    ],
+    "n04552348": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04552348\\n04552348_11551.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04552348\\n04552348_11877.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04552348\\n04552348_12906.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04552348\\n04552348_14448.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04552348\\n04552348_9308.JPEG"
+    ],
+    "n04596742": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04596742\\n04596742_1082.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04596742\\n04596742_11256.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04596742\\n04596742_13949.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04596742\\n04596742_32222.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n04596742\\n04596742_7716.JPEG"
+    ],
+    "n07742313": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07742313\\n07742313_15408.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07742313\\n07742313_15431.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07742313\\n07742313_16062.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07742313\\n07742313_2216.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07742313\\n07742313_8.JPEG"
+    ],
+    "n07802026": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07802026\\n07802026_20723.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07802026\\n07802026_20846.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07802026\\n07802026_298.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07802026\\n07802026_4901.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n07802026\\n07802026_859.JPEG"
+    ],
+    "n15075141": [
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n15075141\\n15075141_10707.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n15075141\\n15075141_11556.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n15075141\\n15075141_3138.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n15075141\\n15075141_41914.JPEG",
+      "D:\\datasets\\DOCO\\ImageNet\\train\\n15075141\\n15075141_51542.JPEG"
+    ]
+  },
+  "shots": 5,
+  "partition_seed": 3
+}

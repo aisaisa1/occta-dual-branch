@@ -1,0 +1,111 @@
+{
+  "task": "DOCO oracle-routing causal diagnostic — execution manifest",
+  "date": "2026-10-18",
+  "diagnostic_dir": "research_integration/doco_component_audit/oracle_diagnostic",
+  "verdict": "STAGE1_ONLY / NO-GO",
+  "gate_outcome": {
+    "stage1_delta_h_energy_pt": 0.4369,
+    "stage1_threshold_no_go": 1.0,
+    "noise_band_pt": 0.5,
+    "stage1": "NO-GO",
+    "consequence": "stopped per frozen rules; A2a, A2b, A1p (brightness) and native matched-replay not run"
+  },
+  "environment": {
+    "python": "C:\\Users\\s2\\cl try\\DOCO\\reproduction_setup\\.runtime\\mamba\\envs\\doco\\python.exe",
+    "torch": "2.0.1+cu117",
+    "gpu": "NVIDIA GeForce RTX 3060 (12 GB)",
+    "data_dir": "D:\\datasets\\DOCO",
+    "seed": 1,
+    "cell_executed": "gaussian_noise severity 5 (ImageNet-C 5000 + Places365-C 5000, batch 64, drop_last -> 9984 samples / 156 batches)"
+  },
+  "runs_executed": [
+    {
+      "name": "smoke",
+      "kind": "verification",
+      "wall_s_total": 115,
+      "subchecks": "unit mask logic (4 arms, real KMeans), A0 3-batch equivalence vs gateD (paths/labels exact, mask/pred agreement 100%, logits max-abs-diff 0.0), A1 3-batch mask+alignment, probe inference-only non-mutation, originals-hashes before/after",
+      "passed": true,
+      "iterations": 3,
+      "instrumentation_fixes_during_smoke": [
+        "run_smoke.py unit test reassigned patched class attr from install return value -> use in-place install then restore orig (new code only)",
+        "runner subprocess cwd set to imagenet/ so robustbench/data relative path resolves (new code only)",
+        "stream loop missing imgs.to(device) (new code only)"
+      ],
+      "report": "smoke_test_report.json"
+    },
+    {
+      "name": "A1_gaussian",
+      "kind": "oracle",
+      "arm": "A1 = true shifted-known mask replacing native mask every batch (original _predict_id_mask executed first, unchanged)",
+      "batches": 156,
+      "stream_s": 312.1,
+      "model_build_s": 9.6,
+      "peak_gpu_mib": 4652.9,
+      "probe": "625 fixed samples (index % 16 == 0) at positions after batches 0/38/77/116/155; PromptViT.forward no_grad with adapted_prompt_stats[2]; live prompt unmutated at all 5 positions",
+      "completed": true
+    }
+  ],
+  "controls_reused": {
+    "A0_gaussian": "research_integration/cache/gateD_stream_cache.npz + research_integration/logs/gateD_full (control anchors: ACC 62.50 == official gateD 62.50; purity 69.95%, FA_U 26.32%, FR_S 38.74% reproduced by analyze.py)",
+    "A0_brightness": "existing p2 artifacts (listed in results table; not differenced after NO-GO)",
+    "a0_native_replay": "not executed (only authorized for a needed Readout-B comparison; NO-GO ends execution first)"
+  },
+  "key_results": {
+    "readout_a_native_merged": {
+      "d_acc_pt": -1.1218,
+      "d_auc_energy_pt": 2.6525,
+      "d_auc_entropy_pt": 1.4762,
+      "d_h_energy_pt": 0.4369,
+      "d_h_entropy_pt": -0.0629,
+      "pred_flips_vs_control": 2772,
+      "mask_flips_vs_native_in_run": 3355,
+      "in_run_native_purity_pct": 67.389
+    },
+    "readout_b_branch_independent_probe": "INCONCLUSIVE — A1 probe recorded (5 positions) but no matched A0 control probe by design after NO-GO; absolute values only in branch_independent_probe.csv",
+    "channel_attribution_fa_u_vs_fr_s": "not established (stage-2 arms gated behind stage-1 continuation)"
+  },
+  "budget": {
+    "oracle_runs_used": 1,
+    "oracle_runs_max": 4,
+    "native_replays_used": 0,
+    "native_replays_max": 1,
+    "gpu_minutes_actual": 7.3,
+    "gpu_minutes_est": 35
+  },
+  "stopping_rule_compliance": {
+    "a1_first": true,
+    "stopped_on_stage1_nogo": true,
+    "a2a_a2b_a1p_not_run": true,
+    "no_extra_seeds_cells_corruptions": true,
+    "no_tuning": true
+  },
+  "integrity": {
+    "originals_sha256_after_matches_freeze": true,
+    "files_checked": [
+      "imagenet/method/doco.py",
+      "imagenet/method/vpt.py",
+      "imagenet/octta_main.py",
+      "imagenet/octta_metrics.py",
+      "imagenet/octta_methods.py",
+      "imagenet/conf.py",
+      "imagenet/octta_data.py",
+      "imagenet/cfgs/ood_doco.yaml"
+    ],
+    "labels_used_only_in_oracle_mask": true,
+    "new_code_location": "research_integration/doco_component_audit/oracle_diagnostic/ only"
+  },
+  "artifacts": {
+    "protocol_freeze.json": "pre-registration (written before any run)",
+    "run_oracle_arm.py": "arm runner (mask patch at _predict_id_mask + probe)",
+    "run_smoke.py": "smoke checks",
+    "analyze.py": "metrics, deltas, frozen-gate evaluation",
+    "smoke_test_report.json": "smoke results (PASS)",
+    "oracle_results.csv": "Readout A table (A0 gateD, A0 p2, A1 gaussian)",
+    "branch_independent_probe.csv": "A1 probe rows (absolute; no control differencing)",
+    "analysis_raw.json": "full analysis record incl. gate JSON",
+    "causal_analysis.md": "causal analysis",
+    "research_decision.md": "decision + compliance statement",
+    "runs/A1_gaussian/": "cache.npz, meta.jsonl, mask_trace.npz, probe.npz, state.json"
+  },
+  "conclusion": "Stage-1 NO-GO: perfect per-batch ID-mask correction yields +0.44 pt H-energy (inside noise band), +2.65 pt energy-AUROC, -1.12 pt ACC on gaussian sev5 seed 1. Routing/selection repair is not the recoverable H bottleneck; decision recorded in research_decision.md."
+}

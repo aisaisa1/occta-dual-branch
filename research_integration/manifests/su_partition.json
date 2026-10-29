@@ -1,0 +1,10 @@
+{
+  "S": "ImageNet-C gaussian_noise sev5, first NUM_EX=5000 in CustomImageFolder order (certified-baseline convention)",
+  "U": "PLACES365-C gaussian_noise sev5 val_256, 5000-sample subset via np.random.RandomState(RNG_SEED=1) over OODImageFolder glob order",
+  "cal_test_split": "by position in the delivered stream order: index % 5 == 0 -> calibration half-position pool, else evaluation pool (applied separately to S and U)",
+  "calibration_use": "cal pool labels used only for dev-calibrated operating points (threshold selected to FA_U<=5% on cal); all headline metrics reported on the eval pool; full-set metrics reported as descriptive statistics only",
+  "seed": 1,
+  "batch_size": 64,
+  "num_ex": 5000,
+  "num_ood": 5000
+}

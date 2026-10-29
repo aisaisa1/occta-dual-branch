@@ -1,16 +1,32 @@
-# Python
+# Python cache and artifacts
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
 .pytest_cache/
 
 # Environments
+.venv/
+.venv_*/
+venv/
+venv_*/
+env/
+ENV/
+conda-meta/
+
+# Secrets and private configuration
 .env
 .env.*
-.venv/
-venv/
-conda-meta/
+!.env.example
+*.pem
+*.key
+credentials/
+secrets/
+token.json
+auth.json
+
+# Machine-local configuration (absolute paths, machine-specific)
+*.local.json
 
 # Logs
 *.log
@@ -20,8 +36,13 @@ logs/
 output_closed_benchmarks/
 output_imgnetc/
 output_laionc/
+output*/
+outputs/
+runs/
+wandb/
+mlruns/
 
-# Large/generated files
+# Model checkpoints and generated data
 *.pt
 *.pth
 *.ckpt
@@ -29,6 +50,39 @@ output_laionc/
 *.npy
 *.npz
 
-# System/editor
+# ImageNet generated data and runtime outputs
+imagenet/output_1k/
+imagenet/cfgs/__temp_closed_runtime/
+imagenet/robustbench/data/
+
+# Local datasets
+data/
+dataset/
+datasets/
+
+# Reports and experiment artifacts
+reports/
+reproduction/phase1/
+reproduction/phase2/
+reproduction/**/runs/
+reproduction/**/outputs/
+reproduction/**/checkpoints/
+reproduction/**/logs/
+
+# Local reproduction environment
+reproduction_setup/.runtime/
+reproduction_setup/doco_smoke_output/
+reproduction_setup/__pycache__/
+
+# Local research artifacts
+research_integration/**/cache/
+research_integration/**/artifacts/
+research_integration/**/logs/
+research_integration/**/results/
+research_integration/**/reports/
+research_integration/**/outputs/
+research_integration/**/checkpoints/
+
+# System and editor files
 .DS_Store
 .vscode/

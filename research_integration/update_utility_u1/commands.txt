@@ -1,0 +1,15 @@
+# U1 preflight (executed; blocks on missing ImageNet-C Places365 data)
+$env:PYTHONDONTWRITEBYTECODE='1'
+$py='reproduction_setup\.runtime\mamba\envs\doco\python.exe'
+& $py -B -m research_integration.update_utility_u1.run_u1 --phase preflight
+
+# These commands are intentionally not executed because preflight failed.
+& $py -B -m research_integration.update_utility_u1.run_u1 --phase smoke
+& $py -B -m research_integration.update_utility_u1.run_u1 --phase pilot
+
+# Resumed U1 execution (new output tree; u1_001 preserved)
+$env:PYTHONUTF8='1'
+& $py -B -m research_integration.update_utility_u1.run_u1 --phase preflight --out-dir research_integration\update_utility_u1\results\u1_003
+& $py -B -m research_integration.update_utility_u1.run_u1 --phase smoke --out-dir research_integration\update_utility_u1\results\u1_003
+& $py -B -m research_integration.update_utility_u1.run_u1 --phase pilot --out-dir research_integration\update_utility_u1\results\u1_003
+& $py -B research_integration\update_utility_u1\summarize_u1.py --results research_integration\update_utility_u1\results\u1_003

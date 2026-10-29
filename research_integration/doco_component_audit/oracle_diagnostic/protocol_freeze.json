@@ -1,0 +1,107 @@
+{
+  "task": "DOCO oracle-routing causal diagnostic (executed per doco_component_audit plan)",
+  "frozen_at": "2026-10-18T00:00:00 (written BEFORE any diagnostic run)",
+  "repo": "C:\\Users\\s2\\cl try\\DOCO",
+  "diagnostic_dir": "research_integration/doco_component_audit/oracle_diagnostic",
+  "scientific_question": "Do errors in DOCO's native ID/OOD sample selection causally reduce ACC, AUROC, or H-score? If yes, is the dominant mechanism unknown contamination (FA_U) or shifted-known exclusion (FR_S)?",
+  "source_plan": "research_integration/doco_component_audit/decisive_diagnostic_plan.md",
+  "protocol": {
+    "base": "original full ImageNet-1000 DOCO protocol (imagenet/cfgs/ood_doco.yaml)",
+    "cfg": "imagenet/cfgs/ood_doco.yaml",
+    "data_dir": "D:\\datasets\\DOCO",
+    "batch_size": 64,
+    "seed": 1,
+    "num_ex": 5000,
+    "num_ood": 5000,
+    "ood_dataset": "places365",
+    "severity": 5,
+    "hparams": {"DOCO_BETA": 0.5, "DOCO_PROMPT_NUM": 8, "DOCO_EMA_ALPHA": 0.999, "DOCO_GMM_POOL_SIZE": 512, "STEPS": 50, "LR": 0.1, "WD": 0.01, "SRC_NUM_SAMPLES": 300},
+    "cells": {
+      "gaussian_noise": {"corruption": "gaussian_noise", "severity": 5},
+      "brightness": {"corruption": "brightness", "severity": 5}
+    },
+    "stream": "shuffled ConcatDataset(ImageNet-C 5000, Places365-C 5000), drop_last=True -> 9984 samples, 156 batches (identical order across arms via same seed/generator; verified by exact path/label sequence assertions)"
+  },
+  "arms": {
+    "A0": "native DOCO (no mask override). Control = existing gateD (gaussian) / p2 (brightness) artifacts; authorized matched-probe native replay allowed once per cell if needed for Readout B.",
+    "A1": "oracle ID mask := true shifted-known mask (label>=0 & label<1000). Total routing intervention.",
+    "A2a": "native mask OR true shifted-known mask (corrects exclusion / FR_S only).",
+    "A2b": "native mask AND true shifted-known mask (corrects contamination / FA_U only).",
+    "A1p": "A1 oracle mask on brightness cell (Readout A compared with existing p2 control)."
+  },
+  "mask_boundary": {
+    "patch_target": "method.doco.DOCO._predict_id_mask(self, ood_scores, device)",
+    "behavior": "original method executed first (score pool update + KMeans unchanged); its returned native mask is then combined with the true shifted-known mask per arm rule; nothing else in DOCO is touched",
+    "label_use": "target ground-truth labels enter ONLY this mask construction (oracle upper bound, NOT a deployable method). Labels never enter losses, gradients directly, calibration, or score selection. Evaluation uses labels exactly as the native protocol already does."
+  },
+  "readouts": {
+    "readout_a_native_merged": "first-pass merged DOCO outputs (identical definition to the gateD/p2 controls): acc over label>=0; AUROC with positive=known and score in {-entropy, energy=logsumexp}; H=2*acc*auc/(acc+auc) (mirrors imagenet/octta_metrics.py:134-228). Captures the TOTAL effect of the mask intervention (adaptation selection + current-batch branch assignment + all downstream feedback).",
+    "readout_b_branch_independent_probe": "at frozen stream positions, the SAME fixed probe samples (dataset indices i%16==0, 625 samples) are re-inferred through a common inference path: PromptViT.forward (vpt.py:68-71) under no_grad with the arm's own saved prompt tensor (adapted_prompt_stats[2]) temporarily loaded and restored; no optimizer, no mask, no branch logic, no state mutation (pre/post live-prompt fingerprints asserted). Captures the effect of accumulated adaptation state WITHOUT current-batch branch reassignment. CANNOT isolate individual-sample effects or remove historical closed-loop feedback; Readout B differences remain total-state effects of earlier mask decisions."
+  },
+  "probe": {
+    "indices_rule": "dataset_index % 16 == 0 over the 10000-sample concat dataset",
+    "expected_count": 625,
+    "positions_after_batches_0based": [0, 38, 77, 116, 155],
+    "batch_size": 64,
+    "prompt_source": "adapted_prompt_stats[2] (the prompt used by routing/refine at next batch; matches Algorithm 1 state)",
+    "fingerprint": "sha256 + l2 + sum of the probe prompt and of the live prompt before/after probe (mutation assertion)"
+  },
+  "controls": {
+    "A0_gaussian": "research_integration/logs/gateD_full + cache/gateD_stream_* (native, benchmark config, seed 1)",
+    "A0_brightness": "research_integration/logs/p2_brightness_full + cache/p2_brightness_* (native, benchmark config, seed 1)",
+    "a0_replay_equivalence": {
+      "authorized": true,
+      "reason": "existing A0 caches contain no branch-independent probe outputs at frozen positions; ONE instrumentation-only native replay per cell with equivalence assertions is required for valid Readout B comparison",
+      "assertions": {
+        "exact": ["sample count", "path sequence", "label sequence"],
+        "id_mask_agreement_min_pct": 99.0,
+        "pred_agreement_min_pct": 99.0,
+        "metric_abs_delta_max_pt": 0.5,
+        "metrics": ["acc", "auc_energy", "auc_entropy", "h_energy"],
+        "final_prompt_l2_rel_delta_max": 0.001
+      },
+      "if_failed": "Readout B marked INCONCLUSIVE; Readout A total-effect results retained"
+    }
+  },
+  "gates_pre_registered": {
+    "noise_band_pt": 0.5,
+    "stage1_gaussian": {
+      "no_go": "delta_h_energy(A1 - A0) <= +1.0 pt -> STOP (no A2a, A2b, brightness)",
+      "continue": "delta_h_energy > +1.0 pt -> run A2a, A2b and brightness A1p",
+      "strong": "delta_h_energy >= +2.0 pt"
+    },
+    "go_overall": "delta_h_energy(A1-A0) >= +2.0 (gaussian) AND delta_h_energy(A1p-A0p) >= +1.0 (brightness) AND (delta_auc_energy >= +1.0 OR delta_acc >= +3.0) (gaussian)",
+    "ambiguous": "stage1 continues but go_overall not met",
+    "rule": "thresholds frozen; not to be changed after seeing results; practical decision criteria, not significance tests",
+    "channel_attribution": "larger share of A1's delta_h from A2a => exclusion-dominant; from A2b => contamination-dominant"
+  },
+  "stopping_rules": [
+    "execute A1 gaussian first",
+    "on stage-1 NO-GO: stop; do not run A2a/A2b/A1p",
+    "max 4 oracle full runs + at most 1 native replay per cell needed for Readout B (budget cap: 4 oracle + 1 replay total in this execution)",
+    "one seed (1), two cells, no sweeps, no new models/datasets/corruptions",
+    "one retry per arm on infrastructure failure only; two failures => abort, report incomplete"
+  ],
+  "execution_order": ["smoke", "A1_gaussian", "stage1_gate", "A0replay_gaussian(if needed)", "A2a_gaussian", "A2b_gaussian", "A1p_brightness", "final_analysis"],
+  "budget": {"oracle_runs_max": 4, "native_replays_max": 1, "gpu_minutes_est": 35},
+  "runtime_env": {
+    "python": "C:\\Users\\s2\\cl try\\DOCO\\reproduction_setup\\.runtime\\mamba\\envs\\doco\\python.exe",
+    "gpu": "NVIDIA GeForce RTX 3060 12GB",
+    "torch": "2.0.1+cu117",
+    "runner_base": "research_integration/code/run_doco_instrumented.py (passive instrumentation, equivalence documented in research_integration/reports/instrumentation_equivalence.md)"
+  },
+  "originals_not_modified": {
+    "rule": "new code only under research_integration/doco_component_audit/oracle_diagnostic/; imagenet/ untouched",
+    "sha256_before": {
+      "imagenet/method/doco.py": "A6362C001EC2BAFC4E10C12C1AD87D89505E398999B56986A27811D94DB3CE54",
+      "imagenet/method/vpt.py": "AFCB1038DF2E5C280D07F1EFD05CF508CAA374827CC4B71F3DF6A567BAD36328",
+      "imagenet/octta_main.py": "97C659B6732CD7C609D62538662C7A9B66CD2F6A0804C639FD5885B0C10921C2",
+      "imagenet/octta_metrics.py": "7CF22D0199AFD3BF7B4A11B6D23C572E9BD27CBA11B361DBEC07A2E54C144184",
+      "imagenet/octta_methods.py": "4E00F495D4B7B4972E99B8128E762097A411E4336D486DE075203B775DEA93F5",
+      "imagenet/conf.py": "CC2A3A48400D2CD8060B5E25CC985DF873115AB6C8B250C4C3CAB1693302FBBC",
+      "imagenet/octta_data.py": "596C07531171152D0B6B9B9D604B81E2CF6C288FF4135D1F7335377673AD8A40",
+      "imagenet/cfgs/ood_doco.yaml": "79650746327D7447AC5C482932597B359ADD65C84B0419EEDAA7EE4FA678D1F6"
+    }
+  },
+  "exclusions": "no 90-cell benchmark rerun; no A/B/C expansion; no AnaNC/OFCL/VLM retraining; no threshold/score tuning; no new datasets/seeds/corruption types; no method design; no exploratory extras; no novelty claims from oracle performance"
+}

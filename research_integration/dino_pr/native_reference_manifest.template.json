@@ -1,0 +1,9 @@
+{
+  "architecture": "vit_base_patch16_224",
+  "checkpoint": {
+    "origin": "Existing S3 native ViT-B/16 augreg2_in21k_ft_in1k, not DINO v1",
+    "path": null,
+    "sha256": null
+  },
+  "note": "Optional G-P reference. Local .pth tensor state_dict or .safetensors only; no downloads."
+}

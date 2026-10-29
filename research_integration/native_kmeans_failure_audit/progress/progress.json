@@ -1,0 +1,226 @@
+﻿{
+    "baseline":  {
+                     "git_tracked_modified":  [
+
+                                              ],
+                     "recorded_at":  "2026-10-19T21:41:41.5483118+07:00"
+                 },
+    "manifest":  {
+                     "imagenet_c":  90,
+                     "source":  "coverage_matrix.csv",
+                     "total":  126,
+                     "laion_c":  36
+                 },
+    "passes":  [
+
+               ],
+    "schema":  "doco-native-kmeans-audit-progress/1",
+    "created":  "2026-10-19T21:41:41.3415246+07:00",
+    "streams":  {
+                    "imagenet_c_shot_noise_places365_sev5":  {
+                                                                 "cache_sha256":  "e549822a26492a470408b83e8dbffa4e298a4ba52a0d7028727d1cfe03ff4850",
+                                                                 "pass":  "artifact-reconcile",
+                                                                 "batches":  156,
+                                                                 "meta_sha256":  "6fd36147a7bdf6941f8f7f9fdd73d1ea679f5dff882620a984a81f6b6faf6c70",
+                                                                 "protocol":  {
+                                                                                  "ood":  "places365",
+                                                                                  "benchmark":  "imagenet_c",
+                                                                                  "num_ex":  5000,
+                                                                                  "num_ood":  5000,
+                                                                                  "severity":  5,
+                                                                                  "seed":  1,
+                                                                                  "corruption":  "shot_noise"
+                                                                              },
+                                                                 "status":  "complete",
+                                                                 "completed_at":  "2026-10-19T18:46:51.607749"
+                                                             },
+                    "imagenet_c_gaussian_noise_places365_sev5":  {
+                                                                     "cache_sha256":  "6410ec20c7ebbc0864c001d21a84ce13ccd10681e2433b70410cad01226b6989",
+                                                                     "pass":  "artifact-reconcile",
+                                                                     "batches":  156,
+                                                                     "meta_sha256":  "b7d9fe65dad3f22c3ac94c91e48613a8a49f1d4d5baecf62480ede55af352708",
+                                                                     "protocol":  {
+                                                                                      "ood":  "places365",
+                                                                                      "benchmark":  "imagenet_c",
+                                                                                      "num_ex":  5000,
+                                                                                      "num_ood":  5000,
+                                                                                      "severity":  5,
+                                                                                      "seed":  1,
+                                                                                      "corruption":  "gaussian_noise"
+                                                                                  },
+                                                                     "status":  "complete",
+                                                                     "completed_at":  "2026-10-19T18:17:44.422706"
+                                                                 },
+                    "imagenet_c_gaussian_noise_ssb-hard_sev5":  {
+                                                                    "cache_sha256":  "5ede7df02168b624a7024ab1cf4f0dcfd06e6ad1c9d3d8e61d96a2df86bf2a36",
+                                                                    "pass":  "artifact-reconcile",
+                                                                    "batches":  156,
+                                                                    "meta_sha256":  "0e2f3fdbc4030a62d170e40dc7c624ac3f672edef718044ff7226d086101127e",
+                                                                    "protocol":  {
+                                                                                     "ood":  "ssb-hard",
+                                                                                     "benchmark":  "imagenet_c",
+                                                                                     "num_ex":  5000,
+                                                                                     "num_ood":  5000,
+                                                                                     "severity":  5,
+                                                                                     "seed":  1,
+                                                                                     "corruption":  "gaussian_noise"
+                                                                                 },
+                                                                    "status":  "complete",
+                                                                    "completed_at":  "2026-10-19T18:41:59.675098"
+                                                                },
+                    "imagenet_c_gaussian_noise_textures_sev5":  {
+                                                                    "cache_sha256":  "e592d3d8f737d0d92f550b49c86babaed318af5dbbb943ae6207c3ef944185fc",
+                                                                    "pass":  "artifact-reconcile",
+                                                                    "batches":  156,
+                                                                    "meta_sha256":  "f1292ffe2a242b28f2f5a9249b61edc5e8ef018ea167fc8f74e07ad7fd172a32",
+                                                                    "protocol":  {
+                                                                                     "ood":  "textures",
+                                                                                     "benchmark":  "imagenet_c",
+                                                                                     "num_ex":  5000,
+                                                                                     "num_ood":  5000,
+                                                                                     "severity":  5,
+                                                                                     "seed":  1,
+                                                                                     "corruption":  "gaussian_noise"
+                                                                                 },
+                                                                    "status":  "complete",
+                                                                    "completed_at":  "2026-10-19T18:22:31.697965"
+                                                                },
+                    "imagenet_c_shot_noise_inaturalist_sev5":  {
+                                                                   "cache_sha256":  "dbc89c35461dc54b7a381ed684f262a048521a053780f55402d1db3dbbc65222",
+                                                                   "pass":  "artifact-reconcile",
+                                                                   "batches":  156,
+                                                                   "meta_sha256":  "e610872ca8e7442651e19d12d479a0c2280e2b916e03d19a550d19cc1a7a0162",
+                                                                   "protocol":  {
+                                                                                    "ood":  "inaturalist",
+                                                                                    "benchmark":  "imagenet_c",
+                                                                                    "num_ex":  5000,
+                                                                                    "num_ood":  5000,
+                                                                                    "severity":  5,
+                                                                                    "seed":  1,
+                                                                                    "corruption":  "shot_noise"
+                                                                                },
+                                                                   "status":  "complete",
+                                                                   "completed_at":  "2026-10-19T18:56:24.387147"
+                                                               },
+                    "imagenet_c_gaussian_noise_sun_sev5":  {
+                                                               "cache_sha256":  "f71d1387e9cb7c9e891f0603e31072fbf74feb8111f4aa4b847db2c9ea52670f",
+                                                               "pass":  "artifact-reconcile",
+                                                               "batches":  156,
+                                                               "meta_sha256":  "8114cc5984e213e15fa7c825bbd66b3296fef927e8005e694cb56379028c7ac7",
+                                                               "protocol":  {
+                                                                                "ood":  "sun",
+                                                                                "benchmark":  "imagenet_c",
+                                                                                "num_ex":  5000,
+                                                                                "num_ood":  5000,
+                                                                                "severity":  5,
+                                                                                "seed":  1,
+                                                                                "corruption":  "gaussian_noise"
+                                                                            },
+                                                               "status":  "complete",
+                                                               "completed_at":  "2026-10-19T18:32:08.541368"
+                                                           },
+                    "imagenet_c_gaussian_noise_inaturalist_sev5":  {
+                                                                       "cache_sha256":  "d70bfc71cea4848421002e18107acdf7cc0e5e497eec20f42a5eaf6accaa025a",
+                                                                       "pass":  "artifact-reconcile",
+                                                                       "batches":  156,
+                                                                       "meta_sha256":  "1c58aa0928dc8e8cc4e1d6167e43099f5242933ea4d498cd0fa0ede55da1c321",
+                                                                       "protocol":  {
+                                                                                        "ood":  "inaturalist",
+                                                                                        "benchmark":  "imagenet_c",
+                                                                                        "num_ex":  5000,
+                                                                                        "num_ood":  5000,
+                                                                                        "severity":  5,
+                                                                                        "seed":  1,
+                                                                                        "corruption":  "gaussian_noise"
+                                                                                    },
+                                                                       "status":  "complete",
+                                                                       "completed_at":  "2026-10-19T18:27:15.808866"
+                                                                   },
+                    "imagenet_c_shot_noise_ninco_ood_classes_sev5":  {
+                                                                         "cache_sha256":  "787974a1fabeaab5b29deb72e9e49276df32b9985b7c7529086fbb99f6f508b9",
+                                                                         "pass":  "artifact-reconcile",
+                                                                         "batches":  156,
+                                                                         "meta_sha256":  "42bea09793af8b95711b805e6a7233d029d696791fbf745bbd98ed6081ed251b",
+                                                                         "protocol":  {
+                                                                                          "ood":  "ninco_ood_classes",
+                                                                                          "benchmark":  "imagenet_c",
+                                                                                          "num_ex":  5000,
+                                                                                          "num_ood":  5000,
+                                                                                          "severity":  5,
+                                                                                          "seed":  1,
+                                                                                          "corruption":  "shot_noise"
+                                                                                      },
+                                                                         "status":  "complete",
+                                                                         "completed_at":  "2026-10-19T19:06:07.664800"
+                                                                     },
+                    "imagenet_c_shot_noise_textures_sev5":  {
+                                                                "cache_sha256":  "3c7008002fdae5043bfbf2fd3e18066c73f4092590f7749238b9e4d050ce750b",
+                                                                "pass":  "artifact-reconcile",
+                                                                "batches":  156,
+                                                                "meta_sha256":  "c92cea8a1eb0294ecbbea8746a4fad307522bce677bb272b55ecfb195b1f3386",
+                                                                "protocol":  {
+                                                                                 "ood":  "textures",
+                                                                                 "benchmark":  "imagenet_c",
+                                                                                 "num_ex":  5000,
+                                                                                 "num_ood":  5000,
+                                                                                 "severity":  5,
+                                                                                 "seed":  1,
+                                                                                 "corruption":  "shot_noise"
+                                                                             },
+                                                                "status":  "complete",
+                                                                "completed_at":  "2026-10-19T18:51:36.884367"
+                                                            },
+                    "imagenet_c_shot_noise_sun_sev5":  {
+                                                           "cache_sha256":  "2dbd04d89b64005c1339978832eab90c91a988de962ed46272524884a4d8c467",
+                                                           "pass":  "artifact-reconcile",
+                                                           "batches":  156,
+                                                           "meta_sha256":  "840cd326ce676e5f83ad222680668827216673318c76cd86ada8adc43be0d5ee",
+                                                           "protocol":  {
+                                                                            "ood":  "sun",
+                                                                            "benchmark":  "imagenet_c",
+                                                                            "num_ex":  5000,
+                                                                            "num_ood":  5000,
+                                                                            "severity":  5,
+                                                                            "seed":  1,
+                                                                            "corruption":  "shot_noise"
+                                                                        },
+                                                           "status":  "complete",
+                                                           "completed_at":  "2026-10-19T19:01:15.437816"
+                                                       },
+                    "imagenet_c_shot_noise_ssb-hard_sev5":  {
+                                                                "cache_sha256":  "c2c880b12c736e48e3c1b459b785a354c3d88b4a28acd387b0bc56a9072f01d2",
+                                                                "pass":  "artifact-reconcile",
+                                                                "batches":  156,
+                                                                "meta_sha256":  "b13bd0ec6731afe089970d1d7e606ae264f5281968682dbcf0ded6e1b97c11de",
+                                                                "protocol":  {
+                                                                                 "ood":  "ssb-hard",
+                                                                                 "benchmark":  "imagenet_c",
+                                                                                 "num_ex":  5000,
+                                                                                 "num_ood":  5000,
+                                                                                 "severity":  5,
+                                                                                 "seed":  1,
+                                                                                 "corruption":  "shot_noise"
+                                                                             },
+                                                                "status":  "complete",
+                                                                "completed_at":  "2026-10-19T19:11:07.371281"
+                                                            },
+                    "imagenet_c_gaussian_noise_ninco_ood_classes_sev5":  {
+                                                                             "cache_sha256":  "c5c30efc8838fa721368ba7a7e6a38da3b5781506a86db8e66d0d38389354aa6",
+                                                                             "pass":  "artifact-reconcile",
+                                                                             "batches":  156,
+                                                                             "meta_sha256":  "1398773b489d9ebd96ad0956dfcb7c092fdbbd3c32a2ef7d4dbd97cbafdf6fe3",
+                                                                             "protocol":  {
+                                                                                              "ood":  "ninco_ood_classes",
+                                                                                              "benchmark":  "imagenet_c",
+                                                                                              "num_ex":  5000,
+                                                                                              "num_ood":  5000,
+                                                                                              "severity":  5,
+                                                                                              "seed":  1,
+                                                                                              "corruption":  "gaussian_noise"
+                                                                                          },
+                                                                             "status":  "complete",
+                                                                             "completed_at":  "2026-10-19T18:36:59.766087"
+                                                                         }
+                },
+    "updated":  "2026-10-19T21:41:43.3714251+07:00"
+}

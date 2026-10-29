@@ -1,0 +1,1344 @@
+{
+  "run_label": "DIAGNOSTIC",
+  "smoke": "PASS",
+  "cohort_counts": {
+    "K": 200,
+    "S": 200,
+    "U": 200
+  },
+  "FR_S": 0.67,
+  "FA_U": 0.195,
+  "AUROC_S_U": 0.652425,
+  "FPR95_S_U": 0.805,
+  "confusion_matrix_true_state_by_predicted_state": {
+    "K": {
+      "predicted_id": 110,
+      "predicted_ood": 90
+    },
+    "S": {
+      "predicted_id": 66,
+      "predicted_ood": 134
+    },
+    "U": {
+      "predicted_id": 39,
+      "predicted_ood": 161
+    }
+  },
+  "class_wise_errors": {
+    "2": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "9": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "14": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "17": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "21": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "23": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "37": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "41": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "48": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "56": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "61": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "64": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "66": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "70": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "88": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "89": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "92": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "95": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "99": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "100": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "101": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "122": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "130": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "133": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "136": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "137": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "139": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "144": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "145": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "159": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "182": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "186": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "188": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "198": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "206": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "209": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "225": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "227": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "228": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "234": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "243": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "244": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "248": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "249": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "255": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "256": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "260": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "270": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "279": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "280": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "290": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "313": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "328": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "361": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "365": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "366": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "368": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "380": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "391": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "396": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "398": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "404": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "409": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "414": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "415": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "432": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "433": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "438": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "439": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "441": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "448": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "453": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "470": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "472": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "473": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "483": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "490": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "496": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "499": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "501": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "502": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "504": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "505": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "509": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "513": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "522": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "523": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "531": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "538": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "540": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "546": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "553": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "556": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "560": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "569": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "573": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "574": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "581": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "587": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "591": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "600": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "601": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "602": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "608": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "609": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "610": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "611": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "616": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "617": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "622": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "629": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "633": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "635": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "644": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "652": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "655": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "670": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "671": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "673": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "679": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "700": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "717": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "720": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "722": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "725": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "726": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "727": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "728": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "734": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "737": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "744": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "748": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "752": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "759": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "760": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "766": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "775": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "783": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "785": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "786": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "806": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "807": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "809": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "811": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "814": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "818": {
+      "samples": 2,
+      "classification_errors": 2
+    },
+    "819": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "826": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "828": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "833": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "841": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "845": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "858": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "859": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "872": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "874": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "881": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "889": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "896": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "910": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "916": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "917": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "921": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "934": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "939": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "940": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "955": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "957": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "962": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "963": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "966": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "972": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "974": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "978": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "979": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "980": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "981": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "997": {
+      "samples": 2,
+      "classification_errors": 2
+    },
+    "0": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "4": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "10": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "18": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "24": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "25": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "28": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "29": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "34": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "52": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "55": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "58": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "63": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "67": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "74": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "81": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "102": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "121": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "123": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "138": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "154": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "163": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "164": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "170": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "178": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "181": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "190": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "191": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "196": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "197": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "200": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "208": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "212": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "216": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "224": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "233": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "235": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "240": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "259": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "263": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "264": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "272": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "286": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "289": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "292": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "294": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "302": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "305": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "316": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "319": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "323": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "324": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "325": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "327": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "329": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "334": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "339": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "346": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "356": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "362": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "369": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "375": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "382": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "388": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "392": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "401": {
+      "samples": 2,
+      "classification_errors": 2
+    },
+    "406": {
+      "samples": 2,
+      "classification_errors": 2
+    },
+    "408": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "410": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "413": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "417": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "420": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "421": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "424": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "435": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "447": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "459": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "461": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "464": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "469": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "477": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "480": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "492": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "494": {
+      "samples": 2,
+      "classification_errors": 2
+    },
+    "503": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "506": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "507": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "549": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "564": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "566": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "584": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "595": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "605": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "627": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "634": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "636": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "657": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "658": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "662": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "667": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "672": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "675": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "678": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "684": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "692": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "694": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "697": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "705": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "708": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "712": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "718": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "724": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "730": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "736": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "739": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "741": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "753": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "762": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "765": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "795": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "796": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "798": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "802": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "813": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "815": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "816": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "830": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "831": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "854": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "861": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "865": {
+      "samples": 2,
+      "classification_errors": 0
+    },
+    "866": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "877": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "878": {
+      "samples": 2,
+      "classification_errors": 1
+    },
+    "879": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "887": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "895": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "899": {
+      "samples": 2,
+      "classification_errors": 2
+    },
+    "901": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "902": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "947": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "954": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "967": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "970": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "982": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "983": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "984": {
+      "samples": 1,
+      "classification_errors": 0
+    },
+    "988": {
+      "samples": 1,
+      "classification_errors": 1
+    },
+    "993": {
+      "samples": 1,
+      "classification_errors": 1
+    }
+  },
+  "native_adaptation_executed": true,
+  "native_id_ood_split_executed": true,
+  "source_statistics_samples": 8,
+  "adaptation_steps": 1,
+  "diagnostic_predictions_equal": true,
+  "diagnostic_model_state_equal": true,
+  "corruption": "gaussian_noise:5"
+}

@@ -1,0 +1,189 @@
+{
+  "started_at": "2026-10-18 19:12:24",
+  "checks": {
+    "original_files_unmodified_before": {
+      "passed": true,
+      "files": {
+        "imagenet/method/doco.py": {
+          "match": true
+        },
+        "imagenet/method/vpt.py": {
+          "match": true
+        },
+        "imagenet/octta_main.py": {
+          "match": true
+        },
+        "imagenet/octta_metrics.py": {
+          "match": true
+        },
+        "imagenet/octta_methods.py": {
+          "match": true
+        },
+        "imagenet/conf.py": {
+          "match": true
+        },
+        "imagenet/octta_data.py": {
+          "match": true
+        },
+        "imagenet/cfgs/ood_doco.yaml": {
+          "match": true
+        }
+      }
+    },
+    "unit_mask_logic": {
+      "passed": true,
+      "details": [
+        {
+          "arm": "A0",
+          "passed": true,
+          "native": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "final": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "arm": "A1",
+          "passed": true,
+          "native": null,
+          "final": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "arm": "A2a",
+          "passed": true,
+          "native": null,
+          "final": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "arm": "A2b",
+          "passed": true,
+          "native": null,
+          "final": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "a0_smoke_run": {
+      "passed": true,
+      "returncode": 0,
+      "wall_s": 56.4
+    },
+    "a0_equivalence_gateD_3batches": {
+      "paths_exact": true,
+      "labels_exact": true,
+      "id_mask_agree_pct": 100.0,
+      "pred_agree_pct": 100.0,
+      "logits_max_abs_diff": 0.0,
+      "losses_raw_max_abs_diff": 0.0,
+      "losses_adapt_max_abs_diff": 0.0,
+      "passed": true
+    },
+    "probe_inference_only": {
+      "positions": [
+        2
+      ],
+      "logits_shape": [
+        1,
+        625,
+        1000
+      ],
+      "preds_shape": [
+        1,
+        625
+      ],
+      "live_prompt_unmutated": true,
+      "probe_indices_stride16": true,
+      "probe_indices_count": 625,
+      "passed": true
+    },
+    "a1_smoke_run": {
+      "passed": true,
+      "returncode": 0,
+      "wall_s": 56.4
+    },
+    "a1_mask_and_alignment": {
+      "paths_exact_vs_a0": true,
+      "labels_exact_vs_a0": true,
+      "final_mask_equals_true_s": true,
+      "native_mask_recorded": true,
+      "batch0_native_identical_to_a0": true,
+      "batch0_scores_identical_to_a0": true,
+      "label_batch_alignment": true,
+      "same_train_info": true,
+      "same_final_state_vs_gateD_scale": true,
+      "passed": true
+    },
+    "original_files_unmodified_after": {
+      "passed": true,
+      "files": {
+        "imagenet/method/doco.py": {
+          "match": true
+        },
+        "imagenet/method/vpt.py": {
+          "match": true
+        },
+        "imagenet/octta_main.py": {
+          "match": true
+        },
+        "imagenet/octta_metrics.py": {
+          "match": true
+        },
+        "imagenet/octta_methods.py": {
+          "match": true
+        },
+        "imagenet/conf.py": {
+          "match": true
+        },
+        "imagenet/octta_data.py": {
+          "match": true
+        },
+        "imagenet/cfgs/ood_doco.yaml": {
+          "match": true
+        }
+      }
+    }
+  },
+  "smoke_passed": true,
+  "finished_at": "2026-10-18 19:14:19"
+}

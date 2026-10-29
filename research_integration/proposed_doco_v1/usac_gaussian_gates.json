@@ -1,0 +1,49 @@
+{
+  "frozen_thresholds": {
+    "safety": {
+      "d_acc_min_pt": -1.5,
+      "d_auc_energy_min_pt": -0.5
+    },
+    "efficacy_gaussian": {
+      "d_auc_energy_min_pt": 1.0,
+      "d_h_energy_min_pt": 0.5
+    },
+    "efficacy_brightness_directional": {
+      "d_auc_energy_min_pt": 0.5
+    },
+    "inert_min_departure": 0.05,
+    "baseline_beating_min_pt": 0.5,
+    "oracle_envelope_gaussian": {
+      "d_auc_energy_pt": 2.53,
+      "d_h_energy_pt": 0.45,
+      "d_acc_pt": -1.02
+    }
+  },
+  "g1_smoke": {
+    "passed": true
+  },
+  "g2_safety_gaussian": {
+    "passed": false,
+    "d_acc_pt": -2.1234,
+    "d_auc_energy_pt": -2.0585,
+    "brightness_cell": "pending_not_run_in_this_task"
+  },
+  "g3_efficacy_gaussian": {
+    "passed": false,
+    "d_auc_energy_pt": -2.0585,
+    "d_h_energy_pt": -2.1082,
+    "brightness_directional": "pending_not_run_in_this_task",
+    "oracle_gap_fraction_auc_energy": 0.0
+  },
+  "g4_inert_controller": {
+    "passed": true,
+    "departure_rate": 1.0
+  },
+  "g5_baseline_beating": {
+    "passed": null,
+    "note": "M1/M3 not run in this task; pending"
+  },
+  "decision": "NO-GO",
+  "reason": "safety gate failed on gaussian: M2 harmful",
+  "stop_rule": "first failed applicable gate; no brightness/M1/M3/ablations launched here"
+}

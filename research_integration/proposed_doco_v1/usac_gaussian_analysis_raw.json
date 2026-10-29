@@ -1,0 +1,185 @@
+{
+  "integrity": {
+    "n_samples": [
+      9984,
+      9984
+    ],
+    "labels_exact_vs_gateD": true,
+    "paths_exact_vs_gateD": true,
+    "train_info_sha_usac": "54d566bbe7f56461f79874b95cf416f74a0cdf9b7a42b16eeab14154c7881506",
+    "train_info_sha_m0": "54d566bbe7f56461f79874b95cf416f74a0cdf9b7a42b16eeab14154c7881506",
+    "train_info_sha_eq": true,
+    "target_labels_used_by_controller": false,
+    "alignment": {
+      "n_checks": 312,
+      "max_abs_diff": 5.078315734863281e-05,
+      "all_argmax_equal": true
+    },
+    "batches": [
+      156,
+      156
+    ]
+  },
+  "metrics": {
+    "gateD_M0": {
+      "run": "gateD_M0",
+      "acc_pct": 62.5,
+      "auc_energy_pct": 72.6622,
+      "auc_entropy_pct": 73.9096,
+      "h_energy_pct": 67.1991,
+      "h_entropy_pct": 67.7276,
+      "n": 9984,
+      "n_known": 4992
+    },
+    "M2_USAC": {
+      "run": "M2_USAC",
+      "acc_pct": 60.3766,
+      "auc_energy_pct": 70.6037,
+      "auc_entropy_pct": 72.6093,
+      "h_energy_pct": 65.0909,
+      "h_entropy_pct": 65.9303,
+      "n": 9984,
+      "n_known": 4992,
+      "d_acc_pt": -2.1234,
+      "d_auc_energy_pt": -2.0585,
+      "d_auc_entropy_pt": -1.3003,
+      "d_h_energy_pt": -2.1082,
+      "d_h_entropy_pt": -1.7973,
+      "pred_flips_vs_M0": 2808
+    }
+  },
+  "actions": {
+    "n_refine_batches": 155,
+    "counts": {
+      "NATIVE_STEP": 0,
+      "STRICT_STEP": 2,
+      "ABSTAIN": 153
+    },
+    "fractions": {
+      "NATIVE_STEP": 0.0,
+      "STRICT_STEP": 0.012903,
+      "ABSTAIN": 0.987097
+    },
+    "departure_rate": 1.0,
+    "reason_counts": {
+      "transfer_gate_failed": 151,
+      "source_anchor_failed": 2,
+      "disagreement_strict_transfer": 2
+    },
+    "abstain_reason_counts": {
+      "transfer_gate_failed": 151,
+      "source_anchor_failed": 2
+    },
+    "s1_fired": 4,
+    "s2_fired": 2,
+    "agreement_mean": 0.302239,
+    "agreement_median": 0.304912,
+    "transfer_means": {
+      "d_nn": -0.44678,
+      "d_ns": -0.260181,
+      "d_ne": -0.797698,
+      "d_ss": -0.206304,
+      "d_sn": -1.136296
+    },
+    "sizes_mean": {
+      "n_strict": 12.697,
+      "n_native": 26.574,
+      "n_expanded": 35.665
+    }
+  },
+  "trajectory": {
+    "n_batches_compared": 155,
+    "final_prompt_l2": {
+      "M0": 105.7599,
+      "USAC": 54.9012
+    },
+    "final_prompt_rel_dist": 0.875991,
+    "final_prompt_cosine": 0.483631,
+    "step_norm_mean": {
+      "M0_refine": 61.4348,
+      "USAC": 0.0704
+    },
+    "step_norm_abs_divergence_mean": 61.3644,
+    "step_norm_corr": -0.123163,
+    "post_l2_final": {
+      "M0": 11185.1602,
+      "USAC": 3014.1399
+    },
+    "post_l2_max_abs_divergence": 8171.0203,
+    "note": "M0 trajectory = CONTROL_replay_gaussian (certified bitwise-equal to gateD)"
+  },
+  "mask_divergence": {
+    "agree_pct": 89.7336,
+    "flipped": 1025,
+    "per_batch_agree_min_pct": 81.25,
+    "per_batch_agree_median_pct": 89.0625,
+    "note": "descendant of prompt divergence; routing rule itself unchanged"
+  },
+  "resources": {
+    "USAC": {
+      "run_s": 688.32,
+      "build_s": 9.77,
+      "peak_mib": 4998.56
+    },
+    "M0_gateD": {
+      "run_s": 288.02,
+      "peak_mib": 4467.04
+    },
+    "runtime_ratio": 2.3898,
+    "step_counts": {
+      "virtual_backward": 465,
+      "real_backward": 50,
+      "auxiliary_forwards": 2025,
+      "loss_forwards": 1560
+    }
+  },
+  "gates": {
+    "frozen_thresholds": {
+      "safety": {
+        "d_acc_min_pt": -1.5,
+        "d_auc_energy_min_pt": -0.5
+      },
+      "efficacy_gaussian": {
+        "d_auc_energy_min_pt": 1.0,
+        "d_h_energy_min_pt": 0.5
+      },
+      "efficacy_brightness_directional": {
+        "d_auc_energy_min_pt": 0.5
+      },
+      "inert_min_departure": 0.05,
+      "baseline_beating_min_pt": 0.5,
+      "oracle_envelope_gaussian": {
+        "d_auc_energy_pt": 2.53,
+        "d_h_energy_pt": 0.45,
+        "d_acc_pt": -1.02
+      }
+    },
+    "g1_smoke": {
+      "passed": true
+    },
+    "g2_safety_gaussian": {
+      "passed": false,
+      "d_acc_pt": -2.1234,
+      "d_auc_energy_pt": -2.0585,
+      "brightness_cell": "pending_not_run_in_this_task"
+    },
+    "g3_efficacy_gaussian": {
+      "passed": false,
+      "d_auc_energy_pt": -2.0585,
+      "d_h_energy_pt": -2.1082,
+      "brightness_directional": "pending_not_run_in_this_task",
+      "oracle_gap_fraction_auc_energy": 0.0
+    },
+    "g4_inert_controller": {
+      "passed": true,
+      "departure_rate": 1.0
+    },
+    "g5_baseline_beating": {
+      "passed": null,
+      "note": "M1/M3 not run in this task; pending"
+    },
+    "decision": "NO-GO",
+    "reason": "safety gate failed on gaussian: M2 harmful",
+    "stop_rule": "first failed applicable gate; no brightness/M1/M3/ablations launched here"
+  }
+}

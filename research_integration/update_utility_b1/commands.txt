@@ -1,0 +1,13 @@
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:PYTHONUTF8='1'
+$py='reproduction_setup\.runtime\mamba\envs\doco\python.exe'
+
+# CPU-only verification performed during implementation
+& $py -B -m unittest discover -s research_integration/update_utility_b1/tests -p 'test_*.py' -v
+& $py -B -m py_compile research_integration/update_utility_b1/run_b1.py research_integration/update_utility_b1/analyze_b1.py research_integration/update_utility_b1/tests/test_b1_cpu.py
+
+# Approved staged diagnostic commands; not executed during implementation
+& $py -B -m research_integration.update_utility_b1.run_b1 --phase preflight
+& $py -B -m research_integration.update_utility_b1.run_b1 --phase smoke
+& $py -B -m research_integration.update_utility_b1.run_b1 --phase pilot
+& $py -B -m research_integration.update_utility_b1.analyze_b1

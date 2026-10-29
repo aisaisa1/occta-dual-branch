@@ -1,0 +1,113 @@
+{
+  "files": {
+    "smoke_results.json": {
+      "sha256": "1B1C9636BBDC17C5D122B4ED8DFF054535F213D92D32493E84E002354113249C",
+      "bytes": 2118
+    },
+    "causal_update_results.csv": {
+      "sha256": "E8040399DE9D6C5A98EEC19EC486B3184AF22DCE2ACAB2F6B4BC520032B4BB11",
+      "bytes": 604
+    },
+    "probe_results.csv": {
+      "sha256": "8355B5FA7EA20BB545BB5DB5CCD41C03B0040305F7C9A39BA782AE5E20E457BA",
+      "bytes": 1112
+    },
+    "margins.csv": {
+      "sha256": "735CA5510201D2761AF64499AB580196223A81A2C8AAC60C3D37E56A72AB799E",
+      "bytes": 569
+    },
+    "analysis_raw.json": {
+      "sha256": "6F891D3858432F9BE289102BF9FACC13460AD5C490FAF478A3AE6C94E74D24AE",
+      "bytes": 10597
+    },
+    "protocol_frozen_v2.json": {
+      "sha256": "A0A3854CD72D43F615BF190CA47296AE835965AE76A66915A6F1230FA0259966",
+      "bytes": 7456
+    },
+    "contract_patch.md": {
+      "sha256": "AEAC50D734E24EFE85E7E91066EABBAECA7121D7C3240CF919EDB04E22E546AB",
+      "bytes": 6536
+    },
+    "contract_flaw_report.md": {
+      "sha256": "812E4A8FB627B3A2388BB19D2DA632E093E12750977798F9E4EFB9B13EFD6164",
+      "bytes": 4473
+    },
+    "run_causal_update.py": {
+      "sha256": "E2D4C4B38E5D9941BE9DF4E75EEB510FFC0C75FF8476CA97107592CED6ACF7E6",
+      "bytes": 27585
+    },
+    "run_smoke.py": {
+      "sha256": "0408E04C6F8A4683BE8EC2A2B50511EEA10336403041A12FFB0AC35BE31089C6",
+      "bytes": 9379
+    },
+    "analyze_causal_update.py": {
+      "sha256": "411EF916C9FB3564FF25FE39245A8ED51C6844756C8FE858BDC0F367E46CBAC8",
+      "bytes": 16784
+    },
+    "runs/UORACLE_gaussian/cache.npz": {
+      "sha256": "AE98C777E7D885AD7817AACD4954CA4D6DB7036C8FD0FEB4F92D2989FDD3D5C4",
+      "bytes": 94200304
+    },
+    "runs/UORACLE_gaussian/mask_trace.npz": {
+      "sha256": "6D11BF4778D3E274AB9BA52D3E26BFB8E2D8B1CC00996AB1D9814C59B15B9019",
+      "bytes": 40183
+    },
+    "runs/UORACLE_gaussian/meta.jsonl": {
+      "sha256": "4AEAB20C2109B3B2D0D7C6B4A347488C5395574F9896F7C92828E6ECAF2EA562",
+      "bytes": 2303078
+    },
+    "runs/UORACLE_gaussian/probe.npz": {
+      "sha256": "6F776CDF42947EA25FF26CC5995D1947091EFF07DF65A04B736ED42A497FD6AE",
+      "bytes": 23264269
+    },
+    "runs/UORACLE_gaussian/state.json": {
+      "sha256": "1AA7839D157CC0DDE866423E884A8F853DF3DCB2E76AAFA022E00A953C0AA0AB",
+      "bytes": 59137
+    },
+    "runs/UORACLE_gaussian/update_trace.npz": {
+      "sha256": "CF65295AB46B509C4FE0AA02A7AF3DD32364F705ECC4050E7F28764D94C084FB",
+      "bytes": 2938038
+    },
+    "runs/CONTROL_replay_gaussian/cache.npz": {
+      "sha256": "0889561955E0AFC88F1CA22BE1F18D827DB2D8DB978E3763573613B2244812BA",
+      "bytes": 94202001
+    },
+    "runs/CONTROL_replay_gaussian/mask_trace.npz": {
+      "sha256": "94A3092B1345251CA1AFBC13D657D42B253B1BF8B589A167A4D3E8F187FCA921",
+      "bytes": 40189
+    },
+    "runs/CONTROL_replay_gaussian/meta.jsonl": {
+      "sha256": "ACC0FE56DA8A06167E32090670861EBBA65D283F856CD928109C35B7AF8ABF14",
+      "bytes": 2303069
+    },
+    "runs/CONTROL_replay_gaussian/probe.npz": {
+      "sha256": "02212C936467C4854FCBF14755EB32D70932613D2C903E7E098C101431D09D2A",
+      "bytes": 23259878
+    },
+    "runs/CONTROL_replay_gaussian/state.json": {
+      "sha256": "D747D04505EA9E014B767606FE79EE03CB56E45D793E1CD6B387314AD99D43A4",
+      "bytes": 59147
+    },
+    "runs/CONTROL_replay_gaussian/update_trace.npz": {
+      "sha256": "4426A261F09D89C007F0E599FDEF310B60E0425EB783793903FACCFE3BA7CC6E",
+      "bytes": 2935324
+    }
+  },
+  "runs": {
+    "UORACLE_gaussian": {
+      "batches": 156,
+      "run_s": 409.6,
+      "peak_mib": 4714
+    },
+    "CONTROL_replay_gaussian": {
+      "batches": 156,
+      "run_s": 363.5,
+      "peak_mib": 4526
+    },
+    "budget_full_runs_used": "2/2"
+  },
+  "smoke": {
+    "passed": true,
+    "wall_s": 186.1
+  }
+}

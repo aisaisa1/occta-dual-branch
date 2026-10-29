@@ -1,0 +1,48 @@
+{
+  "status": "CPU_PREFLIGHT_PASS",
+  "gpu_used": false,
+  "model_forward_executed": false,
+  "paths": {
+    "backbone": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\dino_pr\\artifacts\\dinov2_vitb14_pretrain.pth",
+    "head": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\dino_pr\\artifacts\\dinov2_vitb14_linear_head.pth",
+    "head_class_order": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\dino_pr\\head_class_order.local.json"
+  },
+  "checkout": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\dino_pr\\artifacts\\dinov2",
+  "mapping": {
+    "classes": 1000,
+    "order_matches_native": true,
+    "native_class_map_sha256": "b1c9c3a901b0910ac844cabe252e7fe4b29b2660a4fbc448cb82f4e7e122b2d5"
+  },
+  "inputs": {
+    "source_candidates": 20000,
+    "smoke_samples": 192,
+    "disjoint": true,
+    "smoke_image_digests_verified": 192,
+    "images_decoded_preprocessed": 20192,
+    "source_manifest_sha256": "bfab21c7d51db8019e18d547c475592d19869b75cc8bd5d7690326cc80b43edc",
+    "smoke_manifest_sha256": "a16fec7672e4783ade98ada7501e7f7dcec8ac56612997faff521aa8774027a5"
+  },
+  "native_order": {
+    "torch": "2.0.1+cu117",
+    "native_dataset_code": true,
+    "image_decode": false,
+    "gpu_used": false,
+    "index_only_workers": 0,
+    "native_image_workers": 4,
+    "all_192_rows_exact": true,
+    "status": "PASS"
+  },
+  "cpu_loader": {
+    "status": "PASS",
+    "strict_state_dict": true,
+    "torch": "2.6.0+cu126",
+    "head_shape": [
+      1000,
+      1536
+    ],
+    "parameter_count": 88123624,
+    "trainable": [
+      "prompts"
+    ]
+  }
+}

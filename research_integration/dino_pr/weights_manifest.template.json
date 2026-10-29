@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "architecture": "dinov2_vitb14",
+  "head_layers": 1,
+  "license": "Apache-2.0 (standard DINOv2-S/B/L/g model card)",
+  "source_repository": {
+    "url": "https://github.com/facebookresearch/dinov2",
+    "path": null,
+    "commit": null
+  },
+  "backbone": {
+    "origin_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "path": null,
+    "sha256": null
+  },
+  "head": {
+    "origin_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_linear_head.pth",
+    "path": null,
+    "sha256": null
+  },
+  "head_class_order": {
+    "path": null,
+    "sha256": null,
+    "provenance": null,
+    "note": "Provide a trusted 1000-synset output order associated with THIS head. Native mapping alone cannot prove head semantics."
+  },
+  "input_size": 224,
+  "num_prompts": 8,
+  "note": "Unresolved template, not a verified manifest. Never downloads or trains a head."
+}

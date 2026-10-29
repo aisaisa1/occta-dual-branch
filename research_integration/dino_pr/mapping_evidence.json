@@ -1,0 +1,36 @@
+{
+  "status": "PASS_CODE_AND_INDEPENDENT_METADATA",
+  "classes": 1000,
+  "source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "head_sha256": "ea23eb0617ddd9e67ebfb007474d6de446ac58c50da08070bc2525eb5d57ca17",
+  "independent_index": {
+    "url": "https://storage.googleapis.com/download.tensorflow.org/data/imagenet_class_index.json",
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\dino_pr\\artifacts\\imagenet_class_index.tensorflow.json",
+    "sha256": "a1e7a966a1f601d39e4b43e119b3e7dd4a2ad3ea08cf69847cbaf021013767bc"
+  },
+  "official_code": {
+    "dinov2/data/datasets/image_net.py": {
+      "sha256": "2e1dca700b315c3d960941d1151214bb5e1562e0f598d0e5e004084648db554c",
+      "url": "https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/data/datasets/image_net.py"
+    },
+    "dinov2/eval/linear.py": {
+      "sha256": "eec7594caa03fce16ae711a0bfed0d2ae58d9c7f600a2991283c3737e52fb564",
+      "url": "https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/eval/linear.py"
+    },
+    "dinov2/hub/classifiers.py": {
+      "sha256": "1ab4e777fd4666142900a1a70137545fcd00d81792f1b0550f223c238ed270a1",
+      "url": "https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/hub/classifiers.py"
+    }
+  },
+  "torchvision_find_classes_source_sha256": "a50d9b3aa474a54447193fd04af1d185c50864862b79b078f50e2ff2e5afe5f3",
+  "chain": [
+    "Official ImageNet._dump_entries uses ImageFolder(dataset_root) class_index (lines 197-207,243-247)",
+    "Official get_target returns class_index unchanged (lines 147-150)",
+    "Official linear training applies CrossEntropyLoss(outputs, labels) (line 355)",
+    "Official hub labels the released 1000-output head IMAGENET1K; no output permutation (lines 16-47,59-83)",
+    "Independent canonical index, local sorted 1000 train synsets and native DOCO agree at every index"
+  ],
+  "native_map_sha256": "b1c9c3a901b0910ac844cabe252e7fe4b29b2660a4fbc448cb82f4e7e122b2d5",
+  "automatic_remapping": false,
+  "limitation": "Checkpoint tensors do not carry synset names or a publisher-signed order/checksum. No empirical labeled-image evaluation has run."
+}

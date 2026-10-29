@@ -1,0 +1,38 @@
+[
+  {
+    "script": "closed_imgnetCLASR.sh",
+    "status": "PASS",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "script": "closed_imgnetCLASR_multigpu.sh",
+    "status": "PASS",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "script": "imgnetcXratio_octta.sh",
+    "status": "PASS",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "script": "imgnetcXratio_octta_multigpu.sh",
+    "status": "PASS",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "script": "laioncXseverity_octta.sh",
+    "status": "PASS",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "script": "laioncXseverity_octta_multigpu.sh",
+    "status": "PASS",
+    "exit_code": 0,
+    "stderr": ""
+  }
+]

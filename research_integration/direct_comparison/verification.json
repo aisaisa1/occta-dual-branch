@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ananc/before/analytic: stored predictions match CSV",
+    "ananc/after/analytic: stored predictions match CSV",
+    "ofcl/before/head: stored predictions match CSV",
+    "ofcl/before/MOB_native: stored predictions match CSV",
+    "ofcl/before/MOB_Ucal: stored predictions match CSV",
+    "ofcl/after/head: stored predictions match CSV",
+    "ofcl/after/MOB_native: stored predictions match CSV",
+    "ofcl/after/MOB_Ucal: stored predictions match CSV",
+    "12 comparison rows: H-score definitions and forgetting arithmetic PASS",
+    "all six requested deliverables nonempty; original source hashes unchanged"
+  ],
+  "panel_sha256": "3a23d7f9a391d14edbbdf92f59bcdb380cf263f37e9bd4ba6b1a2f5aef20cb38"
+}

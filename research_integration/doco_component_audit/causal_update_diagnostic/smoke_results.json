@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "originals_hash": {
+      "passed": true,
+      "details": {
+        "imagenet/method/doco.py": {
+          "match": true
+        },
+        "imagenet/method/vpt.py": {
+          "match": true
+        },
+        "imagenet/octta_main.py": {
+          "match": true
+        },
+        "imagenet/octta_metrics.py": {
+          "match": true
+        },
+        "imagenet/octta_methods.py": {
+          "match": true
+        },
+        "imagenet/conf.py": {
+          "match": true
+        },
+        "imagenet/octta_data.py": {
+          "match": true
+        },
+        "imagenet/cfgs/ood_doco.yaml": {
+          "match": true
+        }
+      }
+    },
+    "native_vs_control_equivalence": {
+      "paths_exact": true,
+      "labels_exact": true,
+      "id_mask_exact": true,
+      "preds_exact": true,
+      "logits_max_abs_diff": 0.0,
+      "losses_raw_max_abs_diff": 0.0,
+      "losses_adapt_max_abs_diff": 0.0,
+      "final_prompts_l2_equal": true,
+      "final_prompts_sum_equal": true,
+      "prompt_mean_sum_equal": true,
+      "ood_pool_len": [
+        192,
+        192
+      ],
+      "passed": true
+    },
+    "uoracle_separation_and_alignment": {
+      "size_diff_batches": [
+        0,
+        2
+      ],
+      "identity_diff_batches": [
+        0,
+        1,
+        2
+      ],
+      "b0_native_scores_bitwise_equal_to_control": true,
+      "b0_native_mask_equal_to_control": true,
+      "update_mask_equals_true_known_all_batches": true,
+      "control_update_equals_native_all_batches": true,
+      "alignment_checks_n": 6,
+      "alignment_max_abs_diff": 2.4557113647460938e-05,
+      "alignment_all_argmax_equal": true,
+      "train_info_sha_equal_all_arms": true,
+      "n_update_vs_n_native_batch0": [
+        35,
+        28
+      ],
+      "passed": true
+    },
+    "stream_alignment_all_arms": {
+      "passed": true
+    },
+    "probe_non_mutation": {
+      "passed": true,
+      "n_positions": 1
+    },
+    "state_integrity": {
+      "passed": true
+    }
+  },
+  "passed": true,
+  "wall_s": 186.1
+}

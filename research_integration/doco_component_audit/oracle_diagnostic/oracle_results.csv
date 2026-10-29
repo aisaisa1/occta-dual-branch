@@ -1,0 +1,4 @@
+run,cell,arm,kind,n,n_known,acc_pct,admitted_pct,auc_energy_pct,auc_entropy_pct,d_acc_pt,d_auc_energy_pt,d_auc_entropy_pt,d_h_energy_pt,d_h_entropy_pt,fa_u_pct,fr_s_pct,h_energy_pct,h_entropy_pct,mask_flips_vs_native_in_run,native_mask_stats,pred_flips_vs_control,purity_pct
+A0_gateD,gaussian_noise,A0,control_existing,9984,4992,62.5,43.7901,72.6622,73.9096,,,,,,26.3221,38.742,67.1991,67.7276,,,,69.9451
+A0_p2,brightness,A0,control_existing,9984,4992,79.8678,50.8514,78.2142,82.8399,,,,,,25.0,23.2973,79.0323,81.3267,,,,75.4186
+A1_gaussian,gaussian_noise,A1,oracle,9984,4992,61.3782,50.0,75.3147,75.3858,-1.1218,2.6525,1.4762,0.4369,-0.0629,0.0,0.0,67.636,67.6647,3355,"{'admitted_pct': 47.1454, 'purity_pct': 67.389, 'fr_s_pct': 36.4583, 'fa_u_pct': 30.7492}",2772,100.0

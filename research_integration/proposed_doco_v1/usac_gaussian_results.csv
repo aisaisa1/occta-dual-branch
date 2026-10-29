@@ -1,0 +1,3 @@
+acc_pct,auc_energy_pct,auc_entropy_pct,d_acc_pt,d_auc_energy_pt,d_auc_entropy_pt,d_h_energy_pt,d_h_entropy_pt,h_energy_pct,h_entropy_pct,n,n_known,pred_flips_vs_M0,run
+62.5,72.6622,73.9096,,,,,,67.1991,67.7276,9984,4992,,gateD_M0
+60.3766,70.6037,72.6093,-2.1234,-2.0585,-1.3003,-2.1082,-1.7973,65.0909,65.9303,9984,4992,2808,M2_USAC

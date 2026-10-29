@@ -1,0 +1,7 @@
+{
+  "repo_id": "timm/vit_base_patch16_224.augreg2_in21k_ft_in1k",
+  "revision": "063c6c38a5d8510b2e57df480445e94b231dad2c",
+  "filename": "model.safetensors",
+  "bytes": 346284714,
+  "lfs_sha256": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b"
+}

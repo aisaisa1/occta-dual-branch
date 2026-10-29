@@ -1,0 +1,55 @@
+{
+  "prepared_at_utc": "2026-10-21T07:15:04.380712+00:00",
+  "source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "official_repository": "https://github.com/facebookresearch/dinov2",
+  "checkpoints": {
+    "backbone": {
+      "bytes": 346378731,
+      "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "tensor_count": 175,
+      "tensor_elements": 86580480,
+      "required_shapes": {
+        "patch_embed.proj.weight": [
+          768,
+          3,
+          14,
+          14
+        ],
+        "cls_token": [
+          1,
+          1,
+          768
+        ],
+        "pos_embed": [
+          1,
+          1370,
+          768
+        ],
+        "norm.weight": [
+          768
+        ]
+      },
+      "all_finite": true,
+      "hash_basis": "locally computed SHA256 of official HTTPS download; no publisher SHA256 claimed"
+    },
+    "head": {
+      "bytes": 6149159,
+      "sha256": "ea23eb0617ddd9e67ebfb007474d6de446ac58c50da08070bc2525eb5d57ca17",
+      "tensor_count": 2,
+      "tensor_elements": 1537000,
+      "required_shapes": {
+        "weight": [
+          1000,
+          1536
+        ],
+        "bias": [
+          1000
+        ]
+      },
+      "all_finite": true,
+      "hash_basis": "locally computed SHA256 of official HTTPS download; no publisher SHA256 claimed"
+    }
+  },
+  "gpu_used": false,
+  "model_forward_executed": false
+}

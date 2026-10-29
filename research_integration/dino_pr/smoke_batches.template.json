@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "purpose": "Only 3 ordered native-compatible mixed batches, no stream benchmark",
+  "batch_size": 64,
+  "expected_samples": 192,
+  "note": "Populate exactly 192 unique sample_id/local path/label rows in the intended native stream-start order. ID labels 0..999, OOD=-1. Labels never enter DOCO. Preserve source/target identity disjointness.",
+  "samples": []
+}

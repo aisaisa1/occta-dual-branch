@@ -1,0 +1,133 @@
+{
+  "source": "NINCO_OOD_classes (clean supports) + NINCO_OOD_classes-C gaussian_noise sev5 (test)",
+  "identity_basis": "verified class-folder names; NINCO classes are non-ImageNet-1K categories by construction",
+  "classes": [
+    "Caracal caracal caracal",
+    "fire_extinguisher",
+    "haemulon_sciurus",
+    "lasionycteris_noctivagans",
+    "leptoglossus_phyllopus",
+    "mbira",
+    "sepia_officinalis",
+    "shuttlecock",
+    "skipper_caterpillar",
+    "tursiops_aduncus"
+  ],
+  "shots": 5,
+  "supports": {
+    "Caracal caracal caracal": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\Caracal caracal caracal\\Caracal caracal caracal_002_003-13484458.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\Caracal caracal caracal\\Caracal caracal caracal_042_070-73094645.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\Caracal caracal caracal\\Caracal caracal caracal_083_158-141893555.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\Caracal caracal caracal\\Caracal caracal caracal_096_187-161553504.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\Caracal caracal caracal\\Caracal caracal caracal_098_201-172648263.jpeg"
+    ],
+    "fire_extinguisher": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\fire_extinguisher\\fire_extinguisher_018_00020.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\fire_extinguisher\\fire_extinguisher_021_00024.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\fire_extinguisher\\fire_extinguisher_032_00037.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\fire_extinguisher\\fire_extinguisher_057_00062.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\fire_extinguisher\\fire_extinguisher_092_00107.jpg"
+    ],
+    "haemulon_sciurus": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\haemulon_sciurus\\haemulon_sciurus_014_17053454.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\haemulon_sciurus\\haemulon_sciurus_021_19700668.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\haemulon_sciurus\\haemulon_sciurus_040_28790045.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\haemulon_sciurus\\haemulon_sciurus_058_37758797.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\haemulon_sciurus\\haemulon_sciurus_081_6109440.jpeg"
+    ],
+    "lasionycteris_noctivagans": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\lasionycteris_noctivagans\\lasionycteris_noctivagans_013_14183283.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\lasionycteris_noctivagans\\lasionycteris_noctivagans_016_14701478.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\lasionycteris_noctivagans\\lasionycteris_noctivagans_052_20953043.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\lasionycteris_noctivagans\\lasionycteris_noctivagans_086_28443172.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\lasionycteris_noctivagans\\lasionycteris_noctivagans_096_31230736.jpg"
+    ],
+    "leptoglossus_phyllopus": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\leptoglossus_phyllopus\\leptoglossus_phyllopus_019_1794743.JPG",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\leptoglossus_phyllopus\\leptoglossus_phyllopus_022_1823574.JPG",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\leptoglossus_phyllopus\\leptoglossus_phyllopus_031_1950561.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\leptoglossus_phyllopus\\leptoglossus_phyllopus_043_2189970.JPG",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\leptoglossus_phyllopus\\leptoglossus_phyllopus_084_3174803.jpg"
+    ],
+    "mbira": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\mbira\\mbira_000_0.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\mbira\\mbira_039_252.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\mbira\\mbira_042_262.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\mbira\\mbira_050_296.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\mbira\\mbira_066_356.png"
+    ],
+    "sepia_officinalis": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\sepia_officinalis\\sepia_officinalis_006_11526074.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\sepia_officinalis\\sepia_officinalis_039_17388157.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\sepia_officinalis\\sepia_officinalis_044_18015688.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\sepia_officinalis\\sepia_officinalis_089_2996825.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\sepia_officinalis\\sepia_officinalis_091_2996827.jpg"
+    ],
+    "shuttlecock": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\shuttlecock\\shuttlecock_016_0082.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\shuttlecock\\shuttlecock_027_0231.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\shuttlecock\\shuttlecock_031_0257.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\shuttlecock\\shuttlecock_036_0376.png",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\shuttlecock\\shuttlecock_056_pe11.jpg"
+    ],
+    "skipper_caterpillar": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\skipper_caterpillar\\skipper_caterpillar_006_011-7733881.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\skipper_caterpillar\\skipper_caterpillar_012_018-9211795.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\skipper_caterpillar\\skipper_caterpillar_034_051-27069739.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\skipper_caterpillar\\skipper_caterpillar_045_067-45901080.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\skipper_caterpillar\\skipper_caterpillar_061_101-70821241.jpg"
+    ],
+    "tursiops_aduncus": [
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\tursiops_aduncus\\tursiops_aduncus_015_11317820.jpg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\tursiops_aduncus\\tursiops_aduncus_032_21154843.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\tursiops_aduncus\\tursiops_aduncus_043_2739561.JPG",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\tursiops_aduncus\\tursiops_aduncus_052_31829529.jpeg",
+      "D:\\datasets\\DOCO\\NINCO\\NINCO_OOD_classes\\tursiops_aduncus\\tursiops_aduncus_091_58424501.jpg"
+    ]
+  },
+  "test_rule": "all corrupted images of the class except the corrupted twins of support files (matched by filename)",
+  "per_class_counts": {
+    "Caracal caracal caracal": {
+      "supports": 5,
+      "test": 95
+    },
+    "fire_extinguisher": {
+      "supports": 5,
+      "test": 101
+    },
+    "haemulon_sciurus": {
+      "supports": 5,
+      "test": 91
+    },
+    "lasionycteris_noctivagans": {
+      "supports": 5,
+      "test": 94
+    },
+    "leptoglossus_phyllopus": {
+      "supports": 5,
+      "test": 95
+    },
+    "mbira": {
+      "supports": 5,
+      "test": 62
+    },
+    "sepia_officinalis": {
+      "supports": 5,
+      "test": 95
+    },
+    "shuttlecock": {
+      "supports": 5,
+      "test": 62
+    },
+    "skipper_caterpillar": {
+      "supports": 5,
+      "test": 95
+    },
+    "tursiops_aduncus": {
+      "supports": 5,
+      "test": 95
+    }
+  },
+  "partition_seed": 2
+}

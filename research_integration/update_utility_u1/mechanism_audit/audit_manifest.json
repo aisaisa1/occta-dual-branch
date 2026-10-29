@@ -1,0 +1,25 @@
+{
+  "input": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\update_utility_u1\\results\\u1_003",
+  "input_before": {
+    "file_count": 210,
+    "byte_count": 2501649,
+    "sha256": "c35b12efc228bbc26349012374eca08cd7b2ccf72d59514d92fb448ec24aaecb"
+  },
+  "input_after": {
+    "file_count": 210,
+    "byte_count": 2501649,
+    "sha256": "c35b12efc228bbc26349012374eca08cd7b2ccf72d59514d92fb448ec24aaecb"
+  },
+  "domain_pairs": 63,
+  "arm_domain_contrasts": 126,
+  "batch_pairs": 9828,
+  "metric_inputs": 84,
+  "trace_inputs": 84,
+  "pseudo_label_correctness_reconstructable": false,
+  "missing_evidence": [
+    "U1-U3 per-sample logits or predictions",
+    "per-sample native and effective update masks",
+    "per-sample identities joined to arm outputs",
+    "recorded pseudo-labels, if any were defined"
+  ]
+}

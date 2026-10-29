@@ -1,0 +1,4 @@
+run,kind,n,n_known,acc_pct,admitted_pct,auc_energy_pct,auc_entropy_pct,d_acc_pt,d_auc_energy_pt,d_auc_entropy_pt,d_h_energy_pt,d_h_entropy_pt,fa_u_pct,fr_s_pct,h_energy_pct,h_entropy_pct,pred_flips_vs_gateD,purity_pct
+gateD,control_existing,9984,4992,62.5,43.7901,72.6622,73.9096,,,,,,26.3221,38.742,67.1991,67.7276,,69.9451
+CONTROL_replay,inert_replay,9984,4992,62.5,43.7901,72.6622,73.9096,0.0,0.0,0.0,0.0,0.0,26.3221,38.742,67.1991,67.7276,0,69.9451
+UORACLE,oracle_update_set,9984,4992,61.4784,47.1454,75.188,75.7659,-1.0216,2.5258,1.8563,0.4465,0.1509,30.7492,36.4583,67.6456,67.8785,2791,67.389

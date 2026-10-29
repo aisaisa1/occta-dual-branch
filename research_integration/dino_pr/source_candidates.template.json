@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "purpose": "Ordered clean ImageNet-train candidates, not target examples",
+  "note": "Populate samples with unique sample_id, local path and label 0..999. Provide enough candidates to accept 300 AFTER native entropy filtering; accepted identities may differ between models.",
+  "samples": []
+}

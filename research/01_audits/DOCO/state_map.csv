@@ -1,0 +1,17 @@
+component,file,class_or_function,line_range,state_read,state_write,input_output,dependencies,mutation_risk
+registration,imagenet/octta_methods.py,build_adaptation_model,28-84,cfg.MODEL.ADAPTATION,None,method name -> wrapper,configuration,low
+setup,imagenet/octta_methods.py,setup_doco,140-161,cfg and base model,creates optimizer/wrapper; computes source stats,model -> DOCO,source path and config,medium
+prompt wrapper,imagenet/method/vpt.py,PromptViT.__init__,10-27,ViT embed dimension,creates trainable prompts [1,P,D],ViT architecture and prompt count,medium
+raw features,imagenet/method/vpt.py,forward_raw_features,88-100,ViT weights,none,[B,3,224,224] -> [B,T,D],input and frozen ViT,low
+prompted features,imagenet/method/vpt.py,forward_features,53-66,prompt parameter,none,[B,3,224,224] -> [B,T+P,D],prompt value and ViT,medium
+routing,imagenet/method/doco.py,_compute_routing_features,75-92,ViT head and adapted_prompt_stats,may replace model.prompts,raw CLS [B,D], max cosine [B],previous prompt state,high
+split,imagenet/method/doco.py,_predict_id_mask,94-106,ood_scores_pool,appends scores to deque,[B] -> bool mask [B],current and previous target batches,high
+source stats,imagenet/method/doco.py,obtain_src_stat,283-323,ImageNet train and model,sets train_info=(std,mean),source images -> [D] std/mean,source access and entropy filter,medium
+raw alignment,imagenet/method/doco.py,_compute_raw_id_alignment_loss,126-137,train_info,none,ID raw [N,D] -> scalar plus mean/std [D],ID subset and batch size,low
+adaptation,imagenet/method/doco.py,forward_and_adapt,381-404,train_info/raw features/optimizer,updates prompt and optimizer,[N,3,224,224] -> logits [N,C], loss, mean/std,ID batch and optimizer,critical
+EMA prompt state,imagenet/method/doco.py,_update_prompt_stats,65-73,adapted_prompt_stats and current prompt,updates mean/std/prompt tuple,[D],[D],[1,P,D] -> None,previous target batches,critical
+ID branch,imagenet/method/doco.py,_refine_existing_prompt,139-168,saved prompt and optimizer,updates prompt optimizer and adapted stats,ID x plus raw CLS -> logits/loss,previous adapted state,critical
+bootstrap branch,imagenet/method/doco.py,_bootstrap_new_prompt,170-203,initial model/optimizer snapshot,updates prompt and creates adapted_prompt_stats,ID x -> logits/loss,ID batch and warmup steps,critical
+OOD inference,imagenet/method/doco.py,_infer_ood,213-219,current model,none,O O D x -> logits,currently loaded prompt state but no compensation,split composition,medium
+reset,imagenet/method/doco.py,reset,327-335,saved initial state,restores model/optimizer and clears pool/prompt stats,none,caller reset policy,medium
+evaluation,imagenet/octta_metrics.py,get_metrics,134-220,model output and labels,stores CPU logits/scores,images -> metrics,labels only post hoc,low

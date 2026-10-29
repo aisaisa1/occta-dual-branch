@@ -1,0 +1,102 @@
+{
+  "ImageNet train": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\ImageNet\\train",
+    "exists": false
+  },
+  "ImageNet devkit": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\ImageNet\\ILSVRC2012_devkit_t12.tar.gz",
+    "exists": false
+  },
+  "ImageNet validation": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\ImageNet\\val",
+    "exists": false
+  },
+  "ViDA checkpoint": {
+    "path": "/mnt/d/stamp_lib/ckpt/vida_vit_cifar_ckpt/imagent_vit_vida.pt",
+    "exists": false
+  },
+  "imagenet_c ID severity 5": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\ImageNet-C\\gaussian_noise\\5",
+    "exists": false
+  },
+  "imagenet_c places365 severity 5": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\PLACES365-C\\gaussian_noise\\5\\val_256",
+    "exists": false
+  },
+  "imagenet_c inaturalist severity 5": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\iNaturalist-C\\gaussian_noise\\5\\images",
+    "exists": false
+  },
+  "imagenet_c sun severity 5": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\SUN-C\\gaussian_noise\\5\\images",
+    "exists": false
+  },
+  "imagenet_c textures severity 5": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\Textures-C\\gaussian_noise\\5\\images",
+    "exists": false
+  },
+  "imagenet_c ninco_ood_classes severity 5": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\NINCO_OOD_classes-C\\gaussian_noise\\5\\images",
+    "exists": false
+  },
+  "imagenet_c ssb-hard severity 5": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\SSB-Hard-C\\gaussian_noise\\5\\images",
+    "exists": false
+  },
+  "laion_c ID severity 1": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\ImageNet-LAION-5K\\mosaic\\intensity_level_1",
+    "exists": false
+  },
+  "laion_c places365 severity 1": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\Places365-L-6k\\mosaic\\intensity_level_1",
+    "exists": false
+  },
+  "laion_c inaturalist severity 1": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\iNaturalist-L-6k\\mosaic\\intensity_level_1",
+    "exists": false
+  },
+  "laion_c sun severity 1": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\SUN-L-6k\\mosaic\\intensity_level_1",
+    "exists": false
+  },
+  "laion_c textures severity 1": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\Textures-L-6k\\mosaic\\intensity_level_1",
+    "exists": false
+  },
+  "laion_c ninco_ood_classes severity 1": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\NINCO_OOD_classes-L-6k\\mosaic\\intensity_level_1",
+    "exists": false
+  },
+  "laion_c ssb-hard severity 1": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\SSB-Hard-L-6k\\mosaic\\intensity_level_1",
+    "exists": false
+  },
+  "laion_c ID severity 3": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\ImageNet-LAION-5K\\mosaic\\intensity_level_3",
+    "exists": false
+  },
+  "laion_c places365 severity 3": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\Places365-L-6k\\mosaic\\intensity_level_3",
+    "exists": false
+  },
+  "laion_c inaturalist severity 3": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\iNaturalist-L-6k\\mosaic\\intensity_level_3",
+    "exists": false
+  },
+  "laion_c sun severity 3": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\SUN-L-6k\\mosaic\\intensity_level_3",
+    "exists": false
+  },
+  "laion_c textures severity 3": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\Textures-L-6k\\mosaic\\intensity_level_3",
+    "exists": false
+  },
+  "laion_c ninco_ood_classes severity 3": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\NINCO_OOD_classes-L-6k\\mosaic\\intensity_level_3",
+    "exists": false
+  },
+  "laion_c ssb-hard severity 3": {
+    "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets\\SSB-Hard-L-6k\\mosaic\\intensity_level_3",
+    "exists": false
+  }
+}

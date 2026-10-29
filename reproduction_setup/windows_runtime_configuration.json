@@ -1,0 +1,23 @@
+{
+  "dll_aliases": [
+    {
+      "source": "MagickWand-7.Q16HDRI-10.dll",
+      "alias": "libMagickWand-7.Q16HDRI-10.dll",
+      "sha256": "227057e2bb91c42c2cae709e5829a249a4a28c7cfe1558fa85ea0556e486f86c",
+      "same_file": true
+    },
+    {
+      "source": "MagickCore-7.Q16HDRI-10.dll",
+      "alias": "libMagickCore-7.Q16HDRI-10.dll",
+      "sha256": "8203b579849929277ff81bf54f755948bb8fed2ca95cd7a1b474ea103f6db488",
+      "same_file": true
+    }
+  ],
+  "environment_variables": {
+    "MAGICK_HOME": "C:\\Users\\s2\\cl try\\DOCO\\reproduction_setup\\.runtime\\mamba\\envs\\doco\\Library\\bin",
+    "WAND_MAGICK_LIBRARY_SUFFIX": "-7.Q16HDRI-10",
+    "PYTHONNOUSERSITE": "1",
+    "HF_HOME": "C:\\Users\\s2\\cl try\\DOCO\\reproduction_setup\\.runtime\\hf-cache",
+    "TORCH_HOME": "C:\\Users\\s2\\cl try\\DOCO\\reproduction_setup\\.runtime\\torch-cache"
+  }
+}

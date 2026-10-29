@@ -1,0 +1,79 @@
+{
+  "task": "DOCO matched causal prompt-update diagnostic (update-set composition effect)",
+  "frozen_at": "2026-10-19 (written BEFORE any run of this diagnostic)",
+  "supersedes": "estimator_gate/next_experiment_contract.md (v1; stopped pre-execution, see contract_flaw_report.md)",
+  "patch": "contract_patch.md (approved corrections + separated-mask implementation contract)",
+  "repo": "C:\\Users\\s2\\cl try\\DOCO",
+  "diagnostic_dir": "research_integration/doco_component_audit/causal_update_diagnostic",
+  "scientific_question": "Does native selection-conditioned update-set composition cause inferior prompt updates versus a controlled counterfactual (true shifted-known update set), independent of direct inference-branch reassignment?",
+  "protocol": {
+    "base": "original full ImageNet-1000 DOCO protocol (imagenet/cfgs/ood_doco.yaml)",
+    "cfg": "imagenet/cfgs/ood_doco.yaml",
+    "data_dir": "D:\\datasets\\DOCO",
+    "batch_size": 64,
+    "seed": 1,
+    "num_ex": 5000,
+    "num_ood": 5000,
+    "ood_dataset": "places365",
+    "severity": 5,
+    "cell": "gaussian_noise sev5 only (cell with larger measured selection bias)",
+    "hparams": {"DOCO_BETA": 0.5, "DOCO_PROMPT_NUM": 8, "DOCO_EMA_ALPHA": 0.999, "DOCO_GMM_POOL_SIZE": 512, "STEPS": 50, "LR": 0.1, "WD": 0.01, "SRC_NUM_SAMPLES": 300, "min_samples_for_adapt": 1, "refine_step": 1},
+    "stream": "shuffled ConcatDataset(ImageNet-C 5000, Places365-C 5000), drop_last=True -> 9984 samples, 156 batches; identical order across runs via same seed/generator"
+  },
+  "arms": {
+    "NATIVE": "original DOCO.forward, unpatched (smoke reference only)",
+    "CONTROL": "patched forward with update_mask := native_mask (inert; must reproduce NATIVE bitwise); full replay authorized once for R2",
+    "UORACLE": "patched forward with update_mask := true shifted-known (label 0..999); native_mask untouched for inference branch assignment and merging"
+  },
+  "implementation_contract": {
+    "patch_target": "instance-level monkey-patch of method.doco.DOCO.forward (experiment-owned runner only); original sub-methods (_compute_routing_features, _predict_id_mask, _compute_raw_id_alignment_loss, forward_and_adapt, _update_prompt_stats, _infer_ood, _merge_outputs, _infer_id_without_adaptation) called unchanged",
+    "native_mask": "always original KMeans _predict_id_mask output; controls inference-branch membership (x[native] ID, x[~native] OOD) and _merge_outputs",
+    "update_mask": "true shifted-known in UORACLE, native_mask in CONTROL; controls gradient steps, _compute_raw_id_alignment_loss, structural regularizer inputs",
+    "id_logits_timing": "native-ID logits = eval no_grad forward of x[native_mask] under PRE-update prompt (batch start saved prompt; bootstrap: prompt before final warmup step). CONTROL uses forward_and_adapt's own returned outputs (bitwise original path)",
+    "ood_logits_timing": "x[~native_mask] under post-update prompt via original _infer_ood",
+    "alignment": "outputs_id rows == native_mask.sum() in native-mask order; outputs_ood rows == ~native_mask.sum(); asserted in-run + independent single-sample smoke recomputation",
+    "label_use": "oracle labels enter ONLY update_mask construction; never routing scores, KMeans, native mask, inference branch assignment, prediction scores, or evaluation features",
+    "preserved": ["optimizer reset/rebuild semantics", "EMA prompt-stats updates on update-set prompted stats", "loss_raw / structural regularizer / all DOCO hyperparameters", "loader and RNG semantics", "warmup_step=50, refine_step=1, lr=0.1, reg_beta=0.5, ema_alpha=0.999, pool=512"]
+  },
+  "readouts": {
+    "r1_native_merged": "acc / AUROC{-entropy, energy} / H on merged first-pass outputs (octta_metrics.py:134-228 mirror): UORACLE vs existing gateD. Control validity: batch-0 native scores+mask bitwise vs gateD; exact 9984/9984 path/label/order match; train_info sha equal across CONTROL replay and UORACLE; native-mask divergence vs gateD descriptive only.",
+    "r2_fixed_probe": "625 samples (index%16==0), positions after batches [0,38,77,116,155], PromptViT.forward no_grad with arm's saved prompt, live-prompt non-mutation asserted: UORACLE vs CONTROL replay. Control-replay equivalence vs gateD: paths/labels exact, pred agreement >=99%, metric abs delta <=0.5 pt, final prompt l2 rel delta <=0.001; failure -> R2 INCONCLUSIVE, R1 retained.",
+    "r2_pre_post_margins": "at each probe position an additional pre-update probe (prompt state at start of that batch; batch 0 = initial prompt). Paired mean true-class margin logit[y]-max_{j!=y} on held-out known probe samples; immediate effect = post-pre within position; accumulated = position trajectory."
+  },
+  "decision_gates_frozen": {
+    "noise_band_pt": 0.5,
+    "cross_r1": "delta_H_energy >= +1.0 OR delta_AUROC_energy >= +1.0 (UORACLE - control; improvement, favors counterfactual)",
+    "neg_r1": "delta_H_energy <= -1.0 OR delta_AUROC_energy <= -1.0 (oracle update set hurts)",
+    "cross_r2_neg_r2": "same signed thresholds on R2 at final position 155, only if R2 valid",
+    "supports_adaptation_harm": "cross_R1 AND (cross_R2 OR (R2 valid AND NOT neg_R2))",
+    "does_not_support": "NOT cross_R1 (negative deltas reported as state harm from oracle update set)",
+    "inconclusive": "(cross_R1 AND R2 invalid) OR (cross_R1 AND neg_R2) OR (neg_R1 AND cross_R2)",
+    "rule": "thresholds frozen before results; single stream/seed; practical decision criteria, not significance tests"
+  },
+  "budget_stopping": {
+    "smoke_first": "3 batches x {NATIVE, CONTROL, UORACLE}; FAIL -> STOP, no full runs",
+    "full_runs_max": 2,
+    "full_runs": ["UORACLE_gaussian (156 batches, probe)", "CONTROL_replay_gaussian (156 batches, probe; authorized for R2 + source-statistics identity)"],
+    "exclusions": "no sweeps; no new seeds/cells/datasets/losses; no SSRA/SCDC; no method implementation; no further audits"
+  },
+  "runtime_env": {
+    "python": "C:\\Users\\s2\\cl try\\DOCO\\reproduction_setup\\.runtime\\mamba\\envs\\doco\\python.exe",
+    "gpu": "NVIDIA GeForce RTX 3060 12GB",
+    "torch": "2.0.1+cu117",
+    "runner_base": "research_integration/code/run_doco_instrumented.py helpers; oracle runner patterns from oracle_diagnostic/run_oracle_arm.py"
+  },
+  "originals_not_modified": {
+    "rule": "new code only under research_integration/doco_component_audit/causal_update_diagnostic/; imagenet/ untouched",
+    "sha256_before": {
+      "imagenet/method/doco.py": "A6362C001EC2BAFC4E10C12C1AD87D89505E398999B56986A27811D94DB3CE54",
+      "imagenet/method/vpt.py": "AFCB1038DF2E5C280D07F1EFD05CF508CAA374827CC4B71F3DF6A567BAD36328",
+      "imagenet/octta_main.py": "97C659B6732CD7C609D62538662C7A9B66CD2F6A0804C639FD5885B0C10921C2",
+      "imagenet/octta_metrics.py": "7CF22D0199AFD3BF7B4A11B6D23C572E9BD27CBA11B361DBEC07A2E54C144184",
+      "imagenet/octta_methods.py": "4E00F495D4B7B4972E99B8128E762097A411E4336D486DE075203B775DEA93F5",
+      "imagenet/conf.py": "CC2A3A48400D2CD8060B5E25CC985DF873115AB6C8B250C4C3CAB1693302FBBC",
+      "imagenet/octta_data.py": "596C07531171152D0B6B9B9D604B81E2CF6C288FF4135D1F7335377673AD8A40",
+      "imagenet/cfgs/ood_doco.yaml": "79650746327D7447AC5C482932597B359ADD65C84B0419EEDAA7EE4FA678D1F6"
+    }
+  },
+  "known_limitation": "gateD did not persist train_info; source-statistics identity vs gateD established transitively (CONTROL replay bitwise-reproduces gateD trajectory AND its train_info sha equals UORACLE's)"
+}

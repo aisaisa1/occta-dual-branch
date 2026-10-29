@@ -1,0 +1,817 @@
+{
+  "timestamp": "2026-10-15T00:45:32.422043+07:00",
+  "verdict": "READY_FOR_REAL_SMOKE",
+  "configured_data_root": "D:\\datasets\\DOCO",
+  "data_root_process_value": "D:\\datasets\\DOCO",
+  "scope": "Configured root and explicit standard candidate locations only; no full-drive/other-repository search",
+  "candidate_locations": [
+    {
+      "path": "C:\\Users\\s2\\cl try\\DOCO\\datasets",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\Users\\s2\\cl try\\datasets",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\Users\\s2\\datasets",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\datasets",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "D:\\datasets",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "D:\\datasets\\DOCO",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "D:\\stamp_lib\\datasets",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\mnt\\d\\stamp_lib\\datasets",
+      "exists": false,
+      "is_directory": false
+    }
+  ],
+  "bundled_auxiliary_assets": {
+    "map_count": 1000,
+    "map_sha256": "b1c9c3a901b0910ac844cabe252e7fe4b29b2660a4fbc448cb82f4e7e122b2d5",
+    "evaluator_list_count": 50000,
+    "evaluator_unique_paths": 50000,
+    "evaluator_list_sha256": "bc784396a6fabc1658e6dc60955dcb27d33e822c1675f1a982442ede52644217",
+    "evaluator_list_class_count": 1000,
+    "evaluator_list_samples_per_class": {
+      "50": 1000
+    },
+    "laion_5k_list_count": 5000,
+    "laion_5k_list_sha256": "41859fb6c645b32e24c698de00fd5867d7a25c886ddc41e78eaa087cb75e41a2",
+    "lists_identical_in_order": false,
+    "official_first_5000_class_count": 997,
+    "official_first_5000_samples_per_class": {
+      "6": 176,
+      "5": 182,
+      "7": 115,
+      "8": 63,
+      "11": 9,
+      "4": 153,
+      "1": 37,
+      "3": 142,
+      "2": 79,
+      "10": 15,
+      "9": 23,
+      "12": 3
+    },
+    "official_first_5000_overlap_with_laion_5k": 5000,
+    "smoke_first_64_class_count": 63
+  },
+  "corruption_order": [
+    "gaussian_noise",
+    "shot_noise",
+    "impulse_noise",
+    "defocus_blur",
+    "glass_blur",
+    "motion_blur",
+    "zoom_blur",
+    "snow",
+    "frost",
+    "fog",
+    "brightness",
+    "contrast",
+    "elastic_transform",
+    "pixelate",
+    "jpeg_compression"
+  ],
+  "source_ready": true,
+  "checkpoint_validation_ready": true,
+  "assets": [
+    {
+      "asset": "Exact ViT checkpoint (verified separately)",
+      "expected_path": "C:\\Users\\s2\\cl try\\DOCO\\reproduction_setup\\.runtime\\hf-cache\\hub\\models--timm--vit_base_patch16_224.augreg2_in21k_ft_in1k\\snapshots\\063c6c38a5d8510b2e57df480445e94b231dad2c\\model.safetensors",
+      "found": true,
+      "structure_valid": true,
+      "counts": "346284714 bytes; 86567656 parameters; 1000 outputs",
+      "blocking_issue": "",
+      "evidence": "checkpoint_offline_validation.json"
+    },
+    {
+      "asset": "Bundled ImageNet class mapping",
+      "expected_path": "C:\\Users\\s2\\cl try\\DOCO\\imagenet\\robustbench\\data\\imagenet_class_to_id_map.json",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 entries",
+      "blocking_issue": ""
+    },
+    {
+      "asset": "Bundled evaluator image list",
+      "expected_path": "C:\\Users\\s2\\cl try\\DOCO\\imagenet\\robustbench\\data\\imagenet_test_image_ids.txt",
+      "found": true,
+      "structure_valid": true,
+      "counts": "50000 entries",
+      "blocking_issue": ""
+    },
+    {
+      "asset": "Bundled LAION 5k image list (not this evaluator's input)",
+      "expected_path": "C:\\Users\\s2\\cl try\\DOCO\\imagenet\\robustbench\\data\\imagenet_test_image_ids_5k.txt",
+      "found": true,
+      "structure_valid": true,
+      "counts": "5000 entries",
+      "blocking_issue": ""
+    },
+    {
+      "asset": "ImageNet train (DOCO source)",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet\\train",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 class directories, 1281167 images",
+      "blocking_issue": "",
+      "canonical_reference_count": 1281167,
+      "missing_synsets": [],
+      "extra_directories": [],
+      "representative_decode": {
+        "checked": 16,
+        "image_sizes": {
+          "(250, 250)": 1,
+          "(200, 150)": 2,
+          "(500, 375)": 4,
+          "(153, 202)": 1,
+          "(400, 395)": 1,
+          "(400, 300)": 1,
+          "(300, 266)": 1,
+          "(223, 146)": 1,
+          "(693, 800)": 1,
+          "(640, 511)": 1,
+          "(470, 329)": 1,
+          "(900, 768)": 1
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "ImageNet val (preparation/reference)",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet\\val",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 class directories, 50000 images",
+      "blocking_issue": "",
+      "canonical_reference_count": 50000,
+      "missing_synsets": [],
+      "extra_directories": [],
+      "representative_decode": {
+        "checked": 16,
+        "image_sizes": {
+          "(500, 375)": 14,
+          "(500, 399)": 1,
+          "(500, 427)": 1
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "ImageNet metadata",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet\\meta.bin",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets, 50000 validation synsets",
+      "blocking_issue": ""
+    },
+    {
+      "asset": "ImageNet devkit (alternative to meta.bin)",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet\\ILSVRC2012_devkit_t12.tar.gz",
+      "found": true,
+      "structure_valid": true,
+      "counts": "2568145 bytes; MD5 fa75699e90414af021442c21a62c3abf",
+      "blocking_issue": ""
+    },
+    {
+      "asset": "Places365 original validation",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 immediate images; 36500 recursive images",
+      "blocking_issue": "",
+      "representative_decode": {
+        "checked": 16,
+        "image_sizes": {
+          "(256, 256)": 16
+        },
+        "errors": []
+      },
+      "canonical_reference_count": 36500
+    },
+    {
+      "asset": "ImageNet-C gaussian_noise",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C gaussian_noise",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C shot_noise",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\shot_noise\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C shot_noise",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\shot_noise\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C impulse_noise",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\impulse_noise\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C impulse_noise",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\impulse_noise\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C defocus_blur",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\defocus_blur\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C defocus_blur",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\defocus_blur\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C glass_blur",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\glass_blur\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C glass_blur",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\glass_blur\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C motion_blur",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\motion_blur\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C motion_blur",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\motion_blur\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C zoom_blur",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\zoom_blur\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C zoom_blur",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\zoom_blur\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C snow",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\snow\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C snow",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\snow\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C frost",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\frost\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C frost",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\frost\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C fog",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\fog\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C fog",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\fog\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C brightness",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\brightness\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C brightness",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\brightness\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C contrast",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\contrast\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C contrast",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\contrast\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C elastic_transform",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\elastic_transform\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C elastic_transform",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\elastic_transform\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C pixelate",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\pixelate\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C pixelate",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\pixelate\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    },
+    {
+      "asset": "ImageNet-C jpeg_compression",
+      "expected_path": "D:\\datasets\\DOCO\\ImageNet-C\\jpeg_compression\\5",
+      "found": true,
+      "structure_valid": true,
+      "counts": "1000 synsets; 5000/5000 selected paths; 50000/50000 full-list paths; 50000 total images",
+      "blocking_issue": "",
+      "missing_prescribed_examples": [],
+      "missing_selected_5000_examples": [],
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      }
+    },
+    {
+      "asset": "Places365-C jpeg_compression",
+      "expected_path": "D:\\datasets\\DOCO\\PLACES365-C\\jpeg_compression\\5\\val_256",
+      "found": true,
+      "structure_valid": true,
+      "counts": "36500 flat images",
+      "blocking_issue": "",
+      "smoke_decode": {
+        "checked": 64,
+        "image_sizes": {
+          "(224, 224)": 64
+        },
+        "errors": []
+      },
+      "provenance_verified": false,
+      "provenance_note": "Layout/decoding alone cannot verify corruption-generation provenance; retain generator logs/source inventory"
+    }
+  ],
+  "corruptions": [
+    {
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "shot_noise",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "impulse_noise",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "defocus_blur",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "glass_blur",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "motion_blur",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "zoom_blur",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "snow",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "frost",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "fog",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "brightness",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "contrast",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "elastic_transform",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "pixelate",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    },
+    {
+      "corruption": "jpeg_compression",
+      "severity": 5,
+      "smoke_files_ready": true,
+      "official_files_ready": true
+    }
+  ]
+}

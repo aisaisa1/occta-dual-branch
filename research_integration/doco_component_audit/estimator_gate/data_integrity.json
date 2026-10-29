@@ -1,0 +1,393 @@
+{
+ "inputs": {
+  "gaussian": {
+   "npz": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\cache\\gateD_stream_cache.npz",
+   "npz_sha256": "6410ec20c7ebbc0864c001d21a84ce13ccd10681e2433b70410cad01226b6989",
+   "meta": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\cache\\gateD_stream_meta.jsonl",
+   "meta_sha256": "d3ea7e49e5ba1c3efcd4027f0f5d66eab3ffe9e7425e43ab80ffeeb2e20dd96c",
+   "npz_bytes": 94200098,
+   "meta_bytes": 2123357
+  },
+  "brightness": {
+   "npz": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\cache\\p2_brightness_stream.npz",
+   "npz_sha256": "df8f2f772c512481844893d097916fdd1a89c221648d8ac00e267c31d02b85df",
+   "meta": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\cache\\p2_brightness_meta.jsonl",
+   "meta_sha256": "5aa3c7691270f4c058c5fc1b7d662616bfb6631ce506f92b0d40581ca9939bbd",
+   "npz_bytes": 94225948,
+   "meta_bytes": 2043511
+  },
+  "gateD_k_features_npz": {
+   "path": "C:\\Users\\s2\\cl try\\DOCO\\research_integration\\cache\\gateD_k_features.npz",
+   "sha256": "ebdf894c970ca233249ee59b39de267f0f7e8a172be8af26d35c249f3bb04198",
+   "used": false,
+   "reason": "source pool not comparable to train_info target; comp non-contemporaneous"
+  },
+  "final_prompts": {
+   "used": false,
+   "reason": "end-of-stream prompt; non-contemporaneous (gate_e_assimilation.md)"
+  }
+ },
+ "synchronization_checks": {
+  "gaussian": {
+   "labels_equal": true,
+   "id_mask_equal": true,
+   "paths_equal": true,
+   "adaptation_step_is_batch_index": true,
+   "n_samples": 9984,
+   "n_batches": 156,
+   "drop_last_expected_9984": true
+  },
+  "brightness": {
+   "labels_equal": true,
+   "id_mask_equal": true,
+   "paths_equal": true,
+   "adaptation_step_is_batch_index": true,
+   "n_samples": 9984,
+   "n_batches": 156,
+   "drop_last_expected_9984": true
+  }
+ },
+ "reproduced_audit_values": {
+  "gaussian": {
+   "purity_pct": 69.9451,
+   "id_recall_pct": 61.258,
+   "fr_s_pct": 38.742,
+   "fa_u_pct": 26.3221,
+   "n_known": 4992,
+   "n_unknown": 4992,
+   "admitted_share_pct": 43.7901,
+   "loss_adapt_lt_loss_raw_batches": 156,
+   "losses_length": 156
+  },
+  "brightness": {
+   "purity_pct": 75.4186,
+   "id_recall_pct": 76.7027,
+   "fr_s_pct": 23.2973,
+   "fa_u_pct": 25.0,
+   "n_known": 4992,
+   "n_unknown": 4992,
+   "admitted_share_pct": 50.8514,
+   "loss_adapt_lt_loss_raw_batches": 156,
+   "losses_length": 156
+  }
+ },
+ "feature_space_validity": {
+  "raw": "VALID all 156 batches: routing-time capture in same forward as mask (install_capture); equals input of loss_raw estimator (doco.py:117,126-137).",
+  "prompted": "VALID batches 1-155: routing-time prompted CLS with pre-step saved prompt (doco.py:79-82), same space as operative L_stat estimator (doco.py:382-388). Batch 0 flagged: comp operationally == raw (runner lines 276-282), prompted estimator space not captured for batch 0.",
+  "excluded": [
+   "final prompt features vs online raw (non-contemporaneous)",
+   "k_features comp (final-prompt temporal mismatch)",
+   "any reconstruction of train_info (arrays absent; inference forbidden)"
+  ]
+ },
+ "missing_or_invalid_references": {
+  "train_info_array_persisted": false,
+  "train_info_files_found": [],
+  "gateD_state_keys": [
+   "batches",
+   "build_s",
+   "corruption",
+   "num_ex",
+   "num_ood",
+   "peak_mib",
+   "run_s",
+   "seed",
+   "severity",
+   "state"
+  ],
+  "p2_state_keys": [
+   "batches",
+   "build_s",
+   "corruption",
+   "num_ex",
+   "num_ood",
+   "peak_mib",
+   "run_s",
+   "seed",
+   "severity",
+   "state"
+  ],
+  "train_info_in_state": false,
+  "state_contains_only_prompt_fingerprint": true,
+  "k_features_note": "cache/gateD_k_features.npz: 5000 source-train raw+comp features WITH labels (provenance: reports/gate_d_ananc_diagnostics.md - comp uses FINAL stream prompt = documented temporal mismatch). Not the entropy-filtered 300-sample train_info population; per task rules NOT used as population ground truth; comp excluded as non-contemporaneous. Raw pool available but source-reference channel is defined against train_info (the actual loss target), which is not persisted.",
+  "final_prompts_excluded": "cache/gateD_final_prompts.npy and p2_brightness_prompts.npy are end-of-stream prompt states; comparing them to online raw features is temporally invalid (gate_e_assimilation.md documented mismatch). Excluded.",
+  "source_reference_channel_verdict": "INCONCLUSIVE (target arrays not persisted; no valid comparable artifact)"
+ },
+ "downstream_harm_evidence": {
+  "losses_available": "per-batch losses_raw / losses_adapt (156)",
+  "loss_adapt_lt_loss_raw": "156/156 both cells (already in failure_evidence_matrix)",
+  "valid_harm_evidence": false,
+  "reason": "loss_adapt < loss_raw is in-sample fit of the same admitted set (no counterfactual, no excluded-set evaluation); merged logits mix pre-step ID and post-step OOD branches with documented temporal mismatch (gate_e_assimilation.md). Neither yields a valid causal claim about downstream prompt-update harm.",
+  "verdict": "INCONCLUSIVE for downstream harm - requires the contracted causal update test"
+ },
+ "execution": "read-only numpy analysis of existing caches; no DOCO inference/training/reruns",
+ "class_composition": {
+  "gaussian": {
+   "known_samples": 4992,
+   "selected_known": 3058,
+   "classes_in_A": 997,
+   "classes_in_B": 936,
+   "classes_missing_in_B": 61,
+   "per_class_selection_recall_min": 0.0,
+   "per_class_selection_recall_p10": 0.2,
+   "per_class_selection_recall_median": 0.6666666666666666
+  },
+  "brightness": {
+   "known_samples": 4992,
+   "selected_known": 3829,
+   "classes_in_A": 997,
+   "classes_in_B": 975,
+   "classes_missing_in_B": 22,
+   "per_class_selection_recall_min": 0.0,
+   "per_class_selection_recall_p10": 0.4,
+   "per_class_selection_recall_median": 0.8
+  }
+ },
+ "aggregate_results": {
+  "gaussian/raw": {
+   "n_batches_used": 156,
+   "batch0_excluded": false,
+   "sel_norm": {
+    "mean": 4.863825,
+    "median": 4.82868,
+    "p25": 4.193407,
+    "p75": 5.533143,
+    "p95": 6.689641,
+    "max": 7.40755,
+    "min": 2.70183
+   },
+   "cont_norm": {
+    "mean": 4.093753,
+    "median": 4.06405,
+    "p25": 3.357322,
+    "p75": 4.790036,
+    "p95": 5.866335,
+    "max": 6.75378,
+    "min": 2.124713
+   },
+   "tot_norm": {
+    "mean": 5.486996,
+    "median": 5.37452,
+    "p25": 4.833751,
+    "p75": 6.133707,
+    "p95": 7.0481,
+    "max": 8.018665,
+    "min": 3.474165
+   },
+   "sel_norm_over_sigmaA_median": 0.1577105,
+   "cont_norm_over_sigmaA_median": 0.132241,
+   "tot_norm_over_sigmaA_median": 0.1751255,
+   "sel_std_norm_median": 4.581927,
+   "cont_std_norm_median": 2.927706,
+   "tot_std_norm_median": 4.543763,
+   "sel_null_p95_median": 4.7515979999999995,
+   "cont_null_p95_median": 4.730916499999999,
+   "frac_batches_sel_gt_nullp95": 0.6410256410256411,
+   "frac_batches_cont_gt_nullp95": 0.11538461538461539,
+   "drift_A_across_batches_norm": 5.500894069671631,
+   "median_cancellation_pct": 38.305715,
+   "median_sel_cont_cosine": -0.26752149999999997,
+   "verdict_selection": "BORDERLINE (marginal)",
+   "verdict_contamination": "NOT SUBSTANTIAL",
+   "aggregate_sel_vec_norm": 1.8914263248443604,
+   "aggregate_cont_vec_norm": 2.067430019378662,
+   "aggregate_sel_cont_cosine": -0.1786813129390395,
+   "aggregate_cancellation_pct": 35.826470746412134,
+   "nA_lt2": 0,
+   "nB_lt2": 0,
+   "nC_lt2": 0
+  },
+  "gaussian/prompted": {
+   "n_batches_used": 155,
+   "batch0_excluded": true,
+   "sel_norm": {
+    "mean": 5.141679,
+    "median": 5.061531,
+    "p25": 4.431278,
+    "p75": 5.804566,
+    "p95": 6.783566,
+    "max": 7.61895,
+    "min": 2.731219
+   },
+   "cont_norm": {
+    "mean": 3.954531,
+    "median": 3.844246,
+    "p25": 3.252649,
+    "p75": 4.57687,
+    "p95": 5.494403,
+    "max": 6.461242,
+    "min": 1.991803
+   },
+   "tot_norm": {
+    "mean": 5.580515,
+    "median": 5.555842,
+    "p25": 4.991239,
+    "p75": 6.270062,
+    "p95": 7.101748,
+    "max": 7.754137,
+    "min": 3.437073
+   },
+   "sel_norm_over_sigmaA_median": 0.159783,
+   "cont_norm_over_sigmaA_median": 0.12237,
+   "tot_norm_over_sigmaA_median": 0.171099,
+   "sel_std_norm_median": 5.535694,
+   "cont_std_norm_median": 2.808119,
+   "tot_std_norm_median": 5.435572,
+   "sel_null_p95_median": 4.885182,
+   "cont_null_p95_median": 4.980649,
+   "frac_batches_sel_gt_nullp95": 0.8129032258064516,
+   "frac_batches_cont_gt_nullp95": 0.0064516129032258064,
+   "drift_A_across_batches_norm": 6.307476997375488,
+   "median_cancellation_pct": 38.413845,
+   "median_sel_cont_cosine": -0.2755,
+   "verdict_selection": "BORDERLINE (marginal)",
+   "verdict_contamination": "NOT SUBSTANTIAL",
+   "aggregate_sel_vec_norm": 1.885618805885315,
+   "aggregate_cont_vec_norm": 1.6358025074005127,
+   "aggregate_sel_cont_cosine": -0.18485105856955142,
+   "aggregate_cancellation_pct": 35.92535066983983,
+   "nA_lt2": 0,
+   "nB_lt2": 0,
+   "nC_lt2": 0
+  },
+  "brightness/raw": {
+   "n_batches_used": 156,
+   "batch0_excluded": false,
+   "sel_norm": {
+    "mean": 3.438757,
+    "median": 3.409383,
+    "p25": 2.806518,
+    "p75": 4.083103,
+    "p95": 4.682074,
+    "max": 6.268389,
+    "min": 0.0
+   },
+   "cont_norm": {
+    "mean": 3.411821,
+    "median": 3.266609,
+    "p25": 2.838647,
+    "p75": 4.070607,
+    "p95": 4.736411,
+    "max": 5.612147,
+    "min": 1.382323
+   },
+   "tot_norm": {
+    "mean": 4.324848,
+    "median": 4.288647,
+    "p25": 3.765359,
+    "p75": 4.945404,
+    "p95": 5.495018,
+    "max": 6.116774,
+    "min": 2.354824
+   },
+   "sel_norm_over_sigmaA_median": 0.11726249999999999,
+   "cont_norm_over_sigmaA_median": 0.1122745,
+   "tot_norm_over_sigmaA_median": 0.145732,
+   "sel_std_norm_median": 3.559,
+   "cont_std_norm_median": 2.4344545,
+   "tot_std_norm_median": 3.6836285,
+   "sel_null_p95_median": 3.113213,
+   "cont_null_p95_median": 4.8845985,
+   "frac_batches_sel_gt_nullp95": 0.8910256410256411,
+   "frac_batches_cont_gt_nullp95": 0.06493506493506493,
+   "drift_A_across_batches_norm": 5.253655433654785,
+   "median_cancellation_pct": 37.295505500000004,
+   "median_sel_cont_cosine": -0.227778,
+   "verdict_selection": "BORDERLINE (marginal)",
+   "verdict_contamination": "NOT SUBSTANTIAL",
+   "aggregate_sel_vec_norm": 1.2527470588684082,
+   "aggregate_cont_vec_norm": 1.9174368381500244,
+   "aggregate_sel_cont_cosine": -0.4296212796334633,
+   "aggregate_cancellation_pct": 43.731602128796474,
+   "nA_lt2": 0,
+   "nB_lt2": 0,
+   "nC_lt2": 0
+  },
+  "brightness/prompted": {
+   "n_batches_used": 155,
+   "batch0_excluded": true,
+   "sel_norm": {
+    "mean": 3.699511,
+    "median": 3.733495,
+    "p25": 2.986665,
+    "p75": 4.351893,
+    "p95": 4.985181,
+    "max": 5.97397,
+    "min": 0.0
+   },
+   "cont_norm": {
+    "mean": 3.274658,
+    "median": 3.18212,
+    "p25": 2.7414,
+    "p75": 3.84404,
+    "p95": 4.510736,
+    "max": 5.271307,
+    "min": 1.466053
+   },
+   "tot_norm": {
+    "mean": 4.488588,
+    "median": 4.474739,
+    "p25": 3.831104,
+    "p75": 5.048414,
+    "p95": 5.736854,
+    "max": 6.206263,
+    "min": 2.121756
+   },
+   "sel_norm_over_sigmaA_median": 0.119107,
+   "cont_norm_over_sigmaA_median": 0.103112,
+   "tot_norm_over_sigmaA_median": 0.142842,
+   "sel_std_norm_median": 4.074776,
+   "cont_std_norm_median": 2.315301,
+   "tot_std_norm_median": 4.158323,
+   "sel_null_p95_median": 3.316342,
+   "cont_null_p95_median": 5.089344,
+   "frac_batches_sel_gt_nullp95": 0.9548387096774194,
+   "frac_batches_cont_gt_nullp95": 0.0,
+   "drift_A_across_batches_norm": 6.0070881843566895,
+   "median_cancellation_pct": 35.57288,
+   "median_sel_cont_cosine": -0.199657,
+   "verdict_selection": "BORDERLINE (marginal)",
+   "verdict_contamination": "NOT SUBSTANTIAL",
+   "aggregate_sel_vec_norm": 1.2438515424728394,
+   "aggregate_cont_vec_norm": 1.4978601932525635,
+   "aggregate_sel_cont_cosine": -0.2463234349785756,
+   "aggregate_cancellation_pct": 38.17872360037732,
+   "nA_lt2": 0,
+   "nB_lt2": 0,
+   "nC_lt2": 0
+  }
+ },
+ "decision_rule": {
+  "ref_sampling": "95th pct null from K=100 same-size random subsets (seed 20261019+)",
+  "ref_drift": "norm of per-dim std of mu_A across 156 batches",
+  "MEASURABLE": ">=75% batches actual > null p95 AND median actual >= drift",
+  "NOT_SUBSTANTIAL": "<=50% batches actual > null p95 OR median actual < 0.5*drift",
+  "otherwise": "BORDERLINE (marginal)",
+  "prompted_aggregates_exclude_batch0": true
+ },
+ "csv": {
+  "file": "estimator_discrepancy.csv",
+  "rows": 624,
+  "cells": [
+   "gaussian",
+   "brightness"
+  ],
+  "spaces": [
+   "raw",
+   "prompted"
+  ],
+  "batches": 156,
+  "batch0_prompted_flagged": true
+ },
+ "verdicts": {
+  "selection_gaussian_raw": "BORDERLINE per pre-stated rule -> reported MEASURABLE (marginal)",
+  "selection_gaussian_prompted": "BORDERLINE per pre-stated rule -> reported MEASURABLE (marginal)",
+  "selection_brightness_raw": "BORDERLINE per pre-stated rule -> reported MEASURABLE (marginal)",
+  "selection_brightness_prompted": "BORDERLINE per pre-stated rule -> reported MEASURABLE (marginal)",
+  "contamination_all": "NOT SUBSTANTIAL",
+  "source_reference": "INCONCLUSIVE",
+  "downstream_harm": "INCONCLUSIVE",
+  "note": "measurement verdicts only; not proof of adaptation harm"
+ },
+ "batch0_note": "brightness batch 143: nA=nB=27 (perfect selection in-batch, sel_norm=0); batches 143/154 con_null undefined (excluded-known pool <2) - flagged explicitly"
+}
