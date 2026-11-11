@@ -281,6 +281,12 @@ def run_stream(stream, num_id=5000, num_ood=5000):
         })
 
         state_path = attempt_dir / f"{d_id}_state.json"
+        domain_metrics = U.routing_metrics(
+            result["labels"], result["id_mask"], result.get("max_cos"), result["logits"])
+        update_count = (
+            (counters["bootstrap"] - boot_before) * int(model.warmup_step)
+            + (counters["refine"] - refine_before) * int(model.refine_step)
+        )
         U.write_json(state_path, {
             "domain_id": d_id,
             "benchmark": stream["benchmark"],
@@ -297,6 +303,8 @@ def run_stream(stream, num_id=5000, num_ood=5000):
             "refine_delta": counters["refine"] - refine_before,
             "bootstrap_total": counters["bootstrap"],
             "refine_total": counters["refine"],
+            "actual_update_count": int(update_count),
+            "metrics": domain_metrics,
             "state_end": U.state_fingerprint(model),
             "num_id": num_id, "num_ood": num_ood, "seed": int(cfg.RNG_SEED),
             "loader_num_workers": 4,
@@ -322,8 +330,7 @@ def run_stream(stream, num_id=5000, num_ood=5000):
             f"route={sorted(set(result['route_src_per_batch'] or []))}"
         )
         # per-domain quick metrics for progress visibility
-        m = U.routing_metrics(result["labels"], result["id_mask"],
-                              result.get("max_cos"), result["logits"])
+        m = domain_metrics
         log(f"  routing: FA_U={m['fa_u_rate']:.4f} FR_S={m['fr_s_rate']:.4f} "
             f"BalAcc={m['balanced_accuracy']:.4f} AUROC={m['routing_auroc']}")
 

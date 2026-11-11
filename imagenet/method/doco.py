@@ -54,7 +54,8 @@ class DOCO(nn.Module):
         return self.adapted_prompt_stats is not None
 
     def _get_saved_prompt_tensor(self):
-        return self.adapted_prompt_stats[2].cuda()
+        prompt = self.model.prompts
+        return self.adapted_prompt_stats[2].to(device=prompt.device, dtype=prompt.dtype)
 
     def _load_saved_prompt_into_model(self):
         self.model.prompts = torch.nn.Parameter(self._get_saved_prompt_tensor())
@@ -67,13 +68,18 @@ class DOCO(nn.Module):
         alpha = self.ema_alpha
         new_values = (batch_mean, batch_std, updated_prompt_tensor)
         for i, new_value in enumerate(new_values):
+            # Prompt statistics are CPU snapshots so checkpoint/resume never
+            # mixes them with the CPU batch snapshots produced below.
+            previous = self.adapted_prompt_stats[i].detach().cpu()
+            new_value = new_value.detach().to(device="cpu", dtype=previous.dtype)
             self.adapted_prompt_stats[i] = (
-                (1 - alpha) * self.adapted_prompt_stats[i]
+                (1 - alpha) * previous
                 + alpha * new_value
             )
         
-    def _compute_routing_features(self, x):
-        raw_cls_features = self.model.forward_raw_features(x)[:, 0]
+    def _compute_routing_features(self, x, return_raw_logits=False):
+        raw_features = self.model.forward_raw_features(x)
+        raw_cls_features = raw_features[:, 0]
         prototypes = self.model.vit.head.weight.detach()
 
         if self._has_adapted_prompt():
@@ -89,11 +95,21 @@ class DOCO(nn.Module):
             dim=2,
         )
         max_cos_sim, _ = cos_sim.max(1)
+        if return_raw_logits:
+            return raw_cls_features, max_cos_sim, self.model.vit.forward_head(raw_features)
         return raw_cls_features, max_cos_sim
 
-    def _predict_id_mask(self, ood_scores, device):
+    def _predict_id_mask(self, ood_scores, device, eligibility=None):
         current_ood_scores_np = ood_scores.cpu().numpy()
-        self.ood_scores_pool.extend(current_ood_scores_np)
+        if eligibility is None:
+            # Native A0 path: preserve the original FIFO and KMeans order exactly.
+            self.ood_scores_pool.extend(current_ood_scores_np)
+            eligible = np.ones(len(current_ood_scores_np), dtype=bool)
+        else:
+            eligible = eligibility.detach().cpu().numpy().astype(bool)
+            self.ood_scores_pool.extend(current_ood_scores_np[eligible])
+            if len(self.ood_scores_pool) < 2:
+                return torch.zeros(len(current_ood_scores_np), dtype=torch.bool, device=device)
 
         pooled_scores = np.array(self.ood_scores_pool).reshape(-1, 1)
         km = KMeans(n_clusters=2, random_state=0, n_init=10).fit(pooled_scores)
@@ -102,15 +118,24 @@ class DOCO(nn.Module):
         if km.cluster_centers_[0, 0] > km.cluster_centers_[1, 0]:
             filter_ids = 1 - filter_ids
 
-        id_mask = torch.from_numpy(filter_ids == 0).to(device)
+        id_mask = torch.from_numpy((filter_ids == 0) & eligible).to(device)
         return id_mask
 
-    def _split_batch(self, x):
+    def _split_batch(self, x, admission_fn=None):
         with torch.no_grad():
-            raw_cls_features, max_cos_sim = self._compute_routing_features(x)
+            if admission_fn is None:
+                raw_cls_features, max_cos_sim = self._compute_routing_features(x)
+                cp_mask = None
+            else:
+                raw_cls_features, max_cos_sim, raw_logits = self._compute_routing_features(x, return_raw_logits=True)
+                cp_mask = admission_fn(raw_logits.detach())
+                if not isinstance(cp_mask, torch.Tensor) or cp_mask.shape != (x.shape[0],) or cp_mask.dtype != torch.bool:
+                    raise ValueError("admission_fn must return a boolean mask with one entry per sample")
+                cp_mask = cp_mask.to(x.device)
 
             ood_scores = (1 - max_cos_sim) * 100
-            id_mask = self._predict_id_mask(ood_scores, x.device)
+            native_id_mask = self._predict_id_mask(ood_scores, x.device, eligibility=cp_mask)
+            id_mask = native_id_mask
 
             x_id = x[id_mask]
             x_ood = x[~id_mask]
@@ -124,9 +149,12 @@ class DOCO(nn.Module):
         }
      
     def _compute_raw_id_alignment_loss(self, cls_features_id):
-        
-        src_std = self.train_info[0].cuda()
-        src_mean = self.train_info[1].cuda()
+        src_std = self.train_info[0].to(
+            device=cls_features_id.device, dtype=cls_features_id.dtype,
+        )
+        src_mean = self.train_info[1].to(
+            device=cls_features_id.device, dtype=cls_features_id.dtype,
+        )
         
         batch_mean = torch.mean(cls_features_id, dim=0)
         batch_std = torch.std(cls_features_id, dim=0)
@@ -233,8 +261,8 @@ class DOCO(nn.Module):
         final_outputs[~id_mask] = outputs_ood
         return final_outputs
 
-    def forward(self, x):
-        split_info = self._split_batch(x)
+    def forward(self, x, admission_fn=None):
+        split_info = self._split_batch(x, admission_fn=admission_fn)
 
         x_id = split_info["x_id"]
         x_ood = split_info["x_ood"]
@@ -383,8 +411,10 @@ def forward_and_adapt(x, model: PromptViT, optimizer, train_info, raw_cls_featur
     cls_features_prompted = features_prompted[:, 0]
 
     batch_std, batch_mean = torch.std_mean(cls_features_prompted, dim=0)
-    std_loss = torch.norm(batch_std - train_info[0].cuda(), p=2)
-    mean_loss = torch.norm(batch_mean - train_info[1].cuda(), p=2)
+    src_std = train_info[0].to(device=batch_std.device, dtype=batch_std.dtype)
+    src_mean = train_info[1].to(device=batch_mean.device, dtype=batch_mean.dtype)
+    std_loss = torch.norm(batch_std - src_std, p=2)
+    mean_loss = torch.norm(batch_mean - src_mean, p=2)
     loss_stat = std_loss + mean_loss
 
     loss_reg = torch.tensor(0.0).cuda()

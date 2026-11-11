@@ -386,6 +386,55 @@ def save_domain_npz(path, result, extra_arrays=None):
     return path
 
 
+def save_continual_checkpoint(path, model, completed_domain_index, extra=None):
+    """Persist only native DOCO runtime state at a completed domain boundary."""
+    from collections import deque
+
+    state = {
+        "completed_domain_index": int(completed_domain_index),
+        "model": model.state_dict(),
+        "optimizer": model.optimizer.state_dict(),
+        "adapted_prompt_stats": None if model.adapted_prompt_stats is None else [
+            value.detach().cpu().clone() for value in model.adapted_prompt_stats
+        ],
+        "ood_scores_pool": list(model.ood_scores_pool),
+        "ood_scores_pool_maxlen": model.ood_scores_pool.maxlen,
+        "train_info": None if not hasattr(model, "train_info") else [
+            value.detach().cpu().clone() for value in model.train_info
+        ],
+        "rng": {
+            "torch": torch.get_rng_state(),
+            "cuda": torch.cuda.get_rng_state_all(),
+            "numpy": np.random.get_state(),
+        },
+        "extra": extra or {},
+    }
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    torch.save(state, tmp)
+    tmp.replace(path)
+    return path
+
+
+def load_continual_checkpoint(path, model):
+    """Restore a checkpoint created at a native DOCO domain boundary."""
+    from collections import deque
+
+    state = torch.load(path, map_location="cpu")
+    model.load_state_dict(state["model"])
+    model.optimizer.load_state_dict(state["optimizer"])
+    stats = state["adapted_prompt_stats"]
+    model.adapted_prompt_stats = None if stats is None else [value.clone() for value in stats]
+    model.ood_scores_pool = deque(state["ood_scores_pool"], maxlen=state["ood_scores_pool_maxlen"])
+    if state["train_info"] is not None:
+        model.train_info = tuple(value.clone() for value in state["train_info"])
+    torch.set_rng_state(state["rng"]["torch"])
+    torch.cuda.set_rng_state_all(state["rng"]["cuda"])
+    np.random.set_state(state["rng"]["numpy"])
+    return state
+
+
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:

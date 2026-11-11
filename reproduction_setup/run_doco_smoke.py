@@ -140,8 +140,8 @@ def run_one(wrapper, loader, capture_scores):
     original = wrapper._predict_id_mask
 
     if capture_scores:
-        def capture(ood_scores, device):
-            mask = original(ood_scores, device)
+        def capture(ood_scores, device, eligibility=None):
+            mask = original(ood_scores, device, eligibility=eligibility)
             captured.append((ood_scores.detach().cpu(), mask.detach().cpu()))
             return mask
         wrapper._predict_id_mask = capture
@@ -153,6 +153,8 @@ def run_one(wrapper, loader, capture_scores):
             images = images.cuda()
             result = wrapper(images)
             logits = result[0] if isinstance(result, tuple) else result
+            if isinstance(result, tuple) and not all(torch.isfinite(value).all() for value in result[:4]):
+                raise RuntimeError(f"non-finite DOCO output or loss in batch {batch_id}")
             outputs.append(logits.detach().cpu())
             if capture_scores:
                 scores, masks = captured[-1]
