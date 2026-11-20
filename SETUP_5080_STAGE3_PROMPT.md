@@ -10,9 +10,13 @@ dijalankan satu per satu. Setelah setiap stage, laporkan hasilnya lalu **berhent
 - Baca `research_integration/strong_method/PROTOCOL_PARITY_5080.md`. Protokol ini **sudah dibekukan oleh PC 3060**, jadi
   jangan ditulis ulang. `PROTOCOL_PARITY_5080.md` versi tulisanmu sendiri tidak diperlukan lagi.
 - Baca `research_integration/port_5080/*.py`. Semua path Windows ditangani di memori; kode harness tidak diedit.
-- Root data harus path **tanpa spasi**, misalnya symlink `/media/aisya/Data/dualbranch_data -> "/media/aisya/Data/Dual Branch/data"`.
-  Kalau dataset belum selesai dirapikan, cukup pastikan ImageNet, ImageNet-C (severity 5), dan PLACES365-C sudah
-  lengkap, karena Stage A–C hanya memakai aliran Places365.
+- Root data: `VRDD_DATA_ROOT="/media/aisya/Data/Dual Branch/data"`. Spasi di path aman untuk kode port, karena semua path
+  diteruskan sebagai objek `Path` atau argumen list, tanpa shell. Di perintah shell, selalu pakai tanda kutip
+  `"$VRDD_DATA_ROOT"`. Tidak perlu symlink.
+- Stage A–C hanya memakai aliran Places365, yang butuh `data/ImageNet` (source stats), `data/ImageNet-C` (severity 5),
+  dan `data/PLACES365-C`. ImageNet-C sudah lengkap (75 sel × 50.000) tetapi masih ada di `_incomplete/`. **Pindahkan
+  `_incomplete/ImageNet-C` ke `data/ImageNet-C` sekarang** (disk sama, jadi `mv`). Cek ulang jumlah filenya: 15 korupsi
+  severity 5, masing-masing 50.000. Dataset lain tidak dibutuhkan untuk tahap ini.
 - Salin `research_integration/port_5080/env_5080.example.sh` ke `env_5080.sh` (jangan di-commit), sesuaikan path,
   lalu `source`.
 - Salin `research_integration/strong_method/artifacts/src_stats_*.pt` ke `$VRDD_WORK_ROOT/DOCO_SM/`.
