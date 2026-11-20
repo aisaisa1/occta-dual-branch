@@ -69,3 +69,10 @@ Gates, with ranges from the existing 3060 seeds 1–3 (Places365, `port_5080/pai
 
 If Sanity fails: stop and diagnose the 5080 data or setup. If Main fails: report it as a machine/data sensitivity of
 VRDD's gain, run seeds 2–3 on the 5080 before any conclusion, and change nothing in VRDD because of it.
+
+## Amendment A3 (2026-11-20, Stage B)
+Stage B, A0 domain 0: all 156 per-batch bitwise gates passed (logits and routing mask identical to the 5080 P1 cache).
+The final A0 boundary check then failed, because torch ≥ 2.6 defaults to `torch.load(weights_only=True)` and rejects
+the numpy scalars in our own `boundary_state.pt` (`run_e0028.py:81`; the same applies to `_runtime_*.py:559` when
+domain 1 resumes). Fix, without editing code: `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` in `env_5080.sh` restores the
+torch 2.0.1 default for calls that do not pass `weights_only`. Only files written by our own runs are loaded this way.
