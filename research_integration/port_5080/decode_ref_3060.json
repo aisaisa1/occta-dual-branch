@@ -1,0 +1,471 @@
+{
+ "pillow": "8.4.0",
+ "eval": [
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02120079/ILSVRC2012_val_00037005.JPEG",
+   "file_sha256": "44ed46b15ba6cd199b4260c3291561a917156077206bda102b2151976d686878",
+   "rgb": "8223ada29551124a9d0adc60b7ec6a5e57ee7b415bff875b11e6e661a40a8d36",
+   "tensor": "4a4e459eba4bb4c514ec23532a2ac125a972090d0d6ac78f700b278d69a5654f"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03016953/ILSVRC2012_val_00039301.JPEG",
+   "file_sha256": "aab553f60135a6a451e8f428564860d3537c6218bc6918775d766b3765e072e9",
+   "rgb": "9477bb780ccf6fc3e31e15cdd1399a9092403368b2ffe7c1e0dc1493d1398f1f",
+   "tensor": "178f93ca209575410d0f4337bbad2053fe7a9fb50c75e519093b811b9bac8b75"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03649909/ILSVRC2012_val_00025989.JPEG",
+   "file_sha256": "12508aa401a42868c608aa1afbe037a26acdda39921d86e0564641c5d18afecb",
+   "rgb": "56fa3b8b4c4c4c206bdba9b51f7cff3681cf94c66586f737420218210878eb10",
+   "tensor": "542acd5d5029cd408f7f0185e4022f0edb79f542443afc85557d908ddba34eef"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00013746.jpg",
+   "file_sha256": "4bfc9a62a40881c5ae628860e24fce42652636f414aabef526a2ccfeb80db394",
+   "rgb": "61f5348d397adf4eb3d913be0a502989d4eae8a6707c26b2c94ef078fb678ea0",
+   "tensor": "1237d76d482a421a4caf05eea3842f5cf2341065659335bb754b9bf0e9748806"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00003127.jpg",
+   "file_sha256": "02ddf499d259141af7803077deca0537a0cc4d2131f7cf7bd54feca09837a44f",
+   "rgb": "8e661ef419990b7c1d49433e80121b5d37bc57a79a942713a042169a937f5f42",
+   "tensor": "418f1b26d3923d51922a8bc2a89ad4bdb12f35cf2304c4641dc85694d2321f77"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n04153751/ILSVRC2012_val_00031988.JPEG",
+   "file_sha256": "0f5413f2593979238e6d8723f1f4abf9ce0c66f5adf73667d7acc18f259aea73",
+   "rgb": "bed06df118af9da6664e35c1df3ff283a3bcd334efd5821e4e8bc060c0206b58",
+   "tensor": "7e41635d19abd4940da092e82263df392e647b5f14dcf88127ab4893ced7387c"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03535780/ILSVRC2012_val_00027475.JPEG",
+   "file_sha256": "f3c4279c66861fc3cab05013b2c9e97ae799b4b3a1abf88ac5cbb4edb908acdb",
+   "rgb": "a1116552064c4b0dba34a4ca012deb07707d9cf990ec53f0deec394a1f2fdc5e",
+   "tensor": "cb72398e9399c1553b98c8bb45640b4f73611d37d56f76153580eab15ff6f916"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n04548362/ILSVRC2012_val_00047367.JPEG",
+   "file_sha256": "5f8943d5bc211a0d80b9c346048124c935f62528d0977bbf048c08ae9fdc7da6",
+   "rgb": "43df6af0f2ef39c85e0caf11ddebcc5ab450a8e5ba70b1690763c7680fcf317a",
+   "tensor": "fcaf505b7a1f8a9fc3f5806e5638f1fb9aa489d907fe55f2e72c94e0528b5f11"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00017326.jpg",
+   "file_sha256": "5d4cdbf46bf7dc88617d843e706ae2a030b1631ff8abf86b9d83770e13ccd8b8",
+   "rgb": "a067a9abb6e72e0f348ce8c1aaf0c28c3f9e4e2ef65cd0cf707138a2612b7cb4",
+   "tensor": "2f0cbd266a8a8ca999db9d04aeb38c88ba270fcfe580a7348004e38c9eae8fab"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00029707.jpg",
+   "file_sha256": "add8daa0a33da75f4be6265b77200f8eddc8fe6febfbe40d6a8c5f7bf8852d49",
+   "rgb": "2b03d7b6c376a8ba2e7de1797bf804cadbe6a6c6084286874db4ed18ea3094b1",
+   "tensor": "2c8b93542c6799d9bbb49ad16ddc247a8eff07795d500d85bf4b35bca03449b5"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02783161/ILSVRC2012_val_00005048.JPEG",
+   "file_sha256": "a8f58da24afd7b4d8667d409960e168964e1a0765b0c2e700a18dd4f3a405cb0",
+   "rgb": "17dd446c77d6b18f5de84a4a8c6b4f6c9976793bd83a0d81189bdaa31e06c050",
+   "tensor": "33a2c08c4677cd90ad80963fd73cef0362e80de853be9ead0a81893615d39085"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00011205.jpg",
+   "file_sha256": "46d32eab0d65c669b99b26d96c79de8a569a9d00cacea02dcc2f161e0d0f7fdf",
+   "rgb": "17580256bcdb10517d6cc989c8e298b56940e9a497495be2b3666be7f6ce83c0",
+   "tensor": "dfe63450851d611d21236f43c765b0e4c005c546b0243f289aaf8157362f544c"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00022506.jpg",
+   "file_sha256": "5ea0f25f593c35c77610f3264700ce9655398540ebc0ff11877546381c7bd50e",
+   "rgb": "14116ad7768ffee5febe7a35b2204f440c7026bb7169cd37e28657bdbd4b846e",
+   "tensor": "d9241c52867d7a32e036850ae435eb434600d4993a4cbc63ff5e518aa02b5cb7"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n01580077/ILSVRC2012_val_00017024.JPEG",
+   "file_sha256": "a006f997f1d9b41d580f89f1d06f7d0802aa8a13fd15fbaa062a19a56a6cedbd",
+   "rgb": "ab7e1dcb0414d715cc25ab5bf101189b78c7dce2b9f2e1d87cfde75e555cbde9",
+   "tensor": "611103cdef24fc6a7bed51cdb313e21dd00058e19b79382aa8ec8ddc291c2f89"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02939185/ILSVRC2012_val_00031283.JPEG",
+   "file_sha256": "64255e53690c813ec9de46146e8d77627c88c80dbd3c73a20d3822f446fa7865",
+   "rgb": "c30acbcbb22e44a8ad64e2a01d9f6f106d257e44d7bc102991e84a0f2f81c3f1",
+   "tensor": "2db8e2949b26932f3f63de63b8a7ccc85beeba24c3c0c4e90ead61f78f759d35"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00036035.jpg",
+   "file_sha256": "75dee220c57115a1251c8ce80109aff985868dcc9554f24e0f2bc560c55d2e94",
+   "rgb": "50afaad006bb225d873eda983fa92e29b512f65e2c9a755a6229d4f65afcd8ee",
+   "tensor": "d6f94b13d91448d1f600a78428dfa474538c584d18b060a24d5c125ff79718eb"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00030358.jpg",
+   "file_sha256": "809f196b08f74c4dbbaf0bf8c854f8a30305f491064478d0957857a7a737641c",
+   "rgb": "896184df74ac33439faac0118714003574a02613ddcf14cd747f1406145cb692",
+   "tensor": "d1c81626465b848822b17d0d17cded3e8b322896727f1e03b92776131e003091"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00022422.jpg",
+   "file_sha256": "af4d90874148b3cde8e04b559d0a6d02ae0b946684a2bf620c2f05fdc3a8ad9e",
+   "rgb": "1490ed7517e5d858f59f44e908a9d66782ee0f599f5a3a680759e129ed916c8e",
+   "tensor": "27fac7b7d9ddec55184bcd8975f741cbde64ed90d85103c08cde9ec16be778f6"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02116738/ILSVRC2012_val_00016666.JPEG",
+   "file_sha256": "0dc8216dadc615f84d81f2b674a0959dea4850aa497c443b833c5a6416f073b5",
+   "rgb": "376d37277ed91a93da0b54730ad05c13a67397211878a679a7d8a0a9e22bf1c9",
+   "tensor": "05152abd8a38fa1e14459a1722de7d1c48c4b8dc53fae94584ae89506a1c9664"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02134418/ILSVRC2012_val_00032576.JPEG",
+   "file_sha256": "4dbd3ed6c844c188d3683c2cbdc3b8b3afb5d70e2e9dc81d0b7dbe01b2d70fb6",
+   "rgb": "317e44fc49340f8de3d8a96d60ad81a0c1d71a43fe56632f596d3a00699f62ef",
+   "tensor": "52be3e6f3921c091b5afccc2a3456497d225c76bc9f0e91e5c94305de4f078e0"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n01688243/ILSVRC2012_val_00047224.JPEG",
+   "file_sha256": "14290c48e9f3f78983f2877d9777c6baea4a9dee8c70b05ec9de2c9d03e07bb2",
+   "rgb": "0e3fabb859edcfb16e6cd821dc80f2df825fe6d36261df47ab4f592cd85c80d3",
+   "tensor": "d94c27002fe106297dee1cbf5753dfdb3708d5e70521658f99d30f5a5905b0af"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00034229.jpg",
+   "file_sha256": "b2d6563a3811f473982a73042b44f5257fcee75fd33fd19ceb75af37d2d120ed",
+   "rgb": "b95f5c8a947a18ed057f4cab9fd4162fdc5b0e3366ae4b2ced9e766aa25c1535",
+   "tensor": "0cb971e6b62c39d32726f56d296fac23a9f2d449e302e1f7a4d8727f0db83add"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n04065272/ILSVRC2012_val_00002745.JPEG",
+   "file_sha256": "d7d6828a26feab9dec229dbfd8c1643e46e1bbfe7c5ec0aeb595a824e3e5a067",
+   "rgb": "2198542c0eccf9403579e9bf8b16ad516436583dc6f0dc8f923691b806bd48d1",
+   "tensor": "96c4cf8dc5469da4eb57a86aadf9836375b4e1c7285d71b98455be20a8fc75f4"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00021359.jpg",
+   "file_sha256": "265d253e1bb1e3d90d9958ad937de40e960597195716c651b206855a1dcf1669",
+   "rgb": "25bd174502330582a1baeff6fa061ad275f1192c8e7d99d0ffb78dab04fcaf99",
+   "tensor": "e8a5e3c05dd35b092dc77367af6b05abe58006118a1feb2c28e25a47d5c28ed3"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00014134.jpg",
+   "file_sha256": "78ec67595d5a14ce3e3abcdf218039529c7caef91932b7f95e30526f39202985",
+   "rgb": "df062650e7ffb7e90f8f651c57e56c17097482dbf20d34859811c8802c4d446f",
+   "tensor": "4917484d4b9f5d8e3dd9e77d941757f8c08cbed9fbf232212a0ed58150a3ae40"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00013109.jpg",
+   "file_sha256": "00fa3fb54ee3f9c051ff54830230e5bac7214154bf9d5749aee44818de6e52d4",
+   "rgb": "191b3193826071544e33175d425ba151685f3bedefae38609b22996be7b0602f",
+   "tensor": "06e0b726833c53b92139c8ccfa311caf2e306b1ce375174b0119981d201d685c"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00005559.jpg",
+   "file_sha256": "108bb3747f4780f80bd4b658ceb2a44de4005546642cc23113cfa4cdd59cca21",
+   "rgb": "eda375b9c819c7221565749f0a7a204a5ac4d612f17649c92099360f8d72b56f",
+   "tensor": "b61431fcd70aaf1f2daf4b359df9e0f39a0414211895675e258d31fb2b804376"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02096585/ILSVRC2012_val_00014729.JPEG",
+   "file_sha256": "6811e1a432255ced2af44d07ecfdf6695560e44082e80fbefd80704480d7ea8c",
+   "rgb": "71fc7e9aa138cd5415eb8871bb77abdce8e40a53f5dbe7c2a48ff36e239f2a29",
+   "tensor": "defaa111dfa3d0771a83e429371a7d6a541cc5b8a1da2f280e8204a9c233c3d3"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02389026/ILSVRC2012_val_00039474.JPEG",
+   "file_sha256": "31b1eb9ada17072f4911a5383cf81e459ec16c6b8091198adaafce8524907434",
+   "rgb": "9f20b0fca63cb7402244f85183e08f80f23540295df327b785d8ef560d4ce90c",
+   "tensor": "d46281c93eb7abdf9559a02313a7cb850f6cbb932bfac772b3dd4131404786d2"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n04325704/ILSVRC2012_val_00044116.JPEG",
+   "file_sha256": "218507ad4b0c97b146345c484d879cd88f691a3356e8d75fffeb692ff3dfb318",
+   "rgb": "3e3946916316a3732c07b8da6193c42ac968b8d8a070dca0d663b7e877da8658",
+   "tensor": "a610d183c1823fb87d5aa7e6efe3f4871783801d4d4cadaf4ac3398c5efe5bb0"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02165105/ILSVRC2012_val_00012894.JPEG",
+   "file_sha256": "63e642d5ca25060e443e58214ec1f11281bf2be4ad48c579e0b2d61d7da9f87a",
+   "rgb": "268c3be7bc0ea65a4c17078e5ae13cd567f00b300eeaabea479373633b29b719",
+   "tensor": "39b6ad3ea66fdd4d8c4f3fda70f0ef6b289a65a9eb64b64b35a6a370dc117dd3"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00008370.jpg",
+   "file_sha256": "aaa3b57ee6d06f612c67d9005320c32bb0a9cc1f10941c15c731d2ae50f0203c",
+   "rgb": "a48ce1722630aa6dd42ec64ba00a9b97f98c7828b0c6e743f8dcb0722c9db920",
+   "tensor": "5802985b8de25d1750aa0faaef5b600ecc9127cc3491c723d5ff8d7cf84446d6"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00030983.jpg",
+   "file_sha256": "9150630f7c661f694c329be359565909d15ddaf1090fd6ba2084e28dd30a0d95",
+   "rgb": "ebbf1934ff73db63c0fb6189b443146d2920cab0c6516208c9b335ca9041c0db",
+   "tensor": "e4ef2d4ebe41bd3a9258be3ab2e9b7069db63270c5c1cc4ebb200763a6b81e19"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02445715/ILSVRC2012_val_00005312.JPEG",
+   "file_sha256": "d5ba35f6779e158b6a9cef0f82defad34a4acb8681b0d12b937a4ab50ad9d53d",
+   "rgb": "dcd8157295a1c8a7ff16e4ad75cac0ff96c4b2e37052d851d6c5f710a0429e6c",
+   "tensor": "2536ec6bd0c74f9c7094894ba01a410e23609ef0e0708aa8e9911486f00fbb95"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03891251/ILSVRC2012_val_00025864.JPEG",
+   "file_sha256": "4edb23dabc31f06b2676fff6e4f81901643915075a6b79533df47ac69590a640",
+   "rgb": "1355a5b8afd373ad23330ef81e63ce54793e322bde03b6e236b2615fbd6c5ee6",
+   "tensor": "b651c2d5f64d9cb5be95bf291326567fb8171ccd83d50378903ea6aef7bcde71"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02025239/ILSVRC2012_val_00034760.JPEG",
+   "file_sha256": "8f77e606e3ef088600e0b4ff12914dcceeabc5b1fd4a7b61ead2f1ab645294f6",
+   "rgb": "f4093353392feb402acb8d2fd690ea9c81853ac9677a7b903efad5474d065438",
+   "tensor": "11dafbd5fcb3d8d40cff6fb2ee193a1bb594577385791e3a1cb358ad45063bab"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03977966/ILSVRC2012_val_00001143.JPEG",
+   "file_sha256": "1cc861300ae196769843466dbb8794e736144a6b8c563cc963264a1eac824235",
+   "rgb": "7085285c6687cf0f0e95ffe84e1f63125aa9b82cfbdf602c6968b0b23f2a0f2e",
+   "tensor": "bcf58542c23ac88ff0bf9405d4a1d8cd0e6ef88266245284948765624c5bc8bd"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03124043/ILSVRC2012_val_00004432.JPEG",
+   "file_sha256": "0ce987aec16e9ede3e54ec28a57099fc35431feb1d20a8f2761c49cf7e55f17c",
+   "rgb": "128c90e2e3db614024ecc8374f87b63b253b71842c9a8cac84a47b33bf00f62b",
+   "tensor": "77c3b4ff51185db4ba01b14127679a85766b522967bf7bf849d1f07e5954821f"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02093647/ILSVRC2012_val_00009636.JPEG",
+   "file_sha256": "04a283de1168639d2d180cc4425a5bbf747352882415d5ba125513b4b1830309",
+   "rgb": "7ec3f41ae3fe58c54978ee5e7c9925d66b5cb3dc1c0f0f80d3db6d31d98ab752",
+   "tensor": "58afe02350ac7fe3eeda3b347e7305794148207e6c6590958beabc8b64db210c"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00008449.jpg",
+   "file_sha256": "6d3e777a0ab6063f81dc83fb599cd8b657618d2f8afd84e326000ce95cced51d",
+   "rgb": "349c2c3b2b916026683b42a21e92ffd21d81a56c74b03ce90daa642d6928944d",
+   "tensor": "04a539f6d9b94d7c35d2ccda7cfe617ead35c63ace8be308542851f9788089f3"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02104029/ILSVRC2012_val_00036264.JPEG",
+   "file_sha256": "56a0e8b97f32a97a15c7f9885fe4c54a93cfcdb4d26c45289b1c683ab53d215a",
+   "rgb": "3abba09d7b5d999ef8898b8d98b4e6e821aeedc16b4aaf62194e385935b2c30e",
+   "tensor": "13e43656643c50052546928317d7284c91c1ac3224ec3fb222bf9ad44e8721a5"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02444819/ILSVRC2012_val_00046184.JPEG",
+   "file_sha256": "2f732c67b11c4074771cf4ceaa955f95cebc0fa7e604041d88481dc818dca22f",
+   "rgb": "f81e8988e35a1e7f922b2da1ddd010df40742d152d87c9fe2b11cd49410bd8b5",
+   "tensor": "0afff64408878f9839071db8a74a18ec095dcd60d9ba562324d84201c62e9f03"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03208938/ILSVRC2012_val_00015384.JPEG",
+   "file_sha256": "5fdcf87c56c9934037e531c8bb3d9b7b1f0e2312268eecbdf7bab0c57358b551",
+   "rgb": "ef5e4f4f048135ca13f17b06f9e9ec36c9ab1a7c902f73eddc3da054c394c119",
+   "tensor": "381a809de29eda64fbd34ee3cdcf7b5e4199a6ca8b8c549e85156d1bbce57bc6"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00031810.jpg",
+   "file_sha256": "3e20f29ffae87db8e0f0204381cc153996973e93d68e0b805efb89099dc6324e",
+   "rgb": "eef785e510a7c7ef5cb24182bca419e71188769a71a56c36fd6b72d0ce82d8ba",
+   "tensor": "985040cef7eed3cf1b72a527bef3bb3da8df10430fac3421f17fe95e13355e59"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03290653/ILSVRC2012_val_00010260.JPEG",
+   "file_sha256": "e2e010109961f4d248a6b955735958d8eeb2532702beddde592f1cc88247f0eb",
+   "rgb": "faee7643b31db2a89d8220419dc0e2fe1ba8dcbb96449881b694360a5b848f86",
+   "tensor": "df100053d58bd986c873ebcf0018dae74422f8a699d547dd9c2d7b4a13cf93dc"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00006610.jpg",
+   "file_sha256": "ef0fc4c483afe0e8e98bbd899a4c9b2477e7407fbf59dc2e1d4293a6a2512190",
+   "rgb": "940b09e4eaea2abae672281c49ddc8eb464e20d10ed0643fb9e4cb62b2aa4c30",
+   "tensor": "77e506500a0906b9813e6d4ecf3b87a575ece5d6620c01be58aeda0e01784659"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00015589.jpg",
+   "file_sha256": "d8cad9c0d20b4ab91ad65a78b2cf86be351283799d49b84196fa4e562e35acc3",
+   "rgb": "816823887c02c3740381bdcfeb8c5c04bea118ea0a6f6b46f7625f5284c11181",
+   "tensor": "fa64d02be0db0b3de284f8db9b8b0d7cf2c5bc9dd9ac7df800b955edd59cda7b"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00032991.jpg",
+   "file_sha256": "8afa0ca8867839e22ed5a51925c9189659c7b7e6f04948c5c18d206147bf8cd0",
+   "rgb": "ceb78d0cc14b8406615111c8d1fe2291924d6f28b185a7d9f5bcb17096b7fbb2",
+   "tensor": "f097ae5a45ef5207e26c2ae33265eefc1081483ba9433ce35d00752ee06082cf"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00032146.jpg",
+   "file_sha256": "3a8c7a03085dc5f21cbd7673459f9f8c8893696c94a83aff74d476b358e6977c",
+   "rgb": "6dca3b57b05155424d439e5cc0db52c3751a4e40896e4e4828c7be8c0995f9a6",
+   "tensor": "5c063854a5125981f2561f11f2402c807f8f72132c96d604282918d4b0ce4b57"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03127747/ILSVRC2012_val_00022689.JPEG",
+   "file_sha256": "935ff3c9e99aedb3aeea37bbecac63be139679916fbfb719d2d76d3f2226cc77",
+   "rgb": "1ae56cd33013adfeaaac9df06b5dff4f47436621c6cbba3bf6ea8f0ad3f11736",
+   "tensor": "10b0613aca2d36fa0e4ddd3bb8ae102ffec7695aa29fd1bafa42194a1ba35d2b"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00006541.jpg",
+   "file_sha256": "0319c59dcd3d0dbe42acfa206ce4efec5f04296bff4c2429016521f4190f0d5e",
+   "rgb": "42f333ecb3d50c3280de825c81792dc64b525d70d8cfe2802f1c2cfd4b733bc2",
+   "tensor": "62f14d150aa56d1064d6182654f9b25a749424a154436fd635e7b365eae68593"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03769881/ILSVRC2012_val_00017651.JPEG",
+   "file_sha256": "9bffb1ad796a3556a716056731cb0b0c184f7c97387851cf538ee49efb95c131",
+   "rgb": "4fe25fed9fc688165a04256c88664c1701582feeb8823680be2b72da09d228a6",
+   "tensor": "e1fce9a5ef83f36e2b21424eb1ac12c7679cf4edba742eb089c6b0ebe33b892f"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00003206.jpg",
+   "file_sha256": "0efa03d6b445cfb47161e82fe9a3e5688608f774bfb815775a1b12bc54b19875",
+   "rgb": "f0c93afcf94793637230bb76c8879df86a782975d0e5848e66e058f0e3d5eed8",
+   "tensor": "5c12408532bada15de7f4eeee99fc858c613d29a4903a006279c9b954ff56f1b"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00021664.jpg",
+   "file_sha256": "cd0999f9a10d96dccd3c9bb1b38757e8f633615bb66f131672c9d51c6766c25e",
+   "rgb": "b36053352d9aab9811dc71cc3c27800ded7196e34717cab2876885de8850e4df",
+   "tensor": "ddf7d761e56862f1facc19a7f0bfc883401dca1b97b43496e81f13e9ee99b40f"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00009175.jpg",
+   "file_sha256": "2f63e6e7a56d5849ad8268efaa030062f70789d18aa222a2c524bef84f3352a7",
+   "rgb": "684b97dae281de92e3ce628670674f0d6fb1fd1811f429830e374ccc05c0f3fa",
+   "tensor": "f78fbd1bc814fd489fe6a4555452a84952d55c8267e60bba89237e98e82b2b91"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02107908/ILSVRC2012_val_00044380.JPEG",
+   "file_sha256": "694b4307900c29868791306ed233fca366c34306712b33f8688b73abf7549f5b",
+   "rgb": "38e41e3e099cb6bc8561b27eedc7fec6f6dfa4c993ebe64016773f8b0a2840f3",
+   "tensor": "e6fd3eb7bfaf8fd5fe6a86727ccb8c1e5ad3557f458ea5ff7ceb0e6622572cb6"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02342885/ILSVRC2012_val_00020285.JPEG",
+   "file_sha256": "b8bcb0c1216a38fb53701e04990798af51f62702added92c82a278ad1cfdc994",
+   "rgb": "f0b806470ccb3027b535836a742b1ef521ff9e601a2feac99b6724ee4163d764",
+   "tensor": "47d5f0892875e3837b6945c8edbb3f9505a8dc57fdd808927f0255c4e19fb36f"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00034598.jpg",
+   "file_sha256": "bc3107437019aec25a7b3806fb9d11d457d09f06389523ecf81a916938354bfc",
+   "rgb": "bda6315f71ad871300313343e310b081da270ef9f2d46478f31752e95a0600e8",
+   "tensor": "67ca11faf3798219b6b4804be9f33548581111f82e098cd6adde4e6b13360de0"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n04264628/ILSVRC2012_val_00024441.JPEG",
+   "file_sha256": "d8639b0a124da5e1f9084335d9c424df1135dd00061a0ae26e7f3b74fb1b2791",
+   "rgb": "27d91aed77b194cc77179edb119d898083ff14b9ce0e25af4f714aae218ea70b",
+   "tensor": "acec7b688d3c8e93239330f8b9b38fb568539e22f14e07ae3ebc8da13cebf7cf"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n02910353/ILSVRC2012_val_00049838.JPEG",
+   "file_sha256": "0d9fd5eb0e0a715182f7d43b2772d04c050aef7c74efea4475cdcdb42710cde3",
+   "rgb": "1fd047f5b2bf8ae10a96c51c47cbc442b2697b3bf328f8d7212b6c20696f1d57",
+   "tensor": "e8712a4c8c57b7dc752131abc2fd359002e46fe77936a381ff612fc983a52484"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n03291819/ILSVRC2012_val_00023324.JPEG",
+   "file_sha256": "d12d2e7a3fed65c28af5739ea22edf3494b0e902655a8a16d99b745cf66113ba",
+   "rgb": "5f7bb199e5be81410b20a437e4301f38af2f7589ae31951947f3d622a581c947",
+   "tensor": "34e88f036d541c7d332a9d525492258fe5468b64cf54e3d8521247461f84e54d"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00000024.jpg",
+   "file_sha256": "2f442890dfd05c5985868cb3a7defd425352035c9f436c7b063f6d123341cd38",
+   "rgb": "a9f5c1a9c3c4f25bd94ba0cb9d6d31b2405850691aff554e6b069d10ecf85f42",
+   "tensor": "6f58b60959b3c49482bee28f3857f18e406f09b3915db94d70d6d773aa1d703c"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\ImageNet-C\\gaussian_noise\\5\\n07697537/ILSVRC2012_val_00023660.JPEG",
+   "file_sha256": "a5f6b944b216cf0f10151203cc16bc0b411b2e9f05733c51b20da19e4b31fa4e",
+   "rgb": "140b3123c59bf87d6bcb4cf9240ea2bfe0431145ad7a0f935d90bda945d1b644",
+   "tensor": "a2bfe9bf56994ff3dd2e4d896d2771548fc8d6dc98f6781f15cb6b3991f23aad"
+  },
+  {
+   "id": "D:\\datasets\\DOCO\\PLACES365-C\\gaussian_noise\\5\\val_256\\Places365_val_00006483.jpg",
+   "file_sha256": "ecac9bee1c2dd1191433bd4714722facf801e7682304f64de6a36717b16dde8e",
+   "rgb": "ad2eba1de6f85f553e6e2048edf425c2c20f1c00b93daee53a6025fd92e8537d",
+   "tensor": "2f7747b9d9d84ce3b6e5b3106e16ad1002728defa27e7f9b9b54b14662c84f15"
+  }
+ ],
+ "source": [
+  {
+   "id": "n01440764/n01440764_10026.JPEG",
+   "file_sha256": "1278bc934896315c902cc4b9972ee43797840e98aecb724a10c01646c3ae416d",
+   "tensor": "955784da6c837fac6108185b1e405046734652b70765afc1e4fb8b461c5ddd07"
+  },
+  {
+   "id": "n01443537/n01443537_10007.JPEG",
+   "file_sha256": "409998ffc828ac417cfec2a2accfbb9856a9ad59eeffa9d3ab09f7dd9aafcbf7",
+   "tensor": "2f4aded1276af89b35425e6872ffcd443da83a4e8e069fb0432330206e1bc6ef"
+  },
+  {
+   "id": "n01484850/n01484850_10016.JPEG",
+   "file_sha256": "c006a3d47a880ae183cbc2836dcc53ba98e350e97c9652c05840da7c4859776b",
+   "tensor": "86c2ca0fc7a8f56385cee0ab2d12a462620ee1b2594d56269454193376e33328"
+  },
+  {
+   "id": "n01491361/n01491361_1000.JPEG",
+   "file_sha256": "9bd826ba036486aca8de23b873b816a7536db8f032a69bd0f9b9042c9b6b7cf7",
+   "tensor": "22049be30ab4e41955f5243fc229ba28a5d7e27ee7a3a185f40fe3ae5ad0bb5c"
+  },
+  {
+   "id": "n01494475/n01494475_10002.JPEG",
+   "file_sha256": "14f7201279430ce630e4702b88e4feb3932c67d03d5b3ddc33446b138c80bbcf",
+   "tensor": "6e1bc995976c3cb649a1b5f96d4d4778274dc74ff3f24543762c21639cb8b8a2"
+  },
+  {
+   "id": "n01496331/n01496331_10026.JPEG",
+   "file_sha256": "5493d69aaafd240448216a61ccd10a61fadb71ce0bd39c6f78cb83c68d1d2688",
+   "tensor": "a127142cc0a8ec638cca8d8cbedfd0af9b010795268eddfe09f6eba4a8e027fa"
+  },
+  {
+   "id": "n01498041/n01498041_1.JPEG",
+   "file_sha256": "dbdea44302ef470725984f9601b741b57a561f9b1b4b817b15a29a9953692030",
+   "tensor": "359552af109096fb4715159be7ffe11523a2b122064a83864bea4b99be04ce4e"
+  },
+  {
+   "id": "n01514668/n01514668_10004.JPEG",
+   "file_sha256": "5488e8e3378b5bb446b85dd56c2e5003a7daf9408db1aa661f4614efbee815e6",
+   "tensor": "ab7a74c08fbb7e5d58b0df04cac0f3d87b9f92bfc1492caa3e83d7094be517e9"
+  },
+  {
+   "id": "n01514859/n01514859_1.JPEG",
+   "file_sha256": "bb289ccb08cc68c990263113f55774aaa15f942612613417984d8dfac2ad522d",
+   "tensor": "b30eea8b3dca8073526eaf7b4b583198b1c72812a813336b4a22f41b21d75d76"
+  },
+  {
+   "id": "n01518878/n01518878_10004.JPEG",
+   "file_sha256": "04915aa04a32c24699a31665dfc83ff67d75cb52b8d0a8364da083c3781a98f5",
+   "tensor": "51c3e2d94a7ff2683d921a769848af1e4488fd173fb52d9a9f30167aef21975f"
+  },
+  {
+   "id": "n01530575/n01530575_10007.JPEG",
+   "file_sha256": "6a1cafcca574186b28f77763cd57bca436d56596f47b0e3c53773a0aaa1d64b8",
+   "tensor": "dec6de65c041b477a63a9e85a8308d9c304120f1af0315a3b090f451a2fe9ab3"
+  },
+  {
+   "id": "n01531178/n01531178_1006.JPEG",
+   "file_sha256": "85cf525a18a391452526e1379c7be18319a865f20d0e31283605d2daff0e16c5",
+   "tensor": "4445a1ca89f39873e131782c10dedfc8497dd34e95f084eb80ae6c0b9b878ef0"
+  },
+  {
+   "id": "n01532829/n01532829_100.JPEG",
+   "file_sha256": "e243add69490e970c7da3dd353408fbbea8a54140d959d3c1567b1893074af37",
+   "tensor": "bb1106f544f4dd3d40335b542f57047d86fa9b52227c934fee0e51abcdf77f6f"
+  },
+  {
+   "id": "n01534433/n01534433_1.JPEG",
+   "file_sha256": "e9f8034390f820b18f9518b52c36b85436eb134565481b512940dd91be54bea8",
+   "tensor": "e0348f8ed33bc69835024f80cf60d7ff5c043b92dae7db0e2ece5ac28cc24da1"
+  },
+  {
+   "id": "n01537544/n01537544_1.JPEG",
+   "file_sha256": "cceedf46c60910e9ab4584084020d53900b4e550b0b6a1c886f5dcd25065a4f7",
+   "tensor": "54a33b395b551f6346eb419e06f435b597283282fa7c243311d7b66952a89c07"
+  },
+  {
+   "id": "n01558993/n01558993_1004.JPEG",
+   "file_sha256": "6d2aae48eefc1f17916c30cec3851436e802a2c83917a3a761926d4eacf6a2d1",
+   "tensor": "dbf236c5fb3cd5a50aa5652f7139025fe286a3a8565b3c4a684978a2a30548e7"
+  }
+ ]
+}
