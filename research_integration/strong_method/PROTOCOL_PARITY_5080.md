@@ -48,3 +48,24 @@ d02947c7…/3a958354…, identical for all 6 streams) are loaded instead of re-s
 native DataLoader iteration are reproduced (verified on torch 2.0.1), so later RNG use is unchanged. This is applied
 in both `build_p1.py` and `run_sm_linux.py`. The smoke is rerun; the A1 smoke and the Stage A–C results are the ones
 that count.
+
+## Amendment A2 (2026-11-20, after smoke A1; frozen before any full 5080 run). Replaces the Stage A/C tolerances
+Smoke A1 (domain 00 only): INITIAL_STATE identical to the 3060, still ΔACC −1.04 / ΔAUROC-energy +1.87. Remaining
+causes: (1) PLACES365-C on the 5080 was regenerated locally (random corruption noise), so all OOD images differ;
+(2) Pillow 8.4.0 decodes JPEG differently on Windows and Linux (0/35 identical RGB for byte-identical ImageNet-C files).
+DOCO adaptation is chaotic, and 3060 seeds alone move the 15-domain mean ACC by ~0.4. The 0.30 pp per-domain
+cross-machine tolerance is therefore not attainable and is withdrawn (design error, not a tuning decision).
+
+New role: **the 5080 is an independent evaluation environment.** Every arm of every reported table is rerun on the
+5080 with the 5080 data. 3060 results remain development results and are never mixed with 5080 results. 5080 results
+are reported whatever they are; the machine is not chosen after seeing results.
+
+Gates, with ranges from the existing 3060 seeds 1–3 (Places365, `port_5080/paired.py`, DOCO scored with energy):
+- **Sanity (DOCO+P1 seed 1 on the 5080, 15 domains):** mean ACC in [64.21, 66.95] and mean AUROC-energy in
+  [79.94, 83.34]. These are the 3060 seed ranges (ACC 65.21–65.95, AUROC-energy 80.94–82.34) ± 1.0.
+- **Main (VRDD-K1 − DOCO, seed 1 on the 5080):** ΔACC > 0, ΔAUROC > 0, and ΔH in [1.15, 3.99]. The 3060 range is
+  ΔH 2.15–2.99 ± 1.0 (3060 ΔACC 0.88–1.56, ΔAUROC-energy 4.12–5.70).
+- Stage B (harness bitwise self-consistency on the 5080, A0 domains 0–1) is kept unchanged.
+
+If Sanity fails: stop and diagnose the 5080 data or setup. If Main fails: report it as a machine/data sensitivity of
+VRDD's gain, run seeds 2–3 on the 5080 before any conclusion, and change nothing in VRDD because of it.
