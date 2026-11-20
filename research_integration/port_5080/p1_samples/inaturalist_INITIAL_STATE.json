@@ -1,0 +1,103 @@
+{
+  "admission_filtering": false,
+  "arm": "P1",
+  "checkpoint_sha256": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b",
+  "config_identity": {
+    "adaptation": "doco",
+    "arch": "Standard_VITB",
+    "batch_size": 64,
+    "beta": 0.9,
+    "dataset": "imagenet",
+    "doco_beta": 0.5,
+    "drop_last": true,
+    "ema_alpha": 0.999,
+    "gmm_pool": 512,
+    "id_benchmark": "imagenet_c",
+    "lr": 0.1,
+    "num_classes": 1000,
+    "num_ex": 5000,
+    "num_ood": 5000,
+    "ood_dataset": "inaturalist",
+    "optimizer": "AdamW",
+    "prompt_num": 8,
+    "protocol_version": "doco-table1-a0-p1-v1",
+    "seed": 1,
+    "severity": [
+      5
+    ],
+    "src_num_samples": 300,
+    "steps": 50,
+    "target_label_adaptation": false,
+    "target_transform": {
+      "normalization_count": 1,
+      "source": "timm ResolveModelDataConfig + Normalize(mean=0.5,std=0.5) unchanged",
+      "target": "CenterCrop(224) + ToTensor [0,1] + Normalize(mean=0.5,std=0.5)"
+    },
+    "type": [
+      "gaussian_noise",
+      "shot_noise",
+      "impulse_noise",
+      "defocus_blur",
+      "glass_blur",
+      "motion_blur",
+      "zoom_blur",
+      "snow",
+      "frost",
+      "fog",
+      "brightness",
+      "contrast",
+      "elastic_transform",
+      "pixelate",
+      "jpeg_compression"
+    ],
+    "weight_decay": 0.01
+  },
+  "config_identity_sha256": "a6643b97a3dbd928b2ff6320844d856f30074fef8c0dcdf0605a18747b0a9b73",
+  "initial_state_sha256": "6dfcf51cd61401d3ae38ee9c9b2e31c4b961d4a0c95bd21907c3ed0f1c3db8c5",
+  "preflight_protocol_identity_sha256": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+  "protocol_hash": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+  "protocol_version": "doco-table1-a0-p1-v1",
+  "runtime_contract": {
+    "admission_fn_used": false,
+    "ema_alpha": 0.999,
+    "fifo_maxlen": 512,
+    "initial_prompt_hash": "f2742cce29533df08c0c681bbf3febe23b0d87b42560a6ca1d7c5717010204d3",
+    "model_class": "DOCO",
+    "optimizer_class": "AdamW",
+    "optimizer_defaults": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "lr": 0.1,
+      "weight_decay": 0.01
+    },
+    "prompt_shape": [
+      1,
+      8,
+      768
+    ],
+    "prompt_values": 6144,
+    "refine_steps": 1,
+    "source_mean_hash": "3a9583545dd8b4263de5a92051fe2685b022157e960be25b3ae763bff19ee1ad",
+    "source_samples_shape": [
+      768
+    ],
+    "source_std_hash": "d02947c73d0f56d39ece1a636bbc0d07bb4de7c89e7ca698b6e5cb130605dc57",
+    "structural_beta": 0.5,
+    "target_label_adaptation": false,
+    "trainable_parameters": [
+      "model.prompts"
+    ],
+    "transform_spec": {
+      "normalization_count": 1,
+      "source": "timm ResolveModelDataConfig + Normalize(mean=0.5,std=0.5) unchanged",
+      "target": "CenterCrop(224) + ToTensor [0,1] + Normalize(mean=0.5,std=0.5)"
+    },
+    "warmup_steps": 50
+  },
+  "schema": "doco-table1-initial-state-v1",
+  "shared_config_identity_sha256": "c6e5819c75b4328b9fffc452561efaba7bcdfe1902584fdde14aa1c5056ed90c",
+  "stream": "inaturalist",
+  "target_label_adaptation": false
+}
