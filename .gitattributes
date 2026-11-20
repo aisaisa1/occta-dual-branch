@@ -5,3 +5,4 @@ SETUP_5080_PROMPT.md -text
 imagenet/method/doco.py -text
 imagenet/method/vpt.py -text
 imagenet/octta_metrics.py -text
+imagenet/** -text
