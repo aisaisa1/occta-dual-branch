@@ -220,6 +220,9 @@ def cmd_gate(a):
     import octta_data
     p1 = Path(a.p1_root) / "places365" / "domains" / "00_gaussian_noise"
     seed_all(1)
+    # The 3060 source statistics (PROTOCOL_PARITY_5080 amendment A1). On the 3060 they equal the native ones; on the
+    # 5080 the P1 cache was built with them, so the gate compares like with like on both machines.
+    B.LP.install_source_stats()
     model, cfg, rt = build_native()
     lists = B.load_lists("places365")["gaussian_noise"]
     ds = B.ReplayDataset(lists["paths"], lists["labels"], octta_data._build_eval_transform(cfg))
