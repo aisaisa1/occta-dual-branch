@@ -388,6 +388,11 @@ def run(arm, index, n_batches, tag, seed=1):
         comp = {"complete": full, "batches": nb}
         if full:
             res.update(G.domain_metrics(arrays["pred"], arrays["negent"], arrays["used"], arrays["labels"]))
+            if upd == "PS_LR":
+                # fix 2026-11-20: the boundary stores model.optimizer.state_dict() and the resume loads it into DOCO's
+                # AdamW; an SGD state there raises KeyError 'step'. DOCO re-creates its optimizer every batch, so the
+                # boundary optimizer is a fresh native AdamW; the SGD momentum persists via po_state.pt as before.
+                model.optimizer = torch.optim.AdamW([model.model.prompts], lr=model.lr)
             rt.save_boundary_state(out / "boundary_state.pt", model, index,
                                    {"arm": arm, "stream": STREAM, "corruption": domain, "protocol_hash": OWN_PROTOCOL_ID,
                                     "initial_state_sha256": initial["initial_state_sha256"], "checkpoint_sha256": R.PINS["checkpoint"][1]})
