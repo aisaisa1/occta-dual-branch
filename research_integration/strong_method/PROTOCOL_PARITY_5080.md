@@ -84,3 +84,10 @@ base seed was drawn from the global CPU RNG once per domain; the native `_build_
 (seed RNG_SEED). Fix: the replay loader gets the same seeded generator (verified on torch 2.0.1: the global RNG is
 then untouched, as with the native loader). The 5080 P1 cache is rebuilt and the Sanity gate re-checked.
 Logits were bitwise identical in all 156 batches, so the earlier Sanity numbers are expected to stay the same.
+
+## Note N1 (2026-11-20, during the Stage C / A2 run; no effect on the gate)
+While `places365` `PO_LR`/`PO_LR_ALL` seed 1 was running, `env_5080.sh` (local, not committed) got two additional lines
+for the CIFAR pilot: `CIFAR_ROOT="/media/aisya/Data/Dual Branch/data"` and `DOCO_DATA_ROOT="$VRDD_DATA_ROOT"`. They are
+additions only. No existing variable was changed, and the VRDD harness (`port_5080/run_sm_linux.py`, `linux_paths.py`)
+does not read either variable. The running chain had sourced `env_5080.sh` before the change. `git pull origin main`
+(new `run_sm_linux.py`/`paired.py`) was done only after `PO_LR_ALL` domain 14 had finished.
