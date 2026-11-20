@@ -34,7 +34,12 @@ from research_integration.geo_add import run_add as RA  # noqa: E402
 from research_integration.geo_full_table1 import run_table1 as T1  # noqa: E402
 from research_integration.hguc_e0 import run_e0, update_e0  # noqa: E402
 from research_integration.e0028_compat import integrity, stream_start  # noqa: E402
-from research_integration.strong_method import run_sm8 as S  # noqa: E402  (module import: __main__ block not run)
+import importlib  # noqa: E402
+# VRDD_HARNESS selects the frozen harness module: run_sm8 (default) or run_sm10 (PROTOCOL_SM10, arm PO_LR_EG)
+HARNESS = os.environ.get("VRDD_HARNESS", "run_sm8")
+if HARNESS not in ("run_sm8", "run_sm10"):
+    raise SystemExit(f"unknown VRDD_HARNESS {HARNESS}")
+S = importlib.import_module(f"research_integration.strong_method.{HARNESS}")  # module import: __main__ block not run
 
 sha = R.sha
 
