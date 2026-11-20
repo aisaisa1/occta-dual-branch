@@ -1,0 +1,61 @@
+{
+ "own": {
+  "PROTOCOL.md": "b23b8938292dfb3d83cf77065e2065b52ea7a94dcc1e14762c691ac5f42b98d9",
+  "geo_lib.py": "d17a5447a6d88d3751cf2bc51b84fcf37f8647b445af545b0499fe8b3911558d",
+  "test_geo.py": "4d69fee62f15fac3fd9c85e7a61615dc9145c09a5c18cee85ddf46c6669c5adf",
+  "run_geo.py": "3e5471abd98b757575a1566ab90de47b16bf6ece17c6eeb07a5b1f2b97a854fc",
+  "summarize_geo.py": "d61052c70356d02ce714b9cef9655bc96fb457cb5167b395de415f4988b669ce"
+ },
+ "harness": {
+  "imagenet/method/doco.py": "77aa851c694a4d37e473c41b89cd22786892d8b736d8fbe7b78fc48dc11c4c9e",
+  "imagenet/method/vpt.py": "afcb1038df2e5c280d07f1efd05cf508caa374827cc4b71f3df6a567bad36328",
+  "imagenet/octta_metrics.py": "7cf22d0199afd3bf7b4a11b6d23c572e9bd27cba11b361dbec07a2e54c144184",
+  "research_integration/hguc_e0/update_e0.py": "8489d3aaa8261f86b0d6edc2ce93ad87e343958c34160709b5cb6657a07e1bba",
+  "research_integration/hguc_e0/run_e0.py": "947666accc97fd6953f9466872c1be3703ac1756269c6c16a25617cb34645029",
+  "research_integration/e0028_compat/__init__.py": "880b9bef63779c2de482fb84bd00dff9a641b149440c710367bcf80690099084",
+  "research_integration/e0028_compat/_runtime_compat_20261114.py": "d9f15e4a381721bf783e3b9109675244885a9f4a9c1bc3208d03d5a0866dc37a",
+  "research_integration/e0028_compat/integrity.py": "1bdfafa6bb3fbf07c7c16e792c6384405c78e6871bd0412cab34cc402400e2bd",
+  "research_integration/e0028_compat/stream_start.py": "7592982f4dc67e520cf542dd3bd37d20e0530a1dd91e0e82da50a4f5956827b4",
+  "research_integration/e0028_compat/run_e0028.py": "922d2f1b9c359b20c78184b2fc03503bac24f549001af3dd217c85a4cd63b93b",
+  "research_integration/utility_hierarchical_routing/p3b_core/run_p3b.py": "bf4cf5c420b4aa915f4c2482fb58178d3be01bf7d5198a9770ed5ec958c1fff0",
+  "research_integration/utility_hierarchical_routing/p3b_core/admission_rules.py": "96b27754bdd09c95f965c8382056667e2fbcb2efb92edff02bd313e5cd9684d9"
+ },
+ "pins": {
+  "checkpoint": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b",
+  "source_bank": "90bec09fa7f633e43a06c2f2483f68197a2a80e4b4840d25df5c94e4ecd5c640",
+  "shared_runtime": "2c0180d69b9c561e10b9088deb7bcd9964e6548f0663804dd3b40dc768aa3900",
+  "p1_initial_state": "c3677adaea76cca7a7c9f31b7d4b0be6ed14865493fad405dc0481c1f2e3b984"
+ },
+ "p1_reference": {
+  "00_gaussian_noise/metrics.json": "be9f26002a30d2181dce62134ba7e47e713aa05c23934eb088e1ff6a335b93e9",
+  "00_gaussian_noise/boundary_state.pt": "7d4c5ed2dacecf40d782d1ff7a88c57828fd0f0711451785348581193f76743d",
+  "01_shot_noise/metrics.json": "458a83d960fc2d3e4fe40a672b1eb75bec64f21f2d78c7fc5cf6f9550f9a5c14",
+  "01_shot_noise/boundary_state.pt": "5f065edb760700a2e86e097096aeda7b9ab1c381a93c970ccbda074360fcf465",
+  "02_impulse_noise/metrics.json": "75a28f00732208785df6acc2892e7c3cd7464e9f8bc19f844119d68913681088",
+  "02_impulse_noise/boundary_state.pt": "33f3e1aa296c6a80bc1da006d4423c7c36cab8c3aa276874b7e6d8a21dd06986",
+  "03_defocus_blur/metrics.json": "271f13feefb1f8123db917bdfe107d85fbf04f4cac44ae084ed15a80f75d6745",
+  "03_defocus_blur/boundary_state.pt": "5cc4ac508d16f5f1e3886e67cd3b3383678c028d41864d4861b344719db556db",
+  "04_glass_blur/metrics.json": "905feb29b063feae0839675b7ca0e904da9421a0d33f742a1829efd256452770",
+  "04_glass_blur/boundary_state.pt": "49a7ce97042d5ad48d0122ace4432e552efa7558abe20aed8620c0ebc9e70678",
+  "05_motion_blur/metrics.json": "da4d616023185e421bc142421ea2d631039e55bead7ab18784c92ac674d2016c",
+  "05_motion_blur/boundary_state.pt": "0f95ffcbe3d4bfe8e0a3a05835d36af890eba3c6095b66386429938a90a01fd2",
+  "06_zoom_blur/metrics.json": "66e323de1ecceb2056b63d65e79b3b2c521d6a6e5bd5129658fb0ade60553edd",
+  "06_zoom_blur/boundary_state.pt": "279f820ca11640fcc19cbdb5f90c35d588238719252327d1a47f3e443f9761bd",
+  "07_snow/metrics.json": "b7034e40390257bb229efbb6109dae7a812b04cf6699893af7d726b586bf41f4",
+  "07_snow/boundary_state.pt": "ea07820c2fd33cadc085cab8478c3a334eaf9a5510f3b1624b6fa0b87e9c1488",
+  "08_frost/metrics.json": "5255b08666aee29bd3f572c5793e96bec8ce96d81d23ea55d95f950541513169",
+  "08_frost/boundary_state.pt": "951630dfb04c227531e335ebd69f5365a5b4b4622adc68a999b26c32fa2abf22",
+  "09_fog/metrics.json": "74d0c5fe7c5bd93697959130e7836f8a9972aa54adda39db2cb904ad2794e971",
+  "09_fog/boundary_state.pt": "b4c2db50c0abbe6081e6a5241befabf2120ef1e72c76c1c2ef346210a5f06131",
+  "10_brightness/metrics.json": "7dad49019e6010b62460c49b6b9958146fdbba96cbd6fd31d5aeb8522964edd8",
+  "10_brightness/boundary_state.pt": "f5ffc09faeb8997f37a7dd0a7e6d1476dff732ca7988fce126c424d6f8490f69",
+  "11_contrast/metrics.json": "166cc4a81ded2965e4856410e83b60cdea7f029628ab7878005b64d0dfac4b88",
+  "11_contrast/boundary_state.pt": "916325e8d523d6490c4af899b1506df1c2284de2166ad32876071c59d24b6ba1",
+  "12_elastic_transform/metrics.json": "8bce214d52ebddb8e5252eb3c9736e128e6c1a0fe095c8aed4878159334a6f0f",
+  "12_elastic_transform/boundary_state.pt": "9030d958e15678c551077a70f630ad9158af7d504fa3efbb164f945f8dd4cc4b",
+  "13_pixelate/metrics.json": "b6184f858f78ed0928cbb332edf15c619e3a1c10600157f7bed1a067be012516",
+  "13_pixelate/boundary_state.pt": "0414c29ab828d2712be208e83f0318a2757638179353ea684d03ab9893a7b15a",
+  "14_jpeg_compression/metrics.json": "a3a1eddf520671f1f9efa99813e47d229fb4838ab53153083142577c4f5a3ef6",
+  "14_jpeg_compression/boundary_state.pt": "ccf9aef044ebda6dccee69b49e43327d2accdb26eb6f86475abb5e65b43a8627"
+ }
+}
