@@ -263,7 +263,7 @@ def run(arm, index, n_batches, tag, seed=1):
             raise GateFailure(f"previous domain incomplete: {prev}")
         RA.OWN_PROTOCOL_ID = OWN_PROTOCOL_ID  # boundary meta tag for this harness
         model, cfg = RA.build_model(e0, STREAM, initial, index, None if prev is None else prev / "boundary_state.pt", state["events"].append)
-        if upd in DP_MAX:
+        if arm.replace("_ALL", "") in DP_MAX:  # fix 2026-11-20: `upd` is assigned below (was NameError for every arm)
             torch.manual_seed(10_000 * int(seed) + int(index))
             state["events"].append({"sm9_torch_seed": 10_000 * int(seed) + int(index)})
         if index == 0 and seed != 1:
