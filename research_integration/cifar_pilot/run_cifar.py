@@ -41,7 +41,7 @@ DOCO_DATA_ROOT = Path(os.environ.get("DOCO_DATA_ROOT", r"D:\datasets\DOCO"))
 CORRUPTIONS = ["gaussian_noise", "shot_noise", "impulse_noise", "defocus_blur", "glass_blur", "motion_blur", "zoom_blur",
                "snow", "frost", "fog", "brightness", "contrast", "elastic_transform", "pixelate", "jpeg_compression"]
 N_EX, N_SVHN, SEV = 10000, 26032, 5
-B_ID = B_OOD = 100
+B_ID = B_OOD = 32  # amendment B1: 64-image batches (UniEnt 100+100 does not fit 12 GB with ViT-B backward)
 NUM_CLASSES = 10
 
 

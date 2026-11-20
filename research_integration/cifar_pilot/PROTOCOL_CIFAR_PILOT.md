@@ -58,3 +58,11 @@ Published UniEnt/OSTTA numbers use WRN-40-2 AugMix and are **not** compared with
   feeds the P1 sample list.
 - Runner: `research_integration/cifar_pilot/run_cifar.py`. Order: `features` → `head` → `gate` → `run` SRC, A0, PO_LR,
   PO_LR_ALL → `report`. One GPU job at a time.
+
+## Amendment B1 (2026-11-20, before any CIFAR run): batch 32 ID + 32 OOD
+UniEnt's 100 + 100 batch does not fit in 12 GB with ViT-B/16, because VRDD's detection path back-propagates through
+all 12 blocks for every sample (an ImageNet batch of 64 already reserves ~7.5 GB). Batches are therefore 32 ID + 32 OOD
+(64 images, the DOCO/Table 1 batch size), with UniEnt's 50/50 ratio and order (ID then OOD). There are 312 batches per
+corruption, so 9,984 ID + 9,984 OOD are used (the last 16 of each set of 10,000 are dropped, as with drop_last).
+All arms use the same batches. Published UniEnt numbers were never compared (different backbone), so nothing changes
+there.
