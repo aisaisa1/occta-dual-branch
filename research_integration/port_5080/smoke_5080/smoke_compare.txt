@@ -1,0 +1,3 @@
+INITIAL_STATE runtime_contract hash fields equal to 3060: {"initial_prompt_hash": true, "source_mean_hash": false, "source_std_hash": false}
+00_gaussian_noise      ACC  62.86-> 60.82 (-2.04)  AUCe  71.41-> 72.39 (+0.98)  pred 0.6140 route 0.8578 bitwise False
+{"verdict": "FAIL", "checks": {"acc_domain_pp": false, "acc_mean_abs_pp": false, "auc_energy_mean_abs_pp": false}, "max_abs_d_acc_pp": 2.043271064758301, "mean_abs_d_acc_pp": 2.043271064758301, "mean_abs_d_auc_energy_pp": 0.9821303027151118}
