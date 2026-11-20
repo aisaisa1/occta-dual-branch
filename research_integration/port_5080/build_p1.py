@@ -96,8 +96,12 @@ def main(argv=None):
     def replay_load_eval_with_ood(cfg, severity, corruption_type):
         v = lists[corruption_type]
         ds = ReplayDataset(v["paths"], v["labels"], octta_data._build_eval_transform(cfg))
+        # Amendment A4: own generator seeded like octta_data._build_loader, so the iterator base seed is drawn from it
+        # and not from the global CPU RNG (which the native loader never touches).
+        g = torch.Generator()
+        g.manual_seed(int(cfg.RNG_SEED))
         return DataLoader(ds, batch_size=int(cfg.TEST.BATCH_SIZE), shuffle=False, num_workers=4, drop_last=True,
-                          worker_init_fn=octta_data.seed_worker)
+                          worker_init_fn=octta_data.seed_worker, generator=g)
 
     octta_data.load_eval_with_ood = replay_load_eval_with_ood
     source_stats = LP.install_source_stats()  # PROTOCOL_PARITY_5080 amendment A1

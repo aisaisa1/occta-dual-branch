@@ -76,3 +76,11 @@ The final A0 boundary check then failed, because torch ≥ 2.6 defaults to `torc
 the numpy scalars in our own `boundary_state.pt` (`run_e0028.py:81`; the same applies to `_runtime_*.py:559` when
 domain 1 resumes). Fix, without editing code: `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` in `env_5080.sh` restores the
 torch 2.0.1 default for calls that do not pass `weights_only`. Only files written by our own runs are loaded this way.
+
+## Amendment A4 (2026-11-20, Stage B, port bug)
+Stage B, A0 domain 0: 156/156 bitwise batch gates passed again; the boundary check failed only on the torch CPU RNG
+state. Cause (proven on CPU by the 5080): the replay DataLoader in `build_p1.py` had no generator, so its iterator
+base seed was drawn from the global CPU RNG once per domain; the native `_build_loader` uses `generator=g`
+(seed RNG_SEED). Fix: the replay loader gets the same seeded generator (verified on torch 2.0.1: the global RNG is
+then untouched, as with the native loader). The 5080 P1 cache is rebuilt and the Sanity gate re-checked.
+Logits were bitwise identical in all 156 batches, so the earlier Sanity numbers are expected to stay the same.
