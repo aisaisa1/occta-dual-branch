@@ -1,0 +1,4 @@
+# Keep VRDD harness bytes exact: archived runtime and protocols are sha256-checked
+research_integration/** -text
+VRDD_RUN.md -text
+SETUP_5080_PROMPT.md -text

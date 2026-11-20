@@ -1,0 +1,22 @@
+{
+  "arm": "P1",
+  "artifacts": {
+    "boundary_state.pt": "ccf9aef044ebda6dccee69b49e43327d2accdb26eb6f86475abb5e65b43a8627",
+    "metrics.json": "a3a1eddf520671f1f9efa99813e47d229fb4838ab53153083142577c4f5a3ef6",
+    "samples.npz": "48ac7bf6318354759402790737aa42596e2f5a84ce19ec1b3f26a844c5682673"
+  },
+  "corruption": "jpeg_compression",
+  "counts": {
+    "batches": 156,
+    "known": 4992,
+    "samples": 9984,
+    "unknown": 4992
+  },
+  "domain_index": 14,
+  "protocol_hash": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+  "protocol_version": "doco-table1-a0-p1-v1",
+  "sample_id_sha256": "2b355b62b179d99bd4f008000ba37930243e90f4c17957513503b52827f9a668",
+  "schema": "doco-table1-domain-complete-v1",
+  "status": "COMPLETE",
+  "stream": "places365"
+}

@@ -1,0 +1,322 @@
+"""SM harness v4 = v3 + --stream (all six OOD streams; P1 cache per stream).
+SM harness v3 = v2 + SS10 (final-layer target from src_stats_n10.pt, 10 images/class).
+SM harness v2 = run_sm.py (unchanged arms) + factorial extension (PROTOCOL_SM2.md).
+Arm name = <UPDATE>[_ALL]. UPDATE in {A0, PO, ML, PO_ML, SS}; suffix _ALL admits every image of the batch into the
+update (native routing still runs once so the FIFO evolves as in KR-ALL). SS = final-layer-only alignment with the
+1,865-image layer-12 source statistics of src_stats_ml.pt instead of DOCO's 300-image train_info.
+Original docstring follows.
+Strong-method screening harness (Places365 DEV, full continual, one domain per process). PROTOCOL.md.
+
+Arms (all on the verified GEO-ADD/MN harness; doco.py is never edited, overrides live in this process only):
+  A0     native DOCO+P1 (bitwise parity with the P1 cache on every batch)
+  PO     persistent optimizer: the refine AdamW keeps its (step, exp_avg, exp_avg_sq) state across batches and
+         domains instead of being re-created per batch. Same lr/betas/eps/wd. Bootstrap (batch 0) unchanged.
+  ML     multi-layer moment alignment: L_stat = mean_l ( ||sigma_l - sigma_s,l|| + ||mu_l - mu_s,l|| ) over the 12
+         per-layer CLS vectors (FOA convention); layer 12 uses DOCO's own train_info, layers 1..11 E:/DOCO_SM/src_stats_ml.pt.
+         L_reg (beta 0.5) unchanged. Refine only; bootstrap unchanged.
+  PO_ML  both.
+Logged per batch: admitted count, live/saved step norm, losses; outputs: pred, negent, used, logits (fp16), labels.
+
+  python -B -m research_integration.strong_method.run_sm --run ARM --domain-index I [--batches N] [--tag T]
+"""
+import argparse
+import csv
+import json
+import sys
+import time
+from pathlib import Path
+
+from research_integration.geo_full_continual import run_geo as R  # installs archived runtime first
+from research_integration.geo_add import run_add as RA
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+
+G, rt, sha = R.G, R.rt, R.sha
+HERE = Path(__file__).resolve().parent
+P1ROOT = Path(r"E:\DOCO_PREPROCESSING\FULL_TABLE1_CLEAN\P1")
+STREAM = "places365"  # set per process by --stream
+P1 = P1ROOT / STREAM
+OWN_PROTOCOL_ID = "strong-method-v1"
+RUNS = Path("E:/DOCO_SM/runs")  # same root; arm names do not collide with run_sm.py
+SRC_ML = Path("E:/DOCO_SM/src_stats_ml.pt")
+UPDATES = ("A0", "PO", "ML", "PO_ML", "SS", "SS10")
+ARMS = UPDATES + tuple(u + "_ALL" for u in UPDATES)
+
+
+class GateFailure(RuntimeError):
+    pass
+
+
+class PersistentAdamW:
+    """Carries torch AdamW per-parameter state across DOCO's per-batch optimizer re-creation."""
+
+    def __init__(self, state=None):
+        self.state = state  # {"step", "exp_avg", "exp_avg_sq"} or None
+        self.opt = None
+
+    def build(self, param, lr):
+        self.opt = torch.optim.AdamW([param], lr=lr)  # identical constructor to DOCO._build_prompt_optimizer
+        if self.state is not None:
+            self.opt.state[param] = {k: v.clone().to(param.device) if torch.is_tensor(v) else v for k, v in self.state.items()}
+        return self.opt
+
+    def harvest(self):
+        if self.opt is not None:
+            (p,) = self.opt.param_groups[0]["params"]
+            st = self.opt.state.get(p)
+            if st:
+                self.state = {k: v.detach().clone() if torch.is_tensor(v) else v for k, v in st.items()}
+
+
+def install(model, arm_full, po, src_ml):
+    arm = arm_full.replace("_ALL", "")
+    mod = sys.modules[type(model).__module__]
+    pcm = mod.pairwise_cosine_matrix
+    native_fa = mod.forward_and_adapt
+    log = {"calls": 0, "loss_stat_l12": None, "loss_stat_ml": None}
+    if arm in ("PO", "PO_ML"):
+        model._build_prompt_optimizer = lambda: po.build(model.model.prompts, model.lr)
+    if arm_full.endswith("_ALL"):
+        orig_pim = model._predict_id_mask
+
+        def pim_all(ood_scores, device, eligibility=None):
+            own = orig_pim(ood_scores, device, eligibility)  # FIFO append + KMeans exactly once (logged)
+            log["own_k"] = int(own.sum())
+            return torch.ones_like(own, dtype=torch.bool)
+        model._predict_id_mask = pim_all
+    if arm in ("SS", "SS10"):
+        ss_mean = src_ml["mean"][-1].clone()
+        ss_std = src_ml["std"][-1].clone()
+        log["ss_swapped"] = False
+
+        @torch.enable_grad()
+        def ss_forward_and_adapt(x, model_, optimizer, train_info, raw_cls_features, reg_beta, raw_sim_matrix=None):
+            log["calls"] += 1
+            if model.adapted_prompt_stats is None:  # bootstrap native
+                return native_fa(x, model_, optimizer, train_info, raw_cls_features, reg_beta, raw_sim_matrix)
+            return native_fa(x, model_, optimizer, (ss_std.to(train_info[0]), ss_mean.to(train_info[1])),
+                             raw_cls_features, reg_beta, raw_sim_matrix)
+        mod.forward_and_adapt = ss_forward_and_adapt
+        return log
+    if arm in ("ML", "PO_ML"):
+        mu_s = src_ml["mean"].cuda()
+        sd_s = src_ml["std"].cuda()
+
+        @torch.enable_grad()
+        def ml_forward_and_adapt(x, model_, optimizer, train_info, raw_cls_features, reg_beta, raw_sim_matrix=None):
+            if model.adapted_prompt_stats is None:  # stream bootstrap (50 steps on batch 0): native, unchanged
+                log["calls"] += 1
+                return native_fa(x, model_, optimizer, train_info, raw_cls_features, reg_beta, raw_sim_matrix)
+            v = model_.vit
+            h = v.norm_pre(model_.prompt_injection(v._pos_embed(v.patch_embed(x))))
+            cls = []
+            for i, blk in enumerate(v.blocks):
+                h = blk(h)
+                if i < len(v.blocks) - 1:
+                    cls.append(v.blocks[i + 1].norm1(h[:, 0]))
+            features_prompted = v.norm(h)
+            cls.append(features_prompted[:, 0])
+            terms = []
+            for li, c in enumerate(cls):
+                sd, mu = torch.std_mean(c, dim=0)
+                if li == len(cls) - 1:  # layer 12: DOCO's own source statistics (native term)
+                    ss, ms = train_info[0].to(sd), train_info[1].to(mu)
+                    batch_std, batch_mean = sd, mu
+                else:
+                    ss, ms = sd_s[li].to(sd), mu_s[li].to(mu)
+                terms.append(torch.norm(sd - ss, p=2) + torch.norm(mu - ms, p=2))
+            loss_stat = torch.stack(terms).mean()
+            loss_reg = torch.tensor(0.0).cuda()
+            cls_features_prompted = features_prompted[:, 0]
+            if x.shape[0] > 1 and reg_beta > 0:
+                sim_prompted = pcm(cls_features_prompted)
+                sim_raw = raw_sim_matrix if raw_sim_matrix is not None else pcm(raw_cls_features)
+                loss_reg = torch.norm(sim_prompted - sim_raw, p="fro")
+            loss = loss_stat + reg_beta * loss_reg
+            output = v.forward_head(features_prompted)
+            loss.backward()
+            optimizer.step()
+            optimizer.zero_grad()
+            log["calls"] += 1
+            log["loss_stat_l12"] = float(terms[-1])
+            log["loss_stat_ml"] = float(loss_stat)
+            return output, loss, batch_mean, batch_std
+
+        mod.forward_and_adapt = ml_forward_and_adapt
+    else:
+        @torch.enable_grad()
+        def counted(*a, **k):
+            log["calls"] += 1
+            return native_fa(*a, **k)
+        mod.forward_and_adapt = counted
+    return log
+
+
+def run(arm, index, n_batches, tag, seed=1):
+    if (seed == 1) != (not tag.startswith("seed")):
+        raise GateFailure("seed != 1 requires tag 'seed<k>' and vice versa")
+    from research_integration.hguc_e0 import update_e0 as e0
+    from research_integration.e0028_compat.integrity import use_p1_image_root
+    domain = G.DOMAINS[index]
+    root = RUNS / tag / STREAM / arm
+    out = root / f"{index:02d}_{domain}"
+    if out.exists():
+        raise FileExistsError(out)
+    out.mkdir(parents=True)
+    state = {"arm": arm, "domain": domain, "index": index, "tag": tag, "status": "STARTED",
+             "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "events": []}
+    gates = {"batches": 0, "no_adapt_batches": 0}
+    rows = []
+
+    def save(status):
+        state.update({"status": status, "gates": gates, "finished": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                      "peak_reserved_gib": torch.cuda.max_memory_reserved() / 2**30})
+        (out / "run_state.json").write_text(json.dumps(state, indent=1, default=str), encoding="utf-8")
+        if rows:
+            with (out / "batches.csv").open("w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+
+    try:
+        RA.verify()  # frozen GEO-ADD/GEO-FC harness, pinned checkpoint, bank, shared runtime 2c0180d6..., P1 refs
+        state["own_sha"] = {f: sha(HERE / f) for f in ("run_sm4.py", "PROTOCOL.md", "PROTOCOL_SM2.md", "PROTOCOL_SM4.md")}
+        initial = json.loads((P1 / "INITIAL_STATE.json").read_text(encoding="utf-8"))
+        ddir = P1 / "domains" / f"{index:02d}_{domain}"
+        p1m = json.loads((ddir / "metrics.json").read_text(encoding="utf-8"))
+        with np.load(ddir / "samples.npz", allow_pickle=False) as z:
+            paths, labels = z["paths"], z["labels"]  # labels for evaluation only
+            ref = {"logits": z["logits"], "mask": z["native_routing_mask"].astype(bool)}
+        e0.DOMAIN, e0.CORRUPTION, e0.OUT = index, domain, out
+        state["events"].append({"image_root": use_p1_image_root(e0, paths, p1m["sample_id_sha256"], rt.paths_hash)})
+        prev = None if index == 0 else root / f"{index - 1:02d}_{G.DOMAINS[index - 1]}"
+        if prev is not None and not ((prev / "COMPLETE.json").is_file() and json.loads((prev / "COMPLETE.json").read_text())["complete"]):
+            raise GateFailure(f"previous domain incomplete: {prev}")
+        RA.OWN_PROTOCOL_ID = OWN_PROTOCOL_ID  # boundary meta tag for this harness
+        model, cfg = RA.build_model(e0, STREAM, initial, index, None if prev is None else prev / "boundary_state.pt", state["events"].append)
+        if index == 0 and seed != 1:
+            # trajectory replicate: only the stream-start prompt initialisation changes (VPT xavier-uniform, same bound)
+            import math as _m
+            pr = model.model.prompts
+            val = _m.sqrt(6. / float(3 * 16 * 16 + pr.shape[-1]))
+            g = torch.Generator().manual_seed(int(seed))
+            new = ((torch.rand(tuple(pr.shape), generator=g) * 2 - 1) * val).to(pr)
+            with torch.no_grad():
+                pr.data.copy_(new)
+            if "prompts" not in model.model_state:
+                raise GateFailure("model_state has no prompts key")
+            model.model_state["prompts"] = new.detach().clone()
+            state["events"].append({"seed": seed, "init_prompt_norm": float(new.norm())})
+        state["seed"] = seed
+        po = None
+        upd = arm.replace("_ALL", "")
+        if upd in ("PO", "PO_ML"):
+            st = None
+            if prev is not None:
+                pc = json.loads((prev / "COMPLETE.json").read_text())
+                if pc.get("po_state_sha256") is not None:
+                    if sha(prev / "po_state.pt") != pc["po_state_sha256"]:
+                        raise GateFailure("po state hash")
+                    st = torch.load(prev / "po_state.pt", map_location="cuda", weights_only=False)
+            po = PersistentAdamW(st)
+            state["events"].append({"po_resumed_step": None if st is None else float(st["step"])})
+        src_ml = None
+        if upd in ("ML", "PO_ML", "SS", "SS10"):
+            src_path = Path("E:/DOCO_SM/src_stats_n10.pt") if upd == "SS10" else SRC_ML
+            src_ml = torch.load(src_path, map_location="cpu", weights_only=False)
+            state["events"].append({"src_ml_sha256": sha(src_path), "src_ml_n": src_ml["n"]})
+        alog = install(model, arm, po, src_ml)
+        tf = e0.p1_build_eval_transform(cfg)
+        nb = len(labels) // 64 if n_batches is None else n_batches
+        acc = {k: [] for k in ("pred", "negent", "used", "logits")}
+        torch.cuda.reset_peak_memory_stats()
+        t_dom = time.perf_counter()
+        for b in range(nb):
+            batch = e0.batches(paths, labels, tf, [b])[0]
+            if [str(p) for p in batch[2]] != [str(p) for p in paths[b * 64:(b + 1) * 64]]:
+                raise GateFailure(f"batch {b} paths")
+            x = batch[0].cuda()
+            pre = None if model.adapted_prompt_stats is None else model.adapted_prompt_stats[2].detach().clone()
+            alog["calls"] = 0
+            torch.cuda.synchronize()
+            t0 = time.perf_counter()
+            with torch.no_grad():
+                o = model(x)
+            torch.cuda.synchronize()
+            dt = time.perf_counter() - t0
+            if po is not None:
+                po.harvest()
+            logits = o[0].detach().float().cpu().numpy()
+            used = o[4].detach().cpu().numpy().astype(bool)
+            if not np.isfinite(logits).all():
+                raise GateFailure(f"non-finite logits batch {b}")
+            post = model.adapted_prompt_stats[2] if model.adapted_prompt_stats is not None else None
+            step = float((post.double() - pre.double()).norm()) if (pre is not None and post is not None) else ""
+            adapted = int(used.sum()) > model.min_samples_for_adapt
+            if not adapted:
+                gates["no_adapt_batches"] += 1
+            r = {"batch": b, "n_used": int(used.sum()), "t_s": dt, "saved_step_norm": step,
+                 "saved_prompt_norm": float(post.norm()) if post is not None else "", "fa_calls": alog["calls"],
+                 "loss_stat_l12": alog["loss_stat_l12"], "loss_stat_ml": alog["loss_stat_ml"],
+                 "po_step": float(po.state["step"]) if (po is not None and po.state is not None) else "", "own_k": alog.get("own_k", "")}
+            sl = slice(b * 64, (b + 1) * 64)
+            if seed == 1 and (arm == "A0" or (index == 0 and b == 0 and not arm.endswith("_ALL"))):  # batch 0 = native bootstrap
+                pa = {"logits": bool(np.array_equal(logits, ref["logits"][sl])), "mask": bool(np.array_equal(used, ref["mask"][sl]))}
+                if not all(pa.values()):
+                    raise GateFailure(f"{arm} P1 parity batch {b}: {pa}")
+            if index == 0 and b == 0 and upd != "A0" and adapted and alog["calls"] != 50:
+                raise GateFailure(f"bootstrap call count {alog['calls']}")
+            if not (index == 0 and b == 0) and adapted and alog["calls"] != 1:
+                raise GateFailure(f"refine call count {alog['calls']} batch {b}")
+            rows.append(r)
+            acc["pred"].append(logits.argmax(1).astype(np.int16)); acc["negent"].append(G.neg_entropy(logits))
+            acc["used"].append(used); acc["logits"].append(logits.astype(np.float16))
+            gates["batches"] += 1
+            if b % 20 == 0:
+                save("RUNNING")
+        runtime = time.perf_counter() - t_dom
+        arrays = {k: np.concatenate(v) for k, v in acc.items()}
+        arrays["labels"] = labels[: nb * 64]
+        np.savez_compressed(out / "outputs.npz", **arrays)
+        full = nb * 64 == len(labels)
+        res = {"runtime_s": runtime, "peak_reserved_gib": torch.cuda.max_memory_reserved() / 2**30, "complete": full,
+               "no_adapt_batches": gates["no_adapt_batches"]}
+        comp = {"complete": full, "batches": nb}
+        if full:
+            res.update(G.domain_metrics(arrays["pred"], arrays["negent"], arrays["used"], arrays["labels"]))
+            rt.save_boundary_state(out / "boundary_state.pt", model, index,
+                                   {"arm": arm, "stream": STREAM, "corruption": domain, "protocol_hash": OWN_PROTOCOL_ID,
+                                    "initial_state_sha256": initial["initial_state_sha256"], "checkpoint_sha256": R.PINS["checkpoint"][1]})
+            comp["boundary_sha256"] = sha(out / "boundary_state.pt")
+            if po is not None and po.state is not None:
+                torch.save(po.state, out / "po_state.pt")
+                comp["po_state_sha256"] = sha(out / "po_state.pt")
+            if arm == "A0" and seed == 1:
+                from research_integration.e0028_compat.run_e0028 import boundary_state_checks
+                bc = boundary_state_checks(model, ddir / "boundary_state.pt")
+                gates["A0_boundary_equals_P1"] = bc.get("all_equal")
+                if not bc.get("all_equal") or abs(res["acc"] - p1m["acc"]) > 1e-7:
+                    raise GateFailure(f"A0 boundary/metrics parity {bc}")
+        (out / "metrics.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+        comp["outputs_sha256"] = sha(out / "outputs.npz")
+        (out / "COMPLETE.json").write_text(json.dumps(comp, indent=1), encoding="utf-8")
+        save("COMPLETE" if full else "PARTIAL_COMPLETE")
+        print("ARM", arm, domain, "OK", json.dumps({k: res[k] for k in res if k in ("acc", "auc", "h", "fa_u", "fr_s", "runtime_s")}))
+    except Exception as e:
+        state["failure"] = f"{type(e).__name__}: {e}"
+        save("BLOCKED")
+        print("BLOCKED", e)
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", choices=ARMS, required=True)
+    ap.add_argument("--domain-index", type=int, required=True)
+    ap.add_argument("--batches", type=int)
+    ap.add_argument("--tag", default="main")
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--stream", default="places365", choices=RA.STREAMS)
+    a = ap.parse_args()
+    STREAM = a.stream
+    P1 = P1ROOT / STREAM
+    run(a.run, a.domain_index, a.batches, a.tag, a.seed)

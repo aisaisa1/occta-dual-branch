@@ -1,0 +1,7 @@
+# E1 decision: REVISE
+
+The real WordNet source-rival gradient is feasible and reaches the only trainable prompt. It changes the native gradient direction while keeping every native-routed update sample and one optimizer step. A0 reproduces cached P1 native logits bitwise; A1 norm-only does not reproduce the A3 blur benefit.
+
+**Hierarchy specificity is not established.** A3 minus flat A2 held-out ΔH is +.0001 (glass), +.0100 (defocus), and -.0003 (shot). A3 minus shuffled A4 is +.0058, +.0102, and -.0004. Shot-noise A3 has worse AUROC/H than all controls and raises FA_U by .0547 from pre-update (versus +.0156 for native/shuffled). The glass A3–A2 H difference is negligible on a 128-known/128-unknown probe. Although defocus shows a directional signal, its FA_U still rises by .0391. Source margin violation counts do not isolate a real-hierarchy mechanism. Three correlated branches from one seed/one OOD stream are not a sufficiently powered negative test either.
+
+**REVISE**, not GO or a conclusive STOP. A narrower hypothesis would test whether source-only ancestor-conditioned rivals help particular blur states *while preserving open-set specificity* under independent seeds, multiple OOD streams and a disjoint confirmation set. First enlarge source anchor coverage, compare real/flat/shuffled controls at fixed admission and actual parameter-step norm, save pairwise displacement angles, and preregister a FA_U safety bound. E1 does not justify implementing HGUC/HETU or running a full benchmark.

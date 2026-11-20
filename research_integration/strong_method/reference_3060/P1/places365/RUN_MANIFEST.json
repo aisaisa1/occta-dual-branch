@@ -1,0 +1,43 @@
+{
+  "a0_reuse": {
+    "blockers": [
+      "gaussian_noise: existing sample ID/order hash differs from preflight",
+      "existing artifacts do not bind checkpoint SHA256 to the run (required checkpoint=32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b)",
+      "existing primary AUC is not declared as native entropy AUC; evaluator parity is unproven",
+      "existing artifacts do not record initial source/prompt state"
+    ],
+    "comparability": "rerun A0",
+    "eligible": false,
+    "existing_root": "D:\\DOCO_HCP\\intervention_full_A0\\A0_native",
+    "local_manifest_is_paper_canonical": false,
+    "sample_order_matches_preflight": false
+  },
+  "arm": "P1",
+  "arm_parity": {
+    "detail": "identical source/prompt/config/checkpoint",
+    "peer": "A0",
+    "status": "PASS"
+  },
+  "build_s": 10.053839799999992,
+  "checkpoint_sha256": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b",
+  "code_sha256": {
+    "imagenet/method/doco.py": "77aa851c694a4d37e473c41b89cd22786892d8b736d8fbe7b78fc48dc11c4c9e",
+    "imagenet/method/vpt.py": "afcb1038df2e5c280d07f1efd05cf508caa374827cc4b71f3df6a567bad36328",
+    "imagenet/octta_data.py": "596c07531171152d0b6b9b9d604b81e2cf6c288ff4135d1f7335377673ad8a40",
+    "imagenet/octta_main.py": "97c659b6732cd7c609d62538662c7a9b66cd2f6a0804c639fd5885b0c10921c2",
+    "imagenet/octta_methods.py": "4e00f495d4b7b4972e99b8128e762097a411e4336d486de075203b775dea93f5",
+    "imagenet/octta_metrics.py": "7cf22d0199afd3bf7b4a11b6d23c572e9bd27cba11b361dbec07a2e54c144184",
+    "imagenet/robustbench/loaders.py": "d26f84618ffe9f5fd370edb18da90ab9db185a19b756fd1eadfff26ae2b52975",
+    "imagenet/robustbench/model_zoo/imagenet.py": "bf9b5e258b833a20c5169397b2d19e7906acebe0c4dbfd8611f6bf3ed21a900a",
+    "imagenet/robustbench/utils.py": "cde498bc5635622ef05bf6d2e046738a334aee15d488afcb6311f3f42fcc46e7"
+  },
+  "domains": 15,
+  "gpu_inference": true,
+  "initial_state_sha256": "db52053513988d08b8cd64192b001e4cbade9cfe7c357591a176d9dd1c462b81",
+  "protocol_hash": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+  "protocol_version": "doco-table1-a0-p1-v1",
+  "resume_start_index": 0,
+  "status": "COMPLETE",
+  "stream": "places365",
+  "stream_runtime_s": 4027.1943168
+}

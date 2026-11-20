@@ -1,0 +1,22 @@
+{
+  "arm": "P1",
+  "artifacts": {
+    "boundary_state.pt": "efa194ca43789fb3b680209531c37a47cc47819ee5e672e46f37823819b6cb00",
+    "metrics.json": "590fea3cd323cdadba94a15ab1882c8d35e91ae541d7fadfc3e700e38a3d1a05",
+    "samples.npz": "54c63c703627063865898c5e853c1c1aa6cb326ce64ee2d0a29be6e1f6188525"
+  },
+  "corruption": "snow",
+  "counts": {
+    "batches": 156,
+    "known": 4992,
+    "samples": 9984,
+    "unknown": 4992
+  },
+  "domain_index": 7,
+  "protocol_hash": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+  "protocol_version": "doco-table1-a0-p1-v1",
+  "sample_id_sha256": "5107a78abf0619db79b2577cc4fc3b0bd82962a5abce89ca03a601d0e6dec803",
+  "schema": "doco-table1-domain-complete-v1",
+  "status": "COMPLETE",
+  "stream": "textures"
+}

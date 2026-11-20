@@ -1,0 +1,46 @@
+{
+ "arm": "PO_LR",
+ "domain": "shot_noise",
+ "index": 1,
+ "tag": "main",
+ "status": "COMPLETE",
+ "started": "2026-11-17T11:09:01",
+ "events": [
+  {
+   "image_root": {
+    "image_root": "D:\\datasets\\DOCO",
+    "registered_images_present": 3584,
+    "sample_id_sha256": "a6d4815a4b8eabec516f29b676a37cb3dfd2a22bc6f343c14d90b813d917aa63"
+   }
+  },
+  {
+   "restore_aliasing": {
+    "stats_devices": [
+     "cpu",
+     "cpu",
+     "cpu"
+    ],
+    "storage_disjoint": true,
+    "prompt_device": "cuda:0"
+   },
+   "resumed_from": "E:\\DOCO_SM\\runs\\main\\places365\\PO_LR\\00_gaussian_noise\\boundary_state.pt"
+  },
+  {
+   "po_resumed_step": 205.0
+  }
+ ],
+ "own_sha": {
+  "run_sm5.py": "d2cece943ae77b268681becbd7669097740b10267575c9c3f762da72bf71672f",
+  "PROTOCOL.md": "58a9e001a5351ce9432cc62a89a3e52701c78f8ca426e1a4f52674533a3d2614",
+  "PROTOCOL_SM2.md": "d234e7d5cc7c23c6d7568a1590051b7a000c7ec5af230e645a7702decab795bf",
+  "PROTOCOL_SM4.md": "ea125a48374120d257ad6e80f39da15f42420fcb2fc115df31d5c283c8bfbe4b",
+  "PROTOCOL_SM5.md": "843d7a8d16c313ff13aed1a14cfec829068d39dc8fe99d6776e1a8c9295a8355"
+ },
+ "seed": 1,
+ "gates": {
+  "batches": 156,
+  "no_adapt_batches": 0
+ },
+ "finished": "2026-11-17T11:13:21",
+ "peak_reserved_gib": 5.849609375
+}

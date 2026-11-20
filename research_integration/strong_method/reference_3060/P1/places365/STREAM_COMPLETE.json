@@ -1,0 +1,120 @@
+{
+  "arm": "P1",
+  "corruption_order": [
+    "gaussian_noise",
+    "shot_noise",
+    "impulse_noise",
+    "defocus_blur",
+    "glass_blur",
+    "motion_blur",
+    "zoom_blur",
+    "snow",
+    "frost",
+    "fog",
+    "brightness",
+    "contrast",
+    "elastic_transform",
+    "pixelate",
+    "jpeg_compression"
+  ],
+  "domains": [
+    {
+      "complete_marker_sha256": "04d57749454e5da2a3cdc76e0a8664d5afbbdb3fd92ecaa1e6d62c8dd790f368",
+      "corruption": "gaussian_noise",
+      "domain_index": 0,
+      "sample_id_sha256": "b0bac345560e9bf84da89f7320e6844c351cea7b34b4631b90374bf05716e07e"
+    },
+    {
+      "complete_marker_sha256": "711f6f952bf09283b43ae2a8a96b9efef9c5e19570f8a7ce631f4ea904c6aca5",
+      "corruption": "shot_noise",
+      "domain_index": 1,
+      "sample_id_sha256": "a6d4815a4b8eabec516f29b676a37cb3dfd2a22bc6f343c14d90b813d917aa63"
+    },
+    {
+      "complete_marker_sha256": "7cb224601a8a631d6bdec6223f2ac28c8483bacb9e48ba6aa2ef6f386274c4bf",
+      "corruption": "impulse_noise",
+      "domain_index": 2,
+      "sample_id_sha256": "5bb7a517bac45745c52c312f00ba0c7c13c4e3a0e645c8d9b9fd1d37728d386f"
+    },
+    {
+      "complete_marker_sha256": "d882683f1ff071149d588a4e090adcc2bcebb30788e0381ea87d3a7b99358c2a",
+      "corruption": "defocus_blur",
+      "domain_index": 3,
+      "sample_id_sha256": "98dc8762645f29d200087d8e086b492d9a2f182a774d4d34b2d0e4e667d2e4d1"
+    },
+    {
+      "complete_marker_sha256": "83fff4de87d1b58a03ba9ed839dc4b0b1961aab813b9bc2607586b22c696f51b",
+      "corruption": "glass_blur",
+      "domain_index": 4,
+      "sample_id_sha256": "e8bdf1b57b7236d5032970105c12c41e319e7715ec07237bf0c231b110657217"
+    },
+    {
+      "complete_marker_sha256": "12d3941cd14513a28afe0bc5ed94b229fdc1bad667b123be05800fcb2dfa5680",
+      "corruption": "motion_blur",
+      "domain_index": 5,
+      "sample_id_sha256": "dc1a842a329331bd5b5626405856ca2c808ba85d7a35529e6f81d4a86433af25"
+    },
+    {
+      "complete_marker_sha256": "558229a0f5d5aac961abc808fee852ccb408ceb1bb0a74672429e9068c634f67",
+      "corruption": "zoom_blur",
+      "domain_index": 6,
+      "sample_id_sha256": "d7d2f781b8df5f8592fcb2f0bfb117756330fcaaa0e7fd2b77ab127e0c69f48d"
+    },
+    {
+      "complete_marker_sha256": "4c1bd6991d42faa59ba121f4fe81cb8daa1f58d51b3569bbb79b58db08bcd76e",
+      "corruption": "snow",
+      "domain_index": 7,
+      "sample_id_sha256": "9ab427ab22fc4e82f3bb39d96205bc8ebd846e3186715bbb837cb1ce000d37c4"
+    },
+    {
+      "complete_marker_sha256": "54cb936f7082d6b6487d8aaa5190c9a1f9a219b4020afb3da847356b51980de6",
+      "corruption": "frost",
+      "domain_index": 8,
+      "sample_id_sha256": "005cf32dced1d443df0fb6991dec22d94e3aff31f4580a15eb9a1b450a4b222a"
+    },
+    {
+      "complete_marker_sha256": "eeff25097681cf6b72dbe61111a3f9bc931f6d6f173f34a47fc74e3dc7305a14",
+      "corruption": "fog",
+      "domain_index": 9,
+      "sample_id_sha256": "33f3abf76a173990021942bc81af20672790d0fe02f7f80c25ff71809bbecb6d"
+    },
+    {
+      "complete_marker_sha256": "d352a50b97d1815d4e2e6ecb5a200c46bdab31e24a29dda1775e629e13ce5d20",
+      "corruption": "brightness",
+      "domain_index": 10,
+      "sample_id_sha256": "6c4e3ac63d215f95e19ccf4ff438fa288074a544b0854a69d2b9ee93d4624ffc"
+    },
+    {
+      "complete_marker_sha256": "29255ce24459e641ed0f806a53abc67c747aa4a9fe93043e060764cef5171c5c",
+      "corruption": "contrast",
+      "domain_index": 11,
+      "sample_id_sha256": "89f4e4bf822f0a2ca1443d1e703ea01cda1c80e2a764cae9ca32098d5801e128"
+    },
+    {
+      "complete_marker_sha256": "66fa541f996a06964d544ba786e2b118ade98d3808e3595db5cd6c4f4d6e2adb",
+      "corruption": "elastic_transform",
+      "domain_index": 12,
+      "sample_id_sha256": "c5aa18926ef8663bb36635595e3c6629dafb0b911654c6d712f5c0b7bf0aa974"
+    },
+    {
+      "complete_marker_sha256": "5e8223fbd7d622af686eafd69a961d71adc036c9d50fe72b88ea60ba7f55347f",
+      "corruption": "pixelate",
+      "domain_index": 13,
+      "sample_id_sha256": "22535945b9be106cdff6dcac62cad2b146cb7780bc965ce183afb1332fdb46f8"
+    },
+    {
+      "complete_marker_sha256": "dfe37f2b5468d4e07a103d08543a5385666c1a45be0431b4f96f554e1c2210cd",
+      "corruption": "jpeg_compression",
+      "domain_index": 14,
+      "sample_id_sha256": "2b355b62b179d99bd4f008000ba37930243e90f4c17957513503b52827f9a668"
+    }
+  ],
+  "initial_state_sha256": "c3677adaea76cca7a7c9f31b7d4b0be6ed14865493fad405dc0481c1f2e3b984",
+  "protocol_hash": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+  "protocol_version": "doco-table1-a0-p1-v1",
+  "reset_only_at_domain_zero": true,
+  "schema": "doco-table1-stream-complete-v1",
+  "status": "COMPLETE",
+  "stream": "places365",
+  "stream_state_leak": false
+}
