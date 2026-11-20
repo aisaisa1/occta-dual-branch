@@ -1,0 +1,38 @@
+{
+ "stream": "places365",
+ "domains": 1,
+ "tolerance": {
+  "acc_domain_pp": 0.3,
+  "acc_mean_abs_pp": 0.15,
+  "auc_energy_mean_abs_pp": 0.3
+ },
+ "checks": {
+  "acc_domain_pp": false,
+  "acc_mean_abs_pp": false,
+  "auc_energy_mean_abs_pp": false
+ },
+ "verdict": "FAIL",
+ "max_abs_d_acc_pp": 2.043271064758301,
+ "mean_abs_d_acc_pp": 2.043271064758301,
+ "mean_abs_d_auc_energy_pp": 0.9821303027151118,
+ "initial_state_equal": {
+  "initial_prompt_hash": true,
+  "source_mean_hash": false,
+  "source_std_hash": false
+ },
+ "rows": [
+  {
+   "domain": "00_gaussian_noise",
+   "acc_3060": 62.860578298568726,
+   "acc_5080": 60.817307233810425,
+   "d_acc_pp": -2.043271064758301,
+   "auc_energy_3060": 71.40983265532545,
+   "auc_energy_5080": 72.39196295804055,
+   "d_auc_energy_pp": 0.9821303027151118,
+   "pred_agree": 0.6139823717948718,
+   "route_agree": 0.8577724358974359,
+   "energy_max_abs_diff": 1.834294319152832,
+   "logits_bitwise_equal_3060": false
+  }
+ ]
+}

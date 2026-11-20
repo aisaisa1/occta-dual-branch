@@ -1,0 +1,45 @@
+{
+ "stream": "places365",
+ "result": {
+  "status": "COMPLETE",
+  "stream": "places365",
+  "arm": "P1",
+  "marker": {
+   "schema": "doco-table1-stream-complete-v1",
+   "protocol_version": "doco-table1-a0-p1-v1",
+   "protocol_hash": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+   "arm": "P1",
+   "stream": "places365",
+   "status": "COMPLETE",
+   "corruption_order": [
+    "gaussian_noise"
+   ],
+   "domains": [
+    {
+     "domain_index": 0,
+     "corruption": "gaussian_noise",
+     "complete_marker_sha256": "ec27ac6196b918d6da4551f8342f9d3fa04b280f2c897b9b0843f6a26c19aae7",
+     "sample_id_sha256": "b0bac345560e9bf84da89f7320e6844c351cea7b34b4631b90374bf05716e07e"
+    }
+   ],
+   "initial_state_sha256": "ae70352cf0e0adeab2d7148e9eb0df86c04c35918f3b41e943f35fd47f34d38d",
+   "stream_state_leak": false,
+   "reset_only_at_domain_zero": true
+  }
+ },
+ "runtime_s": 105.1739630499942,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "device": "NVIDIA GeForce RTX 5080",
+ "data_root": "/media/aisya/Data/Dual Branch/data",
+ "smoke_domains": 1,
+ "sha256": {
+  "places365/ARM_PARITY.json": "1f7a1207fb91f0812a8f22d83b68873043b9d7a1ad918c1a43a934337d80ef46",
+  "places365/INITIAL_STATE.json": "ae70352cf0e0adeab2d7148e9eb0df86c04c35918f3b41e943f35fd47f34d38d",
+  "places365/PROGRESS.json": "df7d578315c4467d7139d5fb5b70fa3930a504cc203cab3fa188178f76926d7a",
+  "places365/RUN_MANIFEST.json": "4aef4ce23044f8ae9ab25cdf38f9fb0b2adbea093ed26e61f214881d9b1b26cf",
+  "places365/STREAM_COMPLETE.json": "8091a2a686109740ebe0c708607ce17520f1c607a978065e47d65847bb8ef7ba",
+  "places365/domains/00_gaussian_noise/COMPLETE.json": "ec27ac6196b918d6da4551f8342f9d3fa04b280f2c897b9b0843f6a26c19aae7",
+  "places365/domains/00_gaussian_noise/metrics.json": "f7d97d6dfd7639887e958aa59cfc61aeb392415a8ce98f7c17aa58f9ceb6ae21"
+ }
+}
