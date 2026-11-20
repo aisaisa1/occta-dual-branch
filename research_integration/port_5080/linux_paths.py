@@ -78,6 +78,43 @@ def check_pool():
     return POOL
 
 
+SOURCE_STATS = HERE / "source_stats_3060.pt"
+SOURCE_STD_HASH = "d02947c73d0f"  # prefixes of INITIAL_STATE runtime_contract source_std_hash / source_mean_hash (all 6 streams)
+SOURCE_MEAN_HASH = "3a9583545dd8"
+
+
+def install_source_stats():
+    """PROTOCOL_PARITY_5080 amendment A1: use the 3060 DOCO source statistics instead of re-sampling them.
+
+    DOCO.obtain_src_stat draws 300 ImageNet-train images with DataLoader(shuffle=True) from the global torch RNG. The
+    permutation differs between torch 2.0.1 and 2.11 for the same seed, so the 5080 would select different source
+    images (smoke 2026-11-20: source_std/mean hashes differ, everything else equal). The 3060 tensors (identical for
+    all 6 streams, taken from the P1 boundary state) are loaded instead. The two global-RNG draws that the native
+    DataLoader iteration makes (base seed + RandomSampler seed) are reproduced, so later RNG use is unchanged.
+    """
+    import torch
+    from method import doco as D  # imagenet/ is on sys.path once the archived runtime is installed
+
+    st = torch.load(SOURCE_STATS, map_location="cpu", weights_only=False)
+
+    def th(t):
+        return hashlib.sha256(t.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+
+    if not (th(st["std"]).startswith(SOURCE_STD_HASH) and th(st["mean"]).startswith(SOURCE_MEAN_HASH)):
+        raise RuntimeError("source_stats_3060.pt hash mismatch")
+
+    def obtain_src_stat(self, data_path, num_samples=300):
+        if int(num_samples) != 300:
+            raise RuntimeError(f"transported source stats are for 300 samples, got {num_samples}")
+        torch.empty((), dtype=torch.int64).random_()  # DataLoader iterator base seed
+        torch.empty((), dtype=torch.int64).random_()  # RandomSampler seed
+        dev = next(self.model.parameters()).device
+        self.train_info = (st["std"].to(dev), st["mean"].to(dev))
+
+    D.DOCO.obtain_src_stat = obtain_src_stat
+    return {"source_stats": str(SOURCE_STATS), "std_hash": th(st["std"]), "mean_hash": th(st["mean"])}
+
+
 def write_json(path, obj):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(obj, indent=1, default=str), encoding="utf-8")

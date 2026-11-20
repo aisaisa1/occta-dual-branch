@@ -100,6 +100,7 @@ def main(argv=None):
                           worker_init_fn=octta_data.seed_worker)
 
     octta_data.load_eval_with_ood = replay_load_eval_with_ood
+    source_stats = LP.install_source_stats()  # PROTOCOL_PARITY_5080 amendment A1
     if a.smoke_domains:
         rt.CORRUPTIONS = tuple(rt.CORRUPTIONS[: a.smoke_domains])
     torch.backends.cudnn.benchmark = False
@@ -116,7 +117,7 @@ def main(argv=None):
     LP.write_json(out / f"P1_5080_MANIFEST_{a.stream}.json", {
         "stream": a.stream, "result": res, "runtime_s": time.perf_counter() - t0, "torch": torch.__version__,
         "cuda": torch.version.cuda, "device": torch.cuda.get_device_name(0), "data_root": str(LP.DATA_ROOT),
-        "smoke_domains": a.smoke_domains,
+        "smoke_domains": a.smoke_domains, "amendment_A1_source_stats": source_stats,
         "sha256": {str(p.relative_to(out / "P1")).replace("\\", "/"): LP.sha256(p) for p in files}})
     print(json.dumps({"stream": a.stream, "result": res.get("status")}))
 

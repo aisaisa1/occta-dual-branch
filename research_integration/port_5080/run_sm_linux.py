@@ -81,6 +81,7 @@ def linux_verify(full=False):
 
 def install(stream):
     LP.check_pool()
+    LP.install_source_stats()  # PROTOCOL_PARITY_5080 amendment A1
     R.P1 = P1ROOT / "places365"
     R.POOL = LP.POOL
     R.PINS["source_bank"] = (LP.POOL, R.PINS["source_bank"][1])

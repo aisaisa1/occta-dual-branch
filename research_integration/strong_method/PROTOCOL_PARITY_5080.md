@@ -36,3 +36,15 @@ equal to the 5080 P1 cache, and boundary state and ACC equal. FAIL → stop.
 ## After PASS
 The 5080 becomes the evaluation machine. All arms of any paired table are run on the 5080. 3060 numbers stay in the
 3060 tables, and the two sets are never mixed.
+
+## Amendment A1 (2026-11-20, after the first 5080 smoke FAILED; tolerances unchanged)
+Smoke result: domain 00 outside tolerance. INITIAL_STATE comparison showed that only `source_std_hash` and
+`source_mean_hash` differ; the initial prompt, checkpoint and config are identical.
+Cause: `DOCO.obtain_src_stat` samples 300 ImageNet-train images through `DataLoader(shuffle=True)` on the global torch
+RNG. With the same seed, torch 2.11 produces a different permutation than torch 2.0.1, so the 5080 selected different
+source images.
+Fix: the 3060 source statistics (`port_5080/source_stats_3060.pt`, extracted from the 3060 P1 boundary state, hashes
+d02947c7…/3a958354…, identical for all 6 streams) are loaded instead of re-sampled. The two global-RNG draws of the
+native DataLoader iteration are reproduced (verified on torch 2.0.1), so later RNG use is unchanged. This is applied
+in both `build_p1.py` and `run_sm_linux.py`. The smoke is rerun; the A1 smoke and the Stage A–C results are the ones
+that count.
