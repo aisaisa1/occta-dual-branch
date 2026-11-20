@@ -1,0 +1,50 @@
+{
+ "stream": "places365",
+ "result": {
+  "status": "COMPLETE",
+  "stream": "places365",
+  "arm": "P1",
+  "marker": {
+   "schema": "doco-table1-stream-complete-v1",
+   "protocol_version": "doco-table1-a0-p1-v1",
+   "protocol_hash": "bdde0a381bc11ce82e822ce9bc46d7a8a8beab32087fc81bd0c2486b2ecb07fd",
+   "arm": "P1",
+   "stream": "places365",
+   "status": "COMPLETE",
+   "corruption_order": [
+    "gaussian_noise"
+   ],
+   "domains": [
+    {
+     "domain_index": 0,
+     "corruption": "gaussian_noise",
+     "complete_marker_sha256": "4e087a0110df63e1af5347e60637c5ca4a6f21c77bc5066112bd9fb205373cf7",
+     "sample_id_sha256": "b0bac345560e9bf84da89f7320e6844c351cea7b34b4631b90374bf05716e07e"
+    }
+   ],
+   "initial_state_sha256": "fbf729ff516f7f7888bc67a7ab5db8f449e8b01bf78d55d9c41776dea8ef2062",
+   "stream_state_leak": false,
+   "reset_only_at_domain_zero": true
+  }
+ },
+ "runtime_s": 90.81827271400834,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "device": "NVIDIA GeForce RTX 5080",
+ "data_root": "/media/aisya/Data/Dual Branch/data",
+ "smoke_domains": 1,
+ "amendment_A1_source_stats": {
+  "source_stats": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt",
+  "std_hash": "d02947c73d0f56d39ece1a636bbc0d07bb4de7c89e7ca698b6e5cb130605dc57",
+  "mean_hash": "3a9583545dd8b4263de5a92051fe2685b022157e960be25b3ae763bff19ee1ad"
+ },
+ "sha256": {
+  "places365/ARM_PARITY.json": "1f7a1207fb91f0812a8f22d83b68873043b9d7a1ad918c1a43a934337d80ef46",
+  "places365/INITIAL_STATE.json": "fbf729ff516f7f7888bc67a7ab5db8f449e8b01bf78d55d9c41776dea8ef2062",
+  "places365/PROGRESS.json": "df7d578315c4467d7139d5fb5b70fa3930a504cc203cab3fa188178f76926d7a",
+  "places365/RUN_MANIFEST.json": "2c43320b13d7704e65dbd05f22b314391eadb40696b633a1907f9543506c7f0d",
+  "places365/STREAM_COMPLETE.json": "7475d6bd9b193ee03f9c1aeb73ba7b05d370be1be5c5eb9e1699e9473e2c1178",
+  "places365/domains/00_gaussian_noise/COMPLETE.json": "4e087a0110df63e1af5347e60637c5ca4a6f21c77bc5066112bd9fb205373cf7",
+  "places365/domains/00_gaussian_noise/metrics.json": "d2d49c64568dfeca81aae13eb314d88b899fea15622e4654797eebe97922315a"
+ }
+}
