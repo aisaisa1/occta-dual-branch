@@ -121,6 +121,22 @@ class DCPOptimizer:
             for p in self.readout.parameters():
                 p.grad = None
 
+    # DOCO / the runtime boundary state call model.optimizer.state_dict() / load_state_dict() (S1 BLOCKED on 2026-11-22 without
+    # these). They carry the PROMPT optimizer only, exactly as for PO_LR; the read-out and its AdamW go to dcp_state.pt.
+    def state_dict(self):
+        return self.opt_p.state_dict()
+
+    def load_state_dict(self, sd):
+        return self.opt_p.load_state_dict(sd)
+
+    @property
+    def param_groups(self):
+        return self.opt_p.param_groups
+
+    @property
+    def defaults(self):
+        return self.opt_p.defaults
+
     def state(self):
         return {"readout": {k: v.detach().cpu().clone() for k, v in self.readout.state_dict().items()},
                 "opt_u": None if self.opt_u is None else self.opt_u.state_dict()}
@@ -133,6 +149,20 @@ class DCPOptimizer:
                 for k, v in s.items():
                     if torch.is_tensor(v):
                         s[k] = v.to(device) if k != "step" else v
+
+
+def load_dinov2_lc_local():
+    """DINOv2-L/14 + linear head from the local torch hub cache only (no download; the prompts forbid downloads).
+    Refuses if the cached repo or either checkpoint is missing."""
+    import os
+    hub = torch.hub.get_dir()
+    repo = os.path.join(hub, "facebookresearch_dinov2_main")
+    need = [repo, os.path.join(hub, "checkpoints", "dinov2_vitl14_pretrain.pth"),
+            os.path.join(hub, "checkpoints", "dinov2_vitl14_linear4_head.pth")]
+    miss = [p for p in need if not os.path.exists(p)]
+    if miss:
+        raise RuntimeError(f"DINOv2 not in the local torch hub cache ({hub}); missing {miss}. No download: set TORCH_HOME.")
+    return torch.hub.load(repo, "dinov2_vitl14_lc", source="local", pretrained=True)
 
 
 def select_tokens(full_tokens, mode, cls_tokens=None):

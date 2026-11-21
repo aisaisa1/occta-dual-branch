@@ -196,6 +196,22 @@ def main():
     R["T10_state_dict_keys_unchanged"] = list(m.state_dict().keys()) == list(base.state_dict().keys())
     m.load_state_dict(copy.deepcopy(base.state_dict()), strict=True)
     R["T10_strict_reload_ok"] = True
+    # T11 optimizer interface used by DOCO / the runtime boundary state (S1 BLOCKED 2026-11-22: no state_dict)
+    m, ro = fresh()
+    dopt, po, build = make_opt(m, ro)
+    cs = {"p": None}
+    steps(m, ro, 2, dopt, build, cs)
+    opt = dopt                                             # what model.optimizer is after _build_prompt_optimizer
+    sd = copy.deepcopy(opt.state_dict())                   # doco.copy_model_and_optimizer / runtime save_boundary_state
+    R["T11_state_dict_is_prompt_optimizer"] = (str(sd) == str(po["opt"].state_dict()))
+    with tempfile.TemporaryDirectory() as td:
+        torch.save({"optimizer": sd}, Path(td) / "b.pt")
+        sd2 = torch.load(Path(td) / "b.pt", weights_only=False)["optimizer"]
+    opt2 = build()
+    opt2.load_state_dict(sd2)                              # runtime restore at the next domain
+    R["T11_load_state_dict_roundtrip"] = (str(opt2.state_dict()) == str(sd))
+    R["T11_defaults_param_groups"] = (opt.defaults["lr"] == po["opt"].defaults["lr"]
+                                      and opt.param_groups is po["opt"].param_groups)
     print(json.dumps(R, indent=1))
     bad = [k for k, v in R.items() if v is False]
     if bad:
