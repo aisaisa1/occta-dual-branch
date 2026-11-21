@@ -61,9 +61,10 @@ def normalise(kind, f, mom, ms, vs):
     return l2((f - mom.m) / np.sqrt(mom.v + 1e-6) * np.sqrt(vs + 1e-6) + ms)
 
 
-def stream(st, base, protos, bank, ms, vs):
+def stream(st, base, protos, bank, ms, vs, protosA, protosB):
     zs = {n: RunningZ() for n in ["eb", "ec"] + [f"{a}{nm}" for nm in NORMS for a in ("eb_c", "ec_c", "cc", "eb_k", "ec_k", "kn")]}
     moms = {nm: Moments() for nm in NORMS}
+    mom_prior = Moments()
     rows = []
     for i, c in enumerate(CORR):
         k = f"{i:02d}_{c}"
@@ -95,6 +96,16 @@ def stream(st, base, protos, bank, ms, vs):
              "oracle_topk_rej": float((topk == y[:, None]).any(1)[rej].mean()) if rej.any() else np.nan,
              "oracle_topk_bw": float((topk == y[:, None]).any(1)[bw].mean()) if bw.any() else np.nan,
              "acc_DINOhead": float(okc[kn].mean())}
+        g = zdet > 0
+        r["ema_upd_unknown"] = float((~kn[g]).mean()) if g.any() else np.nan
+        r["ema_upd_per_batch"] = float(g.sum() / (len(y) / B))
+        Fp = np.empty_like(F)                                    # DIAGNOSTIC ONLY (not selectable): WHT with moments of earlier batches
+        for j in range(0, len(F), B):
+            sl = slice(j, j + B)
+            Fp[sl] = normalise("WHT", F[sl], mom_prior, ms, vs)
+            mom_prior.update(F[sl][zdet[sl] > 0])
+        Sp = np.take_along_axis(Fp @ protos.T, topk, 1)
+        r["in5_NCM_WHTprior_all"] = float((topk[np.arange(len(y)), Sp.argmax(1)] == y)[kn & (topk == y[:, None]).any(1)].mean())
         for nm in NORMS:
             Fn = np.empty_like(F)
             for j in range(0, len(F), B):
@@ -118,6 +129,15 @@ def stream(st, base, protos, bank, ms, vs):
                 r[f"bw_TSR_{key}"] = float(okx[bw].mean()) if bw.any() else np.nan
                 r[f"rescue_TSR_{key}"] = float((~ok0 & okx)[kn].mean())
                 r[f"harm_TSR_{key}"] = float((ok0 & ~okx)[kn].mean())
+            intop = (topk == y[:, None]).any(1)
+            pk = topk[np.arange(len(y)), Sk.argmax(1)] == y            # pure prototype choice inside the top-5 (beta -> inf)
+            lk = topk[np.arange(len(y)), lfk.argmax(1)] == y           # LOGP choice inside the top-5 (= LOGP top-1)
+            for nm_, msk in (("all", kn & intop), ("rej", rej & intop), ("bw", bw & intop)):
+                r[f"in5_NCM_{nm}_{nm_}"] = float(pk[msk].mean()) if msk.any() else np.nan
+                r[f"in5_LOGP_{nm}_{nm_}"] = float(lk[msk].mean()) if msk.any() else np.nan
+            for half, sl_ in (("A", protosA), ("B", protosB)):
+                Sh = np.take_along_axis(Fn @ sl_.T, topk, 1)
+                r[f"in5_NCM_{nm}_half{half}"] = float((topk[np.arange(len(y)), Sh.argmax(1)] == y)[kn & intop].mean())
             cc = Sk.max(1)
             sk = np.partition(Fn @ bank.T, -KNN_K, axis=1)[:, -KNN_K]
             det = {"CC": cc, "SKNN": sk,
@@ -141,8 +161,12 @@ def main():
     ms, vs = bank_raw.mean(0), bank_raw.var(0)
     ncls = len(zb["classes"])
     per = len(bank) // ncls
-    protos = l2(bank.reshape(ncls, per, -1).mean(1))           # bank is class-major (D2: first files per sorted class)
-    res = {f"{b}/{st}": stream(st, b, protos, bank, ms, vs) for b in ("VRDD", "DOCO") for st in S}
+    bk = bank.reshape(ncls, per, -1)
+    protos = l2(bk.mean(1))                                    # bank is class-major (D2: first files per sorted class)
+    protosA, protosB = l2(bk[:, : per // 2].mean(1)), l2(bk[:, per // 2:].mean(1))   # 5 + 5 images: prototype-noise check
+    self_acc = float((l2(bank) @ protos.T).argmax(1).__eq__(np.repeat(np.arange(ncls), per)).mean())
+    print(f"sanity: bank self-NCM ACC {100 * self_acc:.2f}% (index alignment of prototypes and labels)")
+    res = {f"{b}/{st}": stream(st, b, protos, bank, ms, vs, protosA, protosB) for b in ("VRDD", "DOCO") for st in S}
 
     def M(b, sts, key):
         return 100 * float(np.mean([np.nanmean([r[key] for r in res[f"{b}/{s}"]]) for s in sts]))
@@ -156,10 +180,19 @@ def main():
             print(f"--- {st}: LOGP ACC {m('acc_LOGP'):.2f} (rejected {m('rej_LOGP'):.1f}, both-wrong {m('bw_LOGP'):.1f}); DINO head {m('acc_DINOhead'):.2f};"
                   f" truth in top-{TOPK}: all {m('oracle_topk'):.1f}, rejected {m('oracle_topk_rej'):.1f}, both-wrong {m('oracle_topk_bw'):.1f}")
             print("  NCM-source 1000-way ACC: " + ", ".join(f"{nm} {m('acc_NCM_' + nm):.2f}" for nm in NORMS))
+            print("  inside top-5 when truth is there (all / rejected / both-wrong): LOGP choice "
+                  + f"{m('in5_LOGP_RAW_all'):.1f} / {m('in5_LOGP_RAW_rej'):.1f} / {m('in5_LOGP_RAW_bw'):.1f}; prototype choice "
+                  + "; ".join(f"{nm} {m(f'in5_NCM_{nm}_all'):.1f} / {m(f'in5_NCM_{nm}_rej'):.1f} / {m(f'in5_NCM_{nm}_bw'):.1f}" for nm in NORMS))
+            print("  prototype noise (5+5 images/class, all knowns with truth in top-5): "
+                  + "; ".join(f"{nm} half A {m(f'in5_NCM_{nm}_halfA'):.1f} half B {m(f'in5_NCM_{nm}_halfB'):.1f} full {m(f'in5_NCM_{nm}_all'):.1f}" for nm in NORMS))
+            print(f"  EMA updates: {m('ema_upd_per_batch') / 100:.1f} samples/batch, unknown share {m('ema_upd_unknown'):.1f}%;"
+                  f" DIAGNOSTIC strictly-prior WHT in-top-5 prototype ACC {m('in5_NCM_WHTprior_all'):.1f} (vs batch-online {m('in5_NCM_WHT_all'):.1f})")
             for nm in NORMS:
                 print(f"  TSR {nm}: " + " | ".join(
                     f"b{x}: ACC {m(f'acc_TSR_{nm}_b{x}'):.2f} rej {m(f'rej_TSR_{nm}_b{x}'):.1f} bw {m(f'bw_TSR_{nm}_b{x}'):.1f}"
-                    f" resc {m(f'rescue_TSR_{nm}_b{x}'):.2f} harm {m(f'harm_TSR_{nm}_b{x}'):.2f}" for x in BETAS))
+                    f" resc {m(f'rescue_TSR_{nm}_b{x}'):.2f} harm {m(f'harm_TSR_{nm}_b{x}'):.2f}"
+                    f" (fixes {m(f'rescue_TSR_{nm}_b{x}') / max(100 - m('acc_LOGP'), 1e-9) * 100:.1f}% of LOGP errors,"
+                    f" breaks {m(f'harm_TSR_{nm}_b{x}') / max(m('acc_LOGP'), 1e-9) * 100:.1f}% of LOGP-correct)" for x in BETAS))
                 print(f"       AUROC ZRUN_E {m('auc_ZRUN_E'):.2f}, CC {m('auc_CC_' + nm):.2f}, SKNN {m('auc_SKNN_' + nm):.2f},"
                       f" ZRUN_E_CC {m('auc_ZRUN_E_CC_' + nm):.2f}, ZRUN_E_SKNN {m('auc_ZRUN_E_SKNN_' + nm):.2f}")
             if st == "DEV":
@@ -174,6 +207,34 @@ def main():
             for nm in ("CEN", "WHT"):
                 d = [100 * (r[f"acc_TSR_{nm}_b1.0"] - r["acc_LOGP"]) for r in res[f"{b}/{st}"]]
                 print(f"  per-domain dACC TSR {nm} b1 - LOGP {st}: min {min(d):+.2f} negative {sum(x < 0 for x in d)}/15 :: " + " ".join(f"{x:+.1f}" for x in d))
+    def dev_scores(b, nm, x, det):
+        ak, uk = f"acc_TSR_{nm}_b{x}", ("auc_ZRUN_E" if det == "ZRUN_E" else f"auc_ZRUN_E_CC_{nm}")
+        acc = M(b, S, ak)
+        H = 100 * float(np.mean([np.mean([h(r[ak], r[uk]) for r in res[f"{b}/{s}"]]) for s in S]))
+        return acc, H
+
+    def base(b):
+        return M(b, S, "acc_LOGP"), 100 * float(np.mean([np.mean([h(r["acc_LOGP"], r["auc_ZRUN_E"]) for r in res[f"{b}/{s}"]]) for s in S]))
+
+    print("\n===== PREREGISTERED (Amendment D4): selection on dev H over norm x beta x {ZRUN_E, ZRUN_E_CC}")
+    cfgs = [(nm, x, det) for nm in NORMS for x in BETAS for det in ("ZRUN_E", "ZRUN_E_CC")]
+    best = max(cfgs, key=lambda cfg: dev_scores("VRDD", *cfg)[1])
+    nm, x, det = best
+    a1, h1 = dev_scores("VRDD", *best)
+    a0, h0 = base("VRDD")
+    per_st = {st: M("VRDD", [st], f"acc_TSR_{nm}_b{x}") - M("VRDD", [st], "acc_LOGP") for st in S}
+    worst = min(100 * (r[f"acc_TSR_{nm}_b{x}"] - r["acc_LOGP"]) for st in S for r in res[f"VRDD/{st}"])
+    go = (a1 - a0 >= 1.0) and (h1 - h0 >= 1.0) and all(v > 0 for v in per_st.values()) and worst >= -1.0
+    print(f"  best config {nm} beta {x} + {det}: ACC {a1:.2f} (D1 {a0:.2f}, {a1 - a0:+.2f}), H {h1:.2f} (D1 {h0:.2f}, {h1 - h0:+.2f});"
+          f" per-stream dACC " + ", ".join(f"{k_} {v:+.2f}" for k_, v in per_st.items()) + f"; worst domain {worst:+.2f}")
+    print(f"  D4 decision: {'GO' if go else 'NO-GO'}")
+    ad, hd = dev_scores("DOCO", *best)
+    a0d, h0d = base("DOCO")
+    print(f"  attribution (identical config): VRDD+CN-TSR ACC {a1:.2f} H {h1:.2f} | DOCO+CN-TSR ACC {ad:.2f} H {hd:.2f} |"
+          f" gain over own D1: VRDD {a1 - a0:+.2f} / {h1 - h0:+.2f}, DOCO {ad - a0d:+.2f} / {hd - h0d:+.2f};"
+          f" VRDD - DOCO with CN-TSR {a1 - ad:+.2f} / {h1 - hd:+.2f}")
+    print("Notes: moments are batch-online (current batch's D1-known samples enter before its prediction, as BN adaptation);"
+          " the strictly-prior variant is diagnostic only. Everything outside the PREREGISTERED block is exploratory.")
     (OUT / "DB1_E6_RESULTS.json").write_text(json.dumps(res, indent=1))
 
 
