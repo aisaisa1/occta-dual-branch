@@ -315,8 +315,10 @@ def install(model, arm_full, po, src_ml):
     if arm in DCP_ARMS:
         from research_integration.dual_backbone import dcp as DC
         mode, frozen, lr_u = DCP_ARMS[arm]
-        torch.manual_seed(DCP_INIT_SEED)
-        ro = DC.DCPReadout(init="wo0").cuda()
+        with torch.random.fork_rng(devices=[]):   # read-out init must not move the global RNG of the stream
+            torch.manual_seed(DCP_INIT_SEED)
+            ro = DC.DCPReadout(init="wo0")
+        ro = ro.cuda()
         DC.install(model.model, ro)
         dopt = DC.DCPOptimizer(ro, lr_u, frozen)
         ctx = DC.install_token_routing(model, {})
