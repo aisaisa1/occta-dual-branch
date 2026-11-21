@@ -1,23 +1,90 @@
-E5 target-memory graph (M=4096, K=10, tau=0.05); cand dinov2_l14_lc; mean of 15 domains; H = h(ACC, AUROC)
---- VRDD
-  ACC                  LOGP    GRAPH_b0.5    GRAPH_b1.0    GRAPH_b2.0
-  AUROC                ZRUN_E            TKNN             DIS     ZRUN_E_TKNN      ZRUN_E_DIS ZRUN_E_TKNN_DIS
-  places365           70.57         68.45         64.82         60.20
-                        86.75           43.94           70.92           81.51           84.27           81.62
-  ssb_hard            70.69         67.92         63.33         57.92
-                        69.05           35.60           63.39           59.22           68.01           61.26
-  DEV                 70.63         68.19         64.07         59.06
-                        77.90           39.77           67.15           70.36           76.14           71.44
-  H DEV (LOGP): ZRUN_E 73.76, TKNN 50.48, DIS 68.76, ZRUN_E_TKNN 69.94, ZRUN_E_DIS 72.99, ZRUN_E_TKNN_DIS 70.57
-  H DEV (GRAPH_b1.0): ZRUN_E 69.96, TKNN 48.59, DIS 65.46, ZRUN_E_TKNN 66.52, ZRUN_E_DIS 69.27, ZRUN_E_TKNN_DIS 67.09
---- DOCO
-  ACC                  LOGP    GRAPH_b0.5    GRAPH_b1.0    GRAPH_b2.0
-  AUROC                ZRUN_E            TKNN             DIS     ZRUN_E_TKNN      ZRUN_E_DIS ZRUN_E_TKNN_DIS
-  places365           70.54         68.47         64.83         60.22
-                        84.57           38.81           70.73           77.09           82.66           78.05
-  ssb_hard            70.39         67.85         63.53         58.16
-                        69.69           35.82           63.20           59.59           68.35           61.74
-  DEV                 70.47         68.16         64.18         59.19
-                        77.13           37.31           66.97           68.34           75.50           69.90
-  H DEV (LOGP): ZRUN_E 73.40, TKNN 48.47, DIS 68.59, ZRUN_E_TKNN 68.99, ZRUN_E_DIS 72.66, ZRUN_E_TKNN_DIS 69.85
-  H DEV (GRAPH_b1.0): ZRUN_E 69.76, TKNN 46.77, DIS 65.42, ZRUN_E_TKNN 65.77, ZRUN_E_DIS 69.10, ZRUN_E_TKNN_DIS 66.56
+E5 target memory (M=4096, K=10, tau=0.05); cand dinov2_l14_lc; mean of 15 domains per stream; DEV = mean of streams
+ORACLE uses true neighbour labels: diagnostic ceiling of the feature geometry, NOT a method.
+
+=== VRDD + dinov2_l14_lc
+--- places365: LOGP ACC 70.57; both-wrong rescued by LOGP 5.7%
+  classifier   alone | ACC b0.5 rescue harm | ACC b1.0 rescue harm | ACC b2.0 rescue harm
+  GRAPH       50.17 |  68.45   7.8%  6.8% |  64.82   9.4% 13.3% |  60.20  10.3% 20.4%
+  MAJ         36.94 |  61.93   8.0% 16.5% |  60.17   8.6% 19.5% |  58.85   9.4% 21.7%
+  PROTO       51.62 |  66.86   9.6% 10.0% |  63.38  10.9% 15.9% |  59.78  11.4% 21.4%
+  ORACLE      48.89 |  62.64  13.1% 18.4% |  59.43  14.7% 23.8% |  57.33  15.6% 27.0%
+  AUROC ZRUN_E 86.75, TKNN 43.94, PROTO 67.96, DIS 70.92, ZRUN_E_TKNN 81.51, ZRUN_E_DIS 84.27, ZRUN_E_PROTO 83.89, ZRUN_E_TKNN_DIS 81.62
+  audit: nb purity (true class) known 18.0% / both-wrong 6.9%; nb pseudo-label acc known 74.3% / both-wrong 68.9%
+         nb unknown frac: known queries 16.5%, unknown queries 50.9%; memory unknown frac 16.9%, memory pseudo acc 79.7%
+         DIS: unknowns where branches agree 26.6%, knowns where they disagree 39.5%
+--- ssb_hard: LOGP ACC 70.69; both-wrong rescued by LOGP 5.7%
+  classifier   alone | ACC b0.5 rescue harm | ACC b1.0 rescue harm | ACC b2.0 rescue harm
+  GRAPH       47.73 |  67.93   8.3%  7.9% |  63.33   9.5% 15.5% |  57.92  10.0% 23.6%
+  MAJ         33.27 |  60.49   8.2% 18.8% |  57.95   8.9% 22.7% |  56.65   9.7% 25.0%
+  PROTO       49.31 |  65.53   9.9% 12.1% |  61.31  11.1% 19.0% |  57.52  11.3% 24.7%
+  ORACLE      45.59 |  60.06  11.6% 21.4% |  55.86  12.7% 27.9% |  53.77  13.2% 31.0%
+  AUROC ZRUN_E 69.05, TKNN 35.60, PROTO 54.32, DIS 63.39, ZRUN_E_TKNN 59.22, ZRUN_E_DIS 68.01, ZRUN_E_PROTO 64.85, ZRUN_E_TKNN_DIS 61.26
+  audit: nb purity (true class) known 14.8% / both-wrong 5.6%; nb pseudo-label acc known 79.0% / both-wrong 74.8%
+         nb unknown frac: known queries 23.6%, unknown queries 64.2%; memory unknown frac 35.6%, memory pseudo acc 83.1%
+         DIS: unknowns where branches agree 40.8%, knowns where they disagree 39.6%
+--- DEV: LOGP ACC 70.63; both-wrong rescued by LOGP 5.7%
+  classifier   alone | ACC b0.5 rescue harm | ACC b1.0 rescue harm | ACC b2.0 rescue harm
+  GRAPH       48.95 |  68.19   8.1%  7.3% |  64.08   9.4% 14.4% |  59.06  10.1% 22.0%
+  MAJ         35.10 |  61.21   8.1% 17.6% |  59.06   8.7% 21.1% |  57.75   9.5% 23.4%
+  PROTO       50.47 |  66.19   9.7% 11.1% |  62.35  11.0% 17.5% |  58.65  11.4% 23.0%
+  ORACLE      47.24 |  61.35  12.3% 19.9% |  57.65  13.7% 25.8% |  55.55  14.4% 29.0%
+  AUROC ZRUN_E 77.90, TKNN 39.77, PROTO 61.14, DIS 67.15, ZRUN_E_TKNN 70.36, ZRUN_E_DIS 76.14, ZRUN_E_PROTO 74.37, ZRUN_E_TKNN_DIS 71.44
+  audit: nb purity (true class) known 16.4% / both-wrong 6.3%; nb pseudo-label acc known 76.7% / both-wrong 71.9%
+         nb unknown frac: known queries 20.1%, unknown queries 57.6%; memory unknown frac 26.2%, memory pseudo acc 81.4%
+         DIS: unknowns where branches agree 33.7%, knowns where they disagree 39.6%
+  H DEV LOGP         ZRUN_E 73.76, ZRUN_E_TKNN 69.94, ZRUN_E_DIS 72.99, ZRUN_E_PROTO 72.07, ZRUN_E_TKNN_DIS 70.57
+  H DEV GRAPH_b0.5   ZRUN_E 72.39, ZRUN_E_TKNN 68.70, ZRUN_E_DIS 71.65, ZRUN_E_PROTO 70.76, ZRUN_E_TKNN_DIS 69.31
+  H DEV GRAPH_b1.0   ZRUN_E 69.96, ZRUN_E_TKNN 66.52, ZRUN_E_DIS 69.27, ZRUN_E_PROTO 68.45, ZRUN_E_TKNN_DIS 67.09
+  H DEV GRAPH_b2.0   ZRUN_E 66.79, ZRUN_E_TKNN 63.66, ZRUN_E_DIS 66.16, ZRUN_E_PROTO 65.43, ZRUN_E_TKNN_DIS 64.18
+  H DEV MAJ_b0.5     ZRUN_E 68.13, ZRUN_E_TKNN 64.86, ZRUN_E_DIS 67.48, ZRUN_E_PROTO 66.70, ZRUN_E_TKNN_DIS 65.40
+  H DEV MAJ_b1.0     ZRUN_E 66.74, ZRUN_E_TKNN 63.62, ZRUN_E_DIS 66.12, ZRUN_E_PROTO 65.39, ZRUN_E_TKNN_DIS 64.14
+  H DEV MAJ_b2.0     ZRUN_E 65.88, ZRUN_E_TKNN 62.84, ZRUN_E_DIS 65.27, ZRUN_E_PROTO 64.56, ZRUN_E_TKNN_DIS 63.35
+  H DEV PROTO_b0.5   ZRUN_E 71.25, ZRUN_E_TKNN 67.70, ZRUN_E_DIS 70.53, ZRUN_E_PROTO 69.69, ZRUN_E_TKNN_DIS 68.29
+  H DEV PROTO_b1.0   ZRUN_E 68.89, ZRUN_E_TKNN 65.59, ZRUN_E_DIS 68.23, ZRUN_E_PROTO 67.46, ZRUN_E_TKNN_DIS 66.14
+  H DEV PROTO_b2.0   ZRUN_E 66.51, ZRUN_E_TKNN 63.42, ZRUN_E_DIS 65.89, ZRUN_E_PROTO 65.17, ZRUN_E_TKNN_DIS 63.94
+  per-domain dACC GRAPH b1 - LOGP places365: min -11.40 max -3.02 negative 15/15 :: -11.4 -7.5 -6.1 -7.1 -7.6 -4.1 -3.8 -4.5 -7.7 -5.7 -4.0 -3.5 -6.6 -3.0 -3.5
+  per-domain dACC GRAPH b1 - LOGP ssb_hard: min -11.30 max -4.59 negative 15/15 :: -11.3 -8.1 -7.3 -9.2 -10.5 -5.3 -5.6 -5.4 -10.0 -7.6 -4.9 -6.1 -9.3 -5.2 -4.6
+
+=== DOCO + dinov2_l14_lc
+--- places365: LOGP ACC 70.54; both-wrong rescued by LOGP 5.5%
+  classifier   alone | ACC b0.5 rescue harm | ACC b1.0 rescue harm | ACC b2.0 rescue harm
+  GRAPH       50.38 |  68.48   8.3%  7.1% |  64.83   9.5% 13.3% |  60.22  10.7% 20.5%
+  MAJ         37.01 |  62.12   8.3% 16.4% |  60.34   9.0% 19.3% |  58.99   9.7% 21.6%
+  PROTO       51.80 |  66.79   9.7% 10.2% |  63.38  11.3% 16.0% |  59.84  11.9% 21.4%
+  ORACLE      49.14 |  62.60  13.0% 18.4% |  59.52  14.8% 23.6% |  57.52  15.8% 26.7%
+  AUROC ZRUN_E 84.57, TKNN 38.81, PROTO 64.86, DIS 70.73, ZRUN_E_TKNN 77.09, ZRUN_E_DIS 82.66, ZRUN_E_PROTO 80.98, ZRUN_E_TKNN_DIS 78.05
+  audit: nb purity (true class) known 17.8% / both-wrong 6.9%; nb pseudo-label acc known 76.3% / both-wrong 71.6%
+         nb unknown frac: known queries 18.2%, unknown queries 58.4%; memory unknown frac 19.8%, memory pseudo acc 81.0%
+         DIS: unknowns where branches agree 26.1%, knowns where they disagree 40.5%
+--- ssb_hard: LOGP ACC 70.39; both-wrong rescued by LOGP 5.7%
+  classifier   alone | ACC b0.5 rescue harm | ACC b1.0 rescue harm | ACC b2.0 rescue harm
+  GRAPH       48.11 |  67.86   8.2%  7.8% |  63.53   9.6% 15.1% |  58.16  10.2% 23.2%
+  MAJ         33.64 |  60.60   8.4% 18.5% |  58.23   9.0% 22.2% |  56.95   9.7% 24.5%
+  PROTO       49.48 |  65.60  10.1% 12.0% |  61.48  10.9% 18.5% |  57.80  11.5% 24.1%
+  ORACLE      45.77 |  60.18  12.1% 21.2% |  56.10  13.3% 27.6% |  54.05  13.8% 30.6%
+  AUROC ZRUN_E 69.69, TKNN 35.82, PROTO 54.45, DIS 63.20, ZRUN_E_TKNN 59.59, ZRUN_E_DIS 68.35, ZRUN_E_PROTO 65.22, ZRUN_E_TKNN_DIS 61.74
+  audit: nb purity (true class) known 15.0% / both-wrong 5.7%; nb pseudo-label acc known 79.0% / both-wrong 74.7%
+         nb unknown frac: known queries 23.7%, unknown queries 64.2%; memory unknown frac 35.2%, memory pseudo acc 83.3%
+         DIS: unknowns where branches agree 39.8%, knowns where they disagree 40.5%
+--- DEV: LOGP ACC 70.47; both-wrong rescued by LOGP 5.6%
+  classifier   alone | ACC b0.5 rescue harm | ACC b1.0 rescue harm | ACC b2.0 rescue harm
+  GRAPH       49.25 |  68.17   8.3%  7.4% |  64.18   9.6% 14.2% |  59.19  10.4% 21.8%
+  MAJ         35.32 |  61.36   8.4% 17.4% |  59.28   9.0% 20.8% |  57.97   9.7% 23.0%
+  PROTO       50.64 |  66.20   9.9% 11.1% |  62.43  11.1% 17.3% |  58.82  11.7% 22.8%
+  ORACLE      47.45 |  61.39  12.6% 19.8% |  57.81  14.1% 25.6% |  55.78  14.8% 28.7%
+  AUROC ZRUN_E 77.13, TKNN 37.31, PROTO 59.66, DIS 66.97, ZRUN_E_TKNN 68.34, ZRUN_E_DIS 75.50, ZRUN_E_PROTO 73.10, ZRUN_E_TKNN_DIS 69.90
+  audit: nb purity (true class) known 16.4% / both-wrong 6.3%; nb pseudo-label acc known 77.7% / both-wrong 73.2%
+         nb unknown frac: known queries 21.0%, unknown queries 61.3%; memory unknown frac 27.5%, memory pseudo acc 82.1%
+         DIS: unknowns where branches agree 32.9%, knowns where they disagree 40.5%
+  H DEV LOGP         ZRUN_E 73.40, ZRUN_E_TKNN 68.99, ZRUN_E_DIS 72.66, ZRUN_E_PROTO 71.47, ZRUN_E_TKNN_DIS 69.85
+  H DEV GRAPH_b0.5   ZRUN_E 72.10, ZRUN_E_TKNN 67.84, ZRUN_E_DIS 71.39, ZRUN_E_PROTO 70.25, ZRUN_E_TKNN_DIS 68.68
+  H DEV GRAPH_b1.0   ZRUN_E 69.76, ZRUN_E_TKNN 65.77, ZRUN_E_DIS 69.10, ZRUN_E_PROTO 68.04, ZRUN_E_TKNN_DIS 66.56
+  H DEV GRAPH_b2.0   ZRUN_E 66.63, ZRUN_E_TKNN 63.02, ZRUN_E_DIS 66.03, ZRUN_E_PROTO 65.09, ZRUN_E_TKNN_DIS 63.73
+  H DEV MAJ_b0.5     ZRUN_E 67.98, ZRUN_E_TKNN 64.20, ZRUN_E_DIS 67.35, ZRUN_E_PROTO 66.36, ZRUN_E_TKNN_DIS 64.94
+  H DEV MAJ_b1.0     ZRUN_E 66.66, ZRUN_E_TKNN 63.05, ZRUN_E_DIS 66.06, ZRUN_E_PROTO 65.12, ZRUN_E_TKNN_DIS 63.75
+  H DEV MAJ_b2.0     ZRUN_E 65.81, ZRUN_E_TKNN 62.29, ZRUN_E_DIS 65.22, ZRUN_E_PROTO 64.32, ZRUN_E_TKNN_DIS 62.98
+  H DEV PROTO_b0.5   ZRUN_E 70.98, ZRUN_E_TKNN 66.88, ZRUN_E_DIS 70.30, ZRUN_E_PROTO 69.21, ZRUN_E_TKNN_DIS 67.69
+  H DEV PROTO_b1.0   ZRUN_E 68.71, ZRUN_E_TKNN 64.88, ZRUN_E_DIS 68.07, ZRUN_E_PROTO 67.07, ZRUN_E_TKNN_DIS 65.63
+  H DEV PROTO_b2.0   ZRUN_E 66.40, ZRUN_E_TKNN 62.82, ZRUN_E_DIS 65.80, ZRUN_E_PROTO 64.88, ZRUN_E_TKNN_DIS 63.53
+  per-domain dACC GRAPH b1 - LOGP places365: min -10.88 max -2.98 negative 15/15 :: -10.9 -7.6 -6.9 -4.7 -7.6 -4.4 -4.3 -4.2 -8.0 -5.8 -4.2 -3.3 -7.4 -3.3 -3.0
+  per-domain dACC GRAPH b1 - LOGP ssb_hard: min -10.90 max -4.23 negative 15/15 :: -10.9 -8.2 -7.4 -9.8 -10.6 -5.3 -4.2 -5.4 -8.3 -6.6 -4.8 -4.2 -8.2 -4.3 -4.5
