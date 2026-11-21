@@ -1,0 +1,23 @@
+E5 target-memory graph (M=4096, K=10, tau=0.05); cand dinov2_l14_lc; mean of 15 domains; H = h(ACC, AUROC)
+--- VRDD
+  ACC                  LOGP    GRAPH_b0.5    GRAPH_b1.0    GRAPH_b2.0
+  AUROC                ZRUN_E            TKNN             DIS     ZRUN_E_TKNN      ZRUN_E_DIS ZRUN_E_TKNN_DIS
+  places365           70.57         68.45         64.82         60.20
+                        86.75           43.94           70.92           81.51           84.27           81.62
+  ssb_hard            70.69         67.92         63.33         57.92
+                        69.05           35.60           63.39           59.22           68.01           61.26
+  DEV                 70.63         68.19         64.07         59.06
+                        77.90           39.77           67.15           70.36           76.14           71.44
+  H DEV (LOGP): ZRUN_E 73.76, TKNN 50.48, DIS 68.76, ZRUN_E_TKNN 69.94, ZRUN_E_DIS 72.99, ZRUN_E_TKNN_DIS 70.57
+  H DEV (GRAPH_b1.0): ZRUN_E 69.96, TKNN 48.59, DIS 65.46, ZRUN_E_TKNN 66.52, ZRUN_E_DIS 69.27, ZRUN_E_TKNN_DIS 67.09
+--- DOCO
+  ACC                  LOGP    GRAPH_b0.5    GRAPH_b1.0    GRAPH_b2.0
+  AUROC                ZRUN_E            TKNN             DIS     ZRUN_E_TKNN      ZRUN_E_DIS ZRUN_E_TKNN_DIS
+  places365           70.54         68.47         64.83         60.22
+                        84.57           38.81           70.73           77.09           82.66           78.05
+  ssb_hard            70.39         67.85         63.53         58.16
+                        69.69           35.82           63.20           59.59           68.35           61.74
+  DEV                 70.47         68.16         64.18         59.19
+                        77.13           37.31           66.97           68.34           75.50           69.90
+  H DEV (LOGP): ZRUN_E 73.40, TKNN 48.47, DIS 68.59, ZRUN_E_TKNN 68.99, ZRUN_E_DIS 72.66, ZRUN_E_TKNN_DIS 69.85
+  H DEV (GRAPH_b1.0): ZRUN_E 69.76, TKNN 46.77, DIS 65.42, ZRUN_E_TKNN 65.77, ZRUN_E_DIS 69.10, ZRUN_E_TKNN_DIS 66.56
