@@ -231,3 +231,70 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
 
 - 2026-11-20 C1 held-out textures (d20, best of entropy/energy for C1): C1 2x ACC 66.53 AUROC 86.87 H 75.35 vs VRDD K1 66.12/88.11/75.44 (dH +0.09, dACC -0.41); C1 4x 67.06/87.38/75.89 vs VRDD K3 67.04/88.11/76.04 (dH +0.15, dACC -0.03). On textures, compute-matched DOCO ensembles nearly match VRDD: the H gain over single DOCO (+2.1) is mostly explained by ensembling + energy scoring. Places margin (+1.7/+2.0 H) does NOT transfer to textures. Recorded as negative evidence for criterion 3.
 - 2026-11-20 C1 held-out inaturalist: C1 2x 66.22/97.28/78.80 vs VRDD K1 66.43/98.56/79.18 (dH +0.38, dACC +0.21); C1 4x 66.79/97.58/79.30 vs VRDD K3 67.67/98.56/80.07 (dH +0.77, dACC +0.88). Positive but smaller than Places.
+- 2026-11-20 C1 held-out sun: C1 2x 66.23/92.80/77.29 vs VRDD K1 66.32/95.92/78.25 (dH +0.96, dACC +0.09); C1 4x 66.87/93.02/77.81 vs VRDD K3 67.61/95.92/79.17 (dH +1.36, dACC +0.74).
+- 2026-11-20 CIFAR pilot approved by user ('iya boleh'). PROTOCOL_CIFAR_PILOT.md frozen before any outcome (research_integration/cifar_pilot/). Benchmark copied from UniEnt official code: CIFAR-10-C sev5, SVHN-C (UniEnt file), 100 ID + 100 OOD per batch, 15 corruptions continual, energy AUROC. Same ViT-B/16 + linear CIFAR head for every arm. Downloads to E:/DOCO_CIFAR (CPU/network only). GPU stages (runner equivalence gate, head features, pilot) need a GPU slot; pipeline14/15 still queued.
+- 2026-11-20 5080 Linux port pushed (6538454): build_p1 (replay of 3060 sample lists through archived runtime), run_sm_linux (in-memory path patches, verify vs 5080 P1 manifest), compare_p1/compare_runs (self-tested on 3060: PASS, bitwise). PROTOCOL_PARITY_5080.md frozen before any 5080 result (stages A P1 tolerance, B harness bitwise self-consistency, C VRDD tolerance).
+- 2026-11-20 5080 smoke #1 FAIL (reported by 5080): only source stats differ (torch RNG permutation differs 2.0.1 vs 2.11 in DOCO.obtain_src_stat). Amendment A1: transport 3060 source stats (hash-checked) + reproduce 2 global RNG draws. Tolerances unchanged.
+- 2026-11-20 Amendment A2 (PROTOCOL_PARITY_5080): 5080 = independent evaluation environment; cross-machine 0.30 tolerance withdrawn (chaotic adaptation; regenerated PLACES365-C; JPEG decode differs Win/Linux). Gates from 3060 seeds 1-3: DOCO sanity ACC [64.21,66.95], AUROC-e [79.94,83.34]; main dH(K1 vs DOCO-energy) in [1.15,3.99], dACC>0, dAUROC>0. Frozen before any full 5080 run; results reported regardless.
+- 2026-11-20 C1 held-out ssb_hard: C1 2x 66.34/66.08/66.21 vs VRDD K1 66.60/66.16/66.29 (dH +0.08, dACC +0.26); C1 4x 66.93/66.23/66.58 vs VRDD K3 67.56/66.16/66.78 (dH +0.20, dACC +0.63). Near-OOD: no AUROC advantage over compute-matched DOCO ensemble.
+- 2026-11-20 BUG found by the 5080 (Stage B): run_sm8.py used 'upd' (SM9 DropPath check, line 266) before assignment (line 284) -> NameError for every arm. No run_sm8 run had completed anywhere (pipeline15 not started; pipeline14 uses run_sm5), so no result is affected. Fix: test arm.replace('_ALL','') in DP_MAX. run_sm8 is not in any FREEZE (own_sha only recorded per run).
+- 2026-11-20 5080 Stage B: 156/156 bitwise batch gates PASS on domain 0; boundary check failed on torch>=2.6 weights_only default. Amendment A3: TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 in env_5080.sh.
+- 2026-11-20 5080 Stage B: boundary RNG mismatch traced by the 5080 to build_p1 replay DataLoader without generator (one global CPU RNG draw per domain). Amendment A4: seeded generator like native _build_loader; rebuild 5080 P1 cache.
+- 2026-11-20 **d21 complementarity diagnostic (CPU, existing outputs; diag/d21_complementarity.py, logs/d21_complementarity.json):**
+  ID-sample error correlation between the 3 VRDD classification paths (PO_LR s1-3) rho 0.81-0.84 vs 3 DOCO seeds (A0 s2-4) 0.79-0.83;
+  disagreement 15-18% vs 17-21%; both-wrong-same-label 69-74% vs 64-70%; ensemble gain over mean single +0.9..+1.3 pp vs DOCO
+  +1.2..+1.6 pp; oracle(any of 3 correct) ~72% (ensemble ~67.5%). => VRDD paths are slightly LESS diverse than DOCO seeds; errors are
+  mostly shared (bias, not variance). Routing (PO_LR): ID precision of routed set 58-83% (SSB-Hard 58), recall 61-79%; ACC on routed ID
+  76-84% vs unrouted ID 28-40% (correlational only). Per-batch ID-ACC noise sd ~7.9 pp for both, ~ binomial sampling noise: no sign of
+  extra update instability (EMA iterate averaging already rejected, SM4-A2). ninco DOCO group incomplete (seed4 A0 missing domains).
+- 2026-11-20 **d22 attractor/debias check (CPU; diag/d22_attractor_debias.py, logs/d22_attractor_debias.json):** top-10 predicted
+  classes take only 5.5-5.9% of ID errors (no attractor-class collapse); causal online marginal debiasing z - tau*log(pi_t)
+  (pi_t = EMA of predicted probs over all past samples, label-free) gives +0.03..+0.18 ACC on PO_LR and A0 (Places, Textures, SUN,
+  SSB-Hard). Shared wrong labels (d21) are sample-level confusions, not a global prediction bias. **Marginal debiasing REJECTED.**
+- 2026-11-20 C1 held-out ninco: C1 2x 66.38/80.58/72.80 vs VRDD K1 66.45/81.43/73.11 (dH +0.31, dACC +0.07); C1 4x 67.01/81.19/73.42 vs VRDD K3 67.55/81.43/73.78 (dH +0.36, dACC +0.54). pipeline14 DONE14 13:38. Summary dH vs C1 (2x/4x): places +1.72/+1.99, sun +0.96/+1.36, inat +0.38/+0.77, ninco +0.31/+0.36, ssb_hard +0.08/+0.20, textures +0.09/+0.15; positive on all 6 streams, mean 2x +0.59.
+- 2026-11-20 D21 (CPU, correlational): at equal per-batch admission count, gating the PO_LR adaptation set by detection-path (PO_LR_ALL) energy raises purity vs native routing: places 0.699->0.802, textures 0.709->0.815, inat 0.827->0.949, sun 0.704->0.894, ssb_hard 0.582->0.602, ninco 0.706->0.750; wins 15/15 domains (ssb 14/15). ID recall rises equally. Not causal yet: needs a frozen GPU arm.
+- 2026-11-20 PROTOCOL_SM10 frozen (detection-gated adaptation set, arm PO_LR_EG in run_sm10.py = run_sm8 + EG; run_sm8 untouched). CPU unit test: bootstrap native kept, refine admits exactly top-n_b by detection energy of the current batch. Machine: 5080 after A2 gates (paired with 5080 PO_LR/PO_LR_ALL); fallback 3060 after pipeline15. Screen rule: dACC >= +0.30 vs PO_LR seed 1 and >= 9/15 domains.
+- 2026-11-20 14:2x pipeline15 bash stopped between domains (python child PODP10 domain left running to completion); replaced by pipeline16 = same queue + CIFAR pilot (features, head, gate, SRC/A0/PO_LR/PO_LR_ALL, report) after SM9, before C3/LAION. CIFAR amendment B1 (32+32 batches) committed before any CIFAR run.
+- 2026-11-20 CIFAR pilot moved to the 5080 (user). pipeline16 bash stopped (python child PODP10 d10 left running); pipeline17 = SM9 resume + C3 + LAION (no CIFAR). run_cifar gate now loads the A1 source stats (equal to native on the 3060). Prompt SETUP_5080_CIFAR_PROMPT.md with 3060 reference hashes.
+- 2026-11-20 SM9 DP10 (Places seed 1): ACC 64.00 vs PO_LR 67.15 (dACC -3.15, wins 0/15) -> fails PROTOCOL_SM9 rule. DP20 running (expected worse); verdict REJECT pending DP20.
+- 2026-11-20 Calibration of SM10 expectation from prior U1 oracle diagnostic (update_utility_u1/U1_REPORT.md): oracle-clean native admission gave ImageNet-C ACC +0.63 only (single model), other oracle variants lower. Admission cleaning ceiling ~+0.6 ACC. PROTOCOL_SM11_DRAFT.md (task-asymmetric capacity: prompts+LN / LoRA in classification path only) written, not frozen.
+- 2026-11-20 SM9 VERDICT REJECT: DP10 ACC 64.00 (dACC -3.15, 0/15), DP20 see next line; stochastic depth on refine updates hurts. C3 PS_LR domain 1 BLOCKED: boundary saved SGD optimizer state, resume loads into AdamW (KeyError 'step'). Fix in run_sm8 (fresh native AdamW in boundary; momentum persists via po_state). PS_LR main moved to runs/_blocked; C3 restarts from domain 0 (pipeline17 rerun).
+  SM9 DP20: ACC 56.37 (dACC -10.78, 0/15). Both REJECT; more DropPath = monotonically worse.
+- 2026-11-20 PROTOCOL_DB0 frozen (dual-backbone stage 0, inference only: ViT-B ref, ViT-L augreg, ViT-L CLIP, ConvNeXt-L, DINOv2-B/L lc on places365+ssb_hard; gates G-CLS source ACC >= VRDD-1.0 both streams; G-DET fused AUROC >= VRDD+1.0 ssb_hard and >= VRDD-0.3 places). 5080 chain runs automatically after SM10 (chain_after_sm10.sh). Prompt SETUP_5080_SM10_DB0_PROMPT.md.
+- 2026-11-20 19:21 **SM8 / C3 complete (PS_LR, Places, 3 seeds, 3060).** ACC per seed 63.70 / 63.89 / 65.14, mean **64.24**;
+  PO_LR 67.15 / 66.77 / 66.24 (mean 66.72); DOCO 65.95 / 65.21 / 65.36 (mean 65.51). PS_LR <= DOCO + 0.30 ->
+  **per PROTOCOL_SM8 the ACC gain of PO_LR is specific to AdamW's per-coordinate normalisation**, not generic to a
+  persistent optimizer state (persistent SGD-momentum is even below DOCO, -1.27). VRDD configuration unchanged.
+- 2026-11-20 19:21 pipeline17 LAION_P1 FAILED: SSLError CERTIFICATE_VERIFY_FAILED on the timm metadata call to
+  huggingface.co (Avast TLS interception); no experiment output affected. Weights are in the local HF cache (offline
+  load verified, 86,567,656 params). Restarted the LAION-C part unchanged as pipeline18.sh with HF_HUB_OFFLINE=1.
+- 2026-11-20 19:33 pipeline18 LAION_P1 FAILED (code, not environment): pinned shared runtime.py lacks the index adapter
+  its TrackingLoader expects. Amendment L1 in PROTOCOL_LAION.md: in-memory re-install of the runtime.py.v2.bak adapter in
+  laion_c/patch.py (order-preserving, CPU-tested). Open provenance question logged: the ImageNet-C P1 cache cannot have been
+  built by the currently pinned runtime.py (it crashes the same way), so it was built by an indexed version (v1/v2 or a
+  later one not kept); P1 sample lists themselves are hash-verified, so cached results are unaffected. pipeline18 restarted.
+- 2026-11-20 19:50 LAION_P1 failed again (ent AUC parity 4e-8 > 1e-12). Root cause: laion_c/patch.py used the shared
+  runtime.py overwritten on 2026-11-14 instead of the e0028_compat archived runtime. Amendment L1 revised: patch.py now
+  calls e0028_compat.install_runtime() (same runtime as all SM harnesses and the ImageNet-C P1 cache build); interim
+  adapter removed; failed partial output moved aside. The provenance question above is answered: the cache was built by
+  the 6 Nov runtime (archive 8a56efef), kept verbatim in e0028_compat. pipeline18 restarted.
+- 2026-11-20 22:25 LAION_P1 complete (36 domains, 9607 s). Places mosaic DOCO+P1 ACC 24.94 / AUROC-energy 67.80.
+  LSMOKE BLOCKED before batch 0 (KeyError in geo_add verify: LAION domain names used for ImageNet-C reference paths).
+  Amendment L2 in PROTOCOL_LAION.md (verify wrapper in laion_c/sm_patch.py, CPU-checked). pipeline18 restarted (P1 resumes as complete).
+- 2026-11-20 22:28 LSMOKE stopped on FileExistsError (output dir of the BLOCKED attempt); moved to E:/DOCO_SM/runs/_blocked/L_smoke_geo_verify_keyerror_20261120, restarted.
+- 2026-11-20 22:29 LSMOKE BLOCKED (cached path root E:\DOCO not accepted by update_e0.translated). Amendment L3 (sm_patch LAION image root), CPU-checked; blocked dir moved to _blocked/L_smoke_path_root_20261120; restarted.
+- 2026-11-21 05:17 LAION seed-1 phase complete (PO_LR + PO_LR_ALL, 6 streams x 6 domains). pipeline18 stopped at A0 seed 2: run_sm8 requires tag seed<k> for seed != 1. Remaining LAION seeds 2-3 relaunched as pipeline19.sh with tags seed2_laion / seed3_laion (directory name only; no collision with ImageNet-C seed2/seed3 runs).
+- 2026-11-21 05:30 **LAION-C seed 1 (3060), DOCO+P1 energy vs VRDD-K1 (PO_LR pred + PO_LR_ALL energy), mean of 6 domains:**
+  Places 24.13/65.13/33.58 -> 25.39/65.42/34.72 (d +1.26/+0.30/+1.14); Textures 21.73/56.82/30.13 -> 23.28/69.10/33.02
+  (+1.55/+12.28/+2.89); iNaturalist 16.58/65.01/25.44 -> 21.84/78.97/33.20 (+5.26/+13.97/+7.76); SUN 23.24/62.80/32.60 ->
+  25.52/73.24/36.51 (+2.27/+10.44/+3.91); SSB-Hard 25.62/52.17/32.35 -> 26.09/54.50/31.89 (+0.46/+2.34/-0.46); NINCO
+  20.44/56.28/28.70 -> 23.00/55.79/30.20 (+2.56/-0.48/+1.50). **Mean ACC +2.23, AUROC +6.47, H +2.79.** ACC gains are
+  per-domain (e.g. iNat glitched +12.48, vertical_lines +8.03), not one collapse; geometric_shapes/sticker ~0 (ACC < 10).
+  Single seed; seeds 2-3 running (pipeline19). H here = per-domain harmonic mean of ACC and energy AUROC, averaged.
+- 2026-11-21 DB0 results (5080, seed 1, from the 5080 session): G-CLS FAIL (best source-only ACC: CLIP-L 63.55, DINOv2-L 62.21 vs VRDD 66.09/66.38);
+  G-DET PASS only via dinov2_l14_lc (SSB-Hard fused 69.12 vs VRDD 66.50; Places 86.28 vs threshold 86.25, margin +0.02);
+  G-ENS (info): VRDD + DINOv2-L ens-ACC 69.95 / 70.20 (rho 0.51), + CLIP-L 69.09 / 69.28, + ViT-L 68.10 / 68.32.
+  Caveat: DB0 fused AUROC uses domain-wide ranks (offline). DINOv2-L selected post hoc on Places/SSB -> these become dev streams.
+- 2026-11-21 Priority set by the user: method-winning experiments before extra test datasets (CIFAR).
+  PROTOCOL_DB1_DEV.md frozen (dev = Places + SSB-Hard; test = other 4 ImageNet-C streams, LAION-C, CIFAR; online fusion
+  rules; DOCO + same candidate as attribution control). Stage E1 script db1_e1_fusion.py (CPU), synthetic end-to-end test OK.

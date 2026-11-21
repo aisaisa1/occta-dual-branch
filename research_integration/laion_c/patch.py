@@ -8,6 +8,11 @@ import inspect
 import textwrap
 from pathlib import Path
 
+# Amendment L1 (2026-11-20): the shared preprocessing_table1/runtime.py was overwritten on 2026-11-14 (see
+# e0028_compat/__init__.py). Use the SHA-pinned archived runtime that built the ImageNet-C P1 cache, as every SM
+# harness does, BEFORE anything imports the shared runtime.
+from research_integration.e0028_compat import install_runtime as _install_runtime
+_install_runtime()
 from research_integration.preprocessing_table1 import protocol as P
 from research_integration.preprocessing_table1 import preflight as PF
 from research_integration.preprocessing_table1 import runtime as RT
@@ -58,3 +63,4 @@ _recompile(PF, "run_static_preflight", [(
 PF._IMAGENET_C_BASE = ("gaussian_noise", "shot_noise", "impulse_noise", "defocus_blur", "glass_blur", "motion_blur", "zoom_blur",
                        "snow", "frost", "fog", "brightness", "contrast", "elastic_transform", "pixelate", "jpeg_compression")
 _recompile(PF, "static_config_checks", [('tuple(values["CORRUPTION"]["TYPE"]) == CORRUPTIONS', 'tuple(values["CORRUPTION"]["TYPE"]) == _IMAGENET_C_BASE')])
+
