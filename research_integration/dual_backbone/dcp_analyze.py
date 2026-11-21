@@ -4,6 +4,10 @@ s1         : PO_LR_DCPF (read-out frozen) domain 0 vs PO_LR domain 0: logits / p
              run_state.json (<= 0.05); runtime and peak VRAM. PASS only if all hold.
 s2-choose  : lr_U for S2 = the one of PO_LR_DCP4 / PO_LR_DCP3 with the higher mean dACC vs PO_LR over domains 0-1
              (tie -> 1e-4). Prints the arm suffix (4 or 3).
+s2-report  : (only after s2 GO; information, no gate) ACC; detection AUROC / H with the unchanged detector (PO_LR_ALL energy)
+             and with the D1 fused detector (ZRUN of PO_LR_ALL energy + DINO energy, causal over domains 0-1) for the LOGP
+             fusion with the cached DINO logits; rescue / harm vs PO_LR on identical knowns; paired vs shuffled; gradient,
+             offset and gate summaries from batches.csv; runtime and peak VRAM.
 s2         : gate for the chosen lr (fixed before any run): mean dACC vs PO_LR >= +0.3; no domain dACC < -1.0;
              predicted-class histogram entropy (per batch, from logits, mean over batches) >= 0.90 x PO_LR's;
              read-out offset norm finite and > 0 on refine steps; no moment hacking, operationalised as: L_stat mean of the
@@ -116,15 +120,69 @@ def s2(root):
     return res
 
 
+def s2_report(root, db0):
+    from sklearn.metrics import roc_auc_score
+    from research_integration.dual_backbone.db1_e1_fusion import RunningZ, h, logsm, lse
+    ch, _ = s2_choose(root)
+    arms = ["PO_LR", f"PO_LR_DCP{ch}", f"PO_LR_DCPS{ch}"]
+    za, zb = RunningZ(), RunningZ()
+    rep = {a: [] for a in arms}
+    for i in (0, 1):
+        det = np.load(root / "PO_LR_ALL" / dom(i) / "outputs.npz")
+        cand = np.load(Path(db0) / "dinov2_l14_lc" / root.name / f"{dom(i)}.npz")
+        y = det["labels"]
+        k = y >= 0
+        e_det = lse(det["logits"])
+        auc_det = float(roc_auc_score(k, e_det))
+        auc_d1 = float(roc_auc_score(k, za(e_det) + zb(lse(cand["logits"]))))
+        lpc = logsm(cand["logits"])
+        ref = load(root, "PO_LR", i)[0]
+        okr = ref["logits"].astype(np.float32).argmax(1) == y
+        for a in arms:
+            o, d = load(root, a, i)
+            if not np.array_equal(o["labels"], y) or not np.array_equal(cand["labels"], y):
+                raise SystemExit("label order differs")
+            L = o["logits"].astype(np.float32)
+            ok = L.argmax(1) == y
+            okf = ((logsm(L) + lpc) / 2).argmax(1) == y
+            accv, accf = float(ok[k].mean()), float(okf[k].mean())
+            r = {"domain": dom(i), "acc": accv, "auroc_det": auc_det, "H_det": h(accv, auc_det), "acc_fused_D1": accf,
+                 "auroc_D1": auc_d1, "H_D1": h(accf, auc_d1), "rescue_vs_PO_LR": float((ok & ~okr)[k].mean()),
+                 "harm_vs_PO_LR": float((~ok & okr)[k].mean())}
+            m = json.loads((d / "metrics.json").read_text())
+            st = json.loads((d / "run_state.json").read_text())
+            r.update({"runtime_s": m.get("runtime_s"), "peak_reserved_gib": st.get("peak_reserved_gib")})
+            if a != "PO_LR":
+                rr = rows(d)
+                num = lambda key: [float(x[key]) for x in rr if x.get(key) not in ("", "None", None)]  # noqa: E731
+                for key in ("dcp_offset_norm_refine", "dcp_wo_norm", "dcp_g_norm", "grad_prompts", "grad_q.weight", "grad_k.weight",
+                            "grad_v.weight", "grad_o.weight", "grad_g", "dcp_lstat", "dcp_lreg", "dcp_t_dino_s", "pred_entropy",
+                            "class_hist_entropy"):
+                    v = num(key)
+                    r[f"{key}_mean"] = float(np.mean(v)) if v else None
+                    r[f"{key}_last"] = v[-1] if v else None
+            rep[a].append(r)
+    summ = {a: {key: 100 * float(np.mean([r[key] for r in rs])) for key in ("acc", "H_det", "acc_fused_D1", "H_D1", "rescue_vs_PO_LR", "harm_vs_PO_LR")}
+            for a, rs in rep.items()}
+    out = {"chosen_lr_suffix": ch, "summary_pp": summ, "auroc_det_pp": 100 * float(np.mean([r["auroc_det"] for r in rep["PO_LR"]])),
+           "auroc_D1_pp": 100 * float(np.mean([r["auroc_D1"] for r in rep["PO_LR"]])), "per_domain": rep}
+    print(json.dumps(out, indent=1, default=float))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["s1", "s2-choose", "s2"])
+    ap.add_argument("cmd", choices=["s1", "s2-choose", "s2", "s2-report"])
+    ap.add_argument("--db0", default=os.environ.get("DB0_OUT", "/media/aisya/Data/DOCO_5080/DB0"))
     ap.add_argument("--runs", default=os.path.join(os.environ.get("VRDD_WORK_ROOT", "/media/aisya/Data/DOCO_5080/work"), "DOCO_SM", "runs"))
     ap.add_argument("--tag", default="main")
     ap.add_argument("--stream", default="places365")
     a = ap.parse_args()
     root = Path(a.runs) / a.tag / a.stream
-    {"s1": s1, "s2-choose": s2_choose, "s2": s2}[a.cmd](root)
+    if a.cmd == "s2-report":
+        s2_report(root, a.db0)
+    else:
+        {"s1": s1, "s2-choose": s2_choose, "s2": s2}[a.cmd](root)
 
 
 if __name__ == "__main__":
