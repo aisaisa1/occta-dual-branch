@@ -1,0 +1,94 @@
+sanity: bank self-NCM ACC 90.27% (index alignment of prototypes and labels)
+E6 CN + TSR (top-5, tau=0.05, EMA 0.9, bank 10/class); cand dinov2_l14_lc; mean of 15 domains; DEV = mean of streams
+
+=== VRDD + dinov2_l14_lc
+--- places365: LOGP ACC 70.57 (rejected 47.9, both-wrong 5.7); DINO head 62.21; truth in top-5: all 88.9, rejected 76.0, both-wrong 58.9
+  NCM-source 1000-way ACC: RAW 57.51, CEN 58.32, WHT 58.39
+  inside top-5 when truth is there (all / rejected / both-wrong): LOGP choice 79.1 / 62.4 / 10.1; prototype choice RAW 67.9 / 51.8 / 24.7; CEN 68.5 / 52.5 / 25.4; WHT 68.5 / 52.6 / 25.5
+  prototype noise (5+5 images/class, all knowns with truth in top-5): RAW half A 66.4 half B 66.5 full 67.9; CEN half A 67.0 half B 67.1 full 68.5; WHT half A 67.0 half B 67.2 full 68.5
+  EMA updates: 28.9 samples/batch, unknown share 17.2%; DIAGNOSTIC strictly-prior WHT in-top-5 prototype ACC 68.5 (vs batch-online 68.5)
+  TSR RAW: b0.5: ACC 70.16 rej 48.2 bw 9.3 resc 2.94 harm 3.35 (fixes 10.0% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.60 rej 46.6 bw 11.2 resc 3.80 harm 5.76 (fixes 12.9% of LOGP errors, breaks 8.2% of LOGP-correct) | b2.0: ACC 66.22 rej 44.4 bw 12.5 resc 4.32 harm 8.66 (fixes 14.7% of LOGP errors, breaks 12.3% of LOGP-correct)
+       AUROC ZRUN_E 86.75, CC 79.83, SKNN 79.25, ZRUN_E_CC 86.28, ZRUN_E_SKNN 87.04
+  TSR CEN: b0.5: ACC 70.31 rej 48.4 bw 9.5 resc 3.06 harm 3.32 (fixes 10.4% of LOGP errors, breaks 4.7% of LOGP-correct) | b1.0: ACC 68.77 rej 46.9 bw 11.5 resc 3.91 harm 5.71 (fixes 13.3% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.54 rej 44.8 bw 13.0 resc 4.48 harm 8.50 (fixes 15.2% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 86.75, CC 80.00, SKNN 79.13, ZRUN_E_CC 86.34, ZRUN_E_SKNN 87.00
+  TSR WHT: b0.5: ACC 70.34 rej 48.5 bw 9.6 resc 3.08 harm 3.30 (fixes 10.5% of LOGP errors, breaks 4.7% of LOGP-correct) | b1.0: ACC 68.78 rej 46.9 bw 11.6 resc 3.93 harm 5.71 (fixes 13.3% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.53 rej 44.8 bw 13.0 resc 4.49 harm 8.53 (fixes 15.2% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 86.75, CC 80.07, SKNN 79.17, ZRUN_E_CC 86.36, ZRUN_E_SKNN 86.99
+--- ssb_hard: LOGP ACC 70.69 (rejected 50.0, both-wrong 5.7); DINO head 62.21; truth in top-5: all 89.1, rejected 77.7, both-wrong 59.3
+  NCM-source 1000-way ACC: RAW 57.51, CEN 58.14, WHT 58.21
+  inside top-5 when truth is there (all / rejected / both-wrong): LOGP choice 79.1 / 63.8 / 10.0; prototype choice RAW 67.9 / 52.8 / 24.9; CEN 68.3 / 53.3 / 25.3; WHT 68.4 / 53.4 / 25.4
+  prototype noise (5+5 images/class, all knowns with truth in top-5): RAW half A 66.4 half B 66.5 full 67.9; CEN half A 66.9 half B 67.0 full 68.3; WHT half A 66.8 half B 67.1 full 68.4
+  EMA updates: 31.9 samples/batch, unknown share 35.9%; DIAGNOSTIC strictly-prior WHT in-top-5 prototype ACC 68.3 (vs batch-online 68.4)
+  TSR RAW: b0.5: ACC 70.27 rej 50.2 bw 9.4 resc 2.97 harm 3.39 (fixes 10.1% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.73 rej 48.6 bw 11.4 resc 3.85 harm 5.81 (fixes 13.1% of LOGP errors, breaks 8.2% of LOGP-correct) | b2.0: ACC 66.40 rej 46.4 bw 12.9 resc 4.39 harm 8.69 (fixes 15.0% of LOGP errors, breaks 12.3% of LOGP-correct)
+       AUROC ZRUN_E 69.05, CC 67.58, SKNN 67.44, ZRUN_E_CC 69.34, ZRUN_E_SKNN 69.43
+  TSR CEN: b0.5: ACC 70.36 rej 50.3 bw 9.6 resc 3.06 harm 3.40 (fixes 10.5% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.89 rej 48.8 bw 11.6 resc 3.94 harm 5.74 (fixes 13.4% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.55 rej 46.6 bw 13.1 resc 4.46 harm 8.60 (fixes 15.2% of LOGP errors, breaks 12.2% of LOGP-correct)
+       AUROC ZRUN_E 69.05, CC 67.72, SKNN 67.38, ZRUN_E_CC 69.42, ZRUN_E_SKNN 69.48
+  TSR WHT: b0.5: ACC 70.40 rej 50.4 bw 9.6 resc 3.07 harm 3.37 (fixes 10.5% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.90 rej 48.9 bw 11.5 resc 3.93 harm 5.73 (fixes 13.4% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.57 rej 46.6 bw 13.1 resc 4.47 harm 8.59 (fixes 15.2% of LOGP errors, breaks 12.2% of LOGP-correct)
+       AUROC ZRUN_E 69.05, CC 67.77, SKNN 67.40, ZRUN_E_CC 69.44, ZRUN_E_SKNN 69.49
+--- DEV: LOGP ACC 70.63 (rejected 49.0, both-wrong 5.7); DINO head 62.21; truth in top-5: all 89.0, rejected 76.8, both-wrong 59.1
+  NCM-source 1000-way ACC: RAW 57.51, CEN 58.23, WHT 58.30
+  inside top-5 when truth is there (all / rejected / both-wrong): LOGP choice 79.1 / 63.1 / 10.0; prototype choice RAW 67.9 / 52.3 / 24.8; CEN 68.4 / 52.9 / 25.4; WHT 68.4 / 53.0 / 25.4
+  prototype noise (5+5 images/class, all knowns with truth in top-5): RAW half A 66.4 half B 66.5 full 67.9; CEN half A 66.9 half B 67.0 full 68.4; WHT half A 66.9 half B 67.1 full 68.4
+  EMA updates: 30.4 samples/batch, unknown share 26.6%; DIAGNOSTIC strictly-prior WHT in-top-5 prototype ACC 68.4 (vs batch-online 68.4)
+  TSR RAW: b0.5: ACC 70.22 rej 49.2 bw 9.3 resc 2.96 harm 3.37 (fixes 10.1% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.67 rej 47.6 bw 11.3 resc 3.82 harm 5.79 (fixes 13.0% of LOGP errors, breaks 8.2% of LOGP-correct) | b2.0: ACC 66.31 rej 45.4 bw 12.7 resc 4.35 harm 8.68 (fixes 14.8% of LOGP errors, breaks 12.3% of LOGP-correct)
+       AUROC ZRUN_E 77.90, CC 73.70, SKNN 73.35, ZRUN_E_CC 77.81, ZRUN_E_SKNN 78.24
+  TSR CEN: b0.5: ACC 70.33 rej 49.4 bw 9.5 resc 3.06 harm 3.36 (fixes 10.4% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.83 rej 47.8 bw 11.6 resc 3.92 harm 5.73 (fixes 13.4% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.54 rej 45.7 bw 13.0 resc 4.47 harm 8.55 (fixes 15.2% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 77.90, CC 73.86, SKNN 73.26, ZRUN_E_CC 77.88, ZRUN_E_SKNN 78.24
+  TSR WHT: b0.5: ACC 70.37 rej 49.4 bw 9.6 resc 3.08 harm 3.34 (fixes 10.5% of LOGP errors, breaks 4.7% of LOGP-correct) | b1.0: ACC 68.84 rej 47.9 bw 11.6 resc 3.93 harm 5.72 (fixes 13.4% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.55 rej 45.7 bw 13.0 resc 4.48 harm 8.56 (fixes 15.2% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 77.90, CC 73.92, SKNN 73.29, ZRUN_E_CC 77.90, ZRUN_E_SKNN 78.24
+  H DEV LOGP+ZRUN_E (D1) 73.76
+  H DEV RAW: TSR b0.5+ZRUN_E 73.52 / +ZRUN_E_CC 73.50, TSR b1.0+ZRUN_E 72.63 / +ZRUN_E_CC 72.61, TSR b2.0+ZRUN_E 71.25 / +ZRUN_E_CC 71.23; LOGP+ZRUN_E_SKNN 73.91
+  H DEV CEN: TSR b0.5+ZRUN_E 73.59 / +ZRUN_E_CC 73.60, TSR b1.0+ZRUN_E 72.73 / +ZRUN_E_CC 72.74, TSR b2.0+ZRUN_E 71.40 / +ZRUN_E_CC 71.41; LOGP+ZRUN_E_SKNN 73.92
+  H DEV WHT: TSR b0.5+ZRUN_E 73.61 / +ZRUN_E_CC 73.63, TSR b1.0+ZRUN_E 72.73 / +ZRUN_E_CC 72.75, TSR b2.0+ZRUN_E 71.40 / +ZRUN_E_CC 71.42; LOGP+ZRUN_E_SKNN 73.92
+  per-domain dACC TSR CEN b1 - LOGP places365: min -5.29 negative 14/15 :: -2.0 -3.1 -2.4 +0.6 -5.3 -0.5 -0.0 -1.2 -2.9 -2.1 -2.3 -0.6 -3.7 -0.8 -0.5
+  per-domain dACC TSR WHT b1 - LOGP places365: min -5.31 negative 14/15 :: -2.0 -3.1 -2.4 +0.6 -5.3 -0.4 -0.0 -1.2 -2.8 -2.1 -2.3 -0.6 -3.6 -0.8 -0.6
+  per-domain dACC TSR CEN b1 - LOGP ssb_hard: min -4.83 negative 14/15 :: -1.7 -3.4 -2.4 +1.1 -4.8 -0.0 -0.6 -0.7 -3.5 -2.1 -2.0 -1.4 -4.5 -0.7 -0.2
+  per-domain dACC TSR WHT b1 - LOGP ssb_hard: min -4.77 negative 14/15 :: -1.7 -3.4 -2.5 +1.1 -4.8 -0.1 -0.6 -0.8 -3.5 -2.1 -2.0 -1.4 -4.3 -0.7 -0.1
+
+=== DOCO + dinov2_l14_lc
+--- places365: LOGP ACC 70.54 (rejected 48.2, both-wrong 5.5); DINO head 62.21; truth in top-5: all 88.8, rejected 75.8, both-wrong 58.4
+  NCM-source 1000-way ACC: RAW 57.51, CEN 58.34, WHT 58.42
+  inside top-5 when truth is there (all / rejected / both-wrong): LOGP choice 79.2 / 63.1 / 9.9; prototype choice RAW 67.9 / 51.8 / 25.0; CEN 68.5 / 52.5 / 25.8; WHT 68.5 / 52.6 / 25.9
+  prototype noise (5+5 images/class, all knowns with truth in top-5): RAW half A 66.5 half B 66.5 full 67.9; CEN half A 67.1 half B 67.1 full 68.5; WHT half A 67.1 half B 67.2 full 68.5
+  EMA updates: 29.3 samples/batch, unknown share 20.1%; DIAGNOSTIC strictly-prior WHT in-top-5 prototype ACC 68.5 (vs batch-online 68.5)
+  TSR RAW: b0.5: ACC 70.12 rej 48.3 bw 9.6 resc 3.05 harm 3.47 (fixes 10.3% of LOGP errors, breaks 4.9% of LOGP-correct) | b1.0: ACC 68.52 rej 46.6 bw 11.4 resc 3.86 harm 5.89 (fixes 13.1% of LOGP errors, breaks 8.3% of LOGP-correct) | b2.0: ACC 66.23 rej 44.4 bw 12.9 resc 4.40 harm 8.72 (fixes 14.9% of LOGP errors, breaks 12.4% of LOGP-correct)
+       AUROC ZRUN_E 84.57, CC 79.81, SKNN 79.25, ZRUN_E_CC 84.74, ZRUN_E_SKNN 85.45
+  TSR CEN: b0.5: ACC 70.27 rej 48.5 bw 9.9 resc 3.15 harm 3.43 (fixes 10.7% of LOGP errors, breaks 4.9% of LOGP-correct) | b1.0: ACC 68.74 rej 47.1 bw 11.8 resc 4.02 harm 5.82 (fixes 13.7% of LOGP errors, breaks 8.3% of LOGP-correct) | b2.0: ACC 66.53 rej 44.9 bw 13.3 resc 4.53 harm 8.54 (fixes 15.4% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 84.57, CC 80.03, SKNN 79.16, ZRUN_E_CC 84.80, ZRUN_E_SKNN 85.43
+  TSR WHT: b0.5: ACC 70.29 rej 48.6 bw 9.9 resc 3.18 harm 3.43 (fixes 10.8% of LOGP errors, breaks 4.9% of LOGP-correct) | b1.0: ACC 68.77 rej 47.1 bw 11.9 resc 4.03 harm 5.81 (fixes 13.7% of LOGP errors, breaks 8.2% of LOGP-correct) | b2.0: ACC 66.58 rej 45.0 bw 13.3 resc 4.55 harm 8.51 (fixes 15.4% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 84.57, CC 80.11, SKNN 79.21, ZRUN_E_CC 84.83, ZRUN_E_SKNN 85.43
+--- ssb_hard: LOGP ACC 70.39 (rejected 49.7, both-wrong 5.7); DINO head 62.21; truth in top-5: all 88.8, rejected 77.2, both-wrong 58.6
+  NCM-source 1000-way ACC: RAW 57.51, CEN 58.17, WHT 58.26
+  inside top-5 when truth is there (all / rejected / both-wrong): LOGP choice 79.0 / 63.7 / 10.1; prototype choice RAW 68.0 / 53.0 / 25.0; CEN 68.4 / 53.3 / 25.4; WHT 68.4 / 53.4 / 25.5
+  prototype noise (5+5 images/class, all knowns with truth in top-5): RAW half A 66.5 half B 66.5 full 68.0; CEN half A 66.9 half B 67.0 full 68.4; WHT half A 67.0 half B 67.1 full 68.4
+  EMA updates: 32.0 samples/batch, unknown share 35.5%; DIAGNOSTIC strictly-prior WHT in-top-5 prototype ACC 68.5 (vs batch-online 68.4)
+  TSR RAW: b0.5: ACC 70.05 rej 49.9 bw 9.3 resc 3.06 harm 3.40 (fixes 10.3% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.55 rej 48.5 bw 11.3 resc 3.93 harm 5.77 (fixes 13.3% of LOGP errors, breaks 8.2% of LOGP-correct) | b2.0: ACC 66.23 rej 46.2 bw 12.8 resc 4.50 harm 8.66 (fixes 15.2% of LOGP errors, breaks 12.3% of LOGP-correct)
+       AUROC ZRUN_E 69.69, CC 67.64, SKNN 67.44, ZRUN_E_CC 69.91, ZRUN_E_SKNN 70.05
+  TSR CEN: b0.5: ACC 70.15 rej 50.0 bw 9.5 resc 3.16 harm 3.40 (fixes 10.7% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.75 rej 48.8 bw 11.6 resc 4.05 harm 5.69 (fixes 13.7% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.48 rej 46.5 bw 13.1 resc 4.60 harm 8.51 (fixes 15.5% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 69.69, CC 67.77, SKNN 67.36, ZRUN_E_CC 69.98, ZRUN_E_SKNN 70.09
+  TSR WHT: b0.5: ACC 70.18 rej 50.1 bw 9.5 resc 3.18 harm 3.39 (fixes 10.7% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.76 rej 48.7 bw 11.7 resc 4.05 harm 5.68 (fixes 13.7% of LOGP errors, breaks 8.1% of LOGP-correct) | b2.0: ACC 66.47 rej 46.5 bw 13.0 resc 4.60 harm 8.51 (fixes 15.5% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 69.69, CC 67.82, SKNN 67.37, ZRUN_E_CC 70.00, ZRUN_E_SKNN 70.09
+--- DEV: LOGP ACC 70.47 (rejected 48.9, both-wrong 5.6); DINO head 62.21; truth in top-5: all 88.8, rejected 76.5, both-wrong 58.5
+  NCM-source 1000-way ACC: RAW 57.51, CEN 58.25, WHT 58.34
+  inside top-5 when truth is there (all / rejected / both-wrong): LOGP choice 79.1 / 63.4 / 10.0; prototype choice RAW 68.0 / 52.4 / 25.0; CEN 68.4 / 52.9 / 25.6; WHT 68.5 / 53.0 / 25.7
+  prototype noise (5+5 images/class, all knowns with truth in top-5): RAW half A 66.5 half B 66.5 full 68.0; CEN half A 67.0 half B 67.1 full 68.4; WHT half A 67.0 half B 67.1 full 68.5
+  EMA updates: 30.6 samples/batch, unknown share 27.8%; DIAGNOSTIC strictly-prior WHT in-top-5 prototype ACC 68.5 (vs batch-online 68.5)
+  TSR RAW: b0.5: ACC 70.08 rej 49.1 bw 9.4 resc 3.05 harm 3.43 (fixes 10.3% of LOGP errors, breaks 4.9% of LOGP-correct) | b1.0: ACC 68.54 rej 47.6 bw 11.3 resc 3.90 harm 5.83 (fixes 13.2% of LOGP errors, breaks 8.3% of LOGP-correct) | b2.0: ACC 66.23 rej 45.3 bw 12.8 resc 4.45 harm 8.69 (fixes 15.1% of LOGP errors, breaks 12.3% of LOGP-correct)
+       AUROC ZRUN_E 77.13, CC 73.73, SKNN 73.35, ZRUN_E_CC 77.33, ZRUN_E_SKNN 77.75
+  TSR CEN: b0.5: ACC 70.21 rej 49.3 bw 9.7 resc 3.16 harm 3.42 (fixes 10.7% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.75 rej 47.9 bw 11.7 resc 4.04 harm 5.76 (fixes 13.7% of LOGP errors, breaks 8.2% of LOGP-correct) | b2.0: ACC 66.50 rej 45.7 bw 13.2 resc 4.56 harm 8.52 (fixes 15.4% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 77.13, CC 73.90, SKNN 73.26, ZRUN_E_CC 77.39, ZRUN_E_SKNN 77.76
+  TSR WHT: b0.5: ACC 70.23 rej 49.3 bw 9.7 resc 3.18 harm 3.41 (fixes 10.8% of LOGP errors, breaks 4.8% of LOGP-correct) | b1.0: ACC 68.76 rej 47.9 bw 11.8 resc 4.04 harm 5.75 (fixes 13.7% of LOGP errors, breaks 8.2% of LOGP-correct) | b2.0: ACC 66.53 rej 45.7 bw 13.2 resc 4.57 harm 8.51 (fixes 15.5% of LOGP errors, breaks 12.1% of LOGP-correct)
+       AUROC ZRUN_E 77.13, CC 73.96, SKNN 73.29, ZRUN_E_CC 77.42, ZRUN_E_SKNN 77.76
+  H DEV LOGP+ZRUN_E (D1) 73.40
+  H DEV RAW: TSR b0.5+ZRUN_E 73.17 / +ZRUN_E_CC 73.26, TSR b1.0+ZRUN_E 72.28 / +ZRUN_E_CC 72.37, TSR b2.0+ZRUN_E 70.94 / +ZRUN_E_CC 71.03; LOGP+ZRUN_E_SKNN 73.67
+  H DEV CEN: TSR b0.5+ZRUN_E 73.24 / +ZRUN_E_CC 73.37, TSR b1.0+ZRUN_E 72.41 / +ZRUN_E_CC 72.53, TSR b2.0+ZRUN_E 71.11 / +ZRUN_E_CC 71.23; LOGP+ZRUN_E_SKNN 73.67
+  H DEV WHT: TSR b0.5+ZRUN_E 73.26 / +ZRUN_E_CC 73.39, TSR b1.0+ZRUN_E 72.42 / +ZRUN_E_CC 72.55, TSR b2.0+ZRUN_E 71.12 / +ZRUN_E_CC 71.25; LOGP+ZRUN_E_SKNN 73.68
+  per-domain dACC TSR CEN b1 - LOGP places365: min -5.01 negative 14/15 :: -2.5 -3.3 -2.7 +0.8 -5.0 -0.2 -0.4 -1.1 -3.4 -1.8 -2.0 -1.0 -3.7 -0.5 -0.3
+  per-domain dACC TSR WHT b1 - LOGP places365: min -5.01 negative 14/15 :: -2.4 -3.2 -2.6 +0.9 -5.0 -0.2 -0.3 -1.1 -3.4 -1.7 -2.0 -1.0 -3.5 -0.5 -0.4
+  per-domain dACC TSR CEN b1 - LOGP ssb_hard: min -4.57 negative 11/15 :: -2.5 -3.1 -2.6 +0.5 -4.6 +0.1 +0.1 -1.1 -2.9 -1.4 -2.1 -0.8 -3.7 -0.6 +0.1
+  per-domain dACC TSR WHT b1 - LOGP ssb_hard: min -4.71 negative 11/15 :: -2.2 -3.1 -2.6 +0.6 -4.7 +0.1 +0.1 -1.1 -2.9 -1.4 -2.1 -0.8 -3.7 -0.6 +0.1
+
+===== PREREGISTERED (Amendment D4): selection on dev H over norm x beta x {ZRUN_E, ZRUN_E_CC}
+  best config WHT beta 0.5 + ZRUN_E_CC: ACC 70.37 (D1 70.63, -0.26), H 73.63 (D1 73.76, -0.13); per-stream dACC places365 -0.22, ssb_hard -0.30; worst domain -2.22
+  D4 decision: NO-GO
+  attribution (identical config): VRDD+CN-TSR ACC 70.37 H 73.63 | DOCO+CN-TSR ACC 70.23 H 73.39 | gain over own D1: VRDD -0.26 / -0.13, DOCO -0.23 / -0.01; VRDD - DOCO with CN-TSR +0.14 / +0.24
+Notes: moments are batch-online (current batch's D1-known samples enter before its prediction, as BN adaptation); the strictly-prior variant is diagnostic only. Everything outside the PREREGISTERED block is exploratory.
