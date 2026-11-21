@@ -116,3 +116,15 @@ so K = 10 neighbours necessarily cross classes; this was fixed in D3 before the 
 DOCO + cand behaves identically, so none of it is VRDD-specific. Conclusion: post-hoc use of the frozen DINOv2 branch
 (fusion E1, weighting A/B, source kNN E4, target graph E5) is exhausted at about +0.2 over DOCO + cand; only adaptation
 (E3, E2) remains.
+
+## Amendment D4 (2026-11-21, after E3 + audit R, before any E6 run)
+Stage E6 (CPU, `db1_e6_tsr.py`, design in DESIGN_FAST_SLOW_DRAFT.md, candidate K1 CN-TSR). Fixed before the run: top-k = 5
+of the LOGP fusion; tau = 0.05; source prototypes = mean of the D2 bank (10 clean ImageNet-train images / class); moment
+correction RAW / CEN / WHT with per-dimension EMA 0.9 over batches, updated with the current batch's D1-known samples
+(z > 0, no labels) before prediction; beta in {0.5, 1, 2}. Detection: CC = max prototype cosine within the top-5, SKNN =
+10th cosine to the bank on normalised features, each combined with ZRUN_E by causal running z.
+**GO (all required, dev, VRDD + DINO):** the best TSR configuration (norm x beta, selected on dev) reaches >= +1.0 ACC and
+>= +1.0 H over D1 (LOGP + ZRUN_E: 70.63 / 73.76), ACC gain positive on both dev streams, no dev domain with dACC < -1.0.
+Detection variants follow the same H rule. **Attribution:** the same configuration on DOCO + DINO is reported; a gain
+that DOCO + DINO shares equally makes CN-TSR a module, claimed as such. **NO-GO:** the dual-backbone line stops as a
+main-method route; E3C (proposed in E3R_RESULT.md, never approved) is withdrawn. A GO does not authorise K2 or any GPU run.
