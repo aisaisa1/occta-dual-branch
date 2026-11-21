@@ -104,3 +104,15 @@ The E5 graph logic of D3 is unchanged (GRAPH, TKNN, DIS identical); the script o
   label contamination is the limiter) and not from propagating the branches' own errors.
 - **Interpretation of ORACLE:** ORACLE minus GRAPH = loss caused by pseudo-label contamination; ORACLE minus LOGP = what
   the geometry alone could offer. Configuration is frozen before any test stream.
+
+## Result note E5 (2026-11-21, 5080 seed 1, dev; DB1_E5_REPORT.txt, commit 144ad1b on setup-5080)
+REJECTED under D3a. GRAPH best (beta 0.5) dev H 72.39 vs D1 73.76 (-1.37), ACC 68.19 vs 70.63; GRAPH beta 1 lowers ACC on
+30/30 dev domains; rescue (8.1%) barely above harm (7.3%) at beta 0.5 and below it at larger beta. MAJ and PROTO are worse
+or equal. Detection: TKNN AUROC 39.8 (inverted: unknown queries find 57.6% unknown neighbours, memory 26.2% unknown),
+PROTO 61.1, DIS 67.2; every ZRUN_E combination lowers H. Audit: neighbour true-class purity 16.4% (both-wrong 6.3%) while
+neighbour pseudo-label accuracy is 76.7% -> the limiter is feature geometry, not label contamination; ORACLE (true labels)
+also lowers ACC (61.35 at beta 0.5). Known design limitation: M = 4096 for 1000 classes holds about 4 entries per class,
+so K = 10 neighbours necessarily cross classes; this was fixed in D3 before the run and is recorded, not re-tuned.
+DOCO + cand behaves identically, so none of it is VRDD-specific. Conclusion: post-hoc use of the frozen DINOv2 branch
+(fusion E1, weighting A/B, source kNN E4, target graph E5) is exhausted at about +0.2 over DOCO + cand; only adaptation
+(E3, E2) remains.

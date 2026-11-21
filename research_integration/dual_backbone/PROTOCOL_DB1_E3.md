@@ -40,3 +40,12 @@ that post-hoc fusion cannot give.
 - Harness: `strong_method/run_xd.py` (copy of run_sm10.py + XD arms; run_sm10/run_sm8 unchanged), on the 5080 via
   `VRDD_HARNESS=run_xd`. Analysis: `dual_backbone/db1_e3_analyze.py`.
 - Compute: candidate 309.5 M params, 60.9 s/domain inference (5080); its logits are read from the DB0 cache.
+
+## Result note (2026-11-21, 5080 seed 1, dev; DB1_E3_REPORT.txt, commit c58bed1 on setup-5080)
+Both arms FAIL the primary and the secondary gate; no collapse domain.
+- PO_LR_XD05: student alone 67.04 vs PO_LR 66.23 (+0.80 < +1.0); fused ACC 70.90 / H 73.92 vs DOCO+cand 70.47 / 73.40
+  (+0.43 / +0.52 < +1.0). Places +1.12 alone, SSB-Hard +0.49.
+- PO_LR_XD10: +0.60 alone; +0.23 / +0.41 vs DOCO+cand.
+- Smaller lambda is better (XD05 > XD10 on both streams). Of the +0.80 student gain only +0.27 survives fusion with the
+  same candidate: what the student absorbs from DINOv2 is largely what LOGP fusion already provides.
+DOCO_XD attribution control is not run (primary gate failed). Q3/Q4 of E3R_ANALYSIS_PLAN.md wait for audit R.
