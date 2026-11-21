@@ -298,3 +298,9 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
 - 2026-11-21 Priority set by the user: method-winning experiments before extra test datasets (CIFAR).
   PROTOCOL_DB1_DEV.md frozen (dev = Places + SSB-Hard; test = other 4 ImageNet-C streams, LAION-C, CIFAR; online fusion
   rules; DOCO + same candidate as attribution control). Stage E1 script db1_e1_fusion.py (CPU), synthetic end-to-end test OK.
+- 2026-11-21 **DB1 E1 (5080, dev):** best online VRDD + DINOv2-L = LOGP+ZRUN, dev ACC 70.63 / AUROC 77.90 / H 73.76
+  (VRDD alone H 70.59). DOCO + DINOv2-L same rule: ACC 70.47 / H 73.40 -> VRDD margin shrinks to +0.16 ACC / +0.36 H.
+  ZRUN online >= RANK offline. CONF weighting worse than LOGP. Amendment D1 to PROTOCOL_DB1_DEV (final-test rule fixed to
+  3/4 ImageNet-C test streams + LAION-C mean; fixed-weight controls; CDIM arXiv 2611.04489 recorded as related work).
+  Analysis A/B script (db1_ab_complementarity.py, info only) + PROTOCOL_DB1_E3_DRAFT.md (frozen-anchor co-adaptation).
+  5080 CIFAR pilot A0 failed (head size 1000 vs 10 in run_cifar A0 path) - deferred per priority.
