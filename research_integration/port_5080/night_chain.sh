@@ -3,6 +3,8 @@
 # closed-set seed 1 -> F1. One GPU job at a time; frozen gates decide; no tuning; nothing is deleted.
 set -uo pipefail
 : "${VRDD_WORK_ROOT:?source env_5080.sh first}"
+case "$VRDD_WORK_ROOT" in /mnt/data_recovery*) echo "VRDD_WORK_ROOT is on the read-only SSD: refuse"; exit 1;; esac
+touch "$VRDD_WORK_ROOT/.rw_check" && rm "$VRDD_WORK_ROOT/.rw_check" || { echo "VRDD_WORK_ROOT not writable: refuse"; exit 1; }
 L=research_integration/port_5080/logs; mkdir -p "$L"; S=$L/night_summary.txt
 say() { echo "$(date '+%F %T') $*" | tee -a "$S"; }
 say "night chain start"
@@ -36,7 +38,7 @@ fi
 
 # ---- closed-set seed 1 (PROTOCOL_CLOSED.md, Amendment C1) ----
 (
-  export VRDD_P1_ROOT="$VRDD_WORK_ROOT/P1CLOSED/P1"; export VRDD_WORK_ROOT=/media/aisya/Data/DOCO_5080/work_closed
+  export VRDD_P1_ROOT="$VRDD_WORK_ROOT/P1CLOSED/P1"; export VRDD_WORK_ROOT="${VRDD_5080_ROOT:?set VRDD_5080_ROOT in env_5080.sh}/work_closed"
   B="$VRDD_WORK_ROOT/DOCO_SM/runs/main/places365/A0/00_gaussian_noise"
   if [ -d "$B" ] && [ ! -f "$B/COMPLETE.json" ]; then
     mkdir -p "$VRDD_WORK_ROOT/DOCO_SM/runs/_blocked" && mv "$B" "$VRDD_WORK_ROOT/DOCO_SM/runs/_blocked/A0_00_config_identity_20261121"; fi

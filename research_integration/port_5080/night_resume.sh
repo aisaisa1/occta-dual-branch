@@ -11,7 +11,7 @@ if pgrep -f "night_chain|run_sm_linux|run_sm_closed|closed_source|f1_extract" >/
   echo "a GPU job / chain is still running: nothing moved, not resumed"; exit 1; fi
 ts=$(date +%Y%m%d_%H%M%S)
 echo "$(date '+%F %T') RESUME after interruption ($ts)" | tee -a "$S"
-for root in "$VRDD_WORK_ROOT/DOCO_SM/runs" "/media/aisya/Data/DOCO_5080/work_closed/DOCO_SM/runs"; do
+for root in "$VRDD_WORK_ROOT/DOCO_SM/runs" "${VRDD_5080_ROOT:?set VRDD_5080_ROOT}/work_closed/DOCO_SM/runs"; do
   [ -d "$root" ] || continue
   echo "== complete domains under $root (DCP and closed arms):" | tee -a "$S"
   find "$root" -path "*/_*" -prune -o -name COMPLETE.json -newermt "2026-11-21 17:00" -print 2>/dev/null \
@@ -23,7 +23,7 @@ for root in "$VRDD_WORK_ROOT/DOCO_SM/runs" "/media/aisya/Data/DOCO_5080/work_clo
     fi
   done
 done
-SRC=/media/aisya/Data/DOCO_5080/work_closed/P1CLOSED_SOURCE
+SRC="$VRDD_5080_ROOT/work_closed/P1CLOSED_SOURCE"
 if [ -d "$SRC" ] && [ ! -f "$SRC/SOURCE_MANIFEST.json" ]; then
   mkdir -p "$(dirname "$SRC")/_interrupted_$ts"; mv "$SRC" "$(dirname "$SRC")/_interrupted_$ts/"
   echo "moved partial P1CLOSED_SOURCE -> _interrupted_$ts/" | tee -a "$S"
