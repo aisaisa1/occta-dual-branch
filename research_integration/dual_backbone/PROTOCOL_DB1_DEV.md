@@ -42,3 +42,24 @@ Compute is always reported (params, s/domain) next to C1 (DOCO 4x ensemble).
 ## Final test (after freeze)
 Paired against DOCO+P1, DOCO + same frozen candidate with the same rules, VRDD-K1, and C1; per-stream means of
 ACC / AUROC / H over seeds 1-3; claim only effects whose sign holds on >= 4/5 ImageNet-C test streams.
+
+## Amendment D1 (2026-11-21, after E1 on dev, before any test-stream run)
+- **E1 result (5080 seed 1, dev):** best online combination for VRDD + dinov2_l14_lc is `LOGP+ZRUN`, dev H 73.76
+  (P50+ZRUN 73.45: +0.31, ACC 70.63 vs 70.08; BASE+BASE 70.59). Per the selection rule (>= +0.30, ACC not lower) it
+  replaces P50+ZRUN, with a margin of only +0.01 above the threshold. ZRUN (online) matches or exceeds RANK (offline):
+  77.90 vs 77.70. `CONF` (per-sample confidence weights) is worse than LOGP (ACC 69.09 vs 70.63).
+- **Attribution finding:** with the same rule, DOCO + dinov2_l14_lc reaches ACC 70.47 / H 73.40; VRDD's margin over DOCO
+  shrinks from +0.83 ACC (single backbone) to +0.16 ACC / +0.36 H. Post-hoc fusion is method-agnostic, so it cannot be
+  the contribution; stage E3 (fusion inside the adaptation) is the main candidate.
+- **Correction of the final-test rule:** the ImageNet-C test streams are four (Textures, iNaturalist, SUN, NINCO). The
+  "sign holds on >= 4/5 streams" rule is replaced by: sign holds on >= 3/4 ImageNet-C test streams **and** the LAION-C
+  six-stream mean has the same sign.
+- **Fixed-weight controls (added):** any adaptive weighting must beat the best fixed weights selected on dev:
+  classification LOGP with weight w_V in {0.25, 0.50, 0.75}, detection ZRUN with w_V in {1/3, 1/2, 2/3}.
+- **Analysis A/B (CPU, `db1_ab_complementarity.py`, information only):** 2x2 correctness table of VRDD vs DINOv2 on
+  known samples, oracle-selection ceiling, AUROC of label-free signals for picking the correct branch on disagreements,
+  and per-branch contribution to known/unknown separation. Used only to decide whether a reliability-weighting
+  mechanism is worth building; never to select a configuration.
+- **Related work found (verified):** CDIM, "Bridging CLIP with DINO: Cross-Modal Information Maximization for Online
+  Test-Time Adaptation", arXiv 2611.04489 (NeurIPS 2026): frozen DINO + CLIP logit ensemble, gated info-max, closed set.
+  A frozen DINO second branch is therefore not claimed as new; the open-set / dual-task use is the distinguishing axis.
