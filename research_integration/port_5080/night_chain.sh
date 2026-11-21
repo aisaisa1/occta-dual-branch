@@ -41,7 +41,8 @@ fi
   if [ -d "$B" ] && [ ! -f "$B/COMPLETE.json" ]; then
     mkdir -p "$VRDD_WORK_ROOT/DOCO_SM/runs/_blocked" && mv "$B" "$VRDD_WORK_ROOT/DOCO_SM/runs/_blocked/A0_00_config_identity_20261121"; fi
   bash research_integration/port_5080/run_stream_closed.sh places365 A0 1 main 0 0 || { echo "closed A0 parity gate FAILED"; exit 1; }
-  python -B -m research_integration.port_5080.closed_source --output-root "$VRDD_WORK_ROOT/P1CLOSED_SOURCE" || exit 1
+  if [ ! -f "$VRDD_WORK_ROOT/P1CLOSED_SOURCE/SOURCE_MANIFEST.json" ]; then   # resume-safe: skip a finished source run
+    python -B -m research_integration.port_5080.closed_source --output-root "$VRDD_WORK_ROOT/P1CLOSED_SOURCE" || exit 1; fi
   for arm in A0_ALL PO_LR PO_LR_ALL; do bash research_integration/port_5080/run_stream_closed.sh places365 $arm 1 main || exit 1; done
 ) >> "$L/closed_seed1_chain.txt" 2>&1 && say "closed-set seed 1 COMPLETE" || say "closed-set seed 1 FAILED/STOPPED (see $L/closed_seed1_chain.txt)"
 
