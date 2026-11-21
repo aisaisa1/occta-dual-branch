@@ -165,3 +165,64 @@ VRDD-K1 ACC > DOCO in 11/15 domains; H > DOCO in 15/15.
 
 Peak VRAM reserved by the harness: 4.4–4.6 GiB (A0). The `build_p1` DOCO path is about 3.6× faster than the 3060 A0. Harness
 arms are slower than `build_p1` because of per-batch logit capture and the bitwise gates.
+
+## 8. SM10 screen (PROTOCOL_SM10, 5080, Places365, seed 1): REJECT
+`PO_LR_EG` vs `PO_LR`, 15/15 domains COMPLETE. The gate is frozen: ΔACC ≥ +0.30 **and** ≥ 9/15 domains won.
+
+| | PO_LR | PO_LR_EG | Δ |
+|---|---:|---:|---:|
+| Mean ACC (`metrics.json`) | 66.08 | 66.20 | **+0.12** (gate +0.30: fail) |
+| Domains won (ACC) | – | 9/15 | gate 9/15: pass |
+| Purity of the admitted set (`used & labels>=0`) | 0.693 | 0.792 | higher in 15/15 domains |
+| ID recall of the admitted set | 0.655 | 0.780 | |
+| Admitted samples per batch | 30.2 | 31.5 | `eg_overlap` with the native mask: 23.8 per batch |
+
+Per-domain ΔACC: +0.10, −0.22, +0.14, +0.66, −1.92, +0.14, +0.64, −0.32, +1.16, +0.18, −0.38, +1.22, +2.40, −1.00, −0.96.
+The admitted set is much cleaner, but ACC hardly changes. Result: negative, and VRDD keeps `PO_LR`.
+
+Paired with `--cls-arm PO_LR_EG` (`port_5080/PAIRED_5080_places365_s1_EG.json`): VRDD-EG 66.20 / 86.55 / 74.90 vs
+VRDD-K1 66.09 / 86.55 / 74.82 (ACC / AUROC / H), so ΔH = +0.08. Compared with DOCO-energy: +0.73 / +4.20 / +2.08.
+`paired.py` ACC for PO_LR is 66.09, while `metrics.json` gives 66.08: the two use different definitions.
+The run_sm8 change pulled in during this run did not affect SM10 (Note N2).
+
+## 9. P1 cache for the other 5 streams (5080, DOCO+P1 seed 1)
+These were built by `build_p1 --resume` on 2026-11-20 between 16:27 and 17:57, by a chain started from another session.
+The sample-ID hash of every domain matches `reference_3060` (`build_p1` also checks the sample list before each run).
+Means are over 15 domains; AUROC is energy. A frozen Sanity range exists only for Places365.
+
+| Stream | hash = 3060 | 5080 ACC / AUROC / H | 3060 ACC / AUROC / H | ΔACC / ΔAUROC | time |
+|---|---|---|---|---|---:|
+| places365 | 15/15 | 65.48 / 82.35 / 72.42 | 65.95 / 80.94 / 72.16 | −0.47 / +1.41 | 18.1 min |
+| textures | 15/15 | 65.15 / 85.32 / 72.78 | 65.37 / 84.91 / 72.85 | −0.22 / +0.41 | 17.7 min |
+| inaturalist | 15/15 | 65.07 / 96.67 / 77.34 | 65.42 / 97.18 / 77.74 | −0.35 / −0.51 | 17.5 min |
+| sun | 15/15 | 64.73 / 92.27 / 75.05 | 65.35 / 92.87 / 75.74 | −0.62 / −0.60 | 17.6 min |
+| ssb_hard | 15/15 | 65.33 / 66.49 / 65.51 | 65.79 / 66.16 / 65.74 | −0.46 / +0.33 | 17.9 min |
+| ninco | 15/15 | 63.95 / 78.50 / 70.38 | 65.53 / 79.52 / 71.79 | −1.58 / −1.02 | 17.6 min |
+
+H here is the `metrics.json` H (entropy), not the energy H of `paired.py`.
+
+## 10. DB0 stage 0 (PROTOCOL_DB0, 5080): G-CLS fail, G-DET pass (thin), G-ENS info
+`dual_backbone/STAGE0_REPORT.txt`, `STAGE0_RESULTS_5080.json` and `META_5080.json` (copied from `$DB0_OUT`). Logits are not
+committed. The chain started DB0 inference at 17:57:56, 11 s after the last `build_p1` ended, so there was no overlap.
+VRDD reference: Places365 66.09 / 86.55, SSB-Hard 66.38 / 66.50 (ACC / AUROC).
+
+- **G-CLS: fail.** The best source-only ACC is 63.55 (vitl14_clip), which is below the threshold VRDD − 1.0 (65.09 on
+  Places365, 65.38 on SSB-Hard).
+- **G-DET: pass, only through dinov2_l14_lc.** Its fused AUROC is 69.12 on SSB-Hard (threshold ≥ 67.50) and 86.28 on
+  Places365 (threshold ≥ 86.25, a margin of 0.03). vitl14_clip (69.56) and vitl16_augreg (68.25) pass on SSB-Hard, but
+  fail on Places365 (83.81 and 84.82).
+- **G-ENS (info):** dinov2_l14_lc gives ens-ACC 69.95 (ρ 0.512) and 70.20 (ρ 0.511), that is +3.86 and +3.82. vitl14_clip
+  gives 69.09 and 69.28 (ρ 0.572). Before any claim this must be compared with C1, the same-backbone ensemble.
+- On SSB-Hard, VRDD AUROC is only +0.01 above DOCO (66.50 vs 66.49).
+
+| Model | params | runtime (2 streams × 15 domains) | s/domain |
+|---|---:|---:|---:|
+| vitb16_augreg2 | 86.57M | 488.5 s | 16.3 |
+| vitl16_augreg | 304.33M | 1402.5 s | 46.8 |
+| vitl14_clip | 304.20M | 1784.6 s | 59.5 |
+| convnextl_in22k | 197.77M | 971.2 s | 32.4 |
+| dinov2_b14_lc | 90.42M | 645.0 s | 21.5 |
+| dinov2_l14_lc | 309.49M | 1827.5 s | 60.9 |
+
+Total inference took 119 min, against the protocol estimate of 30–60 min. The VRDD SSB-Hard runs took 26.7 min (PO_LR) and
+32.1 min (PO_LR_ALL).

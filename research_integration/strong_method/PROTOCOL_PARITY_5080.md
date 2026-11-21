@@ -91,3 +91,11 @@ for the CIFAR pilot: `CIFAR_ROOT="/media/aisya/Data/Dual Branch/data"` and `DOCO
 additions only. No existing variable was changed, and the VRDD harness (`port_5080/run_sm_linux.py`, `linux_paths.py`)
 does not read either variable. The running chain had sourced `env_5080.sh` before the change. `git pull origin main`
 (new `run_sm_linux.py`/`paired.py`) was done only after `PO_LR_ALL` domain 14 had finished.
+
+## Note N2 (2026-11-20, during the SM10 run; no effect on SM10)
+At 16:11 `git pull origin main` (merge 9f4fd7c) brought in commit 0bdd8c7, which changes `strong_method/run_sm8.py`
+(5 added lines, applied only when `upd == "PS_LR"`: a fresh native AdamW is placed in the boundary before saving). The
+SM10 run `places365` `PO_LR_EG` seed 1 was in progress at that time. SM10 runs with `VRDD_HARNESS=run_sm10`, and
+`run_sm10.py` (with `geo_full_continual.run_geo` and `geo_add.run_add`) does not import `run_sm8`, so the changed file was
+never loaded by SM10. The later `ssb_hard` `PO_LR`/`PO_LR_ALL` runs of the DB0 chain use `run_sm8` with the fix, but the
+changed branch is not taken for these arms.

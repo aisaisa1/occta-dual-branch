@@ -1,0 +1,38 @@
+{
+ "vitb16_augreg2": {
+  "kind": "timm",
+  "id": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+  "params": 86567656,
+  "runtime_s": 488.52722292000544
+ },
+ "vitl16_augreg": {
+  "kind": "timm",
+  "id": "vit_large_patch16_224.augreg_in21k_ft_in1k",
+  "params": 304326632,
+  "runtime_s": 1402.5024029540073
+ },
+ "vitl14_clip": {
+  "kind": "timm",
+  "id": "vit_large_patch14_clip_224.openai_ft_in12k_in1k",
+  "params": 304204776,
+  "runtime_s": 1784.627353739008
+ },
+ "convnextl_in22k": {
+  "kind": "timm",
+  "id": "convnext_large.fb_in22k_ft_in1k",
+  "params": 197767336,
+  "runtime_s": 971.1774275240023
+ },
+ "dinov2_b14_lc": {
+  "kind": "hub",
+  "id": "dinov2_vitb14_lc",
+  "params": 90421480,
+  "runtime_s": 644.9641039279959
+ },
+ "dinov2_l14_lc": {
+  "kind": "hub",
+  "id": "dinov2_vitl14_lc",
+  "params": 309489640,
+  "runtime_s": 1827.5278122960008
+ }
+}

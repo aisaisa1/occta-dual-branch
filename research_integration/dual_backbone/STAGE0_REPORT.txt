@@ -1,0 +1,20 @@
+
+== places365 (domains 15, VRDD True) ==
+  DOCO             ACC  65.48  AUROC  82.35
+  VRDD             ACC  66.09  AUROC  86.55
+  vitb16_augreg2   src ACC  54.62  AUROC  67.40  rho 0.610  ens-ACC  65.59
+  vitl16_augreg    src ACC  59.89  AUROC  76.63  rho 0.565  ens-ACC  68.10  fused-AUROC  84.82
+  vitl14_clip      src ACC  63.55  AUROC  71.55  rho 0.572  ens-ACC  69.09  fused-AUROC  83.81
+  convnextl_in22k  src ACC  53.76  AUROC  73.84  rho 0.530  ens-ACC  65.70
+  dinov2_b14_lc    src ACC  46.59  AUROC  72.85  rho 0.447  ens-ACC  65.15  fused-AUROC  83.21
+  dinov2_l14_lc    src ACC  62.21  AUROC  79.83  rho 0.512  ens-ACC  69.95  fused-AUROC  86.28
+
+== ssb_hard (domains 15, VRDD True) ==
+  DOCO             ACC  65.33  AUROC  66.49
+  VRDD             ACC  66.38  AUROC  66.50
+  vitb16_augreg2   src ACC  54.62  AUROC  56.81  rho 0.602  ens-ACC  66.03
+  vitl16_augreg    src ACC  59.89  AUROC  66.48  rho 0.562  ens-ACC  68.32  fused-AUROC  68.25
+  vitl14_clip      src ACC  63.55  AUROC  66.92  rho 0.572  ens-ACC  69.28  fused-AUROC  69.56
+  convnextl_in22k  src ACC  53.76  AUROC  65.31  rho 0.527  ens-ACC  65.95
+  dinov2_b14_lc    src ACC  46.59  AUROC  61.36  rho 0.445  ens-ACC  65.44  fused-AUROC  65.52
+  dinov2_l14_lc    src ACC  62.21  AUROC  68.02  rho 0.511  ens-ACC  70.20  fused-AUROC  69.12
