@@ -84,3 +84,23 @@ fixed to LOGP (D1). Selection by the dev rule above, against the D1 configuratio
 - **Selection rule:** same as D1 (>= +0.30 dev H over D1, ACC not lower). **Attribution:** E5 is also run on DOCO + cand;
   a post-hoc graph that helps DOCO equally is a module, not a VRDD effect, and is reported as such. If a graph signal
   passes, its pseudo-labels become the E3 teacher (graph inside adaptation) in a separate amendment.
+
+## Amendment D3a (2026-11-21, after an external critique of D3, before any E5 result was read)
+The E5 graph logic of D3 is unchanged (GRAPH, TKNN, DIS identical); the script only adds audits and simple baselines.
+- **Baselines added:** MAJ (unweighted majority vote of the K neighbours' hard pseudo-labels) and PROTO (cosine to
+  per-class prototypes of memory features by hard pseudo-label, T3A-style; also as an OOD score), with the same beta grid.
+- **Diagnostic ceiling:** ORACLE = same neighbours, TRUE labels (audit only, never a method).
+- **Audits (true labels used only here):** both-wrong rescue rate and LOGP-correct harm rate per classifier; neighbour
+  true-class purity (feature geometry) vs neighbour pseudo-label accuracy (label contamination), on all known and on
+  both-wrong queries; memory unknown fraction and memory pseudo-label accuracy; fraction of unknown neighbours for
+  known vs unknown queries (unknown clustering); DIS failure modes (unknowns where branches agree, knowns where they
+  disagree); per-domain dACC of GRAPH vs LOGP.
+- **Decision rule (all must hold for GRAPH to proceed):** (1) dev H >= D1 + 0.30 with ACC not lower; (2) GRAPH beats the
+  best of MAJ and PROTO (each at its own best beta) by >= +0.30 dev H, otherwise the simpler baseline is the candidate
+  instead; (3) both-wrong rescue minus LOGP-correct harm is positive on both dev streams; (4) no dev domain with dACC
+  < -1.0. Detection signals (TKNN, PROTO, DIS) follow rule (1) on AUROC/H.
+- **Not allowed from E5 alone:** using the graph as the E3 teacher. That needs a separate amendment, and only if the audit
+  shows the gain comes from geometry (purity on both-wrong queries clearly above neighbour pseudo-label accuracy ->
+  label contamination is the limiter) and not from propagating the branches' own errors.
+- **Interpretation of ORACLE:** ORACLE minus GRAPH = loss caused by pseudo-label contamination; ORACLE minus LOGP = what
+  the geometry alone could offer. Configuration is frozen before any test stream.
