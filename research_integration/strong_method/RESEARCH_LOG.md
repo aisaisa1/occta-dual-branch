@@ -344,3 +344,13 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
   32.68 (dACC +2.38, dAUROC +4.28 vs ent, dH +2.55 vs ent / +2.21 vs energy); VRDD-2x AUROC 65.47, H 33.12. SSB-Hard is the only
   stream with dH < 0 (-0.31 / -0.51). Per-domain wins (ACC) 11-13/18 per stream. Seed 1 DOCO = LAION_P1 cache, seeds 2-3 DOCO = harness
   A0. ImageNet-C 3 seeds unchanged (VRDD-1x dACC +1.18, dH +1.13 / +0.72).
+- 2026-11-22 5080: data SSD (NTFS, MFT/MFTMirr mismatch) now read-only at /mnt/data_recovery; no chkdsk on Ubuntu, not remounted.
+  Writable symlink overlay $HOME/DOCO_5080_rw (port_5080/rw_overlay.py; complete domains linked, partial ones left out, nothing
+  copied). The night chain of 2026-11-21 never started (PC rebooted about 18:38; last run closed A0 d0 17:49, partial).
+- 2026-11-22 DCP S1 BLOCKED (5080) after all 156 batches of Places d0: 'DCPOptimizer' object has no attribute 'state_dict'
+  (runtime boundary save). DINO parity gate passed (b0 0.00765, b1 0.00611 <= 0.05); peak VRAM 7.16 GiB. Fix (code, no protocol
+  change): DCPOptimizer.state_dict / load_state_dict / param_groups / defaults delegate to the prompt optimizer (read-out stays in
+  dcp_state.pt); CPU test T11 added (pass). Protocol breach by my code: run_dcp used torch.hub.load("facebookresearch/dinov2") which
+  DOWNLOADED the dinov2 repo + dinov2_vitl14_pretrain.pth + linear4 head into reproduction_setup/.runtime/torch-cache/hub on the 5080
+  (old hub cache was not on TORCH_HOME). Files kept (not deleted). DINO loading in run_dcp and f1_extract now goes through
+  dcp.load_dinov2_lc_local (local hub only, refuses if missing; no download possible).

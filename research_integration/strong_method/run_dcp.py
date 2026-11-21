@@ -438,7 +438,8 @@ def run(arm, index, n_batches, tag, seed=1):
                 "dcp_mode": alog["dcp_mode"], "dcp_frozen": alog["dcp_frozen"], "dcp_lr_u": alog["dcp_lr_u"]})
             from PIL import Image as _Image
             from torchvision import transforms as _T
-            dino = torch.hub.load("facebookresearch/dinov2", "dinov2_vitl14_lc", pretrained=True).eval().cuda()
+            from research_integration.dual_backbone.dcp import load_dinov2_lc_local as _ld
+            dino = _ld().eval().cuda()   # local hub cache only, no download
             for p_ in dino.parameters():
                 p_.requires_grad_(False)
             tf_d = _T.Compose([_T.Resize(256, interpolation=_T.InterpolationMode.BICUBIC), _T.CenterCrop(224), _T.ToTensor(),

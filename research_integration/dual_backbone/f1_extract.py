@@ -74,7 +74,8 @@ def main():
     vit = timm.create_model("vit_base_patch16_224.augreg2_in21k_ft_in1k", pretrained=False)
     vit.load_state_dict(load_file(str(CKPT)))
     vit = vit.eval().cuda()
-    dino = torch.hub.load("facebookresearch/dinov2", "dinov2_vitl14_lc", pretrained=True).eval().cuda()
+    from research_integration.dual_backbone.dcp import load_dinov2_lc_local as _ld
+    dino = _ld().eval().cuda()   # local hub cache only, no download
     norm05 = T.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
     tf_vit_dev = T.Compose([T.CenterCrop(224), T.ToTensor(), norm05])                       # P1 transform
     tf_vit_src = T.Compose([T.Resize(256, interpolation=T.InterpolationMode.BILINEAR), T.CenterCrop(224), T.ToTensor(), norm05])
