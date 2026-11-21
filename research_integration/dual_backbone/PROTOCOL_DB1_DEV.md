@@ -128,3 +128,14 @@ correction RAW / CEN / WHT with per-dimension EMA 0.9 over batches, updated with
 Detection variants follow the same H rule. **Attribution:** the same configuration on DOCO + DINO is reported; a gain
 that DOCO + DINO shares equally makes CN-TSR a module, claimed as such. **NO-GO:** the dual-backbone line stops as a
 main-method route; E3C (proposed in E3R_RESULT.md, never approved) is withdrawn. A GO does not authorise K2 or any GPU run.
+
+## Result note E6 (2026-11-21, 5080 seed 1, dev; DB1_E6_REPORT.txt, setup-5080 2184f33; script identical to main fa1d9d8)
+**D4 decision: NO-GO.** Best configuration (WHT, beta 0.5, ZRUN_E_CC): ACC 70.37 vs D1 70.63 (-0.26), H 73.63 vs 73.76 (-0.13);
+negative on both streams. DOCO + DINO with the identical configuration: -0.23 / -0.01 (VRDD - DOCO with CN-TSR +0.14 / +0.24).
+Exploratory: inside the top-5 (truth present) the source-prototype choice is right 68.4% vs LOGP 79.1%; it is better only on
+both-wrong samples (25.4% vs 10.0%), too few to compensate. NCM 1000-way 57.5-58.3% < DINO linear head 62.2%: in this form the
+CLS features carry no class information that the head misses. Moment correction helps slightly (NCM +0.8, CC AUROC +0.2), the
+strictly-prior variant equals batch-online (68.4 / 68.4), EMA updates carry 26.6% unknowns (SSB-Hard 35.9%). Prototype noise:
+5 vs 10 images/class costs about 1.4 pp, far below the 10.7 pp gap to LOGP. Bank self-NCM 90.27% confirms index alignment.
+Per D4: CN-TSR stops; the dual-backbone line stops as a main-method route; E3C is withdrawn. This concerns the tested variants
+(frozen CLS features, 10-image prototypes, top-5, post-hoc and CE distillation), not feature-level fusion in general.
