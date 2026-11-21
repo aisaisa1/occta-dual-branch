@@ -1,0 +1,8 @@
+2026-11-20 16:16:11 CHAIN start: waiting for SM10 PO_LR_EG places365 15/15
+2026-11-20 17:57:56 SM10 complete
+2026-11-20 17:57:56 DB0 inference start
+2026-11-20 19:56:37 DB0 inference done
+2026-11-20 19:56:37 VRDD PO_LR ssb_hard seed 1 start
+2026-11-20 20:23:17 VRDD PO_LR_ALL ssb_hard seed 1 start
+2026-11-20 20:55:21 SSB-Hard references done
+2026-11-20 20:56:24 CHAIN done -> research_integration/dual_backbone/STAGE0_REPORT.txt and /media/aisya/Data/DOCO_5080/DB0/STAGE0_RESULTS.json
