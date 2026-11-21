@@ -109,3 +109,10 @@ persistent AdamW, read-out state saved and loaded at domain boundaries, measurem
 - Estimates (5080): PO_LR about 2 min per 9,984-sample domain; DCP adds a DINOv2-L forward with PIL decoding on the main
   thread, about 2-3 min per domain, so about 4-5 min per DCP domain. S1 about 7 min, S2 (3 arms x 2 domains) about 30 min,
   full dev later (4 arms x 2 streams x 15 domains) about 10 h. Peak VRAM about 9-10 GiB (PO_LR 6.2 + DINOv2-L).
+
+## Amendment I2 (2026-11-21, before any DCP run): full-dev analysis frozen
+`dcp_analyze.py full` (dev = Places365 + SSB-Hard x 15 domains, lr from S2): GO iff (a) DCP alone ACC >= PO_LR + 1.0;
+(b) DCP + DINO (LOGP) fused ACC >= DOCO + DINO + 1.0 and H >= DOCO + DINO + 1.0 (VRDD-based arms with the D1 detector
+ZRUN(PO_LR_ALL energy, DINO energy); DOCO-based arms with ZRUN(DOCO P1 energy, DINO energy)); (c) DCP alone ACC >= shuffled +
+0.5; (d) no domain with DCP alone below PO_LR - 5.0. CLS-only, DOCO_DCP and rescue / harm are reported, not gated.
+Night chain (port_5080/night_chain.sh, user-authorised): S1 -> S2 -> full dev only if S2 GO -> closed-set seed 1 -> F1.
