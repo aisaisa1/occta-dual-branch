@@ -311,3 +311,11 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
   (H 73.76), whole grid within 0.3 H. DINO pushes 64.9% of Places unknowns towards "known" (weak far-OOD detector).
   E4 extraction running on the 5080. PROTOCOL_DB1_E3.md frozen (co-adaptation, arms PO_LR_XD05/XD10), harness run_xd.py
   (copy of run_sm10 + XD; CPU mock test OK), db1_e3_analyze.py (synthetic test OK), chain_e3.sh for the 5080.
+- 2026-11-21 **VRDD-1x table (PO_LR prediction + energy of the same logits, no extra path; 3060; diag/vrdd1x_table.py,
+  VRDD1X_TABLE_3060.txt).** ImageNet-C, 6 streams x 3 seeds: DOCO 65.26 / AUROC-ent 82.43 / H-ent 72.48 (energy: 83.55 /
+  72.89); VRDD-1x 66.44 / 83.49 / 73.61 -> dACC +1.18 (all 6 streams positive, 31-39/45 domains), dH +1.13 vs DOCO-ent,
+  +0.72 vs DOCO-energy; AUROC vs DOCO-energy -0.06 (the 1x AUROC gain is the score change, not the method).
+  VRDD-2x (separate detection path): AUROC 86.10, H 74.57 (+1.68 vs DOCO-energy). LAION-C (seed 1; Places 3 seeds):
+  VRDD-1x 24.21 / 61.77 / 32.52 vs DOCO-energy 21.79 / 59.23 / 30.23 -> dACC +2.42, dAUROC +2.54, dH +2.28;
+  SSB-Hard negative (H -1.23).
+- 2026-11-21 E4 result logged (source-bank kNN weak; +0.15 H, D1 kept). Amendment D3: stage E5 = causal target-memory graph on DINOv2 features (GRAPH label propagation, TKNN target-bank OOD, DIS branch-disagreement OOD), run for VRDD and DOCO. Script db1_e5_graph.py (synthetic test only: causal, first batch no graph). Prompt SETUP_5080_DB1_E5_PROMPT.md. No result yet.
