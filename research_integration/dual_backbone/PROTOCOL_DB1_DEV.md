@@ -63,3 +63,11 @@ ACC / AUROC / H over seeds 1-3; claim only effects whose sign holds on >= 4/5 Im
 - **Related work found (verified):** CDIM, "Bridging CLIP with DINO: Cross-Modal Information Maximization for Online
   Test-Time Adaptation", arXiv 2611.04489 (NeurIPS 2026): frozen DINO + CLIP logit ensemble, gated info-max, closed set.
   A frozen DINO second branch is therefore not claimed as new; the open-set / dual-task use is the distinguishing axis.
+
+## Amendment D2 (2026-11-21, before any E4 run)
+E4 settings fixed before extraction: source bank = 10 clean ImageNet-**train** images per class (first files of each
+class folder in sorted order; 10,000 images; ImageNet val is excluded because its clean images are the test ID samples),
+K = 10 (k-th nearest cosine similarity, higher = known), DINOv2-L/14 CLS features (backbone of dinov2_vitl14_lc). This
+replaces "5,000 images, k = 50" of the original E4 line (with 5 images per class, k = 50 would always cross classes).
+Fusion rules reported: KNN alone, ZRUN(base energy, kNN), ZRUN(base energy, candidate energy, kNN); classification
+fixed to LOGP (D1). Selection by the dev rule above, against the D1 configuration (ZRUN_E).
