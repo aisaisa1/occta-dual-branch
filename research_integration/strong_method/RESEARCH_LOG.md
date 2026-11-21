@@ -304,3 +304,10 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
   3/4 ImageNet-C test streams + LAION-C mean; fixed-weight controls; CDIM arXiv 2611.04489 recorded as related work).
   Analysis A/B script (db1_ab_complementarity.py, info only) + PROTOCOL_DB1_E3_DRAFT.md (frozen-anchor co-adaptation).
   5080 CIFAR pilot A0 failed (head size 1000 vs 10 in run_cifar A0 path) - deferred per priority.
+- 2026-11-21 **DB1 analysis A/B (5080, dev, info only):** known samples, VRDD vs DINOv2-L: both correct 53.0%, only DINO
+  9.2%, only VRDD 13.1%, both wrong 24.7% (fusion correct in 5.9% of those). Oracle selection 75.3%. Best label-free picker
+  dmaxp AUROC 0.815; hard selection (MINENT) and confidence weights (CONF) already lose to LOGP in E1, so per-sample
+  reliability weighting is capped at roughly +0.5-0.8 ACC: dropped as a main direction. Fixed-weight grid: 50/50 best
+  (H 73.76), whole grid within 0.3 H. DINO pushes 64.9% of Places unknowns towards "known" (weak far-OOD detector).
+  E4 extraction running on the 5080. PROTOCOL_DB1_E3.md frozen (co-adaptation, arms PO_LR_XD05/XD10), harness run_xd.py
+  (copy of run_sm10 + XD; CPU mock test OK), db1_e3_analyze.py (synthetic test OK), chain_e3.sh for the 5080.
