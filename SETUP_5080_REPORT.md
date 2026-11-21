@@ -202,7 +202,7 @@ Means are over 15 domains; AUROC is energy. A frozen Sanity range exists only fo
 H here is the `metrics.json` H (entropy), not the energy H of `paired.py`.
 
 ## 10. DB0 stage 0 (PROTOCOL_DB0, 5080): G-CLS fail, G-DET pass (thin), G-ENS info
-`dual_backbone/STAGE0_REPORT.txt`, `STAGE0_RESULTS_5080.json` and `META_5080.json` (copied from `$DB0_OUT`). Logits are not
+`dual_backbone/STAGE0_REPORT.txt`, `STAGE0_RESULTS.json` and `META_5080.json` (copied from `$DB0_OUT`). Logits are not
 committed. The chain started DB0 inference at 17:57:56, 11 s after the last `build_p1` ended, so there was no overlap.
 VRDD reference: Places365 66.09 / 86.55, SSB-Hard 66.38 / 66.50 (ACC / AUROC).
 
