@@ -51,7 +51,9 @@ class DCPReadout(nn.Module):
 def install(prompt_vit, readout):
     """Patch prompt_vit.prompt_injection; set prompt_vit._dcp_tokens to [B, N, dd] (or None) before each forward."""
     prompt_vit._dcp_tokens = None
-    prompt_vit._dcp_readout = readout
+    # stored outside nn.Module registration: the read-out must not enter PromptViT.state_dict (DOCO's strict
+    # load_model_and_optimizer at bootstrap and the runtime boundary state would otherwise change or fail)
+    prompt_vit.__dict__["_dcp_readout"] = readout
     prompt_vit._dcp_last_offset_norm = None
 
     def prompt_injection(x):
@@ -71,3 +73,114 @@ def install(prompt_vit, readout):
 
     prompt_vit.prompt_injection = prompt_injection
     return prompt_vit
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Harness pieces (pure PyTorch, CPU-testable; used by strong_method/run_dcp.py)
+# ---------------------------------------------------------------------------------------------------------------------
+class DCPOptimizer:
+    """One object with step()/zero_grad() as DOCO expects, built per batch by DOCO._build_prompt_optimizer.
+    Prompts: the harness's own prompt optimizer (PersistentAdamW for PO_LR arms, fresh native AdamW for A0_DCP), untouched.
+    Read-out: one AdamW over the read-out parameters that lives for the whole process (state carried across batches) and
+    is restored across domains from dcp_state.pt. It is not stepped during the stream bootstrap or when frozen.
+    Gradient norms are recorded right before each step (online monitoring, no labels)."""
+
+    def __init__(self, readout, lr_u, frozen):
+        self.readout, self.frozen = readout, frozen
+        for p in readout.parameters():
+            p.requires_grad_(not frozen)
+        self.opt_u = None if frozen else torch.optim.AdamW(readout.parameters(), lr=lr_u, weight_decay=0.0)
+        self.opt_p = None
+        self.train_readout_now = False
+        self.last_grads = {k: 0.0 for k in ("prompts", "g", "q.weight", "k.weight", "v.weight", "o.weight")}  # fixed keys (CSV)
+
+    def bind(self, opt_p, bootstrap):
+        self.opt_p = opt_p
+        self.train_readout_now = (not self.frozen) and (not bootstrap)
+        return self
+
+    def _norms(self):
+        g = {"prompts": float(self.opt_p.param_groups[0]["params"][0].grad.norm())
+             if self.opt_p.param_groups[0]["params"][0].grad is not None else 0.0}
+        for n, p in self.readout.named_parameters():
+            if n.endswith("weight") or n == "g":
+                g[n] = float(p.grad.norm()) if p.grad is not None else 0.0
+        return g
+
+    def step(self):
+        self.last_grads = self._norms()
+        self.opt_p.step()
+        if self.train_readout_now:
+            self.opt_u.step()
+
+    def zero_grad(self):
+        self.opt_p.zero_grad()
+        if self.opt_u is not None:
+            self.opt_u.zero_grad()
+        else:
+            for p in self.readout.parameters():
+                p.grad = None
+
+    def state(self):
+        return {"readout": {k: v.detach().cpu().clone() for k, v in self.readout.state_dict().items()},
+                "opt_u": None if self.opt_u is None else self.opt_u.state_dict()}
+
+    def load(self, st, device):
+        self.readout.load_state_dict({k: v.to(device) for k, v in st["readout"].items()})
+        if st["opt_u"] is not None and self.opt_u is not None:
+            self.opt_u.load_state_dict(st["opt_u"])
+            for s in self.opt_u.state.values():
+                for k, v in s.items():
+                    if torch.is_tensor(v):
+                        s[k] = v.to(device) if k != "step" else v
+
+
+def select_tokens(full_tokens, mode, cls_tokens=None):
+    """full_tokens [B, N, dd] patch tokens of the whole batch in batch order. mode: paired | shuffled | cls."""
+    if mode == "paired":
+        return full_tokens
+    if mode == "shuffled":   # tokens of the next image of the same batch (same corruption, other semantics)
+        return torch.roll(full_tokens, shifts=1, dims=0)
+    if mode == "cls":
+        if cls_tokens is None:
+            raise ValueError("cls mode needs cls tokens [B, 1, dd]")
+        return cls_tokens
+    raise ValueError(mode)
+
+
+def install_token_routing(doco, ctx):
+    """Wrap the DOCO instance so each prompted forward receives the tokens of exactly its images.
+    ctx["tokens"] = [B, N, dd] for the current batch (set by the harness before doco(x)), ctx["bootstrap_native"] = True
+    keeps the stream bootstrap native. Routing (_compute_routing_features) always runs unconditioned (tokens None)."""
+    pv = doco.model
+    orig = {n: getattr(doco, n) for n in ("_split_batch", "_compute_routing_features", "_refine_existing_prompt",
+                                           "_bootstrap_new_prompt", "_infer_id_without_adaptation", "_infer_ood")}
+    ctx.setdefault("calls", [])
+
+    def with_tokens(name, sel):
+        def f(*a, **k):
+            tok = ctx.get("tokens")
+            pv._dcp_tokens = None if (tok is None or sel is None) else sel(tok)
+            ctx["calls"].append((name, None if pv._dcp_tokens is None else int(pv._dcp_tokens.shape[0])))
+            pv._dcp_last_offset_norm = None
+            try:
+                return orig[name](*a, **k)
+            finally:
+                ctx[f"offset_norm{name}"] = pv._dcp_last_offset_norm   # online monitor, per call type
+                pv._dcp_tokens = None
+        return f
+
+    def split(*a, **k):
+        info = orig["_split_batch"](*a, **k)
+        ctx["id_mask"] = info["id_mask"]
+        return info
+
+    idm = lambda t: t[ctx["id_mask"]]            # noqa: E731
+    odm = lambda t: t[~ctx["id_mask"]]           # noqa: E731
+    doco._split_batch = split
+    doco._compute_routing_features = with_tokens("_compute_routing_features", None)
+    doco._refine_existing_prompt = with_tokens("_refine_existing_prompt", idm)
+    doco._bootstrap_new_prompt = with_tokens("_bootstrap_new_prompt", None)      # native bootstrap
+    doco._infer_id_without_adaptation = with_tokens("_infer_id_without_adaptation", idm)
+    doco._infer_ood = with_tokens("_infer_ood", odm)
+    return ctx

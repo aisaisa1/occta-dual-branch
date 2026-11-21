@@ -86,3 +86,26 @@ images are read through the same PIL path and E4/DB0 transform as the cached DIN
 - Full dev (separate approval): H_DCP gates of DESIGN_INTERACTIVE_DB.md with all controls. No test stream.
 Still to implement before S1 (harness copy, no upstream change): run_dcp.py (token routing per call, multi-parameter
 persistent AdamW, read-out state saved and loaded at domain boundaries, measurements above).
+
+## Implementation I1 (2026-11-21, harness only, no GPU run)
+- `strong_method/run_dcp.py` = copy of run_xd.py (every edit asserted to apply exactly once); arms DCP_ARMS:
+  PO_LR_DCPF (frozen read-out), PO_LR_DCP{4,3} (paired, lr_U 1e-4 / 1e-3), PO_LR_DCPS{4,3} (shuffled), PO_LR_DCPC{4,3}
+  (CLS-only), A0_DCP{4,3} (DOCO_DCP). Read-out seed 20261121, init wo0. Prompts keep the PO_LR PersistentAdamW (lr x 6.5 on
+  refine, native lr at bootstrap); the read-out has its own AdamW (lr_U, wd 0), never stepped at bootstrap or when frozen.
+  DINO tokens per batch from the same canonical paths as x (PIL, E4/DB0 transform); DINO parity vs the DB0 cache on
+  batches 0-1 of domain 0 is a gate (<= 0.05). The read-out and its optimizer state are saved to dcp_state.pt (hash in
+  COMPLETE.json) and restored by the next domain process; prompts / prompt optimizer / routing state use the existing
+  boundary_state.pt and po_state.pt. Online label-free monitors per batch in batches.csv (offset norms, ||W_o||, ||g||,
+  gradient norms per group, L_stat, L_reg, prediction entropy, class-histogram entropy, DINO time).
+- Bug found before any run: assigning the read-out as an attribute of PromptViT registers it as a submodule and changes
+  PromptViT.state_dict (DOCO's strict reload at bootstrap and the boundary state would break); it is now stored outside
+  module registration (test T10).
+- CPU tests: dcp_unit_test (T1, T2, T4 bitwise; gradient flow) and dcp_harness_test (T5 per-sample alignment and no
+  cross-sample leakage, T6 step-1 prompts == prompt-only AdamW and W_o moves while q/k/v/g do not, step 2 q/k/v receive
+  gradient, T7 file round trip / domain switch bitwise, T8 token routing incl. routing and bootstrap without tokens,
+  T9 frozen read-out, T10 state_dict unchanged): all pass. Analysis: dcp_analyze.py (s1, s2-choose, s2; synthetic test).
+- S2 moment-hacking criterion operationalised before any run: L_stat mean of the second half of S2 batches below the
+  first half AND dACC vs PO_LR (second half minus first half, same samples) below -0.5 pp.
+- Estimates (5080): PO_LR about 2 min per 9,984-sample domain; DCP adds a DINOv2-L forward with PIL decoding on the main
+  thread, about 2-3 min per domain, so about 4-5 min per DCP domain. S1 about 7 min, S2 (3 arms x 2 domains) about 30 min,
+  full dev later (4 arms x 2 streams x 15 domains) about 10 h. Peak VRAM about 9-10 GiB (PO_LR 6.2 + DINOv2-L).
