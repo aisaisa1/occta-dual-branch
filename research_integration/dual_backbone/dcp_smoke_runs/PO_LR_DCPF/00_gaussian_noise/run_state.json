@@ -1,0 +1,54 @@
+{
+ "arm": "PO_LR_DCPF",
+ "domain": "gaussian_noise",
+ "index": 0,
+ "tag": "main",
+ "status": "BLOCKED",
+ "started": "2026-11-22T05:50:29",
+ "events": [
+  {
+   "image_root": {
+    "image_root": "/mnt/data_recovery/Dual Branch/data",
+    "smoke_dir": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/places365_smoke",
+    "registered_images_present": 3584,
+    "sample_id_sha256": "b0bac345560e9bf84da89f7320e6844c351cea7b34b4631b90374bf05716e07e",
+    "platform": "linux-5080"
+   }
+  },
+  {
+   "stream_start": true,
+   "stream": "places365",
+   "build_s": 0.4220488930004649,
+   "config_identity_sha256": "d9e2641b0e53ce56ab100f90639868f6becc3b2918fbea5c52f831e10dad611f",
+   "runtime_contract_equal_initial_state": true
+  },
+  {
+   "dcp_readout_sha256_at_start": "c3f6834b4cca6248cfe56ec088663cddcf862deb3eb9237b8f99791054d7b2b0",
+   "dcp_mode": "paired",
+   "dcp_frozen": true,
+   "dcp_lr_u": 0.0001
+  }
+ ],
+ "own_sha": {
+  "run_dcp.py": "c1950e5ddaa3a7ddce0acd343df70f399366a940aa2e849ae375de6512b35a81",
+  "PROTOCOL.md": "58a9e001a5351ce9432cc62a89a3e52701c78f8ca426e1a4f52674533a3d2614",
+  "PROTOCOL_SM2.md": "d234e7d5cc7c23c6d7568a1590051b7a000c7ec5af230e645a7702decab795bf",
+  "PROTOCOL_SM4.md": "ea125a48374120d257ad6e80f39da15f42420fcb2fc115df31d5c283c8bfbe4b",
+  "PROTOCOL_SM5.md": "843d7a8d16c313ff13aed1a14cfec829068d39dc8fe99d6776e1a8c9295a8355",
+  "PROTOCOL_SM8.md": "09ba0fcb3dda294372a4410cd078bf860b478e56b827d23705d3d4375789439f",
+  "PROTOCOL_SM9.md": "8586c26de27eb1606d908c51e9ed6aac25068e201839d04e7baac17654163940",
+  "PROTOCOL_SM10.md": "54d5d3adf488c00c1b915c12be89819423c5094bbcba99cadd1451f7c3da3d2b",
+  "../dual_backbone/AUDIT_DCP.md": "4f59770705bec973ebf1be170a5efe1d85ee685a227e6cdf230ab4a8f02cd80d",
+  "../dual_backbone/dcp.py": "722f41672c2907f96d06663d885bf68819f57ba4d03c2168416c8eef85beb527"
+ },
+ "seed": 1,
+ "gates": {
+  "batches": 156,
+  "no_adapt_batches": 0,
+  "dino_parity_b0": 0.00765228271484375,
+  "dino_parity_b1": 0.00611114501953125
+ },
+ "finished": "2026-11-22T05:55:06",
+ "peak_reserved_gib": 7.162109375,
+ "failure": "AttributeError: 'DCPOptimizer' object has no attribute 'state_dict'"
+}
