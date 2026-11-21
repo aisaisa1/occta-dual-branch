@@ -71,3 +71,16 @@ K = 10 (k-th nearest cosine similarity, higher = known), DINOv2-L/14 CLS feature
 replaces "5,000 images, k = 50" of the original E4 line (with 5 images per class, k = 50 would always cross classes).
 Fusion rules reported: KNN alone, ZRUN(base energy, kNN), ZRUN(base energy, candidate energy, kNN); classification
 fixed to LOGP (D1). Selection by the dev rule above, against the D1 configuration (ZRUN_E).
+
+## Amendment D3 (2026-11-21, after E4, before any E5 run)
+- **E4 result (5080 seed 1, dev):** kNN to a clean source bank is weak (KNN AUROC 73.35 < BASE 76.53);
+  ZRUN_E_KNN H 73.91 vs ZRUN_E 73.76 (+0.15, below the +0.30 rule) -> D1 configuration kept. DOCO + cand gains the same
+  (+0.27), so it is not attributable to VRDD.
+- **Stage E5 added (CPU, `db1_e5_graph.py`):** causal target-memory graph on the E4 DINOv2-L features. Memory = FIFO of
+  M = 4096 earlier samples flagged known by the D1 detector (z > 0), carried across domains; K = 10 cosine neighbours,
+  softmax weights with tau = 0.05. Classification GRAPH = LOGP + beta * log p_graph, beta in {0.5, 1, 2} (selected on
+  dev). Detection: TKNN (k-th similarity to the target known-memory), DIS (-JS divergence between branches), and their
+  ZRUN combinations with ZRUN_E. All settings above are fixed before the run; no other values are tried.
+- **Selection rule:** same as D1 (>= +0.30 dev H over D1, ACC not lower). **Attribution:** E5 is also run on DOCO + cand;
+  a post-hoc graph that helps DOCO equally is a module, not a VRDD effect, and is reported as such. If a graph signal
+  passes, its pseudo-labels become the E3 teacher (graph inside adaptation) in a separate amendment.

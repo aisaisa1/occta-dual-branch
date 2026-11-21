@@ -318,3 +318,4 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
   VRDD-2x (separate detection path): AUROC 86.10, H 74.57 (+1.68 vs DOCO-energy). LAION-C (seed 1; Places 3 seeds):
   VRDD-1x 24.21 / 61.77 / 32.52 vs DOCO-energy 21.79 / 59.23 / 30.23 -> dACC +2.42, dAUROC +2.54, dH +2.28;
   SSB-Hard negative (H -1.23).
+- 2026-11-21 E4 result logged (source-bank kNN weak; +0.15 H, D1 kept). Amendment D3: stage E5 = causal target-memory graph on DINOv2 features (GRAPH label propagation, TKNN target-bank OOD, DIS branch-disagreement OOD), run for VRDD and DOCO. Script db1_e5_graph.py (synthetic test only: causal, first batch no graph). Prompt SETUP_5080_DB1_E5_PROMPT.md. No result yet.
