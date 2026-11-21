@@ -76,3 +76,37 @@ F2: about 2 h (DOCO and VRDD reruns with feature capture, 2 streams). No test st
 ## 6. Decision requested
 F1 is the single next diagnostic. It needs approval for about 1.5 h of 5080 GPU feature extraction (no download: ImageNet
 train is already on the 5080). Scripts will be written and frozen with this rule before any run.
+
+## Amendment F1-A (2026-11-21, before any F1 script or run; supersedes the F1 rule in section 4)
+1. **Scope.** F1 tests a *frozen* ViT-B (source model, no prompts) with a *frozen* DINOv2-L. A NO-GO closes only the
+   frozen static readout. It does **not** refute adaptive feature fusion (F2) or the interactive architecture of
+   DESIGN_INTERACTIVE_DB.md; the earlier sentence "the heterogeneous dual-backbone line is then closed" is withdrawn.
+2. **Probes** (all trained on source labels only): P0 original heads + LOGP (reference A); P1 / P2 linear ViT / DINO,
+   LOGP(P1, P2) (B_lin); P5 / P6 MLP ViT / DINO, LOGP(P5, P6) (B_mlp); P3 linear on the concatenation; P4 MLP on the
+   concatenation. P4, P5 and P6 get the identical training and tuning budget.
+3. **Data.** ImageNet train, classes in sorted order, files in sorted order per class: files[0:10] = D2 bank (unused),
+   files[10:60] = probe train (50 / class, 50,000), files[60:70] = probe validation (10 / class, 10,000). Disjointness is
+   asserted on full paths; ImageNet val (source of the test ID images) is never read. Limitation: the original heads
+   were trained on the full 1.28 M images (ViT-B augreg2 fine-tuned on IN-1k; DINOv2 `_lc` head on IN-1k), the probes on
+   about 4%. Retrained probes can therefore be weaker than the original heads; this is why the GO rule compares with
+   max(A, B_lin, B_mlp, best single-backbone probe).
+4. **Inputs and preprocessing.** ViT-B: pinned augreg2 checkpoint (sha 32aa17d6...), CLS after the final norm
+   (`forward_head(pre_logits=True)`, 768 d); dev images through the P1 transform (CenterCrop 224 + Normalize 0.5); source
+   images through Resize(256) + CenterCrop(224) + Normalize 0.5 (ImageNet-C images were made by resize 256 / crop 224,
+   so this matches their geometry). DINOv2-L: the `_lc` head input (CLS of the last 4 blocks + mean patch of the last
+   block, 5120 d), transform as in E4/DB0 (Resize 256, CenterCrop 224, ImageNet mean/std). Parity gates during
+   extraction: ViT head(CLS) equals the model logits (max |d| <= 1e-3); DINO linear_head(input) equals the model logits and
+   matches the DB0 cache on dev (max |d| <= 0.05, as E4). Dev samples = the P1 sample lists (as E4).
+5. **Fixed configuration (before any dev number exists).** Per-dimension standardisation with mean / std of the probe
+   train split only (never target statistics). Linear: one layer. MLP: Linear(d, 1024) - GELU - Dropout(0.2) -
+   Linear(1024, 1000). Optimiser AdamW, lr 1e-3, cosine schedule, 20 epochs, batch 1024, seed 0, label smoothing 0.
+   Weight decay grid {1e-4, 1e-3, 1e-2} per probe, selected by **source-validation ACC only**; the dev set is evaluated
+   once with the selected configuration (the full grid on dev is never computed).
+6. **Measurements.** Dev ACC (knowns) per stream and per domain; both-wrong cell defined by the original heads (A):
+   rescued (wrong under A, right under the probe) and harmed (right under A, wrong under the probe); change of the
+   true-class rank and of top-5 accuracy vs A; per-domain dACC.
+7. **Decision vs interpretation.** Method-development GO (proceed to F2): max(P3, P4) >= max(A, B_lin, B_mlp, P1, P2, P5,
+   P6) + 1.0 dev ACC, positive on both streams, no dev domain below -1.0, both-wrong rescued > harmed. Interpretation only
+   (never a gate): P4 - P3 = value of non-linear interaction; P3 - B_lin = value of joint fitting; P5 / P6 - P1 / P2 =
+   value of head capacity; P4 - max(P5, P6) = cross-backbone value at equal capacity.
+8. Target labels are used only for evaluation. Test streams are not touched.

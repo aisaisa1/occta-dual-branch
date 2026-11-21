@@ -49,3 +49,15 @@ About 1 min per domain per adapting arm (E3/XD: about 2 min per 9,984-sample dom
 about 15 min per arm-stream. Seed 1: P1-closed build (= DOCO) 15 min + A0_ALL, PO_LR, PO_LR_ALL 45 min + Source 3 min
 = about 65 min. Seeds 2-3: 4 arms each, about 2 h. Total about 3 h plus about 10 min of gates. Peak VRAM (3060 runs on
 9,984-sample domains): PO_LR 6.2 GiB, _ALL arms 7.5 GiB; the 5080 has 16 GB.
+
+## Amendment C1 (2026-11-21, after the closed P1 build, before any adapting arm ran)
+Observed on the 5080: P1-closed build COMPLETE (15 domains x 4992 known, 0 unknown, 550 s; DOCO+P1 closed mean ACC 64.93;
+domain 00 of the full build identical to the smoke in ACC and logits sha256). The harness A0 check (seed 1, domain 0) was
+BLOCKED by `config identity differs from P1 INITIAL_STATE`: the SM process loaded the native config with
+NUM_OOD_SAMPLES 5000, while the closed cache was built with 0. A second latent failure was found in the code before it
+could occur: geo_lib.domain_metrics computes an entropy AUROC that raises without unknowns.
+Fix (wrapper only, frozen files untouched): `run_sm_closed.py` applies the identical build_p1_closed.patch_runtime in the
+harness process and a closed domain_metrics (auc = 0.0 as the native evaluator, h = 0, fa_u = NaN; ACC, fr_s, admitted,
+purity unchanged); `run_stream_closed.sh` = run_stream_linux.sh calling the wrapper, logs prefixed `closed_`.
+The A0 seed-1 parity gate (bitwise vs the closed cache) is unchanged and must pass before any other arm. The incomplete
+directory of the blocked check is moved to `_blocked/`, never deleted.
