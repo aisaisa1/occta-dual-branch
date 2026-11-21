@@ -73,3 +73,20 @@ methods). Here: closest prior work exists (2610.37658), our method coverage is D
 replays for several methods (repo configs exist for TENT, EATA, SAR, OSTTA, UniEnt, STAMP, ViDA, CoTTA). Realistic: a
 thesis analysis chapter or workshop paper; a Q1 metric paper only if the per-update version changes rankings across at
 least about 6 methods and 2 benchmarks.
+
+## 7. Result (2026-11-21, run after sections 1-6 were committed in ae6da66; PAIRED_RELIABILITY_REPORT.txt)
+**Preregistered letter: GO** (c = 0.5: cond1 reversal True, cond2 channel conflict True, Kendall 0.673).
+**Substantive verdict: not convincing; the GO does not justify the GPU replay.**
+- cond1 is met only by PO_LR_ALL > A0X. A0X is DOCO with extra logging (H identical to the reference, CVaR10 -0.16), so the
+  "reversal" says that an arm identical to the reference has no paired dispersion: a property of CVaR of a paired
+  difference, not of harmful updates. The 3-seed PO_LR vs PS_LR reversal fails (2/3 seeds).
+- Exploratory null check (not preregistered): DOCO seed 2 / seed 3 vs DOCO seed 1 on identical samples give CVaR10 -3.80 /
+  -2.23 and conflict rates 49.6 / 50.8%, the same range as SS (-2.46), SS10 (-2.97), PO_LR (-4.55), PO (-4.81). CVaR10 and
+  the conflict rate are dominated by seed noise; only ML (-12.67), PO_LR_DP10 (-10.27) and PO_LR_DP20 (-19.39) clearly exceed
+  it, and H already ranks those last.
+- cond2 (PO_LR: Net_K +0.33, Net_U -0.98 at matched coverage; Net_U negative in all 3 seeds: -0.98 / -0.20 / -1.87) is real
+  but already visible in the ACC / AUROC pair (PO_LR energy AUROC below DOCO energy on Places), so it is not information
+  hidden from the existing metrics, only from H alone.
+Conclusion: the method-level paired variant adds little beyond reporting ACC and AUROC separately, and its tail statistics
+need a seed-noise null to mean anything. Per-update OS-UR (identical next-batch probe, replay) remains untested; this
+result neither supports nor rules it out. Any further metric work must include the seed-noise null in its rule.
