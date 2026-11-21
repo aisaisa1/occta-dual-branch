@@ -1,0 +1,17 @@
+# Prompt for the 5080: audit R, routing-rejected knowns (CPU only) (paste everything between the lines)
+
+---
+
+Hanya sesi yang menjalankan rantai E3 yang boleh commit di 5080. Balas singkat dalam Bahasa Indonesia.
+Jalankan ini SETELAH rantai E3 selesai (DB1_E3_REPORT.txt sudah ada), karena audit ini membaca output PO_LR_XD05/XD10.
+Hanya CPU.
+
+0. `git pull origin main` (merge). `source research_integration/port_5080/env_5080.sh`.
+1. ```
+   CUDA_VISIBLE_DEVICES= nice -n 10 python -B -m research_integration.dual_backbone.db1_rejected_audit --streams places365 ssb_hard \
+     > research_integration/dual_backbone/DB1_REJECTED_AUDIT.txt 2>&1
+   ```
+2. Tempelkan isi lengkap `DB1_REJECTED_AUDIT.txt` bersama `DB1_E3_REPORT.txt`. Jangan menafsirkan hasilnya.
+3. Salin `$DB0_OUT/DB1_REJECTED_AUDIT.json` ke `research_integration/dual_backbone/`, lalu commit dan push ke `setup-5080`.
+
+---
