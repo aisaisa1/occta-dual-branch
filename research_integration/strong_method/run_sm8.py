@@ -357,7 +357,8 @@ def run(arm, index, n_batches, tag, seed=1):
                  "loss_stat_l12": alog["loss_stat_l12"], "loss_stat_ml": alog["loss_stat_ml"],
                  "po_step": float(po.state["step"]) if (po is not None and po.state is not None) else "", "own_k": alog.get("own_k", "")}
             sl = slice(b * 64, (b + 1) * 64)
-            if seed == 1 and (upd in ("A0", "A0X") or (index == 0 and b == 0 and not arm.endswith("_ALL"))):  # batch 0 = native bootstrap
+            # fix 2026-11-22 (PROTOCOL_CLOSED C2): A0_ALL has upd "A0" but admits every sample, so it must not be held to A0 parity
+            if seed == 1 and not arm.endswith("_ALL") and (upd in ("A0", "A0X") or (index == 0 and b == 0)):  # batch 0 = native bootstrap
                 pa = {"logits": bool(np.array_equal(logits, ref["logits"][sl])), "mask": bool(np.array_equal(used, ref["mask"][sl]))}
                 if not all(pa.values()):
                     raise GateFailure(f"{arm} P1 parity batch {b}: {pa}")

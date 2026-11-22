@@ -61,3 +61,12 @@ harness process and a closed domain_metrics (auc = 0.0 as the native evaluator, 
 purity unchanged); `run_stream_closed.sh` = run_stream_linux.sh calling the wrapper, logs prefixed `closed_`.
 The A0 seed-1 parity gate (bitwise vs the closed cache) is unchanged and must pass before any other arm. The incomplete
 directory of the blocked check is moved to `_blocked/`, never deleted.
+
+## Amendment C2 (2026-11-22, after the 5080 stop at seed 1 A0_ALL batch 0, before any A0_ALL / PO_LR / PO_LR_ALL outcome)
+Observed: closed_s123.sh stopped with `A0_ALL P1 parity batch 0: logits False, mask False`. Cause (harness bug, not the method):
+run_sm8.py held every seed-1 arm whose update rule is A0 to bitwise A0 parity on every batch, including A0_ALL, which admits
+every sample by design and therefore cannot equal native A0. The 3060 A0_ALL seed-1 run predates run_sm8 (older harness), so
+this path had never executed. Fix: the seed-1 parity gate now applies only to arms without the `_ALL` suffix (A0 / A0X every
+batch; other non-_ALL arms batch 0). Every other gate (bootstrap 50 calls, refine 1 call, A0 parity) is unchanged; no arm,
+metric, threshold or H1 rule changes. The partial A0_ALL domain-0 directory is moved to `_blocked` (not deleted) and the chain
+resumes (A0 seed 1 domain 0 and Source are already COMPLETE and skipped).

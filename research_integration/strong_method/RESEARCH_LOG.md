@@ -372,3 +372,6 @@ ALL = every sample updates (A0_ALL, PO_LR_ALL). Report: research_integration/str
   **H at equal 2x compute: VRDD-2x - (PO_LR + PO_LR other seed) +0.17 (49/90, p 0.10) on IN-C and -1.94 (3/36, p 3e-7) on LAION;
   vs PO_LR + A0 +0.27 / -1.20.** The detection path's AUROC gain is outweighed by the ACC gain of a FILTERED ensemble. The
   decoupled path is not an H advantage at equal compute. Audit: research_integration/AUDIT_BUKTI_VRDD_SEMPRO.md.
+- 2026-11-22 5080 closed-set chain stopped at seed 1 A0_ALL batch 0 (parity False). Harness bug: run_sm8 held A0_ALL (upd A0) to
+  bitwise A0 parity; fixed (seed-1 parity only for non-_ALL arms), PROTOCOL_CLOSED Amendment C2. Same condition exists in run_sm5/6/10,
+  run_xd, run_dcp (not used for A0_ALL seed 1; left unchanged). Resume prompt SETUP_5080_CLOSED_RESUME_PROMPT.md.
