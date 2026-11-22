@@ -376,3 +376,11 @@ ALL = every sample updates (A0_ALL, PO_LR_ALL). Report: research_integration/str
   bitwise A0 parity; fixed (seed-1 parity only for non-_ALL arms), PROTOCOL_CLOSED Amendment C2. Same condition exists in run_sm5/6/10,
   run_xd, run_dcp (not used for A0_ALL seed 1; left unchanged). Resume prompt SETUP_5080_CLOSED_RESUME_PROMPT.md.
 - 2026-11-22 Closed-set second stop (A0_ALL s1 d0, end-of-domain A0 boundary parity). Same bug in a second gate, missed in C2; fixed (Amendment C2a). Resume prompt updated (_blocked_rw on local disk).
+
+## 2026-11-22 — Final system (VRDD+DINO) tables, RTX 3060, seeds 1-3 (FREEZE_DB1_SYSTEM.md)
+DINO inference finished (126 domains, exit 0); `final_system.py` run on CPU -> FINAL_SYSTEM_TABLES.md / _PER_DOMAIN.csv / _2X2.csv.
+- IN-C test (4 streams, 60 units): VRDD+DINO − DOCO+P1 ACC +5.76, H +4.79, AUROC +2.74 (59/60, 58/60, 55/60 wins). Inside the system VRDD − DOCO (both +DINO): ACC +0.38, H +0.70 (58/60), AUROC +1.21.
+- LAION-C (36 units): VRDD+DINO − DOCO+P1 ACC +5.26 (sign p 0.62, 20/36), H +4.58 (Holm p 0.081, sign p 0.87), AUROC +6.46 (28/36). VRDD inside system: H +1.93 (22/36).
+- Most of the system ACC gain is DINO (DOCO+DINO − DOCO +5.38 IN-C); VRDD's exclusive corrections survive fusion (V+D- cell: 77.6% vs 59.4% right).
+- LAION unit-level significance is weak (wins ~50-60%); report seed-level and per-unit, not only means.
+- Compute: VRDD+DINO 3.19x DOCO runtime, 18.8 GiB concurrent peak.
