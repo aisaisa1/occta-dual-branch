@@ -356,3 +356,14 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
   dcp.load_dinov2_lc_local (local hub only, refuses if missing; no download possible).
 - 2026-11-22 DCP S1 PASS, **S2 NO-GO** (5080): lr_U 1e-4 mean dACC +0.08 pp (+0.60 / -0.44), lr_U 1e-3 -0.88 pp; DCP - shuffled
   +0.59 pp (info). DCP stopped under the frozen rule (AUDIT_DCP.md result note).
+
+## 2026-11-22 Diagnosis: update-set conflict (conflict_diag.py, CPU, descriptive, no selection)
+Existing 3060 runs, 3 seeds, ImageNet-C (90 units) and LAION-C (36 units). FILTERED = DOCO routing update set (A0, PO_LR);
+ALL = every sample updates (A0_ALL, PO_LR_ALL). Report: research_integration/strong_method/diag/CONFLICT_DIAG/REPORT.md.
+- Trade-off confirmed: PO_LR_ALL - PO_LR dACC -3.40 / dAUROC +2.61 (82/90, p 8.5e-13) on ImageNet-C; -6.55 / +3.35 (27/36)
+  on LAION-C. Same for plain DOCO: A0_ALL - A0 seed 1 -2.12 / +3.56 (15/15), seed 2 -2.27 / +3.01 (10/10).
+- Mechanism (energy): ALL lowers unknown energy (7.98 -> 7.54) with known energy unchanged (8.77 -> 8.76); d' 1.64 -> 1.97.
+- Progressive erosion NOT supported: ImageNet-C gap flat along the stream (slope -0.05 pp/domain, p 0.24; first 5 +2.89,
+  last 5 +2.59); LAION gap shrinks (slope -1.09, p 0.03). FA_U of the filtered arms flat (~29% IN-C, ~38% LAION).
+- Consequence for framing: the conflict is a static property of the update set (present from domain 0), not a drift or a
+  growing feedback loop. Time-erosion claims must not be made.
