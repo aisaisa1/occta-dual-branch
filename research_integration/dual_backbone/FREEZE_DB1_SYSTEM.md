@@ -47,3 +47,13 @@ paired t-test over the 3 seed means (n = 3, reported, low power).
 An effect is claimed only if its sign holds on >= 3/4 ImageNet-C test streams and the LAION-C six-stream mean has the same
 sign, and the Holm-corrected paired t-test p < 0.05 on the test units. System-level claims (two backbones, about 5-6x
 compute) are reported separately from method-level claims (VRDD vs DOCO, one backbone).
+
+## Implementation notes (2026-11-22, before any test-stream logit was computed)
+- DINOv2 downloaded once on the 3060 with the user's approval (torch hub facebookresearch/dinov2 main, dinov2_vitl14_pretrain.pth
+  1,217,586,395 B, dinov2_vitl14_linear4_head.pth 20,485,159 B; 309,489,640 params) into reproduction_setup/.runtime/torch-cache.
+- The env `doco` is Python 3.9; dinov2/layers/attention.py and block.py use `float | None` annotations (Python 3.10). Added
+  `from __future__ import annotations` to those two files (originals kept as *.orig_py310): annotations are no longer evaluated,
+  the computation is unchanged. xFormers is not installed, so DINOv2 uses its standard attention path.
+- Smoke (dev, ImageNet-C Places365 domain 0): 311.6 s, peak 3.26 GiB, DINO ACC on knowns 55.31%. Pure GPU throughput is
+  0.030 s/image (fp32, TF32 off), i.e. the 3060 is GPU-bound at about 300 s per 9,984-sample domain; precision is not changed.
+- Analysis script final_system.py tested end-to-end on synthetic DINO inputs (scratchpad), no real test-stream values seen.
