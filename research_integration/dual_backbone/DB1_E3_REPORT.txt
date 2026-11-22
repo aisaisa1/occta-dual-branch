@@ -1,0 +1,16 @@
+E3 (dev): alone ACC | fused ACC (LOGP with dinov2_l14_lc) | H (fused ACC, D1 ZRUN AUROC); mean of 15 domains
+  places365  DOCO           65.48 |   70.54 |   76.79
+  places365  PO_LR          66.09 |   70.57 |   77.69
+  places365  PO_LR_XD05     67.21 |   70.98 |   77.95
+  places365  PO_LR_XD10     66.87 |   70.75 |   77.81
+  ssb_hard   DOCO           65.33 |   70.39 |   70.01
+  ssb_hard   PO_LR          66.38 |   70.69 |   69.83
+  ssb_hard   PO_LR_XD05     66.87 |   70.82 |   69.89
+  ssb_hard   PO_LR_XD10     66.79 |   70.64 |   69.80
+  DEV (mean of streams):
+  DEV        DOCO           65.40 |   70.47 |   73.40
+  DEV        PO_LR          66.23 |   70.63 |   73.76
+  DEV        PO_LR_XD05     67.04 |   70.90 |   73.92
+  DEV        PO_LR_XD10     66.83 |   70.69 |   73.80
+  GATES PO_LR_XD05: primary fusedACC +0.43 (>= +1.0) and H +0.52 (>= +1.0) vs DOCO+cand; secondary alone ACC vs PO_LR +0.80 (>= +1.0); collapse domains []
+  GATES PO_LR_XD10: primary fusedACC +0.23 (>= +1.0) and H +0.41 (>= +1.0) vs DOCO+cand; secondary alone ACC vs PO_LR +0.60 (>= +1.0); collapse domains []

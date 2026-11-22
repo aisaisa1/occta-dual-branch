@@ -1,0 +1,9 @@
+{
+ "src": "/mnt/data_recovery/DOCO_5080",
+ "dst": "/home/aisya/DOCO_5080_rw",
+ "links_created": 163,
+ "not_linked_partial_or_F1": [
+  "/mnt/data_recovery/DOCO_5080/work_closed/DOCO_SM/runs/main/places365/A0/00_gaussian_noise",
+  "/mnt/data_recovery/DOCO_5080/DB0/F1"
+ ]
+}

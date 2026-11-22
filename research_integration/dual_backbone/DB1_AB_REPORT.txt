@@ -1,0 +1,32 @@
+
+=== VRDD + dinov2_l14_lc | places365
+  A. known samples: both_ok 53.03% (fusion ok 100.0%), base_wrong_cand_ok 9.18% (fusion ok 72.8%), base_ok_cand_wrong 13.06% (fusion ok 71.9%), both_wrong 24.73% (fusion ok 5.9%)
+     oracle-selection ACC 75.27, disagreement 22.24%
+  B. AUROC of signal for 'candidate is the correct branch' (disagreements): dmaxp 0.815, dnegent 0.799, dmargin 0.790, dz 0.683
+     z known/unknown: base +0.67/-0.65, cand +0.55/-0.50; unknown pushed to known by cand 64.9%, known pushed to unknown 55.1%
+
+=== VRDD + dinov2_l14_lc | ssb_hard
+  A. known samples: both_ok 53.14% (fusion ok 100.0%), base_wrong_cand_ok 9.08% (fusion ok 72.8%), base_ok_cand_wrong 13.24% (fusion ok 71.8%), both_wrong 24.55% (fusion ok 5.9%)
+     oracle-selection ACC 75.45, disagreement 22.32%
+  B. AUROC of signal for 'candidate is the correct branch' (disagreements): dmaxp 0.818, dnegent 0.799, dmargin 0.796, dz 0.679
+     z known/unknown: base +0.29/-0.27, cand +0.36/-0.30; unknown pushed to known by cand 48.8%, known pushed to unknown 46.8%
+
+=== DOCO + dinov2_l14_lc | places365
+  A. known samples: both_ok 52.34% (fusion ok 100.0%), base_wrong_cand_ok 9.88% (fusion ok 74.7%), base_ok_cand_wrong 13.14% (fusion ok 71.6%), both_wrong 24.64% (fusion ok 5.8%)
+     oracle-selection ACC 75.36, disagreement 23.02%
+  B. AUROC of signal for 'candidate is the correct branch' (disagreements): dmaxp 0.823, dnegent 0.803, dmargin 0.799, dz 0.737
+     z known/unknown: base +0.58/-0.57, cand +0.55/-0.50; unknown pushed to known by cand 55.8%, known pushed to unknown 51.2%
+
+=== DOCO + dinov2_l14_lc | ssb_hard
+  A. known samples: both_ok 52.39% (fusion ok 100.0%), base_wrong_cand_ok 9.82% (fusion ok 73.2%), base_ok_cand_wrong 12.93% (fusion ok 72.2%), both_wrong 24.85% (fusion ok 5.9%)
+     oracle-selection ACC 75.15, disagreement 22.75%
+  B. AUROC of signal for 'candidate is the correct branch' (disagreements): dmaxp 0.818, dnegent 0.799, dmargin 0.794, dz 0.724
+     z known/unknown: base +0.31/-0.26, cand +0.36/-0.30; unknown pushed to known by cand 47.3%, known pushed to unknown 47.6%
+
+  C. fixed-weight dev H (mean of streams), rows w_cls(base), cols w_det(base) 1/3, 1/2, 2/3
+  VRDD wc 0.25:  71.49   71.72   71.70
+  VRDD wc 0.50:  73.51   73.76   73.74
+  VRDD wc 0.75:  73.05   73.30   73.29
+  DOCO wc 0.25:  71.33   71.46   71.29
+  DOCO wc 0.50:  73.25   73.40   73.23
+  DOCO wc 0.75:  72.67   72.82   72.66

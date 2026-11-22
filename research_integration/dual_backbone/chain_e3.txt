@@ -1,0 +1,10 @@
+2026-11-21 12:44:26 E3 chain start: waiting for a free GPU (E4 extraction, other harness jobs)
+2026-11-21 13:33:58 E3 PO_LR_XD10 places365 seed 1 start
+2026-11-21 14:04:16 E3 PO_LR_XD10 places365 done
+2026-11-21 14:04:16 E3 PO_LR_XD10 ssb_hard seed 1 start
+2026-11-21 14:34:12 E3 PO_LR_XD10 ssb_hard done
+2026-11-21 14:34:12 E3 PO_LR_XD05 places365 seed 1 start
+2026-11-21 15:16:13 E3 PO_LR_XD05 places365 done
+2026-11-21 15:16:13 E3 PO_LR_XD05 ssb_hard seed 1 start
+2026-11-21 15:47:47 E3 PO_LR_XD05 ssb_hard done
+2026-11-21 15:48:22 E3 chain done -> research_integration/dual_backbone/DB1_E3_REPORT.txt

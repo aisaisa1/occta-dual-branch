@@ -1,0 +1,13 @@
+{
+ "logits": true,
+ "pred": true,
+ "used": true,
+ "labels": true,
+ "dino_parity_max": 0.00765228271484375,
+ "dino_parity_ok": true,
+ "status": "COMPLETE",
+ "runtime_s": 294.22889150100673,
+ "runtime_s_PO_LR": 194.79611789499177,
+ "peak_reserved_gib": 7.162109375,
+ "PASS": true
+}

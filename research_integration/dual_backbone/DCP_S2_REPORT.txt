@@ -1,0 +1,21 @@
+4
+{
+ "chosen_lr_suffix": "4",
+ "mean_dacc_by_lr_pp": {
+  "4": 0.08012820512820484,
+  "3": -0.8814102564102533
+ },
+ "dacc_per_domain_pp": [
+  0.6009615384615419,
+  -0.4407051282051322
+ ],
+ "mean_dacc_pp": 0.08012820512820484,
+ "class_hist_entropy_ratio": [
+  0.9989167334328476,
+  0.9982329985279889
+ ],
+ "offset_ok": true,
+ "moment_hacking_flag": false,
+ "dcp_minus_shuffled_pp": 0.5909455128205121,
+ "GO_full_dev": false
+}

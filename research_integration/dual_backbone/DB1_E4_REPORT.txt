@@ -1,0 +1,11 @@
+E4 kNN-OOD (bank 10/class ImageNet train, K=10); ACC = LOGP fusion with dinov2_l14_lc
+--- VRDD
+  AUROC              BASE         KNN      ZRUN_E    ZRUN_KNN  ZRUN_E_KNN   | H         BASE         KNN      ZRUN_E    ZRUN_KNN  ZRUN_E_KNN
+  places365         86.55       79.25       86.75       87.54       87.04   |          77.61       74.52       77.69       77.99       77.81   ACC 70.57
+  ssb_hard          66.50       67.44       69.05       68.21       69.43   |          68.45       68.90       69.83       69.34       70.01   ACC 70.69
+  DEV               76.53       73.35       77.90       77.88       78.24   |          73.03       71.71       73.76       73.67       73.91   ACC 70.63
+--- DOCO
+  AUROC              BASE         KNN      ZRUN_E    ZRUN_KNN  ZRUN_E_KNN   | H         BASE         KNN      ZRUN_E    ZRUN_KNN  ZRUN_E_KNN
+  places365         82.35       79.25       84.57       85.18       85.45   |          75.85       74.52       76.79       77.04       77.15   ACC 70.54
+  ssb_hard          66.49       67.44       69.69       68.83       70.05   |          68.31       68.75       70.01       69.52       70.18   ACC 70.39
+  DEV               74.42       73.35       77.13       77.00       77.75   |          72.08       71.63       73.40       73.28       73.67   ACC 70.47

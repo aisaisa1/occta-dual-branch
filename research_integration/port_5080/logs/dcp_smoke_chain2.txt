@@ -1,0 +1,50 @@
+06:06:41 START places365 PO_LR_DCPF s1 main 0
+ARM PO_LR_DCPF gaussian_noise OK {"runtime_s": 294.22889150100673, "acc": 0.6047676282051282, "auc": 0.7526660645815355, "h": 0.67065975027187, "fa_u": 0.266025641025641, "fr_s": 0.39783653846153844}
+{
+ "logits": true,
+ "pred": true,
+ "used": true,
+ "labels": true,
+ "dino_parity_max": 0.00765228271484375,
+ "dino_parity_ok": true,
+ "status": "COMPLETE",
+ "runtime_s": 294.22889150100673,
+ "runtime_s_PO_LR": 194.79611789499177,
+ "peak_reserved_gib": 7.162109375,
+ "PASS": true
+}
+S1 PASS
+06:11:42 START places365 PO_LR_DCP4 s1 main 0
+ARM PO_LR_DCP4 gaussian_noise OK {"runtime_s": 197.79886841400003, "acc": 0.6107772435897436, "auc": 0.7545169225889629, "h": 0.6750805469425584, "fa_u": 0.2552083333333333, "fr_s": 0.4094551282051282}
+06:15:05 START places365 PO_LR_DCP4 s1 main 1
+ARM PO_LR_DCP4 shot_noise OK {"runtime_s": 191.57208650100074, "acc": 0.6332131410256411, "auc": 0.7853108041777099, "h": 0.7011078278603952, "fa_u": 0.2483974358974359, "fr_s": 0.41125801282051283}
+06:18:22 START places365 PO_LR_DCP3 s1 main 0
+ARM PO_LR_DCP3 gaussian_noise OK {"runtime_s": 212.978375794999, "acc": 0.6021634615384616, "auc": 0.7710192477836333, "h": 0.6762095327975349, "fa_u": 0.24699519230769232, "fr_s": 0.4308894230769231}
+06:22:02 START places365 PO_LR_DCP3 s1 main 1
+ARM PO_LR_DCP3 shot_noise OK {"runtime_s": 194.76276397299807, "acc": 0.6225961538461539, "auc": 0.7791689860828608, "h": 0.6921382193253319, "fa_u": 0.21574519230769232, "fr_s": 0.42467948717948717}
+06:25:22 START places365 PO_LR_DCPS4 s1 main 0
+ARM PO_LR_DCPS4 gaussian_noise OK {"runtime_s": 189.02723787099967, "acc": 0.6063701923076923, "auc": 0.7475435055062458, "h": 0.6695967400641247, "fa_u": 0.25240384615384615, "fr_s": 0.4130608974358974}
+06:28:37 START places365 PO_LR_DCPS4 s1 main 1
+ARM PO_LR_DCPS4 shot_noise OK {"runtime_s": 203.12030099899857, "acc": 0.6262019230769231, "auc": 0.7743665505834978, "h": 0.6924471487988099, "fa_u": 0.273838141025641, "fr_s": 0.40604967948717946}
+4
+{
+ "chosen_lr_suffix": "4",
+ "mean_dacc_by_lr_pp": {
+  "4": 0.08012820512820484,
+  "3": -0.8814102564102533
+ },
+ "dacc_per_domain_pp": [
+  0.6009615384615419,
+  -0.4407051282051322
+ ],
+ "mean_dacc_pp": 0.08012820512820484,
+ "class_hist_entropy_ratio": [
+  0.9989167334328476,
+  0.9982329985279889
+ ],
+ "offset_ok": true,
+ "moment_hacking_flag": false,
+ "dcp_minus_shuffled_pp": 0.5909455128205121,
+ "GO_full_dev": false
+}
+S2 NO-GO: stop (no further tuning)

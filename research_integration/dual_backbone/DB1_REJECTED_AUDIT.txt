@@ -1,0 +1,34 @@
+Audit R (dev, known samples split by native routing; mean of 15 domains). Branch = arm alone, cand = dinov2_l14_lc
+--- places365
+  DOCO        rejected 31.1% of knowns | ACC admitted: branch 79.9 cand 72.6 fused 81.6 | rejected: branch 33.8 cand 39.3 fused 46.5 either 52.9 | all: branch 65.48 fused 70.54
+              pool(rejected & fused z>0 & agree): covers 16.1% of rejected knowns, unknown 23.5%, label acc 78.5%, 2.0/batch
+  PO_LR       rejected 34.5% of knowns | ACC admitted: branch 81.9 cand 74.0 fused 82.9 | rejected: branch 36.7 cand 40.2 fused 47.9 either 54.2 | all: branch 66.09 fused 70.57
+              pool(rejected & fused z>0 & agree): covers 21.2% of rejected knowns, unknown 19.9%, label acc 76.9%, 2.8/batch
+  PO_LR_XD05  rejected 34.1% of knowns | ACC admitted: branch 82.6 cand 74.1 fused 83.3 | rejected: branch 38.0 cand 39.6 fused 48.0 either 54.5 | all: branch 67.21 fused 70.98
+              pool(rejected & fused z>0 & agree): covers 21.2% of rejected knowns, unknown 20.7%, label acc 76.3%, 2.8/batch
+  PO_LR_XD10  rejected 34.3% of knowns | ACC admitted: branch 82.2 cand 74.2 fused 83.1 | rejected: branch 37.9 cand 39.7 fused 47.9 either 54.5 | all: branch 66.87 fused 70.75
+              pool(rejected & fused z>0 & agree): covers 21.0% of rejected knowns, unknown 20.9%, label acc 77.2%, 2.8/batch
+  PO_LR_XD05 - PO_LR: branch ACC on PO_LR-admitted knowns +0.17, on PO_LR-rejected knowns +2.81, all +1.12; rejected share -0.37 pp
+  PO_LR_XD10 - PO_LR: branch ACC on PO_LR-admitted knowns -0.02, on PO_LR-rejected knowns +2.13, all +0.78; rejected share -0.19 pp
+--- ssb_hard
+  DOCO        rejected 39.1% of knowns | ACC admitted: branch 82.9 cand 75.2 fused 83.9 | rejected: branch 38.4 cand 42.3 fused 49.9 either 56.3 | all: branch 65.33 fused 70.39
+              pool(rejected & fused z>0 & agree): covers 17.1% of rejected knowns, unknown 31.6%, label acc 81.3%, 3.0/batch
+  PO_LR       rejected 39.2% of knowns | ACC admitted: branch 83.6 cand 75.6 fused 84.4 | rejected: branch 40.1 cand 41.8 fused 50.0 either 56.6 | all: branch 66.38 fused 70.69
+              pool(rejected & fused z>0 & agree): covers 18.1% of rejected knowns, unknown 32.2%, label acc 79.5%, 3.2/batch
+  PO_LR_XD05  rejected 38.9% of knowns | ACC admitted: branch 84.1 cand 75.6 fused 84.6 | rejected: branch 40.3 cand 41.6 fused 49.9 either 56.3 | all: branch 66.87 fused 70.82
+              pool(rejected & fused z>0 & agree): covers 18.0% of rejected knowns, unknown 31.8%, label acc 79.7%, 3.1/batch
+  PO_LR_XD10  rejected 39.1% of knowns | ACC admitted: branch 83.9 cand 75.6 fused 84.4 | rejected: branch 40.7 cand 41.8 fused 49.8 either 56.5 | all: branch 66.79 fused 70.64
+              pool(rejected & fused z>0 & agree): covers 18.2% of rejected knowns, unknown 31.4%, label acc 80.0%, 3.2/batch
+  PO_LR_XD05 - PO_LR: branch ACC on PO_LR-admitted knowns +0.05, on PO_LR-rejected knowns +1.11, all +0.49; rejected share -0.28 pp
+  PO_LR_XD10 - PO_LR: branch ACC on PO_LR-admitted knowns -0.03, on PO_LR-rejected knowns +1.03, all +0.42; rejected share -0.06 pp
+--- DEV
+  DOCO        rejected 35.1% of knowns | ACC admitted: branch 81.4 cand 73.9 fused 82.8 | rejected: branch 36.1 cand 40.8 fused 48.2 either 54.6 | all: branch 65.40 fused 70.47
+              pool(rejected & fused z>0 & agree): covers 16.6% of rejected knowns, unknown 27.6%, label acc 79.9%, 2.5/batch
+  PO_LR       rejected 36.8% of knowns | ACC admitted: branch 82.7 cand 74.8 fused 83.6 | rejected: branch 38.4 cand 41.0 fused 49.0 either 55.4 | all: branch 66.23 fused 70.63
+              pool(rejected & fused z>0 & agree): covers 19.6% of rejected knowns, unknown 26.1%, label acc 78.2%, 3.0/batch
+  PO_LR_XD05  rejected 36.5% of knowns | ACC admitted: branch 83.4 cand 74.8 fused 83.9 | rejected: branch 39.1 cand 40.6 fused 48.9 either 55.4 | all: branch 67.04 fused 70.90
+              pool(rejected & fused z>0 & agree): covers 19.6% of rejected knowns, unknown 26.2%, label acc 78.0%, 3.0/batch
+  PO_LR_XD10  rejected 36.7% of knowns | ACC admitted: branch 83.1 cand 74.9 fused 83.7 | rejected: branch 39.3 cand 40.7 fused 48.8 either 55.5 | all: branch 66.83 fused 70.69
+              pool(rejected & fused z>0 & agree): covers 19.6% of rejected knowns, unknown 26.1%, label acc 78.6%, 3.0/batch
+  PO_LR_XD05 - PO_LR: branch ACC on PO_LR-admitted knowns +0.11, on PO_LR-rejected knowns +1.96, all +0.80; rejected share -0.33 pp
+  PO_LR_XD10 - PO_LR: branch ACC on PO_LR-admitted knowns -0.02, on PO_LR-rejected knowns +1.58, all +0.60; rejected share -0.12 pp
