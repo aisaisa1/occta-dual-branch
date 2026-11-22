@@ -1,0 +1,7 @@
+2026-11-22 05:37:29 RESUME after interruption (20261122_053729)
+2026-11-22 05:37:29 night chain start
+2026-11-22 05:37:29 GPU free
+2026-11-22 05:37:32 DCP S1 FAILED (stop DCP; see research_integration/port_5080/logs/dcp_s1.txt)
+2026-11-22 05:37:34 closed-set seed 1 FAILED/STOPPED (see research_integration/port_5080/logs/closed_seed1_chain.txt)
+2026-11-22 05:37:40 F1 extraction FAILED (see research_integration/port_5080/logs/f1_extract.txt)
+2026-11-22 05:37:40 night chain end

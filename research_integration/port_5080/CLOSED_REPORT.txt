@@ -1,0 +1,96 @@
+{
+ "domains": [
+  "00_gaussian_noise",
+  "01_shot_noise",
+  "02_impulse_noise",
+  "03_defocus_blur",
+  "04_glass_blur",
+  "05_motion_blur",
+  "06_zoom_blur",
+  "07_snow",
+  "08_frost",
+  "09_fog",
+  "10_brightness",
+  "11_contrast",
+  "12_elastic_transform",
+  "13_pixelate",
+  "14_jpeg_compression"
+ ],
+ "acc": {
+  "Source_s1": [
+   56.05,
+   56.37,
+   56.691,
+   46.314,
+   35.377,
+   52.284,
+   44.872,
+   62.52,
+   62.881,
+   66.026,
+   78.145,
+   31.47,
+   44.972,
+   66.867,
+   66.506
+  ],
+  "A0_s1": [
+   61.398,
+   63.942,
+   64.223,
+   54.187,
+   54.788,
+   58.714,
+   58.113,
+   67.368,
+   70.252,
+   70.974,
+   80.208,
+   65.685,
+   61.579,
+   71.354,
+   71.214
+  ],
+  "A0_s2": null,
+  "A0_s3": null,
+  "A0_ALL_s1": null,
+  "A0_ALL_s2": null,
+  "A0_ALL_s3": null,
+  "PO_LR_s1": null,
+  "PO_LR_s2": null,
+  "PO_LR_s3": null,
+  "PO_LR_ALL_s1": null,
+  "PO_LR_ALL_s2": null,
+  "PO_LR_ALL_s3": null
+ },
+ "summary": {
+  "Source": {
+   "mean_acc": 55.156,
+   "n_seeds": 1,
+   "std_seeds": null
+  },
+  "A0": {
+   "mean_acc": 64.933,
+   "n_seeds": 1,
+   "std_seeds": null
+  },
+  "A0_ALL": {
+   "mean_acc": null,
+   "n_seeds": 0,
+   "std_seeds": null
+  },
+  "PO_LR": {
+   "mean_acc": null,
+   "n_seeds": 0,
+   "std_seeds": null
+  },
+  "PO_LR_ALL": {
+   "mean_acc": null,
+   "n_seeds": 0,
+   "std_seeds": null
+  }
+ },
+ "H1": {
+  "status": "INCOMPLETE (A0 / PO_LR missing for some seed)"
+ }
+}
