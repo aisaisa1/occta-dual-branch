@@ -70,3 +70,10 @@ this path had never executed. Fix: the seed-1 parity gate now applies only to ar
 batch; other non-_ALL arms batch 0). Every other gate (bootstrap 50 calls, refine 1 call, A0 parity) is unchanged; no arm,
 metric, threshold or H1 rule changes. The partial A0_ALL domain-0 directory is moved to `_blocked` (not deleted) and the chain
 resumes (A0 seed 1 domain 0 and Source are already COMPLETE and skipped).
+
+## Amendment C2a (2026-11-22, after the second stop at seed 1 A0_ALL domain 0, before any A0_ALL outcome was used)
+Second instance of the same bug: the end-of-domain gate `A0 boundary/metrics parity` (prompt, adapted prompt stats, FIFO vs the
+P1 A0 boundary) was also applied to A0_ALL (upd A0). C2 fixed only the per-batch gate; I missed this second check. Fix: the
+boundary/metrics parity gate now also skips `_ALL` arms. Searched run_sm8.py for every other `upd in ("A0", "A0X")` gate: none
+left. The batch-level, bootstrap and refine-call gates are unchanged; no arm, metric or H1 rule changes. On the 5080 overlay,
+runs/_blocked is a symlink to the read-only SSD, so blocked partial directories go to runs/_blocked_rw (local disk).

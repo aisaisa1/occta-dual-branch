@@ -404,7 +404,7 @@ def run(arm, index, n_batches, tag, seed=1):
             if ema is not None:
                 torch.save(ema, out / "ema_state.pt")
                 comp["ema_sha256"] = sha(out / "ema_state.pt")
-            if upd in ("A0", "A0X") and seed == 1:
+            if upd in ("A0", "A0X") and seed == 1 and not arm.endswith("_ALL"):  # PROTOCOL_CLOSED C2a: no A0 boundary parity for _ALL
                 from research_integration.e0028_compat.run_e0028 import boundary_state_checks
                 bc = boundary_state_checks(model, ddir / "boundary_state.pt")
                 gates["A0_boundary_equals_P1"] = bc.get("all_equal")

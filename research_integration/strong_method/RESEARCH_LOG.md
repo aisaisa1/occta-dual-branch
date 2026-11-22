@@ -375,3 +375,4 @@ ALL = every sample updates (A0_ALL, PO_LR_ALL). Report: research_integration/str
 - 2026-11-22 5080 closed-set chain stopped at seed 1 A0_ALL batch 0 (parity False). Harness bug: run_sm8 held A0_ALL (upd A0) to
   bitwise A0 parity; fixed (seed-1 parity only for non-_ALL arms), PROTOCOL_CLOSED Amendment C2. Same condition exists in run_sm5/6/10,
   run_xd, run_dcp (not used for A0_ALL seed 1; left unchanged). Resume prompt SETUP_5080_CLOSED_RESUME_PROMPT.md.
+- 2026-11-22 Closed-set second stop (A0_ALL s1 d0, end-of-domain A0 boundary parity). Same bug in a second gate, missed in C2; fixed (Amendment C2a). Resume prompt updated (_blocked_rw on local disk).
