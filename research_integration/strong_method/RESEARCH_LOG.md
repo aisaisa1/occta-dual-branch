@@ -367,3 +367,8 @@ ALL = every sample updates (A0_ALL, PO_LR_ALL). Report: research_integration/str
   last 5 +2.59); LAION gap shrinks (slope -1.09, p 0.03). FA_U of the filtered arms flat (~29% IN-C, ~38% LAION).
 - Consequence for framing: the conflict is a static property of the update set (present from domain 0), not a drift or a
   growing feedback loop. Time-erosion claims must not be made.
+- 2026-11-22 **Capacity control (capacity_control.py, CPU, 3 seeds, descriptive):** AUROC: 1 ALL prompt (PO_LR_ALL) beats 2 FILTERED
+  prompts (PO_LR + A0 / PO_LR + PO_LR other seed) by +1.63 / +1.89 (IN-C, 72-78/90) and +2.73 / +2.01 (LAION, 22/36, 21/36).
+  **H at equal 2x compute: VRDD-2x - (PO_LR + PO_LR other seed) +0.17 (49/90, p 0.10) on IN-C and -1.94 (3/36, p 3e-7) on LAION;
+  vs PO_LR + A0 +0.27 / -1.20.** The detection path's AUROC gain is outweighed by the ACC gain of a FILTERED ensemble. The
+  decoupled path is not an H advantage at equal compute. Audit: research_integration/AUDIT_BUKTI_VRDD_SEMPRO.md.
