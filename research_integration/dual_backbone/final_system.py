@@ -23,7 +23,11 @@ SETS = {"imagenet_c": ("E:/DOCO_PREPROCESSING/FULL_TABLE1_CLEAN/P1", ["main", "s
         "laion_c": ("E:/DOCO_PREPROCESSING/LAION_P1/P1", ["L_main", "seed2_laion", "seed3_laion"])}
 ST = ["places365", "textures", "inaturalist", "sun", "ssb_hard", "ninco"]
 DEV = {"places365", "ssb_hard"}
-ARMS = ["DOCO+P1", "VRDD", "DOCO+DINO", "VRDD+DINO", "DINO"]
+ARMS = ["DOCO+P1", "VRDD", "DOCO+DINO", "VRDD+DINO", "DINO",
+        # decomposition (reported, never used for selection; FREEZE amendment S1): DINO only in detection / only in classification
+        "DOCO+DINO det-only", "DOCO+DINO cls-only", "VRDD+DINO det-only", "VRDD+DINO cls-only"]
+MAIN_ARMS = ARMS[:5]
+CAT = ["V+D+", "V+D-", "V-D+", "V-D-"]   # 2x2 on knowns: VRDD (V) and DOCO (D) correct (+) / wrong (-), ViT-B only
 MET = ["acc", "auroc", "h", "fa_u", "fr_s"]
 B, MOM = 64, 0.99
 
@@ -66,12 +70,12 @@ def jload(p):
 def stream_rows(p1, tag, si, sname, st):
     """One seed, one stream: per-domain metrics for every arm (RunningZ continual over the stream)."""
     zs = {"DOCO+DINO": (RunningZ(), RunningZ()), "VRDD+DINO": (RunningZ(), RunningZ())}
-    rows, comp = [], []
+    rows, comp, x22 = [], [], []
     for d in sorted(glob.glob(f"{p1}/{st}/domains/*")):
         k = Path(d).name
         fd = Path(DINO) / sname / st / f"{k}.npz"
         if not fd.is_file():
-            return None, None
+            return None, None, None
         zd = np.load(fd); Ld, y = zd["logits"], zd["labels"]
         if si == 0:
             z0 = np.load(f"{d}/samples.npz"); L0, u0 = z0["logits"], z0["native_routing_mask"].astype(bool)
@@ -90,7 +94,21 @@ def stream_rows(p1, tag, si, sname, st):
         det = {"DOCO+P1": e0, "VRDD": e2, "DINO": ed,
                "DOCO+DINO": zs["DOCO+DINO"][0](e0) + zs["DOCO+DINO"][1](ed),
                "VRDD+DINO": zs["VRDD+DINO"][0](e2) + zs["VRDD+DINO"][1](ed)}
-        route = {"DOCO+P1": u0, "DOCO+DINO": u0, "VRDD": u1, "VRDD+DINO": u1, "DINO": None}
+        for b in ("DOCO", "VRDD"):
+            base = "DOCO+P1" if b == "DOCO" else "VRDD"
+            cls[f"{b}+DINO det-only"], det[f"{b}+DINO det-only"] = cls[base], det[f"{b}+DINO"]
+            cls[f"{b}+DINO cls-only"], det[f"{b}+DINO cls-only"] = cls[f"{b}+DINO"], det[base]
+        route = {"DOCO+P1": u0, "DOCO+DINO": u0, "VRDD": u1, "VRDD+DINO": u1, "DINO": None,
+                 "DOCO+DINO det-only": u0, "DOCO+DINO cls-only": u0, "VRDD+DINO det-only": u1, "VRDD+DINO cls-only": u1}
+        # 2x2 analysis (knowns): which of VRDD's / DOCO's exclusive corrections DINO alone already gets right, and how the
+        # fused systems end up on each cell
+        cv, cd = cls["VRDD"].argmax(1)[kn] == y[kn], cls["DOCO+P1"].argmax(1)[kn] == y[kn]
+        cdi = cls["DINO"].argmax(1)[kn] == y[kn]
+        cvf, cdf = cls["VRDD+DINO"].argmax(1)[kn] == y[kn], cls["DOCO+DINO"].argmax(1)[kn] == y[kn]
+        for cname, msk in zip(CAT, [cv & cd, cv & ~cd, ~cv & cd, ~cv & ~cd]):
+            x22.append({"set": sname, "stream": st, "seed": si + 1, "domain": k, "cell": cname, "n": int(msk.sum()),
+                        "dino_right": int((msk & cdi).sum()), "vrdd_dino_right": int((msk & cvf).sum()),
+                        "doco_dino_right": int((msk & cdf).sum())})
         for arm in ARMS:
             a = float((cls[arm].argmax(1)[kn] == y[kn]).mean()); u = float(roc_auc_score(kn, det[arm]))
             r = route[arm]
@@ -105,7 +123,7 @@ def stream_rows(p1, tag, si, sname, st):
                          "dino_s": md.get("runtime_s"), "doco_gib": m0.get("peak_reserved_gib"),
                          "polr_gib": m1.get("peak_reserved_gib"), "polrall_gib": m2.get("peak_reserved_gib"),
                          "dino_gib": md.get("peak_reserved_gib")})
-    return rows, comp
+    return rows, comp, x22
 
 
 def holm(ps):
@@ -116,14 +134,14 @@ def holm(ps):
 
 
 def main():
-    allrows, comp, missing = [], [], []
+    allrows, comp, missing, X22 = [], [], [], []
     for sname, (p1, tags) in SETS.items():
         for st in ST:
             for si, tag in enumerate(tags):
-                rows, c = stream_rows(p1, tag, si, sname, st)
+                rows, c, x = stream_rows(p1, tag, si, sname, st)
                 if rows is None:
                     missing.append(f"{sname}/{st}/seed{si + 1}"); continue
-                allrows += rows; comp += c
+                allrows += rows; comp += c; X22 += x
     out = REPO / "research_integration"
     with open(out / "FINAL_SYSTEM_PER_DOMAIN.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(allrows[0])); w.writeheader(); w.writerows(allrows)
@@ -166,13 +184,13 @@ def main():
     p("## Per stream (mean over seeds)\n")
     for sname in SETS:
         p(f"### {sname}\n")
-        p("| Stream | split | " + " | ".join(f"{a} ACC / H" for a in ARMS) + " |")
-        p("|---|---|" + "---|" * len(ARMS))
+        p("| Stream | split | " + " | ".join(f"{a} ACC / H" for a in MAIN_ARMS) + " |")
+        p("|---|---|" + "---|" * len(MAIN_ARMS))
         for st in ST:
             if not all((sname, st, sd, "DOCO+P1") in A for sd in (1, 2, 3)):
                 continue
             cells = []
-            for arm in ARMS:
+            for arm in MAIN_ARMS:
                 acc = np.mean([np.mean([x["acc"] for x in A[(sname, st, sd, arm)]]) for sd in (1, 2, 3)])
                 h = np.mean([np.mean([x["h"] for x in A[(sname, st, sd, arm)]]) for sd in (1, 2, 3)])
                 cells.append(f"{acc:.2f} / {h:.2f}")
@@ -210,6 +228,28 @@ def main():
             for r, hpv in zip(res, hp):
                 p(f"| {r[0]} | {r[1]} | {r[2]:+.2f} | [{r[3][0]:+.2f}, {r[3][1]:+.2f}] | {r[4]:.1e} | {hpv:.1e} | {r[5]:.1e} | {r[6]:.1e} | {r[7]} | {r[8]} | {r[9]:.2g} |")
         p("")
+    p("## 2x2 analysis (knowns, test units, counts summed over domains and seeds)\n")
+    p("V = VRDD (ViT-B) correct, D = DOCO+P1 correct. Per cell: share of known samples, share that DINO alone gets right, and "
+      "share right after fusion (VRDD+DINO / DOCO+DINO). If DINO already gets most V+D- samples right, VRDD's exclusive "
+      "corrections are absorbed by the fusion (overlap hypothesis).\n")
+    for title, sname, sts in [groups[0], groups[3]]:
+        sub = [x for x in X22 if x["set"] == sname and x["stream"] in sts]
+        if not sub:
+            continue
+        tot = sum(x["n"] for x in sub)
+        p(f"### {title}\n")
+        p("| Cell | share of knowns | DINO alone right | VRDD+DINO right | DOCO+DINO right |")
+        p("|---|---|---|---|---|")
+        for cname in CAT:
+            c = [x for x in sub if x["cell"] == cname]
+            n = sum(x["n"] for x in c)
+            f = lambda key: 100 * sum(x[key] for x in c) / n if n else float("nan")  # noqa: E731
+            p(f"| {cname} | {100 * n / tot:.2f}% | {f('dino_right'):.1f}% | {f('vrdd_dino_right'):.1f}% | {f('doco_dino_right'):.1f}% |")
+        nvd = sum(x["n"] for x in sub if x["cell"] == "V+D-")
+        ndv = sum(x["n"] for x in sub if x["cell"] == "V-D+")
+        p(f"\nNet exclusive advantage of VRDD over DOCO (ViT-B only): {100 * (nvd - ndv) / tot:+.2f} pp of knowns.\n")
+    with open(out / "FINAL_SYSTEM_2X2.csv", "w", newline="", encoding="utf-8") as f2:
+        w2 = csv.DictWriter(f2, fieldnames=list(X22[0])); w2.writeheader(); w2.writerows(X22)
     p("## Compute (RTX 3060 only; harness seeds 2-3; mean per domain)\n")
     if comp:
         c = {k: np.nanmean([x[k] if x[k] is not None else np.nan for x in comp]) for k in comp[0]}

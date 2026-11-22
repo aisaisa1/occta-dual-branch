@@ -57,3 +57,13 @@ compute) are reported separately from method-level claims (VRDD vs DOCO, one bac
 - Smoke (dev, ImageNet-C Places365 domain 0): 311.6 s, peak 3.26 GiB, DINO ACC on knowns 55.31%. Pure GPU throughput is
   0.030 s/image (fp32, TF32 off), i.e. the 3060 is GPU-bound at about 300 s per 9,984-sample domain; precision is not changed.
 - Analysis script final_system.py tested end-to-end on synthetic DINO inputs (scratchpad), no real test-stream values seen.
+
+## Amendment S1 (2026-11-22, user request, before any test-stream DINO logit was analysed; reporting only)
+- Clarification: in the frozen system DINO is used in BOTH branches (classification LOGP and detection ZRUN), not only in
+  detection.
+- Decomposition rows added (reported, never used for selection): "+DINO det-only" (classification = ViT-B arm, detection =
+  ZRUN) and "+DINO cls-only" (classification = LOGP, detection = ViT-B energy), for DOCO and VRDD.
+- 2x2 analysis on knowns of the test units: cells V+D+, V+D-, V-D+, V-D- (VRDD / DOCO ViT-B correct or wrong); per cell the
+  share of knowns, the share DINO alone classifies correctly, and the share correct after VRDD+DINO / DOCO+DINO fusion; net
+  exclusive VRDD advantage. Tests the overlap hypothesis for the shrinking VRDD-DOCO margin after fusion. Output
+  FINAL_SYSTEM_2X2.csv and a section in FINAL_SYSTEM_TABLES.md.
