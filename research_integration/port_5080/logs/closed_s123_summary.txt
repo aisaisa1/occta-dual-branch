@@ -2,3 +2,7 @@
 2026-11-22 11:09:47 A0 seed-1 domain 0 done (parity checked by the harness)
 2026-11-22 11:11:57 Source COMPLETE
 2026-11-22 11:12:12 seed1 A0_ALL FAILED: stop
+2026-11-22 15:27:29 closed s1-3 start
+2026-11-22 15:27:29 A0 seed-1 domain 0 done (parity checked by the harness)
+2026-11-22 15:27:29 Source COMPLETE
+2026-11-22 15:29:36 seed1 A0_ALL FAILED: stop
