@@ -354,3 +354,5 @@ Selection: C1 and C2 first (cheap, address the diagnosed bottleneck, independent
   DOWNLOADED the dinov2 repo + dinov2_vitl14_pretrain.pth + linear4 head into reproduction_setup/.runtime/torch-cache/hub on the 5080
   (old hub cache was not on TORCH_HOME). Files kept (not deleted). DINO loading in run_dcp and f1_extract now goes through
   dcp.load_dinov2_lc_local (local hub only, refuses if missing; no download possible).
+- 2026-11-22 DCP S1 PASS, **S2 NO-GO** (5080): lr_U 1e-4 mean dACC +0.08 pp (+0.60 / -0.44), lr_U 1e-3 -0.88 pp; DCP - shuffled
+  +0.59 pp (info). DCP stopped under the frozen rule (AUDIT_DCP.md result note).

@@ -116,3 +116,12 @@ persistent AdamW, read-out state saved and loaded at domain boundaries, measurem
 ZRUN(PO_LR_ALL energy, DINO energy); DOCO-based arms with ZRUN(DOCO P1 energy, DINO energy)); (c) DCP alone ACC >= shuffled +
 0.5; (d) no domain with DCP alone below PO_LR - 5.0. CLS-only, DOCO_DCP and rescue / harm are reported, not gated.
 Night chain (port_5080/night_chain.sh, user-authorised): S1 -> S2 -> full dev only if S2 GO -> closed-set seed 1 -> F1.
+
+## Result note S1/S2 (2026-11-22, 5080, seed 1; reports in setup-5080 31dc6b8)
+- S1 PASS: frozen read-out == PO_LR bitwise (logits / pred / used / labels), DINO parity 0.00765, runtime 294 s (PO_LR 195 s),
+  peak 7.16 GiB.
+- S2 **NO-GO** (frozen gate): chosen lr_U 1e-4, mean dACC vs PO_LR +0.08 pp (d0 +0.60, d1 -0.44) < +0.3. lr_U 1e-3: -0.88 pp.
+  Histogram-entropy ratio 0.999 / 0.998, offset finite, no moment hacking; paired - shuffled +0.59 pp (info, 2 domains).
+  Info (not gated): lr 1e-3 raised energy AUROC on d0 (77.10 vs 75.27) while lowering ACC.
+- Per the frozen rule DCP stops here: no full dev, no re-tuning of lr_U or init. The relational-anchor variant (section 4) would be
+  a new, separately approved design, not a continuation.
