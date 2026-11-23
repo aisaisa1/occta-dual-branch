@@ -390,3 +390,11 @@ Protocol frozen 78524c9 before computation. Places365 dev, 3 seeds, B = E_d (PO_
 S1 = E_d−E_c 76.00 (−7.0 to −13.3), S2 = −‖z_c−z_d‖ 73.35, S3 = z-combo 83.23 (−2.2 to −4.2). No variant reaches B+1.0 on any seed.
 The discrepancy is a real but weaker signal (AUROC ≫ 50, orientation as predicted) and adding it to E_d hurts; it is
 largely redundant with/noisier than E_d. SSB-Hard (descriptive) same picture. Direction closed; not taken to held-out.
+
+## 2026-11-23 — Closed-set CTTA seeds 1-3 (5080; PROTOCOL_CLOSED + C2/C2a) — H1 PASS
+Mean ACC over 15 domains (3 seeds): Source 55.16, A0 65.00, A0_ALL 63.99, PO_LR 65.58, PO_LR_ALL 64.60.
+H1 (PO_LR − A0 >= +0.5, >= 2/3 seeds, >= 9/15 domains): +0.58, seeds +0.51/+0.70/+0.54, 10/15 domains -> PASS (margin small).
+Reading: PO_LR's gain is not an open-set routing artefact; it holds without unknowns. ALL costs ACC even without unknowns
+(A0_ALL−A0 −1.00, PO_LR_ALL−PO_LR −0.98) vs −3.40 in open-set IN-C (3060, PO_LR_ALL vs PO_LR): roughly 1/3 of the open-set
+ACC cost of ALL is not explained by unknown contamination (cross-machine, descriptive only; not a paired comparison).
+Artefacts: setup-5080 531f753, research_integration/port_5080/closed_runs/.
