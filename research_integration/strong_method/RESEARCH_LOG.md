@@ -469,3 +469,11 @@ st_stage0.py (G0a parity, G0b VRAM, G0c lists), st_analyze.py (frozen ST1 select
 real S == B1/B2 assembly bitwise with one trunk compute per batch, B2 admits all with native routing, B0 == hub.
 CPU timing hint (batch 8, k=21): S 8.6 s vs B1 6.4 s per 2-batch domain (1.34x). Prompt SETUP_5080_ST1_STAGE0_PROMPT.md
 (Stage 0 only).
+
+## 2026-11-23 — ST1 critical review (user questions; no GPU)
+Cost correction: DESIGN_SHARED_TRUNK.md 3a. Native DOCO runs ~2 prompted top passes per image per branch (routing +
+id/ood), so S(k=18) ~2.4-2.7x a plain DINO forward (not 1.5x), S/B1 1.46-1.58; k=21 S/B1 1.29-1.37 (CPU test 1.34).
+Sharing saves ~27-30% vs separate B1+B2. Rough FLOP scale: S(k=18) is of the same order as the VRDD+DINO system
+(measured 3.19x DOCO ViT-B) -> no efficiency claim vs our own system, only vs unshared/full-depth DINO adaptation.
+Key structural fact: shared trunk is accuracy-neutral by construction (harness H3: real S == B1/B2 assembly bitwise).
+Decision proposed: ST1 = engineering baseline, gated by a 2-run conflict probe (B1/B2 at k18 lr0.1, 5-domain sub-stream).

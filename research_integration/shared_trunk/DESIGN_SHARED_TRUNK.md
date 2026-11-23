@@ -26,6 +26,18 @@ Decisions taken in code (open to change before freeze):
 - stream input = DINO eval transform (Resize 256 bicubic, CenterCrop 224, ImageNet mean/std) from the image files, as in
   dual_backbone/stage0_infer.py — harness work on the 5080.
 
+## 3a. CORRECTION (2026-11-23): the forward column below is wrong
+It assumed one prompted forward per branch. Native DOCO does, per batch and branch: a prompted routing forward on the
+whole batch (once a prompt exists) + the adapt forward on x_id + an eval forward on x_ood, i.e. ~2 prompted top passes per
+image, plus backward through the top on admitted images (frozen weights: activation grads only, ~1-2x forward).
+Per image, in DINOv2-L block evaluations (plain forward = 24), f = admitted fraction (~0.45 FILTERED, 1 ALL), c = 1..2:
+  B1(k) = k + 3(24-k) + c*0.45(24-k)        B2(k) = k + 3(24-k) + c*(24-k)
+  S(k)  = k + 5(24-k) + c*1.45(24-k)        (trunk + raw path once; 2 prompted passes per branch)
+  k=18: B1 38.7-41.4 (1.6-1.7x), S 56.7-65.4 (2.4-2.7x), S/B1 1.46-1.58; separate B1+B2 80.7-89.4 (sharing saves ~27-30%)
+  k=21: B1 31.4-32.7, S 40.4-44.7, S/B1 1.29-1.37 (CPU harness test at k=21 measured 1.34)
+These are theoretical counts, not GPU runtime. The memory column (T7) is unaffected. `prompt_dino.block_cost` keeps the old
+(incomplete) count and must not be quoted.
+
 ## 3. Cost (unit test T7, CPU fp32, eager attention = upper bound; GPU SDPA will be lower)
 | k | forward block-evals / plain forward (raw + 2 branches) | backprop blocks / branch | saved activations, batch 64 (est.) |
 |---|---|---|---|
