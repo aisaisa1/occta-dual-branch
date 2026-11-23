@@ -398,3 +398,13 @@ Reading: PO_LR's gain is not an open-set routing artefact; it holds without unkn
 (A0_ALL−A0 −1.00, PO_LR_ALL−PO_LR −0.98) vs −3.40 in open-set IN-C (3060, PO_LR_ALL vs PO_LR): roughly 1/3 of the open-set
 ACC cost of ALL is not explained by unknown contamination (cross-machine, descriptive only; not a paired comparison).
 Artefacts: setup-5080 531f753, research_integration/port_5080/closed_runs/.
+
+## 2026-11-23 — PROTOCOL_SM11 frozen + harness (no GPU here)
+SAR ViT setting verified in official code (sar.py/main.py): LN weight+bias blocks 0-8, SGD m 0.9, lr 1e-3 @ bs 64.
+Arms PO_LR_LN3 (LN lr 1e-3) / PO_LR_LN4 (1e-4): PO_LR + persistent SGD on 36 LN tensors, refine steps only, joint
+backward; raw L_reg anchor with original LN; ln_state.pt across domains; compact boundary written with original LN.
+run_sm11.py generated from run_sm8.py by asserted replacements (run_sm8 untouched). sm11_unit_test.py (CPU, pinned
+ViT-B, native loss) U1-U7 ALL PASS (LN step and prompt grad exact, bootstrap bitwise, raw anchor bitwise, round trip).
+sm11_analyze.py (synthetic test OK), sm11_screen.sh, run_sm_linux allowlist + run_sm11. User authorised the 5080 screen.
+Prompt SETUP_5080_SM11_PROMPT.md. Earlier in this session: DCP S2 NO-GO recalled (+0.08 pp); detection-gated update
+= SM10 (+0.12, FAIL) so not re-run.
