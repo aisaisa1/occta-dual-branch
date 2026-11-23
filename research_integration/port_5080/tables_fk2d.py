@@ -121,8 +121,9 @@ def main():
         P("**Input belum lengkap (sel terkait dikosongkan):**\n\n" + "\n".join(f"- {m}" for m in sorted(set(MISSING))[:60]) + "\n")
     # ---------------- Table 1
     P("## Table 1. ImageNet → ImageNet-C (severity 5, κ = 0,5), enam dataset OOD, rata-rata 15 korupsi\n")
-    hdr = "| Metode | " + " | ".join(f"{s} ACC | AUC | H" for s in ST) + " | Avg ACC | Avg AUC | Avg H |"
-    P(hdr); P("|---|" + "---|" * (3 * len(ST) + 3))
+    NAMES = {"places365": "Places.–C", "textures": "Texture–C", "inaturalist": "iNatur.–C", "sun": "SUN–C", "ssb_hard": "SSB-H.–C", "ninco": "NINCO–C"}
+    P("| Method | " + " | ".join(f"{NAMES[s]} ACC | {NAMES[s]} AUC" for s in ST) + " | Avg. ACC | Avg. AUC | Avg. H-score |")
+    P("|---|" + "---|" * (2 * len(ST) + 3))
     cell = {}
     for a in ARMS:
         for st in ST:
@@ -132,7 +133,7 @@ def main():
         for m in ("acc", "auroc", "h"):
             v = [cell[(a, st, m)] for st in ST]
             cell[(a, "avg", m)] = float(np.mean(v)) if all(x is not None for x in v) else None
-    cols = [(st, m) for st in ST for m in ("acc", "auroc", "h")] + [("avg", m) for m in ("acc", "auroc", "h")]
+    cols = [(st, m) for st in ST for m in ("acc", "auroc")] + [("avg", m) for m in ("acc", "auroc", "h")]  # paper layout
     marked = {c: mark([cell[(a, c[0], c[1])] for a in ARMS]) for c in cols}
     for i, a in enumerate(ARMS):
         P(f"| {a} | " + " | ".join(marked[c][i] for c in cols) + " |")
@@ -151,19 +152,24 @@ def main():
             h = np.array(d["h"])
             P(f"| {a} − {b} | {h.mean():+.2f} | {(h > 0).sum()}/{len(h)} | {wilcoxon(h).pvalue:.1e} | {np.mean(d['acc']):+.2f} | {np.mean(d['auroc']):+.2f} |")
     # ---------------- Table 3
-    P("\n## Table 3. Akurasi (%) closed-set ImageNet-C (severity 5), per korupsi\n")
+    P("\n## Table 3. Accuracy (%) under the closed-set setting\n")
+    P("Kolom IN-A, IN-R, IN-Sketch, IN-L belum tersedia di 5080 (port closed-set dataset tersebut belum ada); Avg. hanya dihitung bila "
+      "kelima kolom lengkap.\n")
     ok3 = all(closed[sd] is not None for sd in (1, 2, 3))
-    P("| Metode | " + " | ".join(c.split("_")[0][:6] for c in CORR) + " | Avg |"); P("|---|" + "---|" * 16)
+    DS3 = ["IN-C", "IN-A", "IN-R", "IN-Sketch", "IN-L"]
+    P("| Method | " + " | ".join(DS3) + " | Avg. |"); P("|---|" + "---|" * (len(DS3) + 1))
     c3 = {}
     for a in ARMS:
-        for j in range(15):
-            c3[(a, j)] = float(np.mean([closed[sd][j][f"{a}|acc"] for sd in (1, 2, 3)])) if ok3 else None
-        c3[(a, "avg")] = float(np.mean([c3[(a, j)] for j in range(15)])) if ok3 else None
-    m3 = {j: mark([c3[(a, j)] for a in ARMS]) for j in list(range(15)) + ["avg"]}
+        c3[(a, "IN-C")] = float(np.mean([np.mean([r[f"{a}|acc"] for r in closed[sd]]) for sd in (1, 2, 3)])) if ok3 else None
+        for dname in DS3[1:]:
+            c3[(a, dname)] = None
+        vals = [c3[(a, dname)] for dname in DS3]
+        c3[(a, "avg")] = float(np.mean(vals)) if all(v is not None for v in vals) else None
+    m3 = {j: mark([c3[(a, j)] for a in ARMS]) for j in DS3 + ["avg"]}
     for i, a in enumerate(ARMS):
-        P(f"| {a} | " + " | ".join(m3[j][i] for j in list(range(15)) + ["avg"]) + " |")
+        P(f"| {a} | " + " | ".join(m3[j][i] for j in DS3 + ["avg"]) + " |")
     # ---------------- Ablation
-    P("\n## Ablation (rata-rata Tabel 1 enam aliran; closed-set ACC)\n")
+    P("\n## Table 4. Ablation study (rata-rata Tabel 1 enam aliran; closed-set IN-C ACC)\n")
     P("| # | Konfigurasi | PO_LR | K2 | DINO (kelas) | DINO (skor) | IN-C ACC | IN-C AUC | IN-C H | Closed ACC |")
     P("|---|---|---|---|---|---|---|---|---|---|")
     abl = [("DOCO+P1", "", "", "", ""), ("F", "✓", "", "", ""), ("F+K2", "✓", "✓", "", ""),

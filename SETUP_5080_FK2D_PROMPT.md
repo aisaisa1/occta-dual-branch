@@ -1,4 +1,5 @@
-# Prompt 5080: F + K2 + DINOv2 — Tabel 1 (ImageNet-C), Tabel 3 (closed-set), ablation; inventaris Tabel 2 (LAION-C)
+# Prompt 5080 (bagian 1 dari 2): F + K2 + DINOv2 — Tabel 1 (ImageNet-C) penuh di GPU, kolom IN-C Tabel 3, Tabel 4 ablation;
+# inventaris untuk Tabel 2 (LAION-C) dan kolom IN-A / IN-R / IN-Sketch / IN-L Tabel 3 (bagian 2 menyusul)
 
 Hanya sesi ini yang boleh commit dan menjalankan GPU di 5080. Balas singkat dalam Bahasa Indonesia.
 Pengguna menempelkan prompt ini = izin GPU untuk tahap 2 di bawah (Tabel 1 + logit DINO closed-set). Tidak ada download.
@@ -39,6 +40,9 @@ Tempel isi `research_integration/port_5080/TABLES_FK2D_5080.md` (Tabel 1, uji be
 Commit `TABLES_FK2D_5080.md`, `TABLES_FK2D_5080.json`, `FK2D_INVENTORY.json`, `logs/fk2d_chain.txt`, dan metrics.json/COMPLETE.json
 run baru (jangan npz/pt) ke `setup-5080`, push, berhenti.
 
-## Tabel 2 (LAION-C): JANGAN dijalankan dari prompt ini
-Harness LAION-C belum diport ke Linux (path sampel `E:\DOCO\...`, cache P1 LAION khusus Windows). Cukup laporkan
-`laion_candidates` dari inventaris (folder LAION apa saja yang ada di `$VRDD_DATA_ROOT`). Port dan prompt terpisah menyusul.
+## Tabel 2 (LAION-C) dan kolom IN-A / IN-R / IN-Sketch / IN-L Tabel 3: JANGAN dijalankan dari prompt ini
+Harness LAION-C belum diport ke Linux (path sampel `E:\DOCO\...`, cache P1 LAION khusus Windows). Loader closed-set IN-A/R/Sketch/L ada di kode DOCO tetapi belum diport ke harness 5080. Cukup laporkan `laion_candidates`,
+`table2_laion_ood_dirs`, dan `table3_datasets` dari inventaris. Port dan prompt bagian 2 menyusul berdasarkan laporan ini.
+
+Format tabel mengikuti paper DOCO: Tabel 1/2 per dataset OOD ACC dan AUC, kolom Avg. ACC / AUC / H-score; Tabel 3 kolom
+IN-C, IN-A, IN-R, IN-Sketch, IN-L, Avg.; Tabel 4 ablation.

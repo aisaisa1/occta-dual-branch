@@ -58,6 +58,10 @@ def main():
         (REPO / "reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main").is_dir()
     data = Path(os.environ["VRDD_DATA_ROOT"])
     inv["laion_candidates"] = sorted(p.name for p in data.iterdir() if "laion" in p.name.lower()) if data.is_dir() else []
+    # Table 3 closed-set datasets as read by imagenet/octta_data_closed.py (report only; their 5080 port is not done yet)
+    inv["table3_datasets"] = {n: (data / p).is_dir() for n, p in (("IN-A", "ImageNet-A/imagenet-a"), ("IN-R", "ImageNet-R/imagenet-r"),
+                                                                 ("IN-Sketch", "ImageNet-Sketch/sketch"))}
+    inv["table2_laion_ood_dirs"] = sorted(p.name for p in data.iterdir() if p.name.upper().endswith(("-L", "_L")) or "LAION" in p.name.upper()) if data.is_dir() else []
     est = len(todo["build_p1"]) * 15 * SEC_P1_DOMAIN + sum(n for _, _, n in todo["runs"]) * SEC_DOMAIN + sum(n for _, n in todo["dino"]) * SEC_DINO_DOMAIN
     inv["todo"] = todo; inv["gpu_hours_estimate"] = round(est / 3600, 1)
     (REPO / "research_integration/port_5080/FK2D_INVENTORY.json").write_text(json.dumps(inv, indent=1))
