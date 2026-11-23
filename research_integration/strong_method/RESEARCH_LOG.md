@@ -427,3 +427,16 @@ contamination cost itself is bounded by the step benefit, not identified). Harm 
 admitted (ALL: -1.00 closed vs -3.40 open, cross-machine, descriptive). => On IN-C/Places365 there is no OCTTA-specific
 known-ACC loss left to recover behind DOCO's filter; the OCTTA-specific cost sits on the detection side (filtering vs AUROC).
 Scope: one OOD stream, one seed, step count not matched.
+
+## 2026-11-23 — d24/d25 prototype-head ceilings + instance-recurrence check (CPU, 3060 PO_LR Places365 seed 1)
+d24 (diag/d24_proto_ceiling.py, logs/d24_proto_ceiling.json; memory strictly from prior batches): BASE 67.15;
+T3A pseudo-label all-sample memory +0.70; knowns-only memory (perfect detection gate) +1.18; logit fusion +0.86;
+TRUE-label memory +12.23 (continual) but -3.49 with per-domain reset; pseudo-label reset -3.42.
+d25 (diag/d25_proto_recurrence.py, logs/d25_proto_recurrence.json): leave-own-image-out (remove the same image's
+contributions from earlier domains; id = file basename): PL_ALL +0.70 -> -1.81; true-label ceiling +12.23 -> -3.97.
+Domain 0 (no earlier copies) T3A -3.55 vs BASE.
+Reading: the T3A ACC gain on continual IN-C (D10 +0.75..+0.86, d24 +0.70) is ENTIRELY instance recurrence: IN-C repeats
+the same ImageNet-val knowns in all 15 domains and a continual memory recognises them. Without recurrence a prototype
+head is worse than the linear head, even with perfect labels. Prototype/T3A route closed for the classification branch.
+Benchmark note: any memory-based OCTTA/CTTA method evaluated on continual IN-C can exploit this recurrence; worth a
+leave-own-image-out control whenever a method keeps a sample/feature memory across domains.
