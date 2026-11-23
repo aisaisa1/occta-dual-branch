@@ -567,3 +567,10 @@ selected 74.57, oracle 74.77 (37% of the oracle gap); SSB-Hard 67.60 / 66.30 / 6
 A chosen on 53% of SSB units). Limits: s2 needs the ALL branch to be run (selects the score, saves no compute) and is
 computed over a whole domain (not causal within a domain). No statistic computable from the FILTERED branch alone
 (s5 admission rate) predicts D.
+
+## 2026-11-23 — Tables 1-2 with K2 rows (CPU, 3060, seeds 1-3; diag/final_tables_k2.py -> FINAL_TABLES_K2.md)
+Parity with FINAL_TABLES_VRDD.md: max |diff| 0.000 (DOCO, VRDD-1x, VRDD-2x H per stream).
+ImageNet-C mean H: DOCO+P1 72.89, VRDD-1x 73.61, F+K2 74.31, VRDD-2x 74.57, VRDD+K2 74.78. Paired (n=90): F+K2 - DOCO
++1.42 (87/90, 6/6 streams); VRDD+K2 - DOCO +1.89 (88/90); VRDD+K2 - F+K2 +0.47 (75/90, 5/6; SSB-Hard negative).
+LAION-C mean H: 30.47 / 32.68 / 33.05 / 33.12 / 33.31. F+K2 - DOCO +2.58 (23/36, 5/6); K2 effect over VRDD-1x +0.37
+(36/36); VRDD+K2 - F+K2 +0.25 (22/36, 4/6, Wilcoxon 0.044, sign 0.24). Table 3 (closed-set) via SETUP_5080_CLOSED_K2_PROMPT.md.
