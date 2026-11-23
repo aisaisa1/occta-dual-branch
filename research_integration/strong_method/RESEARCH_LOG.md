@@ -516,3 +516,17 @@ Correction of d26 reading: "~80% of the gain is magnitude" holds on Places365 on
 direction and magnitude separation (direction-only gain is even larger on iNat/SUN). What generalises: ACC is carried by
 direction (6/6), the norm becomes informative under ALL (5/6 incl. Places), and "FILTERED direction + ALL magnitude"
 reaches ALL-level AUROC on 4/6 streams (fails NINCO by 0.8; SSB-Hard where ALL itself loses AUROC).
+
+## 2026-11-23 — d29 seed stability of the magnitude/direction read-outs (CPU, 3060, seeds 1-3; diag/d29_seed_stability.py)
+Definitions identical to d28; labels/order of every run checked equal to the P1 lists. Code/math check of the ACC swap:
+logits = head(norm(x)[:,0]) (pool token, fc_norm Identity, head_drop 0); W,b bitwise equal to the checkpoint; rank W 768
+(exact recovery, max reconstruction error 1.4e-3 from fp16 logits); |b| <= 0.035, median top1-top2 margin 1.33, so
+argmax(r W u + b) = argmax(W u + b/r) changes only at near-ties: 25-46 flips of 74,880 knowns per seed x stream (<= 0.06%).
+STABLE (all seeds): ACC carried by direction (|dACC swap| <= 0.01, 18/18); unknown norms shrink relative to knowns under
+ALL (ratio_u < ratio_k 18/18; SSB-Hard 0.93-0.94 vs 0.96-0.97 only); ALL energy-AUROC gain > 0 on the five far-OOD
+streams 15/15 (SSB-Hard 1/3); oracle r_A*u_F >= ALL - 0.5 on Places, Textures, iNat, SUN 12/12.
+STREAM-SPECIFIC: magnitude-removed gain < half of the energy gain on Places 3/3, Textures 1/3, iNat 0/3, SUN 0/3, NINCO 0/3
+(direction-only gain exceeds the energy gain on iNat/SUN); oracle fails on NINCO (-0.81..-1.08) and SSB-Hard (-1.87..-2.26)
+in every seed. Unit-energy removal is not an additive decomposition (non-additive on iNat/SUN): no causal attribution.
+Note for any dev screen: Places365 is the stream most favourable to a magnitude hypothesis -> dev results would be
+optimistically biased; SSB-Hard (also dev) is where the mechanism is absent.
