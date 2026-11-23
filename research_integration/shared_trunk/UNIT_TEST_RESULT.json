@@ -1,0 +1,57 @@
+{
+ "res": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "T6": true,
+  "T7": true
+ },
+ "detail": {
+  "T1_err_k0": 9.5367431640625e-07,
+  "T1_err_k12": 9.5367431640625e-07,
+  "T1_err_k18": 9.5367431640625e-07,
+  "T1_err_k21": 9.5367431640625e-07,
+  "T1_err_k24": 9.5367431640625e-07,
+  "T5_stats": {
+   "trunk_rows": 3,
+   "raw_rows": 3,
+   "hits": 2
+  },
+  "T7_saved_MiB_batch2": {
+   "0": 2019.7630004882812,
+   "12": 1014.0536499023438,
+   "18": 511.198974609375,
+   "21": 257.68946838378906
+  },
+  "T7_per64_GiB_est": {
+   "0": 63.11759376525879,
+   "12": 31.689176559448242,
+   "18": 15.974967956542969,
+   "21": 8.052795886993408
+  },
+  "block_cost": {
+   "0": {
+    "k": 0,
+    "forward_rel": 3.0,
+    "backprop_blocks_per_branch": 24
+   },
+   "12": {
+    "k": 12,
+    "forward_rel": 2.0,
+    "backprop_blocks_per_branch": 12
+   },
+   "18": {
+    "k": 18,
+    "forward_rel": 1.5,
+    "backprop_blocks_per_branch": 6
+   },
+   "21": {
+    "k": 21,
+    "forward_rel": 1.25,
+    "backprop_blocks_per_branch": 3
+   }
+  }
+ }
+}

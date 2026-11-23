@@ -440,3 +440,15 @@ the same ImageNet-val knowns in all 15 domains and a continual memory recognises
 head is worse than the linear head, even with perfect labels. Prototype/T3A route closed for the classification branch.
 Benchmark note: any memory-based OCTTA/CTTA method evaluated on continual IN-C can exploit this recurrence; worth a
 leave-own-image-out control whenever a method keeps a sample/feature memory across domains.
+
+## 2026-11-23 — Shared-trunk decoupled OCTTA on DINOv2: literature check + CPU prep (no GPU)
+Direction agreed with user: DINOv2 as the ADAPTED single backbone (not a frozen extra member); contribution = shared
+trunk [0,k) computed once + two prompt branches on [k,24) (FILTERED cls / ALL detection) + raw anchor path.
+Lit (research_integration/shared_trunk/DESIGN_SHARED_TRUNK.md): ROSETTA (arXiv 2604.01589) already names the ID-OOD
+trade-off and decouples it at loss level in one BN-adapted ResNet -> trade-off framing not novel; UAPA (2611.04689)
+frozen reference for detection; LU-OSTTA (WACV 2026) unknowns as cues; EcoTTA/MECTA/SURGEON partial-memory TTA ->
+partial backprop not novel. No match found for shared-trunk + separate adapted branches in OCTTA (4 searches).
+Code prompt_dino.py + unit_test.py (CPU, real dinov2_vitl14_lc weights): T1-T7 ALL PASS (raw == hub logits 9.5e-7;
+native DOCO step runs; grads only in prompts). Bug fixed before any run (k=24 stripping). Saved-activation estimate
+batch 64 (CPU fp32 upper bound): k0 63 GiB, k12 32, k18 16, k21 8 -> full-depth DOCO-DINOv2 unlikely on 16 GB; fair
+baseline must share k. Next: protocol freeze, then 5080 screen (needs GPU approval; source stats + DINO stream harness).
