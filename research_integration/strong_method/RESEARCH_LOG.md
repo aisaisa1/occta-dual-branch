@@ -452,3 +452,11 @@ Code prompt_dino.py + unit_test.py (CPU, real dinov2_vitl14_lc weights): T1-T7 A
 native DOCO step runs; grads only in prompts). Bug fixed before any run (k=24 stripping). Saved-activation estimate
 batch 64 (CPU fp32 upper bound): k0 63 GiB, k12 32, k18 16, k21 8 -> full-depth DOCO-DINOv2 unlikely on 16 GB; fair
 baseline must share k. Next: protocol freeze, then 5080 screen (needs GPU approval; source stats + DINO stream harness).
+
+## 2026-11-23 — PROTOCOL_ST1 frozen (shared-trunk decoupled OCTTA on DINOv2-L; no GPU run yet)
+Arms B0 frozen DINO, B1 DOCO-DINO (FILTERED), B2 DOCO-ALL-DINO, S ours (p_c FILTERED cls + p_d ALL energy on a shared
+trunk [0,k)), B_best (strongest single run). Tuning: Places365 dev seed 1, 5-domain sub-stream (00,03,06,09,12),
+identical grid for both populations: k {18,21} (+12 if VRAM <= 15 GiB) x lr {0.01,0.03,0.1}; other DOCO HPs native.
+Selection fixed: B1/B2 by H; S cls by ACC, det by AUROC, shared k, pair by H. Screen gate (Places 15 domains):
+H(S)-H(B_best) >= +1.0, ACC(S) >= ACC(B1)-0.3, AUROC(S) >= AUROC(B1)+1.0, no domain dH < -3. Test = Textures, iNat,
+SUN, NINCO + LAION-C, seeds 1-3, claim rule as FREEZE_DB1_SYSTEM. Stage 0 GPU smoke gates G0a-c need approval.
