@@ -27,8 +27,11 @@ HUB = os.path.join(REPO, "reproduction_setup", ".runtime", "torch-cache")
 
 
 def load_dinov2_lc_local(hub_dir: str | None = None):
-    """Official dinov2_vitl14_lc from the local hub cache only (no download)."""
-    hub = os.path.join(hub_dir or HUB, "hub")
+    """Official dinov2_vitl14_lc from a local hub cache only (no download). Order: hub_dir arg, $ST_TORCH_HOME,
+    the repo runtime cache (3060), then torch.hub.get_dir()'s parent (5080 default ~/.cache/torch)."""
+    cands = [hub_dir, os.environ.get("ST_TORCH_HOME"), HUB, os.path.dirname(torch.hub.get_dir())]
+    hub = next((os.path.join(c, "hub") for c in cands
+                if c and os.path.isdir(os.path.join(c, "hub", "facebookresearch_dinov2_main"))), os.path.join(HUB, "hub"))
     repo = os.path.join(hub, "facebookresearch_dinov2_main")
     need = [repo, os.path.join(hub, "checkpoints", "dinov2_vitl14_pretrain.pth"),
             os.path.join(hub, "checkpoints", "dinov2_vitl14_linear4_head.pth")]

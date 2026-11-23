@@ -460,3 +460,12 @@ identical grid for both populations: k {18,21} (+12 if VRAM <= 15 GiB) x lr {0.0
 Selection fixed: B1/B2 by H; S cls by ACC, det by AUROC, shared k, pair by H. Screen gate (Places 15 domains):
 H(S)-H(B_best) >= +1.0, ACC(S) >= ACC(B1)-0.3, AUROC(S) >= AUROC(B1)+1.0, no domain dH < -3. Test = Textures, iNat,
 SUN, NINCO + LAION-C, seeds 1-3, claim rule as FREEZE_DB1_SYSTEM. Stage 0 GPU smoke gates G0a-c need approval.
+
+## 2026-11-23 — ST1 harness for the 5080 (CPU-tested; no GPU run)
+research_integration/shared_trunk/: run_st.py (arms B0/B1/B2/S, native DOCO on PromptDINO, per-domain resume state,
+DINO eval transform on P1 sample-list order), st_source_stats.py (DOCO entropy rule, deterministic ImageNet-train order),
+st_stage0.py (G0a parity, G0b VRAM, G0c lists), st_analyze.py (frozen ST1 selection + screen gate), st_chain.sh
+(stage0 / tune / screen), harness_test.py: H1-H6 ALL PASS on CPU (real weights, synthetic images): resume bitwise,
+real S == B1/B2 assembly bitwise with one trunk compute per batch, B2 admits all with native routing, B0 == hub.
+CPU timing hint (batch 8, k=21): S 8.6 s vs B1 6.4 s per 2-batch domain (1.34x). Prompt SETUP_5080_ST1_STAGE0_PROMPT.md
+(Stage 0 only).
