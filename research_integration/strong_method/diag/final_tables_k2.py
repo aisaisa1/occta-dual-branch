@@ -93,7 +93,7 @@ def paired(arr, j_new, j_old, label):
 
 
 def main():
-    print("# Tabel 1–3 dengan baris K2 (3060 untuk Tabel 1–2; seed 1–3; AUROC energi; H = rata-rata harmonik per domain)\n")
+    print("# Tabel 1–2 dengan baris K2 (3060; seed 1–3; AUROC energi; H = rata-rata harmonik per domain)\n")
     print("Dihasilkan oleh research_integration/strong_method/diag/final_tables_k2.py. Std antar-seed (ddof 1). "
           "Sumber, arm, dan metrik identik dengan FINAL_TABLES_VRDD.md; baris DOCO/VRDD direproduksi dan dicek (parity).")
     print("F+K2 = cabang klasifikasi VRDD (PO_LR) + kalibrasi momen EMA tanpa training (biaya ≈ 1× DOCO). "

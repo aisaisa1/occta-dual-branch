@@ -567,3 +567,44 @@ selected 74.57, oracle 74.77 (37% of the oracle gap); SSB-Hard 67.60 / 66.30 / 6
 A chosen on 53% of SSB units). Limits: s2 needs the ALL branch to be run (selects the score, saves no compute) and is
 computed over a whole domain (not causal within a domain). No statistic computable from the FILTERED branch alone
 (s5 admission rate) predicts D.
+
+## 2026-11-23 — Tables 1-2 with K2 rows (CPU, 3060, seeds 1-3; diag/final_tables_k2.py -> FINAL_TABLES_K2.md)
+Parity with FINAL_TABLES_VRDD.md: max |diff| 0.000 (DOCO, VRDD-1x, VRDD-2x H per stream).
+ImageNet-C mean H: DOCO+P1 72.89, VRDD-1x 73.61, F+K2 74.31, VRDD-2x 74.57, VRDD+K2 74.78. Paired (n=90): F+K2 - DOCO
++1.42 (87/90, 6/6 streams); VRDD+K2 - DOCO +1.89 (88/90); VRDD+K2 - F+K2 +0.47 (75/90, 5/6; SSB-Hard negative).
+LAION-C mean H: 30.47 / 32.68 / 33.05 / 33.12 / 33.31. F+K2 - DOCO +2.58 (23/36, 5/6); K2 effect over VRDD-1x +0.37
+(36/36); VRDD+K2 - F+K2 +0.25 (22/36, 4/6, Wilcoxon 0.044, sign 0.24). Table 3 (closed-set) via SETUP_5080_CLOSED_K2_PROMPT.md.
+
+## 2026-11-23 — d33 K2 inside the DINOv2 late-fusion system (CPU, 3060, seeds 1-3; dual_backbone/d33_system_k2.py)
+Fusion identical to FINAL_SYSTEM (LOGP + ZRUN); K2 on ViT logits only. Parity VRDD+DINO: max |diff| 0.000.
+H IN-C test / IN-C all 6 / LAION: DOCO+DINO 78.94/77.07/33.12; DOCO+DINO+K2 79.23/77.39/33.40; F+K2+DINO (~2.04x)
+79.57/77.77/34.86; VRDD+DINO 79.64/77.78/35.05; VRDD+DINO+K2 79.74/77.90/35.24.
+Paired: VRDD+DINO+K2 - VRDD+DINO H +0.10 (45/60) / +0.13 (73/90) / +0.18 (31/36); VRDD+DINO+K2 - DOCO+DINO+K2 +0.51 /
++0.51 / +1.84; F+K2+DINO - DOCO+DINO +0.63 (58/60) / +0.70 (87/90) / +1.74 (25/36); second branch inside the system
+(VRDD+DINO+K2 - F+K2+DINO) +0.17 / +0.13 / +0.38 H (AUROC +0.45 / +0.40 / +3.21). First run crashed on a zero-difference
+Wilcoxon (ACC identical by construction); guarded and rerun, numbers unchanged.
+
+## 2026-11-23 — SPRDA dev pilot: NO-GO (PROTOCOL_SPRDA_PILOT, frozen 3ec1993; CPU replay; sprda/SPRDA_RESULT.md)
+Places365 / SSB-Hard (dev, 3060, seeds 1-3) H: B0 (F+K2) 73.73 / 67.60; B1 74.11 / 67.78; B2 74.12 / 67.77; B3 74.12 / 67.77;
+B3P 74.12 / 67.83. dH Places +0.38..+0.40 (G1 needs +1.0: FAIL); B3 vs best of B1/B2/B3P +0.00 (G5 FAIL); SSB not degraded;
+overhead 3-4 ms/batch (<0.3% of DOCO). Adapter correction tiny (norm ratio known 0.996 / unknown 0.988; cos >= 0.993) and
+nearly orthogonal to the ALL-branch correction (cos 0.05 / 0.02). Consistent with d30 K5: ALL's change is not a function of
+FILTERED features; a feature-only adapter lacks that information. No sweep run (fixed config); structural limit argued,
+not experimentally proven for larger capacity.
+
+## 2026-11-23 — d34 intermediate-layer audit FILTERED vs ALL (CPU, dev, seed 1; diag/d34_layer_audit.py)
+Saved end-of-domain prompts of PO_LR (F) and PO_LR_ALL (A) applied with SRC to the last 4 batches of 5 domains of Places365
+and SSB-Hard; CLS after blocks 3/6/9/12. Sanity vs recorded logits: prediction agreement >= 0.887, max |dlogit| 4.3
+(boundary prompt != the per-batch prompt used online) -> approximate probe.
+Places (final energy dAUROC A-F on these images +5.93): F->A change is UNIFORM for knowns and unknowns up to block 9
+(ratio A/F 1.002/1.002, 1.032/1.031, 0.996/0.996; cos 0.999, 0.980, 0.994 both) and becomes known/unknown-DIFFERENTIAL
+only at block 12 (raw residual norm ratio known 0.945 vs unknown 1.180; cos 0.982 vs 0.959). Raw residual-stream norm at
+block 12 is anti-informative under A (AUROC 44.8 vs F 77.3) although the post-LN head-input norm becomes informative
+(d26): the head-input "magnitude" effect is produced by the final LayerNorm acting on a changed pre-LN direction, not by a
+larger/smaller residual. Cross-fitted (label-based, evaluation-only) linear separability is NOT higher for A at any layer
+(L12 LN view: F 90.9, A 89.8; direction: 87.2 vs 87.7): ALL does not create more separable features; it makes the frozen
+head's energy read the separation. F's head input is linearly separable at ~91 while its energy AUROC is ~82.
+SSB-Hard (final dAUROC -0.82): differential change at block 12 small (ratio 0.988/1.012).
+Pre-stated rule output: Places dir DISTRIBUTED, norm LATE, comb DISTRIBUTED; SSB dir LATE, norm DISTRIBUTED, comb DISTRIBUTED.
+The rule is degenerate here because the A-F separability difference at block 12 is near zero (denominator ~0.5 AUROC);
+recorded as uninformative, not as evidence for either reading. Spearman with final dAUROC (n=10) -0.58..+0.31: no signal.
