@@ -477,3 +477,22 @@ Sharing saves ~27-30% vs separate B1+B2. Rough FLOP scale: S(k=18) is of the sam
 (measured 3.19x DOCO ViT-B) -> no efficiency claim vs our own system, only vs unshared/full-depth DINO adaptation.
 Key structural fact: shared trunk is accuracy-neutral by construction (harness H3: real S == B1/B2 assembly bitwise).
 Decision proposed: ST1 = engineering baseline, gated by a 2-run conflict probe (B1/B2 at k18 lr0.1, 5-domain sub-stream).
+
+## 2026-11-23 — d26 mechanism of the FILTERED-vs-ALL detection effect (CPU, 3060 Places365 seed 1)
+d26b (pre-stated M1-M5; diag/d26_mechanism.py): ALL lowers unknown energy far more than known (PO_LR pair dE_u -0.66 vs
+dE_k -0.08; A0 pair -0.41 vs -0.23). M3 confirmation loop NOT supported (FILTERED deficit does not grow along the stream;
+leak/gap correlations lead +0.27 / lag -0.20 = regression-to-the-mean pattern). M4 attractor NOT supported (unknown
+top-10 class share 0.16 both). The swap decomposition read-out was confounded by a common location shift -> discarded.
+d26c (EXPLORATORY, after d26b; diag/d26_magnitude.py): removing feature magnitude (energy of S*normalize(f)) shrinks the
+ALL gain from +3.56 to +0.58 (A0) and +6.69 to +1.57 (PO_LR): ~77-84% of the detection gain is CLS-norm magnitude;
+direction-only (max-cos) gain +0.11 / +1.38. Norm-only AUROC: FILTERED 47.0 / 40.0, ALL 65.1 / 73.8.
+d26a source (unadapted = DOCO raw path) logits on a subset (batches 0,10,..,150; parity 1.0 on 3 domains after fixing the
+transform to P1 CenterCrop+Normalize 0.5). d26d (diag/d26_rawmag.py): source norm AUROC 31.4 (unknown norms LARGER than
+known under corruption: 38.9 vs 35.2). Adaptation shrinks norms; per-image ratio arm/source known vs unknown:
+A0 0.91/0.83, A0_ALL 0.90/0.75, PO_LR 0.92/0.87, PO_LR_ALL 0.95/0.63. Pre-fixed candidate RAWMAG (raw magnitude x adapted
+direction) REJECTED: 62.6-67.4 vs energy 79.5-86.9.
+Reading: the decoupled detection branch works because moment matching over the WHOLE batch selectively shrinks the
+inflated CLS norms of unknowns (the source model's norm ordering is inverted under corruption); FILTERED matching corrects
+it only partially. Close to ROSETTA's l1-norm suppression of detected csOOD (overlap to cite), but here without a detector.
+Open hypothesis (not tested, needs GPU + protocol): decouple by feature COMPONENT inside one branch (direction from
+FILTERED alignment, magnitude from an all-sample norm term) instead of by branch.
