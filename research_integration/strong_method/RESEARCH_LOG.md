@@ -583,3 +583,11 @@ Paired: VRDD+DINO+K2 - VRDD+DINO H +0.10 (45/60) / +0.13 (73/90) / +0.18 (31/36)
 +0.51 / +1.84; F+K2+DINO - DOCO+DINO +0.63 (58/60) / +0.70 (87/90) / +1.74 (25/36); second branch inside the system
 (VRDD+DINO+K2 - F+K2+DINO) +0.17 / +0.13 / +0.38 H (AUROC +0.45 / +0.40 / +3.21). First run crashed on a zero-difference
 Wilcoxon (ACC identical by construction); guarded and rerun, numbers unchanged.
+
+## 2026-11-23 — SPRDA dev pilot: NO-GO (PROTOCOL_SPRDA_PILOT, frozen 3ec1993; CPU replay; sprda/SPRDA_RESULT.md)
+Places365 / SSB-Hard (dev, 3060, seeds 1-3) H: B0 (F+K2) 73.73 / 67.60; B1 74.11 / 67.78; B2 74.12 / 67.77; B3 74.12 / 67.77;
+B3P 74.12 / 67.83. dH Places +0.38..+0.40 (G1 needs +1.0: FAIL); B3 vs best of B1/B2/B3P +0.00 (G5 FAIL); SSB not degraded;
+overhead 3-4 ms/batch (<0.3% of DOCO). Adapter correction tiny (norm ratio known 0.996 / unknown 0.988; cos >= 0.993) and
+nearly orthogonal to the ALL-branch correction (cos 0.05 / 0.02). Consistent with d30 K5: ALL's change is not a function of
+FILTERED features; a feature-only adapter lacks that information. No sweep run (fixed config); structural limit argued,
+not experimentally proven for larger capacity.
