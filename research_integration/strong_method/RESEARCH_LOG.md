@@ -591,3 +591,20 @@ overhead 3-4 ms/batch (<0.3% of DOCO). Adapter correction tiny (norm ratio known
 nearly orthogonal to the ALL-branch correction (cos 0.05 / 0.02). Consistent with d30 K5: ALL's change is not a function of
 FILTERED features; a feature-only adapter lacks that information. No sweep run (fixed config); structural limit argued,
 not experimentally proven for larger capacity.
+
+## 2026-11-23 — d34 intermediate-layer audit FILTERED vs ALL (CPU, dev, seed 1; diag/d34_layer_audit.py)
+Saved end-of-domain prompts of PO_LR (F) and PO_LR_ALL (A) applied with SRC to the last 4 batches of 5 domains of Places365
+and SSB-Hard; CLS after blocks 3/6/9/12. Sanity vs recorded logits: prediction agreement >= 0.887, max |dlogit| 4.3
+(boundary prompt != the per-batch prompt used online) -> approximate probe.
+Places (final energy dAUROC A-F on these images +5.93): F->A change is UNIFORM for knowns and unknowns up to block 9
+(ratio A/F 1.002/1.002, 1.032/1.031, 0.996/0.996; cos 0.999, 0.980, 0.994 both) and becomes known/unknown-DIFFERENTIAL
+only at block 12 (raw residual norm ratio known 0.945 vs unknown 1.180; cos 0.982 vs 0.959). Raw residual-stream norm at
+block 12 is anti-informative under A (AUROC 44.8 vs F 77.3) although the post-LN head-input norm becomes informative
+(d26): the head-input "magnitude" effect is produced by the final LayerNorm acting on a changed pre-LN direction, not by a
+larger/smaller residual. Cross-fitted (label-based, evaluation-only) linear separability is NOT higher for A at any layer
+(L12 LN view: F 90.9, A 89.8; direction: 87.2 vs 87.7): ALL does not create more separable features; it makes the frozen
+head's energy read the separation. F's head input is linearly separable at ~91 while its energy AUROC is ~82.
+SSB-Hard (final dAUROC -0.82): differential change at block 12 small (ratio 0.988/1.012).
+Pre-stated rule output: Places dir DISTRIBUTED, norm LATE, comb DISTRIBUTED; SSB dir LATE, norm DISTRIBUTED, comb DISTRIBUTED.
+The rule is degenerate here because the A-F separability difference at block 12 is near zero (denominator ~0.5 AUROC);
+recorded as uninformative, not as evidence for either reading. Spearman with final dAUROC (n=10) -0.58..+0.31: no signal.
