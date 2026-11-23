@@ -543,3 +543,13 @@ Pre-stated categories: none met cleanly (calibration < 75%; K5 not transferable;
 Reading: training-free output calibration reproduces roughly one third to three quarters of the detection gain,
 stream-dependent, at no ACC cost; the remainder needs adaptation inside the network. K2 (FILTERED + EMA moment calibration,
 ~zero cost) becomes a mandatory baseline for VRDD and for any single-prompt norm-loss method.
+
+## 2026-11-23 — d31 VRDD vs FILTERED+K2 (CPU, 3060, seeds 1-3; diag/d31_vrdd_vs_k2.py)
+H (mean of 3 seeds) F / F+K2 / VRDD: Places 72.78/73.73/75.18 (dH VRDD-K2 +1.46, sd 0.20, 42/45 units up); Textures
+74.36/75.07/75.44 (+0.37, 31/45); iNat 78.73/78.92/79.18 (+0.26, 41/45); SUN 77.05/77.64/78.25 (+0.61, 44/45);
+NINCO 72.13/72.88/73.11 (+0.22, 32/45); SSB-Hard 66.61/67.60/66.30 (-1.31, 5/45).
+Pre-stated rule (dev dH >= +1.0 and > 0 on >= 3/4 IN-C test streams): PASSES (dev +1.46, test 4/4).
+Effect size: K2 alone (zero extra cost) gives +0.19..+0.94 H over F; the second adapted branch adds only +0.22..+0.61 H
+on the test streams for ~+1.1x DOCO compute, and loses 1.31 H to K2 on SSB-Hard. Share of VRDD's H gain over F already
+obtained by K2: Places 39%, Textures 67%, iNat 42%, SUN 49%, NINCO 78%. The rule used is sign-only and weak; Places is the
+stream VRDD was developed on (optimistic). Comparison is on the same 3060 outputs (paired), single machine.
