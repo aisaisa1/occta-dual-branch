@@ -608,3 +608,11 @@ SSB-Hard (final dAUROC -0.82): differential change at block 12 small (ratio 0.98
 Pre-stated rule output: Places dir DISTRIBUTED, norm LATE, comb DISTRIBUTED; SSB dir LATE, norm DISTRIBUTED, comb DISTRIBUTED.
 The rule is degenerate here because the A-F separability difference at block 12 is near zero (denominator ~0.5 AUROC);
 recorded as uninformative, not as evidence for either reading. Spearman with final dAUROC (n=10) -0.58..+0.31: no signal.
+
+## 2026-11-23 — 5080 F+K2+DINOv2 package (SETUP_5080_FK2D_PROMPT.md, part 1) + generator validated on 3060 data
+tables_fk2d.py run on the 3060 outputs (env pointed to local roots) reproduces every known number: Table 1 averages
+DOCO+P1 65.26/83.55/72.89, DINOv2-L 62.94/81.17/70.48, F 66.44/83.49/73.61, F+K2 66.49/85.12/74.31, DOCO+DINOv2
+70.63/85.61/77.07, F+K2+DINOv2 71.10/86.57/77.77; paired F+K2+DINOv2 - DOCO+DINOv2 +0.70 H (87/90) as d33. New row from
+the same run: F+DINOv2 (no K2) 71.02/85.77/77.39. Closed-set cells empty locally (closed outputs live on the 5080).
+Layout fixed afterwards to the paper format (T1/T2 per-OOD ACC/AUC + Avg ACC/AUC/H; T3 IN-C/IN-A/IN-R/IN-Sketch/IN-L).
+Part 2 (LAION-C Table 2; IN-A/R/Sketch/L closed-set) needs a Linux port; pending the 5080 inventory.
