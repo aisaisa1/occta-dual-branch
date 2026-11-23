@@ -496,3 +496,12 @@ inflated CLS norms of unknowns (the source model's norm ordering is inverted und
 it only partially. Close to ROSETTA's l1-norm suppression of detected csOOD (overlap to cite), but here without a detector.
 Open hypothesis (not tested, needs GPU + protocol): decouple by feature COMPONENT inside one branch (direction from
 FILTERED alignment, magnitude from an all-sample norm term) instead of by branch.
+
+## 2026-11-23 — d27 oracle magnitude/direction composition (CPU, exploratory, Places365 seed 1; diag/d27_compose.py)
+f = r_X * u_Y across paired arms (same images). PO_LR|PO_LR_ALL: (r_F,u_F) 67.15 / 79.95; (r_A,u_A) 64.48 / 86.64;
+(r_A,u_F) 67.14 / 86.95; (r_F,u_A) 64.48 / 73.30 (ACC / AUROC energy). A0|A0_ALL: 65.95/80.94, 63.82/84.49, 65.94/84.32,
+63.82/76.70. Direction drift F vs A: cos knowns 0.90 / 0.89, unknowns 0.81 / 0.83; known prediction agreement 81% / 79%.
+Reading: ACC is carried by direction (swapping r leaves ACC unchanged to 0.01 pp), AUROC by magnitude; ideal component
+decoupling reaches FILTERED ACC and ALL AUROC in one feature. Its ceiling equals the VRDD two-branch outcome (cls ACC from
+F + energy from A), so a single-branch version could match VRDD at lower cost but this oracle gives no evidence it beats
+VRDD. Oracle uses r_A of the full ALL branch; a norm-only loss need not reproduce r_A.
