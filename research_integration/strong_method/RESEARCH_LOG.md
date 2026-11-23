@@ -384,3 +384,9 @@ DINO inference finished (126 domains, exit 0); `final_system.py` run on CPU -> F
 - Most of the system ACC gain is DINO (DOCO+DINO − DOCO +5.38 IN-C); VRDD's exclusive corrections survive fusion (V+D- cell: 77.6% vs 59.4% right).
 - LAION unit-level significance is weak (wins ~50-60%); report seed-level and per-unit, not only means.
 - Compute: VRDD+DINO 3.19x DOCO runtime, 18.8 GiB concurrent peak.
+
+## 2026-11-23 — CRD-DEV (compensation response discrepancy) — FAIL
+Protocol frozen 78524c9 before computation. Places365 dev, 3 seeds, B = E_d (PO_LR_ALL energy) 86.40 AUROC.
+S1 = E_d−E_c 76.00 (−7.0 to −13.3), S2 = −‖z_c−z_d‖ 73.35, S3 = z-combo 83.23 (−2.2 to −4.2). No variant reaches B+1.0 on any seed.
+The discrepancy is a real but weaker signal (AUROC ≫ 50, orientation as predicted) and adding it to E_d hurts; it is
+largely redundant with/noisier than E_d. SSB-Hard (descriptive) same picture. Direction closed; not taken to held-out.
