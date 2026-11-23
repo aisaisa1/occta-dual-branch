@@ -574,3 +574,12 @@ ImageNet-C mean H: DOCO+P1 72.89, VRDD-1x 73.61, F+K2 74.31, VRDD-2x 74.57, VRDD
 +1.42 (87/90, 6/6 streams); VRDD+K2 - DOCO +1.89 (88/90); VRDD+K2 - F+K2 +0.47 (75/90, 5/6; SSB-Hard negative).
 LAION-C mean H: 30.47 / 32.68 / 33.05 / 33.12 / 33.31. F+K2 - DOCO +2.58 (23/36, 5/6); K2 effect over VRDD-1x +0.37
 (36/36); VRDD+K2 - F+K2 +0.25 (22/36, 4/6, Wilcoxon 0.044, sign 0.24). Table 3 (closed-set) via SETUP_5080_CLOSED_K2_PROMPT.md.
+
+## 2026-11-23 — d33 K2 inside the DINOv2 late-fusion system (CPU, 3060, seeds 1-3; dual_backbone/d33_system_k2.py)
+Fusion identical to FINAL_SYSTEM (LOGP + ZRUN); K2 on ViT logits only. Parity VRDD+DINO: max |diff| 0.000.
+H IN-C test / IN-C all 6 / LAION: DOCO+DINO 78.94/77.07/33.12; DOCO+DINO+K2 79.23/77.39/33.40; F+K2+DINO (~2.04x)
+79.57/77.77/34.86; VRDD+DINO 79.64/77.78/35.05; VRDD+DINO+K2 79.74/77.90/35.24.
+Paired: VRDD+DINO+K2 - VRDD+DINO H +0.10 (45/60) / +0.13 (73/90) / +0.18 (31/36); VRDD+DINO+K2 - DOCO+DINO+K2 +0.51 /
++0.51 / +1.84; F+K2+DINO - DOCO+DINO +0.63 (58/60) / +0.70 (87/90) / +1.74 (25/36); second branch inside the system
+(VRDD+DINO+K2 - F+K2+DINO) +0.17 / +0.13 / +0.38 H (AUROC +0.45 / +0.40 / +3.21). First run crashed on a zero-difference
+Wilcoxon (ACC identical by construction); guarded and rerun, numbers unchanged.
