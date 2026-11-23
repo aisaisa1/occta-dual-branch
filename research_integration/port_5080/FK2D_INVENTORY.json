@@ -1,0 +1,275 @@
+{
+ "streams": {
+  "places365": {
+   "images_missing_domains": [],
+   "p1_manifest": "COMPLETE",
+   "runs_complete": {
+    "PO_LR_s1": 15,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "A0_s2": 0,
+    "A0_s3": 0
+   },
+   "dino_domains": 15
+  },
+  "textures": {
+   "images_missing_domains": [],
+   "p1_manifest": "COMPLETE",
+   "runs_complete": {
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "A0_s2": 0,
+    "A0_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "inaturalist": {
+   "images_missing_domains": [],
+   "p1_manifest": "COMPLETE",
+   "runs_complete": {
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "A0_s2": 0,
+    "A0_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "sun": {
+   "images_missing_domains": [],
+   "p1_manifest": "COMPLETE",
+   "runs_complete": {
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "A0_s2": 0,
+    "A0_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "ssb_hard": {
+   "images_missing_domains": [],
+   "p1_manifest": "COMPLETE",
+   "runs_complete": {
+    "PO_LR_s1": 15,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "A0_s2": 0,
+    "A0_s3": 0
+   },
+   "dino_domains": 15
+  },
+  "ninco": {
+   "images_missing_domains": [],
+   "p1_manifest": "COMPLETE",
+   "runs_complete": {
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "A0_s2": 0,
+    "A0_s3": 0
+   },
+   "dino_domains": 0
+  }
+ },
+ "closed": {
+  "runs_complete": {
+   "A0_s2": 15,
+   "A0_s3": 15,
+   "PO_LR_s1": 15,
+   "PO_LR_s2": 15,
+   "PO_LR_s3": 15
+  },
+  "p1_closed_domains": 15,
+  "dino_domains": 0
+ },
+ "env": {
+  "VRDD_DATA_ROOT": "/mnt/data_recovery/Dual Branch/data",
+  "VRDD_P1_ROOT": "/mnt/data_recovery/DOCO_5080/P1CACHE/P1",
+  "VRDD_WORK_ROOT": "/home/aisya/DOCO_5080_rw/work",
+  "VRDD_5080_ROOT": "/home/aisya/DOCO_5080_rw",
+  "DB0_OUT": "/home/aisya/DOCO_5080_rw/DB0",
+  "ST_TORCH_HOME": null
+ },
+ "dino_hub_cache": true,
+ "laion_candidates": [
+  "ImageNet-LAION-5K"
+ ],
+ "table3_datasets": {
+  "IN-A": true,
+  "IN-R": true,
+  "IN-Sketch": true
+ },
+ "table2_laion_ood_dirs": [
+  "ImageNet-LAION-5K"
+ ],
+ "todo": {
+  "build_p1": [],
+  "runs": [
+   [
+    "places365",
+    "PO_LR_s2",
+    15
+   ],
+   [
+    "places365",
+    "PO_LR_s3",
+    15
+   ],
+   [
+    "places365",
+    "A0_s2",
+    15
+   ],
+   [
+    "places365",
+    "A0_s3",
+    15
+   ],
+   [
+    "textures",
+    "PO_LR_s1",
+    15
+   ],
+   [
+    "textures",
+    "PO_LR_s2",
+    15
+   ],
+   [
+    "textures",
+    "PO_LR_s3",
+    15
+   ],
+   [
+    "textures",
+    "A0_s2",
+    15
+   ],
+   [
+    "textures",
+    "A0_s3",
+    15
+   ],
+   [
+    "inaturalist",
+    "PO_LR_s1",
+    15
+   ],
+   [
+    "inaturalist",
+    "PO_LR_s2",
+    15
+   ],
+   [
+    "inaturalist",
+    "PO_LR_s3",
+    15
+   ],
+   [
+    "inaturalist",
+    "A0_s2",
+    15
+   ],
+   [
+    "inaturalist",
+    "A0_s3",
+    15
+   ],
+   [
+    "sun",
+    "PO_LR_s1",
+    15
+   ],
+   [
+    "sun",
+    "PO_LR_s2",
+    15
+   ],
+   [
+    "sun",
+    "PO_LR_s3",
+    15
+   ],
+   [
+    "sun",
+    "A0_s2",
+    15
+   ],
+   [
+    "sun",
+    "A0_s3",
+    15
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_s2",
+    15
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_s3",
+    15
+   ],
+   [
+    "ssb_hard",
+    "A0_s2",
+    15
+   ],
+   [
+    "ssb_hard",
+    "A0_s3",
+    15
+   ],
+   [
+    "ninco",
+    "PO_LR_s1",
+    15
+   ],
+   [
+    "ninco",
+    "PO_LR_s2",
+    15
+   ],
+   [
+    "ninco",
+    "PO_LR_s3",
+    15
+   ],
+   [
+    "ninco",
+    "A0_s2",
+    15
+   ],
+   [
+    "ninco",
+    "A0_s3",
+    15
+   ]
+  ],
+  "dino": [
+   [
+    "textures",
+    15
+   ],
+   [
+    "inaturalist",
+    15
+   ],
+   [
+    "sun",
+    15
+   ],
+   [
+    "ninco",
+    15
+   ],
+   [
+    "closed",
+    15
+   ]
+  ]
+ },
+ "gpu_hours_estimate": 13.6
+}

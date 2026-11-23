@@ -1,0 +1,186 @@
+16:36:13 START places365 PO_LR s1
+16:36:13 START places365 PO_LR s2
+17:00:56 START places365 PO_LR s3
+17:25:21 START places365 A0 s2
+17:49:57 START places365 A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+parity places365/00_gaussian_noise: argmax agreement 1.0000, max |dlogit| 0.008
+places365 00_gaussian_noise exists, skipped
+places365 01_shot_noise exists, skipped
+places365 02_impulse_noise exists, skipped
+places365 03_defocus_blur exists, skipped
+places365 04_glass_blur exists, skipped
+places365 05_motion_blur exists, skipped
+places365 06_zoom_blur exists, skipped
+places365 07_snow exists, skipped
+places365 08_frost exists, skipped
+places365 09_fog exists, skipped
+places365 10_brightness exists, skipped
+places365 11_contrast exists, skipped
+places365 12_elastic_transform exists, skipped
+places365 13_pixelate exists, skipped
+places365 14_jpeg_compression exists, skipped
+18:15:07 STREAM DONE places365
+18:15:07 START textures PO_LR s1
+18:39:07 START textures PO_LR s2
+19:03:08 START textures PO_LR s3
+19:27:54 START textures A0 s2
+19:52:01 START textures A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+textures 00_gaussian_noise done    61.1s
+textures 01_shot_noise done   121.8s
+textures 02_impulse_noise done   182.6s
+textures 03_defocus_blur done   243.4s
+textures 04_glass_blur done   304.3s
+textures 05_motion_blur done   365.1s
+textures 06_zoom_blur done   425.8s
+textures 07_snow done   486.7s
+textures 08_frost done   547.5s
+textures 09_fog done   608.2s
+textures 10_brightness done   669.1s
+textures 11_contrast done   729.8s
+textures 12_elastic_transform done   790.6s
+textures 13_pixelate done   851.4s
+textures 14_jpeg_compression done   912.1s
+20:31:42 STREAM DONE textures
+20:31:42 START inaturalist PO_LR s1
+20:56:12 START inaturalist PO_LR s2
+21:21:08 START inaturalist PO_LR s3
+21:44:33 START inaturalist A0 s2
+22:09:34 START inaturalist A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+inaturalist 00_gaussian_noise done    61.1s
+inaturalist 01_shot_noise done   121.8s
+inaturalist 02_impulse_noise done   182.6s
+inaturalist 03_defocus_blur done   243.5s
+inaturalist 04_glass_blur done   304.3s
+inaturalist 05_motion_blur done   365.0s
+inaturalist 06_zoom_blur done   425.7s
+inaturalist 07_snow done   486.6s
+inaturalist 08_frost done   547.4s
+inaturalist 09_fog done   608.2s
+inaturalist 10_brightness done   669.1s
+inaturalist 11_contrast done   729.9s
+inaturalist 12_elastic_transform done   790.6s
+inaturalist 13_pixelate done   851.4s
+inaturalist 14_jpeg_compression done   912.3s
+22:49:21 STREAM DONE inaturalist
+22:49:21 START sun PO_LR s1
+23:14:04 START sun PO_LR s2
+23:38:17 START sun PO_LR s3
+00:02:41 START sun A0 s2
+00:27:23 START sun A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+sun 00_gaussian_noise done    61.1s
+sun 01_shot_noise done   122.0s
+sun 02_impulse_noise done   182.8s
+sun 03_defocus_blur done   243.6s
+sun 04_glass_blur done   304.5s
+sun 05_motion_blur done   365.2s
+sun 06_zoom_blur done   425.9s
+sun 07_snow done   486.8s
+sun 08_frost done   547.7s
+sun 09_fog done   608.5s
+sun 10_brightness done   669.3s
+sun 11_contrast done   730.2s
+sun 12_elastic_transform done   791.0s
+sun 13_pixelate done   851.8s
+sun 14_jpeg_compression done   912.6s
+01:07:15 STREAM DONE sun
+01:07:15 START ssb_hard PO_LR s1
+01:07:15 START ssb_hard PO_LR s2
+01:32:49 START ssb_hard PO_LR s3
+01:57:55 START ssb_hard A0 s2
+02:21:57 START ssb_hard A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+parity ssb_hard/00_gaussian_noise: argmax agreement 1.0000, max |dlogit| 0.008
+ssb_hard 00_gaussian_noise exists, skipped
+ssb_hard 01_shot_noise exists, skipped
+ssb_hard 02_impulse_noise exists, skipped
+ssb_hard 03_defocus_blur exists, skipped
+ssb_hard 04_glass_blur exists, skipped
+ssb_hard 05_motion_blur exists, skipped
+ssb_hard 06_zoom_blur exists, skipped
+ssb_hard 07_snow exists, skipped
+ssb_hard 08_frost exists, skipped
+ssb_hard 09_fog exists, skipped
+ssb_hard 10_brightness exists, skipped
+ssb_hard 11_contrast exists, skipped
+ssb_hard 12_elastic_transform exists, skipped
+ssb_hard 13_pixelate exists, skipped
+ssb_hard 14_jpeg_compression exists, skipped
+02:47:04 STREAM DONE ssb_hard
+02:47:04 START ninco PO_LR s1
+03:12:38 START ninco PO_LR s2
+03:38:04 START ninco PO_LR s3
+04:02:11 START ninco A0 s2
+04:26:31 START ninco A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+ninco 00_gaussian_noise done    61.2s
+ninco 01_shot_noise done   122.2s
+ninco 02_impulse_noise done   183.1s
+ninco 03_defocus_blur done   244.1s
+ninco 04_glass_blur done   305.1s
+ninco 05_motion_blur done   366.0s
+ninco 06_zoom_blur done   426.9s
+ninco 07_snow done   487.9s
+ninco 08_frost done   548.8s
+ninco 09_fog done   609.8s
+ninco 10_brightness done   670.8s
+ninco 11_contrast done   731.7s
+ninco 12_elastic_transform done   792.6s
+ninco 13_pixelate done   853.6s
+ninco 14_jpeg_compression done   914.6s
+05:06:56 STREAM DONE ninco
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+closed 00_gaussian_noise done    31.1s
+closed 01_shot_noise done    61.8s
+closed 02_impulse_noise done    92.6s
+closed 03_defocus_blur done   123.4s
+closed 04_glass_blur done   154.1s
+closed 05_motion_blur done   184.9s
+closed 06_zoom_blur done   215.5s
+closed 07_snow done   246.2s
+closed 08_frost done   277.0s
+closed 09_fog done   307.8s
+closed 10_brightness done   338.5s
+closed 11_contrast done   369.1s
+closed 12_elastic_transform done   399.8s
+closed 13_pixelate done   430.4s
+closed 14_jpeg_compression done   461.1s
+05:14:41 GPU COMPLETE
