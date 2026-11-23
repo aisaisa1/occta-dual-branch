@@ -505,3 +505,14 @@ Reading: ACC is carried by direction (swapping r leaves ACC unchanged to 0.01 pp
 decoupling reaches FILTERED ACC and ALL AUROC in one feature. Its ceiling equals the VRDD two-branch outcome (cls ACC from
 F + energy from A), so a single-branch version could match VRDD at lower cost but this oracle gives no evidence it beats
 VRDD. Oracle uses r_A of the full ALL branch; a norm-only loss need not reproduce r_A.
+
+## 2026-11-23 — d28 held-out check of the magnitude mechanism (CPU, 3060 seed 1, PO_LR|PO_LR_ALL; diag/d28_heldout_mechanism.py)
+Predictions fixed before running: P1 gain_unit < 0.5*gain_energy; P2 norm-AUROC ALL-FILTERED >= +10; P3 oracle r_A*u_F
+ACC within 0.10 of F and AUROC >= ALL - 0.5. Held-out counts: P1 0/5, P2 4/5, P3 3/5.
+Energy gain / direction-only gain: textures 2.57/1.53, iNat 1.50/2.93, SUN 3.23/5.09, SSB-Hard -1.41/0.52, NINCO 2.38/1.70
+(Places 6.69/1.57). Norm AUROC F->A: 57->78, 87->97, 71->93, 44->49, 41->60. Oracle r_A*u_F AUROC vs ALL: textures
+87.99/87.85, iNat 98.77/98.66, SUN 96.17/95.95, SSB 63.55/65.42, NINCO 80.66/81.47; its ACC equals FILTERED on all 6.
+Correction of d26 reading: "~80% of the gain is magnitude" holds on Places365 only. On held-out streams ALL improves both
+direction and magnitude separation (direction-only gain is even larger on iNat/SUN). What generalises: ACC is carried by
+direction (6/6), the norm becomes informative under ALL (5/6 incl. Places), and "FILTERED direction + ALL magnitude"
+reaches ALL-level AUROC on 4/6 streams (fails NINCO by 0.8; SSB-Hard where ALL itself loses AUROC).
