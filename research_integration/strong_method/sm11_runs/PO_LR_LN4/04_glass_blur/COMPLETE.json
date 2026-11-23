@@ -1,0 +1,8 @@
+{
+ "complete": true,
+ "batches": 156,
+ "ln_state_sha256": "ae4ec0d8f32842e0cf7540883df8781fbc1dc983516a0e4cbfce23b23f3be509",
+ "boundary_sha256": "f91e9ea92e65ea1892c6d6d3fda1542d5856529fe8b5148520a36cdf71b45cc4",
+ "po_state_sha256": "4cee33081fc41844b6421b2c07efd08af1147d90eda7afab3a087a6a62689dc2",
+ "outputs_sha256": "9ad630aa32be7df8bdddedd256ce8ec9c8d0d5c057ec23cc65e5a3d67c2e6dc6"
+}
