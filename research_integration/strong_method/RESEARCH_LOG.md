@@ -530,3 +530,16 @@ STREAM-SPECIFIC: magnitude-removed gain < half of the energy gain on Places 3/3,
 in every seed. Unit-energy removal is not an additive decomposition (non-additive on iNat/SUN): no causal attribution.
 Note for any dev screen: Places365 is the stream most favourable to a magnitude hypothesis -> dev results would be
 optimistically biased; SSB-Hard (also dev) is where the mechanism is absent.
+
+## 2026-11-23 — d30 can feature calibration replace the detection-prompt update? (CPU, 3060, seeds 1-3; diag/d30_calibration.py)
+Label-free causal calibrators on PO_LR (FILTERED) features; share of the PO_LR_ALL energy-AUROC gain recovered
+(far-OOD streams, 3 seeds): K1 per-batch closed-form moment alignment to DOCO train_info 0.19-0.48; K2 same with causal
+EMA(0.9) 0.32-0.75 (Places 0.32-0.38, Textures 0.54-0.72, iNat 0.35-0.40, SUN 0.43-0.48, NINCO 0.71-0.75), dACC
+-0.03..+0.10; K3 magnitude-only of K1 0.17-0.54 (similar to K1); K4 per-batch norm standardisation to source-bank norm
+stats NEGATIVE (-0.25..-0.75). Ceiling K5 (ridge log(r_A/r_F) ~ u_F fitted on Places s1 d0-7; needs the ALL branch):
+in-sample R2 0.64, other streams R2 -0.08..0.46, recovered share >1 on Places but negative on Textures/iNat/NINCO ->
+the ALL norm change is not a stream-invariant linear function of FILTERED directions. SSB-Hard gain ~0: shares undefined.
+Pre-stated categories: none met cleanly (calibration < 75%; K5 not transferable; K2 > 50% on Textures/NINCO).
+Reading: training-free output calibration reproduces roughly one third to three quarters of the detection gain,
+stream-dependent, at no ACC cost; the remainder needs adaptation inside the network. K2 (FILTERED + EMA moment calibration,
+~zero cost) becomes a mandatory baseline for VRDD and for any single-prompt norm-loss method.
