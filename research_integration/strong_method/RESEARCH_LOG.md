@@ -408,3 +408,22 @@ ViT-B, native loss) U1-U7 ALL PASS (LN step and prompt grad exact, bootstrap bit
 sm11_analyze.py (synthetic test OK), sm11_screen.sh, run_sm_linux allowlist + run_sm11. User authorised the 5080 screen.
 Prompt SETUP_5080_SM11_PROMPT.md. Earlier in this session: DCP S2 NO-GO recalled (+0.08 pp); detection-gated update
 = SM10 (+0.12, FAIL) so not re-run.
+
+## 2026-11-23 — SM11 result (5080, Places365 seed 1): FAIL
+Selected PO_LR_LN4 (66.45): dACC +0.36 vs PO_LR 66.09 (gate +0.50), 8/15 domains up (gate 9), min -2.30 (gate > -5).
+PO_LR_LN3 66.01 (-0.08, 7/15, min -2.95). LN drift grows without saturating (LN3 0.96 -> 2.49 -> 3.25 at d0/d7/d14).
+AUROC unchanged by design (detection path PO_LR_ALL). No held-out amendment (conditional on PASS). Artefacts f431aa4.
+Design decision (user discussion): classification ensemble has no claimable diversity (d21: error rho 0.81-0.84, both-wrong
+same label 69-74%, oracle any-of-3 ~72% vs 67.5%); equal-compute ACC advantage ~0 (C1). DINO as frozen extra member is a
+backbone confound, not a TTA contribution; to be removed from the proposed method (at most a backbone-generality test).
+
+## 2026-11-23 — d23 contamination gap (CPU, 5080 outputs only; diag/d23_contamination_gap.py, logs/d23_contamination_gap.json)
+Known ACC closed-set (no unknowns, 78 all-known batches) minus open-set Places365 (156 mixed batches), seed 1, same 4992
+knowns/domain: PO_LR 65.44 vs 66.09 -> gap -0.65 (closed better on 5/15; min -2.10 motion_blur, max +0.78 fog);
+A0 (DOCO+P1, mean only) 64.93 vs 65.48 -> -0.54. Closed A0 seed means 64.93/65.20/64.86.
+Reading: unknown contamination does not lower DOCO-style known ACC here; the open stream is even slightly better.
+Confound: 2x adaptation steps in the open stream (net effect of contamination + extra steps is <= 0, so the
+contamination cost itself is bounded by the step benefit, not identified). Harm from unknowns appears only when they are
+admitted (ALL: -1.00 closed vs -3.40 open, cross-machine, descriptive). => On IN-C/Places365 there is no OCTTA-specific
+known-ACC loss left to recover behind DOCO's filter; the OCTTA-specific cost sits on the detection side (filtering vs AUROC).
+Scope: one OOD stream, one seed, step count not matched.
