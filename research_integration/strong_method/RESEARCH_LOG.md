@@ -553,3 +553,17 @@ Effect size: K2 alone (zero extra cost) gives +0.19..+0.94 H over F; the second 
 on the test streams for ~+1.1x DOCO compute, and loses 1.31 H to K2 on SSB-Hard. Share of VRDD's H gain over F already
 obtained by K2: Places 39%, Textures 67%, iNat 42%, SUN 49%, NINCO 78%. The rule used is sign-only and weak; Places is the
 stream VRDD was developed on (optimistic). Comparison is on the same 3060 outputs (paired), single machine.
+
+## 2026-11-23 — d32 VRDD+K2 and label-free predictors of when ALL beats K2 (CPU, 3060, seeds 1-3; diag/d32_vrddk2_predictors.py)
+Part 1 H (mean 3 seeds) F+K2 | VRDD | V+K2a (ACC F, AUROC K2(A)) | V+K2b (ACC K2(F), AUROC K2(A)): Places 73.73|75.18|75.22|75.28;
+Textures 75.07|75.44|75.51|75.52; iNat 78.92|79.18|79.19|79.21; SUN 77.64|78.25|78.26|78.29; NINCO 72.88|73.11|73.37|73.40;
+SSB-Hard 67.60|66.30|66.93|66.97. K2 on the ALL branch adds +0.03..+0.29 H (SSB +0.67) over VRDD; V+K2b - F+K2 =
++1.55 / +0.45 / +0.29 / +0.65 / +0.52 on Places/Tex/iNat/SUN/NINCO, -0.63 on SSB-Hard.
+Part 2 (270 units, predictors fixed before running; target D = AUROC(A) - AUROC(K2(F))): only s2 (energy bimodality,
+Ashman D under A minus under K2(F)) meets the pre-stated usefulness rule: rho dev +0.80, held-out +0.55, SSB-Hard 0.00.
+Others: ratio +0.21/-0.02, rankcorr +0.34/-0.40, drift +0.18/+0.38, admit +0.39/-0.29, dstd +0.70/+0.13.
+Per-domain selection by s2 (threshold 0.255 set on Places only): held-out mean H always-K2 74.42, always-VRDD 74.45,
+selected 74.57, oracle 74.77 (37% of the oracle gap); SSB-Hard 67.60 / 66.30 / 66.89 / 67.65 (selected still below K2,
+A chosen on 53% of SSB units). Limits: s2 needs the ALL branch to be run (selects the score, saves no compute) and is
+computed over a whole domain (not causal within a domain). No statistic computable from the FILTERED branch alone
+(s5 admission rate) predicts D.
