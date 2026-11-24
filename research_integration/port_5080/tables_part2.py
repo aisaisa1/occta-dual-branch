@@ -262,6 +262,15 @@ def main():
         r2 = json.loads(ref2.read_text())
         P("\nPembanding lintas mesin (bukan bagian tabel): Avg. H LAION-C 3060 → 5080: " + "; ".join(
             f"{a} {r2[a]:.2f} → {c2[(a, 'avg', 'h')]:.2f}" for a in ARMS if a in r2 and r2[a] is not None and c2[(a, "avg", "h")] is not None))
+    sv = []
+    for st in ST:
+        f = REPO / "research_integration/port_5080/logs" / f"laion_parity_{st}.json"
+        if f.is_file():
+            q = json.loads(f.read_text())["sanity"]
+            sv.append(f"{st}: ACC {q['acc_mean_5080']:.2f} [{q['acc_range'][0]:.2f}, {q['acc_range'][1]:.2f}], AUC-energi "
+                      f"{q['auc_energy_mean_5080']:.2f} [{q['auc_energy_range'][0]:.2f}, {q['auc_energy_range'][1]:.2f}] -> {'PASS' if q['pass'] else 'FAIL'}")
+    if sv:
+        P("\nGate sanity LAION (amandemen L4; L5: FAIL hanya dilaporkan, keputusan pengguna 2026-11-24):\n\n" + "\n".join(f"- {x}" for x in sv))
     # Table 3
     P("\n## Table 3. Accuracy (%) under the closed-set setting\n")
     P("IN-A, IN-R, IN-Sketch, IN-L belum diport (bagian 3); Avg. hanya bila kelima kolom lengkap. Di closed-set TRIADE = F "

@@ -28,7 +28,11 @@ case "$stage" in
       fi
       rc=0; python -B -m research_integration.port_5080.laion_compare --stream "$st" --out "$L/laion_parity_${st}.json" > "$L/laion_parity_${st}.txt" 2>&1 || rc=$?
       tail -1 "$L/laion_parity_${st}.txt" | tee -a "$T"
-      [ "$rc" = 0 ] || { say "BLOCKED LAION P1 cross-machine parity $st (exit $rc)"; exit 1; }
+      if [ "$rc" = 2 ] && [ "${LAION_SANITY_REPORT_ONLY:-0}" = 1 ]; then
+        say "SANITY FAIL $st reported only (PROTOCOL_LAION amendment L5), continuing"
+      else
+        [ "$rc" = 0 ] || { say "BLOCKED LAION P1 cross-machine parity $st (exit $rc)"; exit 1; }
+      fi
       if [ "$st" = places365 ]; then  # harness gate: A0 seed 1 reproduces the 5080 LAION P1 cache bitwise (3 batches)
         bash research_integration/port_5080/run_stream_laion.sh places365 A0 1 L_smoke 0 0 3 || { say "FAILED LAION A0 harness parity smoke"; exit 1; }
         say "LAION A0 harness parity smoke PASS"

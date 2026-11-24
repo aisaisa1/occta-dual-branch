@@ -1,5 +1,16 @@
 # Prompt 5080 (bagian 2): Tabel 2 LAION-C penuh di GPU + baris TRIADE (Tabel 1 dan 2) + efisiensi terukur
 
+## LANJUTAN 2026-11-24 (setelah gate sanity Places365 FAIL): baca ini dulu
+Pengguna memutuskan lanjut (amandemen L5 di PROTOCOL_LAION.md): gate sanity LAION hanya DILAPORKAN untuk keenam aliran;
+gate harness bitwise dan gate DINO tetap memblokir. Langkah:
+1. `git pull origin main`, `source research_integration/port_5080/env_5080.sh`.
+2. Kembalikan output yang dipindah (identik, tidak perlu build ulang): pindahkan isi
+   `~/DOCO_5080_rw/_blocked_rw/LAION_P1_places365_parityfail_20261124/` kembali ke `$VRDD_5080_ROOT/LAION_P1/` ke posisi
+   semula (`P1/places365/` dan `P1_5080_MANIFEST_places365.json`). Cek manifest status COMPLETE.
+3. Jalankan dengan flag:
+   `LAION_SANITY_REPORT_ONLY=1 nohup bash research_integration/port_5080/part2_chain.sh gpu > research_integration/port_5080/logs/part2_gpu.out 2>&1 &`
+4. Lanjut seperti langkah 2–3 di bawah (berhenti hanya pada FAILED/BLOCKED lain). Saat tabel, verdict gate tampil di atas Tabel 3.
+
 Hanya sesi ini yang boleh commit dan menjalankan GPU di 5080. Balas singkat dalam Bahasa Indonesia.
 Pengguna menempelkan prompt ini = izin GPU untuk tahap 2 di bawah. Tidak ada download dan tidak ada salin dataset.
 SSD /mnt/data_recovery read-only: jangan remount, jangan ntfsfix, jangan menulis ke sana. Jangan menghentikan proses lain.
