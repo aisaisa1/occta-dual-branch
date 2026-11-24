@@ -36,3 +36,21 @@ The A0 smoke then stopped before batch 0: `update_e0.translated()` and `integrit
 image root `D:\datasets\DOCO`, while the LAION P1 cache records paths under its data root `E:\DOCO`. `sm_patch.py` sets the
 LAION root for both (identity mapping kept; CPU check on Places mosaic: 3584 registered images present, path list hashes
 to the recorded sample_id_sha256). In-memory only.
+
+## Amendment L4 (2026-11-24, 5080 port; frozen before any 5080 LAION run)
+The 5080 is an independent evaluation environment (PROTOCOL_PARITY_5080 A2); every LAION arm is rerun there and 5080
+numbers are never mixed with 3060 numbers in one table. Port, in memory only (no frozen/shared file modified):
+- `port_5080/laion_export.py` (3060, CPU) exports the 3060 LAION P1 sample lists in their recorded order
+  (`p1_samples/laion_<stream>.npz`, sha256 of every source in `laion_ref/SOURCE_SHA256.json`) and the 3060 metrics.
+- `port_5080/build_p1_laion.py` = `laion_c/patch.py` + `port_5080/build_p1.py` replay (gate: every list hashes to the 3060
+  `sample_id_sha256`; sample prefix `E:\DOCO` mapped to `VRDD_DATA_ROOT`, `laion_linux.use_laion_prefix`).
+- `port_5080/run_sm_laion_linux.py` = `laion_c/sm_patch.py` (L1–L3) + `run_sm_linux.install`; tags `L_main`, `seed2_laion`,
+  `seed3_laion` as on the 3060; writable roots `$VRDD_5080_ROOT/LAION_P1` and `$VRDD_5080_ROOT/work_laion`.
+Gates (frozen now):
+1. Sanity (A2 applied to LAION, per stream): 5080 DOCO+P1 seed-1 mean ACC and AUROC-energy over the 6 domains inside the
+   3060 seed 1–3 range ± 1.0 (`laion_ref/SANITY_3060.json`). The 0.30/0.15/0.30 pp tolerances are reported only.
+2. Harness self-consistency: A0 seed 1, Places365, domain 0, 3 batches bitwise equal to the 5080 LAION P1 cache (run_sm8 gate).
+3. DINOv2 gross-error gate: argmax agreement with the 3060 LAION DINO logits on the first 256 samples of domain 0 ≥ 0.95
+   (not 0.999: JPEG decoding differs between Windows and Linux).
+Arms: A0 seeds 2–3, PO_LR seeds 1–3, PO_LR_ALL seeds 1–3, DINOv2-L lc; tables by `port_5080/tables_part2.py` (TRIADE =
+class of PO_LR + energy of PO_LR_ALL; K2 and fusion identical to the 3060 tables). No LAION result changes any setting.
