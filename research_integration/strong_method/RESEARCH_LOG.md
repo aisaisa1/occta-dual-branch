@@ -630,3 +630,11 @@ AUROC 66.5 (direction confirmed) but T+DIV - T -1.74 H (0/90) -> FAIL. C2 mixtur
 AUROC vs K2 -0.79, T+GK2 - T -0.03 H -> FAIL. Held-out LAION reported per spec, no claim: T+DIV - T -0.85; T+GK2 - T +0.04
 (p 0.015, negligible; C2 failed dev). Useful side result: T - PACE grows as unknowns get rarer (IN-C +0.50/+0.33/+0.13/0.00
 H at 10/25/50/75%, LAION +0.77/+0.62/+0.38/+0.23). Logs pilot_div_gk2_{dev,laion}.md.
+
+## 2026-11-24 — Pilot C3 adaptive DINOv2 fusion weights (spec PILOT_AW.md + A1: TRIADE only) — FAIL dev
+T+AW - T -0.41 H at 50% unknown (10/90), harmed domains (glass_blur, elastic) -1.03, all ratios negative (-0.66..-0.36).
+Cause: the inverse-entropy class weight favours the frozen DINOv2 everywhere (w_DINO 0.54-0.67) because DINO is more
+confident but less accurate (62.9 vs 66.5 ACC): confidence is not reliability here; ACC -0.71. Otsu detection weight
+stays at 0.50 +- 0.01 (no effect, PACE+AWdet - PACE 0.00). LAION not run (spec: only for a dev-passing base).
+Three label-free post-hoc mechanisms on top of TRIADE (C1 divergence, C2 gated K2, C3 adaptive fusion) failed dev; the
+post-hoc layer over fixed logits looks saturated. Log logs/pilot_aw_dev.md.
