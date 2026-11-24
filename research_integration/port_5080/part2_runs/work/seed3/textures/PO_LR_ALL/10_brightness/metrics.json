@@ -1,0 +1,13 @@
+{
+ "runtime_s": 130.98034805699717,
+ "peak_reserved_gib": 6.22265625,
+ "complete": true,
+ "no_adapt_batches": 0,
+ "acc": 0.7978766025641025,
+ "auc": 0.9084052914149818,
+ "h": 0.8495610604824525,
+ "fa_u": 1.0,
+ "fr_s": 0.0,
+ "admitted": 9984,
+ "purity": 0.5
+}
