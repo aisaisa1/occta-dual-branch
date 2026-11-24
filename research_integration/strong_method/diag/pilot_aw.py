@@ -170,7 +170,8 @@ def main():
           f"{np.mean([u['r0.50:w_dino_cls'] for k, u in U.items() if k[1] == d]):.3f} | "
           f"{np.mean([u['r0.50:w_dino_det'] for k, u in U.items() if k[1] == d]):.3f} |")
     P(f"\n## Verdict ({role})\n")
-    for x in ("PACE", "T"):
+    P("PACE rows are descriptive only (PILOT_AW.md amendment A1); the confirmatory base is T.\n")
+    for x in ("T",):
         m = contrast(U, f"{x}+AW", x); hh = contrast(U, f"{x}+AW", x, keep=harm)
         oth = {r: contrast(U, f"{x}+AW", x, "h", [r])[0] for r in ("0.10", "0.25", "0.75")}
         if a.bench == "imagenet_c":

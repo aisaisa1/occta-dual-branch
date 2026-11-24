@@ -38,3 +38,8 @@ X+AW passes iff
 **Semi-held-out confirmation** (only for a dev-passing base): dH > 0 with Wilcoxon p < 0.05 over 36 units, and mean dH > 0 on
 the pre-specified LAION harmed corruptions {00_mosaic, 01_vertical_lines, 05_sticker} (18 units).
 p-values are descriptive (consecutive domains of a stream are not independent).
+
+## Amendment A1 (2026-11-24, user decision, recorded while the dev run was in progress and before any output was read)
+Focus on TRIADE only. The sole confirmatory base is **T** (T+AW − T); PACE, PACE+AW, PACE+AWcls and PACE+AWdet are reported
+descriptively only (no verdict, no claim). The dev threshold stays p < 0.025 (not relaxed); criteria (b), (c) and the
+semi-held-out rule are unchanged. The verdict lines for PACE printed by the script are superseded by this amendment.
