@@ -54,3 +54,12 @@ Gates (frozen now):
    (not 0.999: JPEG decoding differs between Windows and Linux).
 Arms: A0 seeds 2–3, PO_LR seeds 1–3, PO_LR_ALL seeds 1–3, DINOv2-L lc; tables by `port_5080/tables_part2.py` (TRIADE =
 class of PO_LR + energy of PO_LR_ALL; K2 and fusion identical to the 3060 tables). No LAION result changes any setting.
+
+## Amendment L5 (2026-11-24, AFTER the first 5080 gate result; user decision, recorded as a deviation)
+Gate 1 (sanity) FAILED on Places365: 5080 DOCO+P1 seed 1 mean ACC 25.09 (range [20.86, 25.13], inside), mean AUROC-energy
+66.17 (range [59.63, 66.13], 0.04 above the upper bound). Per-domain |dACC| max 3.41, mean 1.08 pp; pred agreement
+0.14–0.57 (low-accuracy domains, chaotic DOCO adaptation, Windows/Linux JPEG decoding, cf. A2). The deviation is upward
+and the failure mode the gate guards against (broken data/setup) would show as a drop, but the gate was two-sided and is
+NOT changed retroactively. Decision of the user: continue. From now on gate 1 is reported only for all six streams
+(`LAION_SANITY_REPORT_ONLY=1`), every verdict is printed above Table 2, and the Places365 FAIL is stated wherever the
+5080 LAION numbers are used. Gates 2 (harness bitwise) and 3 (DINO >= 0.95) stay blocking. Nothing else changes.
