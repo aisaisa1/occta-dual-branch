@@ -1,0 +1,15 @@
+2026-11-25 15:30:28 Part 4 inventory OK (6 streams: P1 15/15, A0 s2-3 15/15, PO_LR s1-3 15/15, DINO 15/15); GPU busy (other user's PID 1532974): waiting
+15:30:28 GPU busy, waiting
+15:35:28 GPU busy, waiting
+15:40:28 GPU busy, waiting
+15:45:28 GPU busy, waiting
+15:50:28 GPU busy, waiting
+15:55:28 GPU busy, waiting
+16:00:28 GPU busy, waiting
+16:05:28 GPU busy, waiting
+16:10:28 GPU busy, waiting
+16:15:28 GPU busy, waiting
+16:20:28 GPU busy, waiting
+16:25:28 GPU busy, waiting
+16:30:28 GPU busy, waiting
+2026-11-25 16:31:58 waiting chain stopped (user decision: grid replaced by A2-2/E3)

@@ -71,3 +71,19 @@ A2 runs on the 5080 (so it can enter the PACE paper ablation, all 5080), instruc
 unchanged. On the 5080 the persistent s=1 cell (PO) does not exist, so Stage D runs 6 new arms (RS25, RS65, RS130, PS10,
 PS25, PS130); RS10 = P1 cache, PS65 = PO_LR. Added parity gates: RS10 and PS65 re-run through the new harness must be
 bitwise identical to the P1 cache and to the existing PO_LR on domain 0. A1/A3 stay on the 3060 (CPU, stored logits).
+
+### Amendment A2-2 (2026-11-25, before any A2 run): grid = PACE_FINAL_SPEC E3
+User decision 2026-11-25, following `port_5080/PART5_5080_PROMPT.md` conflict C5 (E3 supersedes the Part 4 grid). No A2 run
+had been started (the Part 4 chain only waited for the GPU), so the grid is replaced before any number exists:
+- Refine lr scale grid, both O (reset and persistent): s in {1, 2, 4, 6.5, 8, 10} (was {1, 2.5, 6.5, 13}).
+  Arms: RS10 RS20 RS40 RS65 RS80 RS100 and PS10 PS20 PS40 PS65 PS80 PS100. RS10 = P1 cache and PS65 = PO_LR are reused,
+  so Stage D runs 10 new arms. RS25 / RS130 / PS25 / PS130 are not run.
+- Unchanged: selection rule (s*_O = argmax mean H of F alone on Places365 seed 1, ties -> smaller s), test streams,
+  seeds, decision rule (+0.50 H and >= 50/75 wins, F alone), Gates 1-5 of PART4_5080_PROMPT.md.
+  E3 mapping: O0 = RS10, O1 = PS10, O2 = RS65, O3 = PS65, O4 = reset@s*_r, O5 = persistent@s*_p.
+- Added E3 per-step logging in `run_lrf.py` (grad norm, delta-prompt norm, exp_avg / exp_avg_sq norms, cos grad t vs t-1,
+  AdamW step, state reset, loss, NaN/Inf, accepted/rejected) as output only (read-only optimizer hooks); Gates 1-2
+  (RS10 == P1 cache, PS65 == PO_LR, bitwise) are run with the logging on.
+- GPU (user decision 2026-11-25): accuracy runs may share the GPU with other users' jobs while the total stays < 14 GiB,
+  without touching those jobs; this is logged and the timing of these runs is not used for any cost table (E8 timing
+  waits for an idle GPU).
