@@ -1,0 +1,184 @@
+# PACE final suite, frozen configuration (RTX 5080). Locked 2026-11-25, before any E3-E12 confirmatory run.
+# Sources: PACE_FINAL_SPEC.md, PART5_5080_PROMPT.md (sections 1-6, conflicts C1-C8), implementation_audit.md (code lines).
+# Any change needs a written amendment (what was seen, cause, fix) before the next run.
+machine: "RTX 5080 (16303 MiB), torch 2.11.0+cu128; 3060 numbers are never mixed in"
+git_base: "f09a23b (+ 7f691b8 amendment A2-2)"
+
+model:
+  backbone: "timm vit_base_patch16_224.augreg2_in21k_ft_in1k (frozen, 1000-class head frozen)"
+  prompt_tokens: 8
+  second_encoder: "dinov2_vitl14_lc (official Meta hub, frozen, eval, requires_grad False)"
+  prompts_per_method: {DOCO: 1, PACE: 1, TRIADE: 2}   # TRIADE = PO_LR (class) + PO_LR_ALL (score), C8
+
+doco:   # imagenet/method/doco.py + imagenet/cfgs/ood_doco.yaml (identical for every arm)
+  optimizer: "AdamW([prompts], lr), torch defaults betas (0.9, 0.999), eps 1e-8, weight_decay 0.01"
+  lr_eta: 0.1
+  re_created_per_batch: true          # native; F carries the state instead
+  warmup_steps: 50                    # bootstrap on the first batch with > 1 routed-ID sample
+  refine_steps: 1
+  beta_similarity: 0.5
+  saved_prompt_ema_alpha: 0.999
+  routing: "score (1 - max cos(CLS, head rows)) * 100; FIFO 512; KMeans k 2, random_state 0, n_init 10; ID = lower centre"
+  source_reference: "300 ImageNet-train images, port_5080/source_stats_3060.pt (amendment A1)"
+  batch_size: 64
+  drop_last: "true (open set: 156 batches = 4992 known + 4992 unknown per domain)"
+
+pace:
+  F: "persistent AdamW (step, exp_avg, exp_avg_sq carried across batches and domains), refine lr x gamma, gamma 6.5, bootstrap native lr"
+  K2:
+    space: "penultimate CLS (768-d) reconstructed from logits, f = (L - b) pinv(W)^T"
+    rho: 0.9
+    eps_std: 1.0e-6
+    std: "population (ddof 0)"
+    init: "first batch moments"
+    population: "all 64 samples of the batch"
+    order: "update EMA with the batch, then correct the batch"
+    carried: "whole stream (reset per stream-seed)"
+  fusion:
+    cls: "(logsm K2(ViT) + logsm DINO) / 2"
+    det: "Z(lse K2(ViT)) + Z(lse DINO)"
+    Z: "RunningZ, EMA 0.99, past batches only; first batch own stats (+1e-8)"
+
+data:
+  seeds: [1, 2, 3]          # seeds 2-3 = prompt init redraw only; same samples and order
+  imagenet_c: "severity 5, 15 domains (ood_doco.yaml order), streams places365 textures inaturalist sun ssb_hard ninco, ratio 0.50"
+  laion_c: "intensity 3, 6 domains (ORDER_1), same 6 streams, ratio 0.50 (C3: 6 domains, not 15)"
+  closed_set: "IN-C 15 x 4992; IN-A/R/Sketch 1 x 5000 (79 batches, P3A-1); IN-L 6 x 4992"
+  dev: "imagenet_c places365 seed 1 (C6); E3 and E9 select only here; places365 reported as dev stream"
+  development_benchmark: "imagenet_c (C2)"
+  out_of_sample: "laion_c, closed IN-A/R/Sketch/L"
+  confirmatory_streams:
+    imagenet_c: [textures, inaturalist, sun, ssb_hard, ninco]
+    laion_c: [places365, textures, inaturalist, sun, ssb_hard, ninco]
+
+metrics:
+  acc: "known samples only"
+  auroc: "roc_auc_score(known, score), higher = known; score = lse(logits) or the fused score"
+  h: "2 ACC AUROC / (ACC + AUROC), per domain first, then mean over domains, then over seeds"
+  nonfinite: "any NaN/Inf in logits -> domain FAILED (moved to failures/), never imputed"
+
+statistics:   # C7
+  unit: "benchmark x stream x seed, domains averaged inside the unit (IN-C confirmatory 15 units, LAION 18)"
+  ci: "95% cluster bootstrap: resample streams with replacement, seeds kept inside; B 10000; rng seed 0; percentile"
+  p_value: "two-sided bootstrap p = 2 min(P(d* <= 0), P(d* >= 0)), floor 1/B"
+  multiplicity: "Holm over the primary family H1a H1b H1c H1d H2a H2b H3 H4a H4b H5a H5b"
+  reporting: "mean +- SD across seeds; wins/losses/ties over units; old 90-domain units not used for inference"
+
+hypotheses:   # PART5 section 6, frozen here
+  H1:
+    H1a: "M2 - M1, IN-C confirmatory streams"
+    H1b: "M2 - M1, LAION-C"
+    H1c: "M5 - M4, IN-C confirmatory streams"
+    H1d: "M5 - M4, LAION-C"
+    rule: "mean dH > 0 and Holm-adjusted 95% CI lower bound > 0"
+  H2:
+    H2a: "P2 - P1 (E4)"
+    H2b: "P2 - P5 (E4)"
+    scope: "IN-C confirmatory streams and LAION-C, each its own test"
+    needed: "P2 - P1 >= +0.50 H with CI > 0 AND P2 - P5 >= +0.50 H with CI > 0"
+    not_needed: "upper CI bound of P2 - P1 <= 0"
+    otherwise: "inconclusive"
+  H3:
+    rule: "persistent@s*_p - reset@s*_r >= +0.50 H with CI > 0 on the 5 IN-C test streams (E3)"
+    secondary: "Part 4 rule: dH >= +0.50 and >= 50/75 stream x domain wins (seed mean), F alone (amendment A2-2)"
+  H4:
+    H4a: "IN-C"
+    H4b: "LAION-C"
+    rule: "known-unknown pairs wrong->correct > correct->wrong caused by K2 (F -> F+K2), exact rank counting O(N log N); per-unit net fraction with cluster CI > 0"
+  H5:
+    H5a: "IN-C"
+    H5b: "LAION-C"
+    comparison: "PACE (M5) - TRIADE+K2+DINO (M7)"
+    margin: -0.50
+    rule: "non-inferior iff lower 95% CI bound of dH > -0.50"
+  H6:
+    descriptive: true
+    failure_cases: "per benchmark, the 3 (corruption x OOD) cells with the largest and 3 with the smallest dH(M5 - M4), seed mean"
+
+experiments:
+  E1:
+    M0: "Source-only ViT (new GPU inference pass, P1 transform)"
+    M1: "DOCO (A0)"
+    M2: "F+K2"
+    M3: "DINOv2-L lc"
+    M4: "DOCO+DINO"
+    M5: "PACE = F+K2+DINO"
+    M6: "TRIADE+DINO"
+    M7: "TRIADE+K2+DINO"
+    comparisons: ["M2-M1", "M5-M4", "M5-M7", "M7-M6"]
+  E2:
+    factors: "F: PO_LR vs A0; K2: on/off; D: DINO fusion on/off"
+    cells: [A000, A100, A010, A110, A001, A101, A011, A111]
+    report: "conditional gains, two- and three-way interactions"
+  E3:
+    grid_s: [1, 2, 4, 6.5, 8, 10]    # amendment A2-2
+    arms: "RS10 RS20 RS40 RS65 RS80 RS100, PS10 PS20 PS40 PS65 PS80 PS100; RS10 = P1 cache / A0, PS65 = PO_LR"
+    selection: "s*_O = argmax_s mean H(F alone) over the 15 Places365 seed-1 domains, per O; ties -> smaller s"
+    O: {O0: RS10, O1: PS10, O2: RS65, O3: PS65, O4: "reset@s*_r", O5: "persistent@s*_p"}
+    test: "5 confirmatory IN-C streams x seeds 1-3 for O4/O5; existing cells reused"
+    gates:
+      G1: "RS10 == P1 cache bitwise (every batch + boundary)"
+      G2: "PS65 == PO_LR seed 1 (logits, mask, po_state sha256)"
+      G3: "batch 0 of every new dev arm == P1 cache"
+      G4: "batch 0 of every test run == A0 batch 0 of the same seed"
+      G5: "RS10/PS65 test cells == TABLES_PART2 (max |diff| 0.0000)"
+    logging: "e3_steps.csv per optimizer step: grad norm, delta-prompt norm, exp_avg/exp_avg_sq norms, cos grad t vs t-1, AdamW step, state reset, loss, NaN/Inf, accepted/rejected (read-only)"
+  E4:
+    base: "F = PO_LR (gamma 6.5), DINO off, rho 0.9; only the K2 statistic population changes (post-hoc on stored logits + used mask)"
+    P0: "no K2"
+    P1: "all 64 (PACE)"
+    P2: "routed-known (used == 1)"
+    P3: "routed-rejected (used == 0)"
+    P4: "per batch, n_b = |routed-known_b| samples uniform without replacement from all 64 (numpy default_rng(1000*seed + stream_idx))"
+    P5: "per batch, Bernoulli(q) subset of all 64, q = mean_b |routed-known_b| / 64 of the same run (N matched in expectation only)"
+    P6: "true-known only (ORACLE OFFLINE, labels, diagnostic only)"
+    P7: "true-unknown only (ORACLE OFFLINE)"
+    fallback: "population N < 2 in a batch: EMA not updated (previous moments kept; first batch: all 64); frequency reported"
+    correction_applied_to: "all 64 samples of the batch (as P1)"
+  E5:
+    ratios: [0, 0.10, 0.25, 0.50, 0.75, 0.90]
+    arms: ["DOCO", "F", "F+K2 all-target", "F+K2 routed-known"]
+    rule_le_0_5: "native: NUM_ID 5000, NUM_OOD = r 5000 / (1 - r)"
+    rule_gt_0_5: "unknown = min(5000, available unique), known = unknown (1 - r) / r, no replacement; non-native label; actual N logged"
+    r0: "ACC only, AUROC/H = N/A; closed-set IN-C of Part 1 reused if the definition is identical"
+  E6: "post-hoc on stored logits: E6A 768-d reconstructed space, E6B margins/transitions, E6C exact pair counting, E6D population"
+  E7: "15 corruptions (groups noise 0-2, blur 3-6, weather 7-10, digital 11-14), 6 OOD, 15x6 delta matrices, domain position; failure cases per H6; iNaturalist-L diagnostic"
+  E8:
+    B0: "native configs; timing from Part 2 (idle-GPU measurements only)"
+    B1: "TRIADE budget-limited, matched backward: PO_LR adapts on even batches, PO_LR_ALL on odd batches (1 backward per batch, as PACE)"
+    B2: "TRIADE budget-limited, matched wall clock: both trajectories refine on a fixed periodic subset of batches, rate from B0 idle-GPU timings so that ViT time = PACE time (ViT + DINO forward); rate written here before the run"
+    timing: "only on an idle GPU (CUDA sync, same warm-up); shared-GPU runs are accuracy-only"
+  E9:
+    gamma: [1, 2, 4, 6.5, 8, 10]        # E3 persistent trajectories PS10..PS100 on dev
+    rho: [0, 0.5, 0.7, 0.9, 0.95, 0.99]  # 0 = batch-only moments
+    alpha_cls: [0, 0.25, 0.5, 0.75, 1]  # weight on ViT
+    alpha_det: [0, 0.25, 0.5, 0.75, 1]
+    eps: [1.0e-7, 1.0e-6, 1.0e-5]
+    selection: "dev only; test-stream sensitivity labelled exploratory; default (6.5, 0.9, 0.5, 0.5, 1e-6) never re-selected"
+  E10:
+    orders: {S0: "official", S1: "reversed", S2: "numpy default_rng(2026).permutation(15)"}
+  E11:
+    C0: "no K2"
+    C1: "mean-only correction"
+    C2: "std-only scaling"
+    C3: "batch affine (rho 0)"
+    C4: "EMA affine rho 0.9 (default)"
+    C5: "(1 - lambda) f + lambda C4(f)"
+    lambda: [0.25, 0.5, 0.75, 1.0]
+  E12:
+    cells: {U00: "no fusion", U10: "cls only", U01: "det only", U11: "both"}
+    cls: ["logp (default)", "raw-logit mean", "prob mean"]
+    det: ["raw-score mean", "z-sum (default)"]
+    alpha: [0, 0.25, 0.5, 0.75, 1]
+
+budget:   # researcher decision 2026-11-25, before any run of these experiments (overrides E5/E10 above)
+  tier3: "not run (E5A seeds 2-3, E5B, E10 seeds 2-3 / LAION / S2, E9 gamma x rho outside dev)"
+  E5A: "run r 0.10 and 0.25 only, seed 1, 6 IN-C streams, arms A0 and PO_LR; r 0.50 = existing main runs, r 0 = closed-set IN-C Part 1; r 0.75/0.90 and E5B not run"
+  E10: "run S1 (reversed) only, seed 1, IN-C, arms A0 and PO_LR; S2, PO_LR_ALL, seeds 2-3, LAION not run"
+  tier2_label: "exploratory (1 seed); no confirmatory claim from tier 2"
+  continue: "automatic after each stage report; stop only for HARD FAIL / BLOCKED (that experiment only) or a new decision"
+
+gpu:
+  sharing: "accuracy runs may share the GPU with other users' jobs while the total stays < 14 GiB (user decision 2026-11-25), logged; those jobs are never touched"
+  order: "tier 1: E3 dev -> E3 test -> M0 source inference -> E8 B1/B2; tier 2: E5A r 0.10/0.25 seed 1 -> E10 S1 seed 1; tier 3 not run"
+  disk_rule: "stop at a tier if free disk < 1.5 x its need"

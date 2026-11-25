@@ -1,0 +1,23 @@
+{
+ "python": "3.10.22",
+ "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "cudnn": 91900,
+ "numpy": "1.22.4",
+ "scipy": "1.7.3",
+ "sklearn": "1.0.1",
+ "timm": "1.0.9",
+ "gpu": "NVIDIA GeForce RTX 5080, 620.70.06, 16303 MiB",
+ "git_commit": "7f691b8172c47993494935a8af029cf6b8072786",
+ "git_branch": "setup-5080",
+ "roots": {
+  "VRDD_5080_ROOT": "/home/aisya/DOCO_5080_rw",
+  "VRDD_P1_ROOT": "/mnt/data_recovery/DOCO_5080/P1CACHE/P1",
+  "VRDD_WORK_ROOT": "/home/aisya/DOCO_5080_rw/work",
+  "VRDD_DATA_ROOT": "/mnt/data_recovery/Dual Branch/data",
+  "DB0_OUT": "/home/aisya/DOCO_5080_rw/DB0"
+ },
+ "deterministic": "CUBLAS_WORKSPACE_CONFIG=:4096:8, cudnn.deterministic, use_deterministic_algorithms (harness)",
+ "hosts_note": "GPU shared with another user's job for accuracy runs (user decision 2026-11-25); timing only on an idle GPU"
+}
