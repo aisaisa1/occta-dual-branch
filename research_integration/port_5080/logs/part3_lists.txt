@@ -1,0 +1,73 @@
+{
+ "imagenet_a": {
+  "base_len": 7500,
+  "classes_in_list": 200,
+  "drop_last": false,
+  "n": [
+   5000
+  ],
+  "batches": [
+   79
+  ],
+  "last_batch": [
+   8
+  ]
+ },
+ "imagenet_r": {
+  "base_len": 30000,
+  "classes_in_list": 200,
+  "drop_last": false,
+  "n": [
+   5000
+  ],
+  "batches": [
+   79
+  ],
+  "last_batch": [
+   8
+  ]
+ },
+ "imagenet_sketch": {
+  "base_len": 50764,
+  "classes_in_list": 996,
+  "drop_last": false,
+  "n": [
+   5000
+  ],
+  "batches": [
+   79
+  ],
+  "last_batch": [
+   8
+  ]
+ },
+ "imagenet_l": {
+  "base_len": 5000,
+  "classes_in_list": 997,
+  "drop_last": true,
+  "n": [
+   4992,
+   4992,
+   4992,
+   4992,
+   4992,
+   4992
+  ],
+  "batches": [
+   78,
+   78,
+   78,
+   78,
+   78,
+   78
+  ],
+  "last_batch": [
+   64,
+   64,
+   64,
+   64,
+   64,
+   64
+  ]
+ }
+}

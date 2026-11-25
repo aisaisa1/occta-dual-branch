@@ -1,0 +1,76 @@
+{'p3_patch': ['EXPECTED_*', 'run_official_domain(156x64 -> native 79 batches, sizes 64..8)', 'validate_domain_complete(156->79)', 'runtime_config_identity(drop_last False)', '_official_metric_parity(ACC only)', 'load_native_config(NUM_OOD=0)', 'CORRUPTIONS->domains', 'geo_lib.domain_metrics(closed)', 'run_sm8.run(P3A-1 ceil batches)'], 'dataset': 'imagenet_sketch'}
+[26/11/25 10:33:18] [conf.py:  387]: PyTorch Version: torch=2.11.0+cu128, cuda=12.8, cudnn=91900
+[26/11/25 10:33:18] [conf.py:  389]: BN:
+  EPS: 1e-05
+  MOM: 0.1
+CKPT_DIR: ./ckpt
+CORRUPTION:
+  DATASET: imagenet
+  ID_BENCHMARK: imagenet_c
+  NUM_EX: 5000
+  NUM_OOD_SAMPLES: 5000
+  OOD_DATASET: places365
+  SEVERITY: [5]
+  TYPE: ['imagenet_sketch']
+CUDNN:
+  BENCHMARK: False
+DATA_DIR: /mnt/data_recovery/Dual Branch/data
+DESC: 
+FISHER_SIZE: 2000
+LOG_DEST: doco_261125_103318_ICPL_ID5k-OOD5k_L8.txt
+LOG_TIME: 261125_103318
+MODEL:
+  ADAPTATION: doco
+  ARCH: Standard_VITB
+  EPISODIC: False
+  THIRD_MODEL_ADAPTATION: sar
+OPTIM:
+  BETA: 0.9
+  DAMPENING: 0.0
+  DIST_THRESHOLD: 30.0
+  DOCO_BETA: 0.5
+  DOCO_EMA_ALPHA: 0.999
+  DOCO_GMM_POOL_SIZE: 512
+  DOCO_PROMPT_NUM: 8
+  DPCORE_EMA_ALPHA: 0.999
+  DPCORE_PROMPT_NUM: 8
+  DPCORE_TEMP_TAU: 3.0
+  DPCORE_THR_RHO: 0.8
+  EATA_UNIENT_ALPHA: [1.0, 0.2]
+  EATA_UNIENT_CRITERION: ent_unf
+  EATA_UNIENT_D_MARGIN: 0.05
+  EATA_UNIENT_E_MARGIN: 2.763102111592855
+  EATA_UNIENT_FISHER_ALPHA: 2000.0
+  LR: 0.1
+  LR_SCRATCH_AGGRESSIVE: 0.2
+  LR_SCRATCH_NORMAL: 0.1
+  METHOD: AdamW
+  MOMENTUM: 0.9
+  MT: 0.999
+  MT_ViDA: 0.999
+  NESTEROV: True
+  STEPS: 50
+  VARIANCE_THRESHOLD: 0.1
+  ViDALR: 5e-08
+  WD: 0.01
+RNG_SEED: 1
+SAVE_DIR: /home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_sketch/DOCO_SM/runs/main/places365/A0/00_imagenet_sketch/gpu_logs
+SRC_NUM_SAMPLES: 300
+STAMP:
+  ALPHA: 0.8
+  NUM_AUG: 15
+TEST:
+  BATCH_SIZE: 64
+  ckpt: /mnt/d/stamp_lib/ckpt/vida_vit_cifar_ckpt/imagent_vit_vida.pt
+  vida_rank1: 1
+  vida_rank2: 128
+num_classes: 1000
+[26/11/25 10:33:19] [_builder.py:  196]: Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg2_in21k_ft_in1k)
+[26/11/25 10:33:19] [_hub.py:  184]: [timm/vit_base_patch16_224.augreg2_in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+[26/11/25 10:33:19] [octta_methods.py:   48]: test-time adaptation: DOCO
+[26/11/25 10:33:19] [octta_methods.py:  142]: Current hyperparameter cfg.OPTIM.DOCO_BETA value: 0.5
+[26/11/25 10:33:19] [octta_methods.py:  156]: -----<<<<<<<<<<<  Current call uses the DOCO algorithm ⭐  >>>>>>>>>>>>----------
+[26/11/25 10:33:19] [octta_methods.py:  159]: >>>>>>>>>>>>  Select 300 source-domain samples to build train_info   >>>>>>>>>>>>>>>
+/home/aisya/work/occta-dual-branch/research_integration/e0028_compat/run_e0028.py:81: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  s = torch.load(str(path), map_location="cpu")
+ARM A0 imagenet_sketch OK {"runtime_s": 93.91286763601238, "acc": 0.275, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6066}
