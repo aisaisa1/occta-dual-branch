@@ -1,0 +1,177 @@
+{
+ "imagenet_a": {
+  "runs_complete": {
+   "A0_s1": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s1": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "A0_s2": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s2": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "A0_s3": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s3": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   }
+  },
+  "blocked_rw": [
+   "main_A0_00_imagenet_a_20261125074639"
+  ],
+  "dino_domains": 1,
+  "p1_manifest_status": "COMPLETE"
+ },
+ "imagenet_r": {
+  "runs_complete": {
+   "A0_s1": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s1": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "A0_s2": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s2": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "A0_s3": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s3": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   }
+  },
+  "blocked_rw": [],
+  "dino_domains": 1,
+  "p1_manifest_status": "COMPLETE"
+ },
+ "imagenet_sketch": {
+  "runs_complete": {
+   "A0_s1": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s1": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "A0_s2": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s2": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "A0_s3": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   },
+   "PO_LR_s3": {
+    "complete": 1,
+    "batches": [
+     79
+    ]
+   }
+  },
+  "blocked_rw": [],
+  "dino_domains": 1,
+  "p1_manifest_status": "COMPLETE"
+ },
+ "imagenet_l": {
+  "runs_complete": {
+   "A0_s1": {
+    "complete": 1,
+    "batches": [
+     78
+    ]
+   },
+   "PO_LR_s1": {
+    "complete": 6,
+    "batches": [
+     78
+    ]
+   },
+   "A0_s2": {
+    "complete": 6,
+    "batches": [
+     78
+    ]
+   },
+   "PO_LR_s2": {
+    "complete": 6,
+    "batches": [
+     78
+    ]
+   },
+   "A0_s3": {
+    "complete": 6,
+    "batches": [
+     78
+    ]
+   },
+   "PO_LR_s3": {
+    "complete": 6,
+    "batches": [
+     78
+    ]
+   }
+  },
+  "blocked_rw": [],
+  "dino_domains": 6,
+  "p1_manifest_status": "COMPLETE"
+ },
+ "gate1": true
+}

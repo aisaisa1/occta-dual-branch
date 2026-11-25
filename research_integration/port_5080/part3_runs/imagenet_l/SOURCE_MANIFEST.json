@@ -1,0 +1,53 @@
+{
+ "method": "source",
+ "dataset": "imagenet_l",
+ "transform": "P1",
+ "checkpoint": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b",
+ "torch": "2.11.0+cu128",
+ "device": "NVIDIA GeForce RTX 5080",
+ "domains": {
+  "mosaic": {
+   "acc": 0.017628205128205128,
+   "n": 4992,
+   "batches": 78,
+   "seconds": 9.154395149031188,
+   "sample_id_sha256": "c7522b408ef5fc5d87f5a601a2d97e487ceb2c3ec8fb78f0e6e7bed57ad32318"
+  },
+  "vertical_lines": {
+   "acc": 0.05248397435897436,
+   "n": 4992,
+   "batches": 78,
+   "seconds": 8.732532750989776,
+   "sample_id_sha256": "ccebabb51eac762975d977e1f1fcd61063cf7bdcd6ef6dceaa494778090dae72"
+  },
+  "glitched": {
+   "acc": 0.20612980769230768,
+   "n": 4992,
+   "batches": 78,
+   "seconds": 8.798188458022196,
+   "sample_id_sha256": "5cc3359b8604b1c672ee8e549d9676af5def978412d82a4e3feac825b7cf37cd"
+  },
+  "luminance": {
+   "acc": 0.10436698717948718,
+   "n": 4992,
+   "batches": 78,
+   "seconds": 8.800223327009007,
+   "sample_id_sha256": "95efc201f9a9f4b3d133595bc1fc3f04349d99fc68a0e8207e1cb2d9532ed920"
+  },
+  "geometric_shapes": {
+   "acc": 0.006209935897435897,
+   "n": 4992,
+   "batches": 78,
+   "seconds": 8.737161146011204,
+   "sample_id_sha256": "5c1505e976c4fbc4a84c0f7e35507947d1aaf0d6b0ae180b7146a4b3968d563a"
+  },
+  "sticker": {
+   "acc": 0.006209935897435897,
+   "n": 4992,
+   "batches": 78,
+   "seconds": 8.807461793010589,
+   "sample_id_sha256": "265abd37e0dd5b2f416325100b1037e93b0a1b9ece40a8affe62acf1f6dbbddd"
+  }
+ },
+ "mean_acc": 0.0655048076923077
+}

@@ -1,0 +1,18 @@
+{
+ "method": "source",
+ "dataset": "imagenet_r",
+ "transform": "P1",
+ "checkpoint": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b",
+ "torch": "2.11.0+cu128",
+ "device": "NVIDIA GeForce RTX 5080",
+ "domains": {
+  "imagenet_r": {
+   "acc": 0.3396,
+   "n": 5000,
+   "batches": 79,
+   "seconds": 9.199857932981104,
+   "sample_id_sha256": "0fefd2cd346cd4a5163dffd691251fa93b48eb77da9fa80188a9c21c9be24e71"
+  }
+ },
+ "mean_acc": 0.3396
+}
