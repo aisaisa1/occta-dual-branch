@@ -148,7 +148,7 @@ def source_rows():
 def write_csv(p, rows):
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(p, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=keys, restval=""); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=keys, restval="", lineterminator="\n"); w.writeheader(); w.writerows(rows)
 
 
 def main():

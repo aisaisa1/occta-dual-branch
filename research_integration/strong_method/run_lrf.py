@@ -118,7 +118,7 @@ class E3Log:
 
     def flush(self):
         with (self.out / "e3_steps.csv").open("w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=self.FIELDS, restval=""); w.writeheader(); w.writerows(self.rows)
+            w = csv.DictWriter(f, fieldnames=self.FIELDS, restval="", lineterminator="\n"); w.writeheader(); w.writerows(self.rows)
 
 
 def _recompile():
