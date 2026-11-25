@@ -181,3 +181,29 @@ harness run re-checks the hashes (`port_5080/run_sm_linux.py:60-84`).
 
 **CPU parity gate before reuse:** E1/E2 must reproduce `TABLES_PART2_5080.json` with max |diff| = 0.0000 (stage 2,
 `parity_report.json`).
+
+## Provenance of the E3 harness (`strong_method/run_lrf.py`)
+Two versions of `run_lrf.py` were used for runs. They differ in a single line.
+
+| Version | sha256 | Used by |
+|---|---|---|
+| Old (`7f691b8`) | `6f8fd1f3b98027e1bbb7087b2604ea0922355c6ce8515d59960131a5e871444f` | First Gate 1 run (RS10, 16:34–16:47) |
+| Final (`c0198f9`) | `3b06c35f4596e79d8917370930cb5e30ea03335915b943eccbc9bd8724a27afa` | Gate 2 (PS65), the Gate 1 re-run and the whole dev grid |
+
+**The diff.** The one changed line is in `E3Log.flush`, which writes `e3_steps.csv`:
+- old: `csv.DictWriter(f, fieldnames=self.FIELDS, restval="")`
+- final: `csv.DictWriter(f, fieldnames=self.FIELDS, restval="", lineterminator="\n")`
+
+This changes only the line endings of the diagnostic CSV (CRLF → LF). It does not touch the trajectory, the outputs or
+the gates.
+
+**The first Gate 1 run** (old hash) passed: 156 batches bitwise equal to the P1 cache, boundary equal, 205 E3 rows. It
+was moved to `runs/_gate_lrf/main_places365_RS10_20261125164705` and kept.
+
+**Gate 1 re-run.** At the user's request (2026-11-25), Gate 1 is re-run with the final hash, so that Gates 1 and 2 and
+the dev grid record the same `run_lrf.py`.
+- Script: `port_5080/lrf_gate1_rerun.sh`.
+- Result: `port_5080/logs/lrf_gate1_rerun.json`, which records `run_lrf_sha256`.
+- The re-run directory is also moved to `runs/_gate_lrf/`.
+- To make room for it, the dev chain was stopped right after Gate 2 PASS. If an RS20 domain run had already started, it
+  was moved to `runs/_blocked_rw`.
