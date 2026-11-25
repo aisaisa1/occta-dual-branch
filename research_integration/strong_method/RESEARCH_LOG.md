@@ -638,3 +638,13 @@ confident but less accurate (62.9 vs 66.5 ACC): confidence is not reliability he
 stays at 0.50 +- 0.01 (no effect, PACE+AWdet - PACE 0.00). LAION not run (spec: only for a dev-passing base).
 Three label-free post-hoc mechanisms on top of TRIADE (C1 divergence, C2 gated K2, C3 adaptive fusion) failed dev; the
 post-hoc layer over fixed logits looks saturated. Log logs/pilot_aw_dev.md.
+
+## 2026-11-25 — CK2 identification (spec PILOT_CK2_ID.md, TRIADE) — NO-GO; class-conditional K2 line closed
+Clean pairing: 4,992 ImageNet val originals of the IN-C knowns through the source ViT-B (clean top-1 84.3%); residual
+d = f_K2 - f_clean. Q1: between-class share eta2 0.27-0.32 vs permuted null 0.194 (95% 0.194) -> 15/15 corruptions
+significant (a passes): the residual IS class-dependent. But with ~5 knowns per class per domain the per-class
+deviation is mostly noise (whisker: true-label boxes only slightly above the null boxes; ||mean_c - mean|| ~4x the
+global residual in both). Q2 oracle (true labels, non-causal): on T, O-class - O-global -0.99 H (13/90, AUROC -2.62),
+O-group16 - O-global +0.05 (65/90) -> (b) fails -> NO-GO. Even the oracle global residual hurts (O-global - base
+-0.19 H, AUROC -0.47): pulling features toward their clean source version removes detection signal. Same message as
+A1 below: K2's gain is not "more accurate known features". Log logs/pilot_ck2_id.md, figure logs/ck2_whisker.png.
