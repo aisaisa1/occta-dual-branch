@@ -616,3 +616,25 @@ DOCO+P1 65.26/83.55/72.89, DINOv2-L 62.94/81.17/70.48, F 66.44/83.49/73.61, F+K2
 the same run: F+DINOv2 (no K2) 71.02/85.77/77.39. Closed-set cells empty locally (closed outputs live on the 5080).
 Layout fixed afterwards to the paper format (T1/T2 per-OOD ACC/AUC + Avg ACC/AUC/H; T3 IN-C/IN-A/IN-R/IN-Sketch/IN-L).
 Part 2 (LAION-C Table 2; IN-A/R/Sketch/L closed-set) needs a Linux port; pending the 5080 inventory.
+
+## 2026-11-24 — Mechanism analysis by factor (3060) + pilot C1/C2 (spec PILOT_DIV_GK2.md) — both FAIL dev
+mechanism_factors.py (CPU, stored logits; control reproduces Tables 1/2 exactly). IN-C: K2 gain largest on noise (+2.31
+AUROC, KW p=8e-4); per-domain mean shift does not predict K2 gain (rho -0.20 IN-C, +0.30 LAION), pre-K2 log(sd/sd_src)
+does (rho +0.78 / +0.75); K2 leaves feature correlation unchanged. K2 is ratio-sensitive (dAUROC -0.79 at 10% unknown,
++2.60 at 75%; LAION -3.04..+2.99) while full system - DOCO is stable (+4.84..+5.08 / +4.56..+4.95). Persistent optimizer
+gain does not decay with stream position (early +0.48 vs late +0.47 H). LAION: 50/50 DINO fusion is corruption-unstable
+(luminance +19.0, geometric +15.6, mosaic -12.1, sticker -7.0, vertical_lines -6.7 H); LAION is therefore no longer a
+clean held-out for a fusion-weight method. Report logs/mechanism_factors_3060.md.
+Pilot (dev IN-C 90 units, frozen criteria): C1 adaptation-divergence (JS between K2(PO_LR) and K2(PO_LR_ALL)) - standalone
+AUROC 66.5 (direction confirmed) but T+DIV - T -1.74 H (0/90) -> FAIL. C2 mixture-gated K2 - at 10% unknown F+GK2 -1.68
+AUROC vs K2 -0.79, T+GK2 - T -0.03 H -> FAIL. Held-out LAION reported per spec, no claim: T+DIV - T -0.85; T+GK2 - T +0.04
+(p 0.015, negligible; C2 failed dev). Useful side result: T - PACE grows as unknowns get rarer (IN-C +0.50/+0.33/+0.13/0.00
+H at 10/25/50/75%, LAION +0.77/+0.62/+0.38/+0.23). Logs pilot_div_gk2_{dev,laion}.md.
+
+## 2026-11-24 — Pilot C3 adaptive DINOv2 fusion weights (spec PILOT_AW.md + A1: TRIADE only) — FAIL dev
+T+AW - T -0.41 H at 50% unknown (10/90), harmed domains (glass_blur, elastic) -1.03, all ratios negative (-0.66..-0.36).
+Cause: the inverse-entropy class weight favours the frozen DINOv2 everywhere (w_DINO 0.54-0.67) because DINO is more
+confident but less accurate (62.9 vs 66.5 ACC): confidence is not reliability here; ACC -0.71. Otsu detection weight
+stays at 0.50 +- 0.01 (no effect, PACE+AWdet - PACE 0.00). LAION not run (spec: only for a dev-passing base).
+Three label-free post-hoc mechanisms on top of TRIADE (C1 divergence, C2 gated K2, C3 adaptive fusion) failed dev; the
+post-hoc layer over fixed logits looks saturated. Log logs/pilot_aw_dev.md.
