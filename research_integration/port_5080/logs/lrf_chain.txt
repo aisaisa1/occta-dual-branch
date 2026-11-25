@@ -13,3 +13,23 @@
 16:25:28 GPU busy, waiting
 16:30:28 GPU busy, waiting
 2026-11-25 16:31:58 waiting chain stopped (user decision: grid replaced by A2-2/E3)
+2026-11-25 16:34:10 GPU SHARED with 1540167, 1850 MiB; (1850 MiB used by others; timing of this run not used for cost tables)
+2026-11-25 16:34:10 GPU start (dev)
+2026-11-25 16:34:10 GPU SHARED with 1540167, 1850 MiB; (1850 MiB used by others; timing of this run not used for cost tables)
+{"gate1_pass": true, "status": "COMPLETE", "batches": 156, "A0_boundary_equals_P1": true, "e3_logging_rows": 205}
+2026-11-25 16:47:05 moved /home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/main/places365/RS10 -> /home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/_gate_lrf/
+2026-11-25 16:47:05 GATE1 PASS
+2026-11-25 16:47:05 GPU SHARED with 1540167, 1850 MiB; (1850 MiB used by others; timing of this run not used for cost tables)
+{"logits_equal": true, "used_equal": true, "po_state_sha256_equal": true, "complete": true, "e3_logging_active": true, "gate2_pass": true}
+2026-11-25 17:06:12 moved /home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/main/places365/PS65 -> /home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/_gate_lrf/
+2026-11-25 17:06:12 GATE2 PASS
+2026-11-25 17:06:12 GPU SHARED with 1609280, 1188 MiB; (1188 MiB used by others; timing of this run not used for cost tables)
+2026-11-25 17:06:12 START dev RS20
+2026-11-25 17:06:15 GATE1 RERUN start (final run_lrf.py sha256 3b06c35f4596e79d8917370930cb5e30ea03335915b943eccbc9bd8724a27afa)
+{"gate1_rerun_pass": true, "status": "COMPLETE", "batches": 156, "A0_boundary_equals_P1": true, "e3_logging_rows": 205, "run_lrf_sha256": "3b06c35f4596e79d8917370930cb5e30ea03335915b943eccbc9bd8724a27afa"}
+2026-11-25 17:21:52 GATE1 RERUN PASS (moved to _gate_lrf)
+2026-11-25 17:21:52 GPU SHARED with 1641450, 1188 MiB; (1188 MiB used by others; timing of this run not used for cost tables)
+2026-11-25 17:21:52 GPU start (dev)
+2026-11-25 17:21:52 GPU SHARED with 1641450, 1188 MiB; (1188 MiB used by others; timing of this run not used for cost tables)
+2026-11-25 17:21:52 START dev RS20
+2026-11-25 17:21:57 dev chain restarted (pid 1648721), tier-1 waiter restarted
