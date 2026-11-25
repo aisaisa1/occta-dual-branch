@@ -64,3 +64,10 @@ s in {2.5, 13}.
   H(reset, s*_r) >= +0.50 with >= 50/75 wins, for F alone; also reported for PACE config.
 - Cost (3060, ~66 min per arm per stream): Stage D 5 new arms ~5.5 h; Stage T up to 2 cells x 5 streams x 3 seeds
   ~16 h worst case, less when existing cells are reused. One GPU job at a time.
+
+### Amendment A2-1 (2026-11-25, before any A2 run): machine = RTX 5080
+A2 runs on the 5080 (so it can enter the PACE paper ablation, all 5080), instruction:
+`research_integration/port_5080/PART4_5080_PROMPT.md`. Grid, selection rule, test streams, seeds and decision are
+unchanged. On the 5080 the persistent s=1 cell (PO) does not exist, so Stage D runs 6 new arms (RS25, RS65, RS130, PS10,
+PS25, PS130); RS10 = P1 cache, PS65 = PO_LR. Added parity gates: RS10 and PS65 re-run through the new harness must be
+bitwise identical to the P1 cache and to the existing PO_LR on domain 0. A1/A3 stay on the 3060 (CPU, stored logits).
