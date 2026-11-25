@@ -148,6 +148,8 @@ experiments:
     B1: "TRIADE budget-limited, matched backward: PO_LR adapts on even batches, PO_LR_ALL on odd batches (1 backward per batch, as PACE)"
     B2: "TRIADE budget-limited, matched wall clock: both trajectories refine on a fixed periodic subset of batches, rate from B0 idle-GPU timings so that ViT time = PACE time (ViT + DINO forward); rate written here before the run"
     timing: "only on an idle GPU (CUDA sync, same warm-up); shared-GPU runs are accuracy-only"
+    B1_harness: "strong_method/run_e8.py arms PO_LR_B1E (class, refine on even batches) + PO_LR_B1O_ALL (score, refine on odd batches); IN-C seed 1, 6 streams; gate: batch 0 == P1 cache"
+    B2_status: "BLOCKED until an idle-GPU calibration: the refine rate needs idle-GPU timing of a no-refine ViT trajectory (only idle-GPU timing is valid, user decision 2026-11-25)"
   E9:
     gamma: [1, 2, 4, 6.5, 8, 10]        # E3 persistent trajectories PS10..PS100 on dev
     rho: [0, 0.5, 0.7, 0.9, 0.95, 0.99]  # 0 = batch-only moments
