@@ -1,0 +1,305 @@
+{
+ "parity": {
+  "imagenet_c": {
+   "cells": 216,
+   "max_abs_diff": 0.0,
+   "pass": true
+  },
+  "laion_c": {
+   "cells": 216,
+   "max_abs_diff": 0.0,
+   "pass": true
+  },
+  "pass": true
+ },
+ "e6d_corr": {
+  "imagenet_c|corr(mu_mix-mu_known,dauroc)": -0.23298973180029459,
+  "imagenet_c|corr(mu_mix-mu_known,dacc)": -0.18493240821121035,
+  "laion_c|corr(mu_mix-mu_known,dauroc)": 0.4260955420173303,
+  "laion_c|corr(mu_mix-mu_known,dacc)": 0.2646916668696821
+ },
+ "failure_cases_M5-M4": {
+  "imagenet_c": {
+   "worst3": [
+    [
+     "frost",
+     "places365",
+     -0.203
+    ],
+    [
+     "fog",
+     "places365",
+     -0.153
+    ],
+    [
+     "brightness",
+     "inaturalist",
+     -0.021
+    ]
+   ],
+   "best3": [
+    [
+     "elastic_transform",
+     "ninco",
+     2.197
+    ],
+    [
+     "glass_blur",
+     "inaturalist",
+     2.055
+    ],
+    [
+     "elastic_transform",
+     "ssb_hard",
+     2.013
+    ]
+   ]
+  },
+  "laion_c": {
+   "worst3": [
+    [
+     "geometric_shapes",
+     "places365",
+     -3.727
+    ],
+    [
+     "geometric_shapes",
+     "ninco",
+     -3.241
+    ],
+    [
+     "geometric_shapes",
+     "ssb_hard",
+     -2.257
+    ]
+   ],
+   "best3": [
+    [
+     "glitched",
+     "textures",
+     6.625
+    ],
+    [
+     "glitched",
+     "inaturalist",
+     6.413
+    ],
+    [
+     "vertical_lines",
+     "places365",
+     5.388
+    ]
+   ]
+  }
+ },
+ "key": {
+  "imagenet_c": {
+   "M1": {
+    "acc": 64.94025997150997,
+    "auroc": 83.96126821076116,
+    "h": 72.79615763155816
+   },
+   "M2": {
+    "acc": 66.32256054131054,
+    "auroc": 85.68519287198549,
+    "h": 74.3836591998668
+   },
+   "M3": {
+    "acc": 62.214209401709425,
+    "auroc": 81.21885497565336,
+    "h": 69.99365609508546
+   },
+   "M4": {
+    "acc": 70.23263888888889,
+    "auroc": 85.84594036355604,
+    "h": 76.89501289581882
+   },
+   "M5": {
+    "acc": 70.79549501424502,
+    "auroc": 86.89646065471135,
+    "h": 77.68677019433186
+   },
+   "M6": {
+    "acc": 70.70103276353277,
+    "auroc": 86.61703378182872,
+    "h": 77.46121012425775
+   },
+   "M7": {
+    "acc": 70.79549501424502,
+    "auroc": 86.79625907506141,
+    "h": 77.61457958778612
+   }
+  },
+  "laion_c": {
+   "M1": {
+    "acc": 22.082368827160494,
+    "auroc": 60.36581544330139,
+    "h": 30.66323468209184
+   },
+   "M2": {
+    "acc": 24.629963497150996,
+    "auroc": 63.99177504638953,
+    "h": 33.36001296974835
+   },
+   "M3": {
+    "acc": 18.716613247863247,
+    "auroc": 58.08043437074105,
+    "h": 24.20869134146945
+   },
+   "M4": {
+    "acc": 26.052424620132953,
+    "auroc": 61.958220916108225,
+    "h": 33.31858436545982
+   },
+   "M5": {
+    "acc": 27.399765550807217,
+    "auroc": 64.14206098406548,
+    "h": 35.03473217542733
+   },
+   "M6": {
+    "acc": 27.273637820512818,
+    "auroc": 66.19164581599792,
+    "h": 35.070472817479335
+   },
+   "M7": {
+    "acc": 27.399765550807217,
+    "auroc": 66.18693861686296,
+    "h": 35.21953351448235
+   }
+  }
+ },
+ "tests": [
+  {
+   "id": "H1a",
+   "benchmark": "imagenet_c",
+   "comparison": "M2-M1",
+   "metric": "H",
+   "mean": 1.587501568308633,
+   "ci_lo": 1.2830021601874486,
+   "ci_hi": 1.9791838607052303,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H1c",
+   "benchmark": "imagenet_c",
+   "comparison": "M5-M4",
+   "metric": "H",
+   "mean": 0.7917572985130477,
+   "ci_lo": 0.6181772696881979,
+   "ci_hi": 0.9995792728114452,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H2a|IN-C",
+   "benchmark": "imagenet_c",
+   "comparison": "P2-P1",
+   "metric": "H",
+   "mean": -0.2824211541486259,
+   "ci_lo": -0.4131651462643475,
+   "ci_hi": -0.1678490536243288,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H2b|IN-C",
+   "benchmark": "imagenet_c",
+   "comparison": "P2-P5",
+   "metric": "H",
+   "mean": -0.25289777465009516,
+   "ci_lo": -0.37826015463636414,
+   "ci_hi": -0.13923670624513326,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H4a",
+   "benchmark": "imagenet_c",
+   "comparison": "K2 pair net fraction (WC-CW)/pairs, F->F+K2",
+   "metric": "pairs",
+   "mean": 0.015890476043721236,
+   "ci_lo": 0.010301315616382223,
+   "ci_hi": 0.020207763689709803,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H5a",
+   "benchmark": "imagenet_c",
+   "comparison": "M5-M7",
+   "metric": "H",
+   "mean": 0.07219060654574226,
+   "ci_lo": -0.17220363631649888,
+   "ci_hi": 0.36647568054935015,
+   "p": 0.6712,
+   "p_holm_partial": 0.6712
+  },
+  {
+   "id": "H1b",
+   "benchmark": "laion_c",
+   "comparison": "M2-M1",
+   "metric": "H",
+   "mean": 2.6967782876565045,
+   "ci_lo": 1.5322501345123385,
+   "ci_hi": 3.7804177350668056,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H1d",
+   "benchmark": "laion_c",
+   "comparison": "M5-M4",
+   "metric": "H",
+   "mean": 1.7161478099675085,
+   "ci_lo": 1.0365399775651492,
+   "ci_hi": 2.3240293593788315,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H2a|LAION",
+   "benchmark": "laion_c",
+   "comparison": "P2-P1",
+   "metric": "H",
+   "mean": -0.12787427056519915,
+   "ci_lo": -0.17218837415882657,
+   "ci_hi": -0.07678742120307033,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H2b|LAION",
+   "benchmark": "laion_c",
+   "comparison": "P2-P5",
+   "metric": "H",
+   "mean": -0.08883839348216682,
+   "ci_lo": -0.1308846056510361,
+   "ci_hi": -0.0462926736407891,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H4b",
+   "benchmark": "laion_c",
+   "comparison": "K2 pair net fraction (WC-CW)/pairs, F->F+K2",
+   "metric": "pairs",
+   "mean": 0.007370090979256267,
+   "ci_lo": 0.004702938103149274,
+   "ci_hi": 0.009435638777742394,
+   "p": 0.0001,
+   "p_holm_partial": 0.0012000000000000001
+  },
+  {
+   "id": "H5b",
+   "benchmark": "laion_c",
+   "comparison": "M5-M7",
+   "metric": "H",
+   "mean": -0.1848013390550219,
+   "ci_lo": -0.5017145529447326,
+   "ci_hi": 0.11259448875579754,
+   "p": 0.2354,
+   "p_holm_partial": 0.4708
+  }
+ ]
+}

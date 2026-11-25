@@ -14,6 +14,17 @@
   "status": "PENDING"
  },
  "E1_E2_cpu_parity": {
-  "status": "PENDING (stage 2)"
+  "status": "PASS",
+  "imagenet_c": {
+   "cells": 216,
+   "max_abs_diff": 0.0,
+   "pass": true
+  },
+  "laion_c": {
+   "cells": 216,
+   "max_abs_diff": 0.0,
+   "pass": true
+  },
+  "pass": true
  }
 }

@@ -1,0 +1,225 @@
+benchmark,streams,kind,name,ACC,AUROC,H,metric,value
+imagenet_c,all6,cell,A000,65.01899335232669,83.53355532372689,72.72869187367978,,
+imagenet_c,all6,cell,A100,66.24725486704652,83.39207101019751,73.45891931827713,,
+imagenet_c,all6,cell,A010,65.07152184235517,84.89672156599657,73.30113151274604,,
+imagenet_c,all6,cell,A110,66.31528964862297,85.11438275421587,74.20108771645444,,
+imagenet_c,all6,cell,A001,70.27933582621081,85.55044962966387,76.83973792311899,,
+imagenet_c,all6,cell,A101,70.69897020417854,85.69781733275614,77.15704546239738,,
+imagenet_c,all6,cell,A011,70.36124465811965,86.2322711055162,77.17627668569905,,
+imagenet_c,all6,cell,A111,70.78993055555556,86.53944199192115,77.57262357225058,,
+imagenet_c,all6,effect,"F|K2=0,D=0",,,,ACC,1.2282615147198328
+imagenet_c,all6,effect,"F|K2=1,D=0",,,,ACC,1.2437678062677975
+imagenet_c,all6,effect,"F|K2=0,D=1",,,,ACC,0.41963437796772496
+imagenet_c,all6,effect,"F|K2=1,D=1",,,,ACC,0.428685897435912
+imagenet_c,all6,effect,"K2|F=0,D=0",,,,ACC,0.052528490028478814
+imagenet_c,all6,effect,"K2|F=1,D=0",,,,ACC,0.06803478157644349
+imagenet_c,all6,effect,"K2|F=0,D=1",,,,ACC,0.08190883190883369
+imagenet_c,all6,effect,"K2|F=1,D=1",,,,ACC,0.09096035137702074
+imagenet_c,all6,effect,"D|F=0,K2=0",,,,ACC,5.260342473884123
+imagenet_c,all6,effect,"D|F=1,K2=0",,,,ACC,4.451715337132015
+imagenet_c,all6,effect,"D|F=0,K2=1",,,,ACC,5.289722815764478
+imagenet_c,all6,effect,"D|F=1,K2=1",,,,ACC,4.474640906932592
+imagenet_c,all6,effect,interaction FxK2,,,,ACC,0.012278905508075866
+imagenet_c,all6,effect,interaction FxD,,,,ACC,-0.8118545227919967
+imagenet_c,all6,effect,interaction K2xD,,,,ACC,0.026152955840466063
+imagenet_c,all6,effect,interaction FxK2xD,,,,ACC,-0.0064547720797776265
+imagenet_c,all6,effect,"F|K2=0,D=0",,,,AUROC,-0.14148431352937507
+imagenet_c,all6,effect,"F|K2=1,D=0",,,,AUROC,0.2176611882192958
+imagenet_c,all6,effect,"F|K2=0,D=1",,,,AUROC,0.14736770309227154
+imagenet_c,all6,effect,"F|K2=1,D=1",,,,AUROC,0.30717088640494694
+imagenet_c,all6,effect,"K2|F=0,D=0",,,,AUROC,1.3631662422696849
+imagenet_c,all6,effect,"K2|F=1,D=0",,,,AUROC,1.7223117440183557
+imagenet_c,all6,effect,"K2|F=0,D=1",,,,AUROC,0.6818214758523311
+imagenet_c,all6,effect,"K2|F=1,D=1",,,,AUROC,0.8416246591650065
+imagenet_c,all6,effect,"D|F=0,K2=0",,,,AUROC,2.0168943059369866
+imagenet_c,all6,effect,"D|F=1,K2=0",,,,AUROC,2.305746322558633
+imagenet_c,all6,effect,"D|F=0,K2=1",,,,AUROC,1.3355495395196328
+imagenet_c,all6,effect,"D|F=1,K2=1",,,,AUROC,1.425059237705284
+imagenet_c,all6,effect,interaction FxK2,,,,AUROC,0.25947434253067314
+imagenet_c,all6,effect,interaction FxD,,,,AUROC,0.18918085740364887
+imagenet_c,all6,effect,interaction K2xD,,,,AUROC,-0.7810159256353515
+imagenet_c,all6,effect,interaction FxK2xD,,,,AUROC,-0.19934231843599548
+imagenet_c,all6,effect,"F|K2=0,D=0",,,,H,0.7302274445973467
+imagenet_c,all6,effect,"F|K2=1,D=0",,,,H,0.899956203708399
+imagenet_c,all6,effect,"F|K2=0,D=1",,,,H,0.3173075392783886
+imagenet_c,all6,effect,"F|K2=1,D=1",,,,H,0.3963468865515267
+imagenet_c,all6,effect,"K2|F=0,D=0",,,,H,0.5724396390662605
+imagenet_c,all6,effect,"K2|F=1,D=0",,,,H,0.7421683981773128
+imagenet_c,all6,effect,"K2|F=0,D=1",,,,H,0.3365387625800622
+imagenet_c,all6,effect,"K2|F=1,D=1",,,,H,0.4155781098532003
+imagenet_c,all6,effect,"D|F=0,K2=0",,,,H,4.11104604943921
+imagenet_c,all6,effect,"D|F=1,K2=0",,,,H,3.698126144120252
+imagenet_c,all6,effect,"D|F=0,K2=1",,,,H,3.8751451729530118
+imagenet_c,all6,effect,"D|F=1,K2=1",,,,H,3.3715358557961395
+imagenet_c,all6,effect,interaction FxK2,,,,H,0.12438405319209522
+imagenet_c,all6,effect,interaction FxD,,,,H,-0.4582646112379152
+imagenet_c,all6,effect,interaction K2xD,,,,H,-0.2812455824051554
+imagenet_c,all6,effect,interaction FxK2xD,,,,H,-0.09068941183791424
+imagenet_c,confirmatory,cell,A000,64.94025997150997,83.96126821076116,72.79615763155816,,
+imagenet_c,confirmatory,cell,A100,66.2602386039886,84.09614526761337,73.70116085348585,,
+imagenet_c,confirmatory,cell,A010,64.98486467236467,85.3146625234278,73.35767959326323,,
+imagenet_c,confirmatory,cell,A110,66.32256054131054,85.68519287198549,74.3836591998668,,
+imagenet_c,confirmatory,cell,A001,70.23263888888889,85.84594036355604,76.89501289581882,,
+imagenet_c,confirmatory,cell,A101,70.70103276353277,86.12632919223464,77.2972171457238,,
+imagenet_c,confirmatory,cell,A011,70.31089743589743,86.52109496990056,77.2268238537948,,
+imagenet_c,confirmatory,cell,A111,70.79549501424502,86.89646065471135,77.68677019433186,,
+imagenet_c,confirmatory,effect,"F|K2=0,D=0",,,,ACC,1.3199786324786231
+imagenet_c,confirmatory,effect,"F|K2=1,D=0",,,,ACC,1.3376958689458718
+imagenet_c,confirmatory,effect,"F|K2=0,D=1",,,,ACC,0.4683938746438798
+imagenet_c,confirmatory,effect,"F|K2=1,D=1",,,,ACC,0.4845975783475893
+imagenet_c,confirmatory,effect,"K2|F=0,D=0",,,,ACC,0.04460470085469126
+imagenet_c,confirmatory,effect,"K2|F=1,D=0",,,,ACC,0.06232193732193991
+imagenet_c,confirmatory,effect,"K2|F=0,D=1",,,,ACC,0.07825854700854507
+imagenet_c,confirmatory,effect,"K2|F=1,D=1",,,,ACC,0.09446225071225456
+imagenet_c,confirmatory,effect,"D|F=0,K2=0",,,,ACC,5.292378917378912
+imagenet_c,confirmatory,effect,"D|F=1,K2=0",,,,ACC,4.4407941595441685
+imagenet_c,confirmatory,effect,"D|F=0,K2=1",,,,ACC,5.326032763532766
+imagenet_c,confirmatory,effect,"D|F=1,K2=1",,,,ACC,4.472934472934483
+imagenet_c,confirmatory,effect,interaction FxK2,,,,ACC,0.016960470085479074
+imagenet_c,confirmatory,effect,interaction FxD,,,,ACC,-0.8523415242165129
+imagenet_c,confirmatory,effect,interaction K2xD,,,,ACC,0.032897079772084226
+imagenet_c,confirmatory,effect,interaction FxK2xD,,,,ACC,-0.0015135327635391604
+imagenet_c,confirmatory,effect,"F|K2=0,D=0",,,,AUROC,0.1348770568522042
+imagenet_c,confirmatory,effect,"F|K2=1,D=0",,,,AUROC,0.3705303485576934
+imagenet_c,confirmatory,effect,"F|K2=0,D=1",,,,AUROC,0.28038882867859627
+imagenet_c,confirmatory,effect,"F|K2=1,D=1",,,,AUROC,0.375365684810788
+imagenet_c,confirmatory,effect,"K2|F=0,D=0",,,,AUROC,1.3533943126666372
+imagenet_c,confirmatory,effect,"K2|F=1,D=0",,,,AUROC,1.5890476043721264
+imagenet_c,confirmatory,effect,"K2|F=0,D=1",,,,AUROC,0.6751546063445204
+imagenet_c,confirmatory,effect,"K2|F=1,D=1",,,,AUROC,0.7701314624767122
+imagenet_c,confirmatory,effect,"D|F=0,K2=0",,,,AUROC,1.8846721527948773
+imagenet_c,confirmatory,effect,"D|F=1,K2=0",,,,AUROC,2.0301839246212694
+imagenet_c,confirmatory,effect,"D|F=0,K2=1",,,,AUROC,1.2064324464727605
+imagenet_c,confirmatory,effect,"D|F=1,K2=1",,,,AUROC,1.2112677827258551
+imagenet_c,confirmatory,effect,interaction FxK2,,,,AUROC,0.16531507391884048
+imagenet_c,confirmatory,effect,interaction FxD,,,,AUROC,0.07517355403974335
+imagenet_c,confirmatory,effect,interaction K2xD,,,,AUROC,-0.7485779241087656
+imagenet_c,confirmatory,effect,interaction FxK2xD,,,,AUROC,-0.14067643557329745
+imagenet_c,confirmatory,effect,"F|K2=0,D=0",,,,H,0.9050032219276858
+imagenet_c,confirmatory,effect,"F|K2=1,D=0",,,,H,1.0259796066035705
+imagenet_c,confirmatory,effect,"F|K2=0,D=1",,,,H,0.40220424990498316
+imagenet_c,confirmatory,effect,"F|K2=1,D=1",,,,H,0.4599463405370585
+imagenet_c,confirmatory,effect,"K2|F=0,D=0",,,,H,0.5615219617050684
+imagenet_c,confirmatory,effect,"K2|F=1,D=0",,,,H,0.6824983463809531
+imagenet_c,confirmatory,effect,"K2|F=0,D=1",,,,H,0.33181095797597493
+imagenet_c,confirmatory,effect,"K2|F=1,D=1",,,,H,0.3895530486080503
+imagenet_c,confirmatory,effect,"D|F=0,K2=0",,,,H,4.0988552642606635
+imagenet_c,confirmatory,effect,"D|F=1,K2=0",,,,H,3.596056292237961
+imagenet_c,confirmatory,effect,"D|F=0,K2=1",,,,H,3.86914426053157
+imagenet_c,confirmatory,effect,"D|F=1,K2=1",,,,H,3.303110994465058
+imagenet_c,confirmatory,effect,interaction FxK2,,,,H,0.08935923765398002
+imagenet_c,confirmatory,effect,interaction FxD,,,,H,-0.5344161190446073
+imagenet_c,confirmatory,effect,interaction K2xD,,,,H,-0.26132815075099813
+imagenet_c,confirmatory,effect,interaction FxK2xD,,,,H,-0.06323429404380931
+laion_c,all6,cell,A000,22.082368827160494,60.36581544330139,30.66323468209184,,
+laion_c,all6,cell,A100,24.507916369895536,63.25476594846389,33.04231864757923,,
+laion_c,all6,cell,A010,22.24893162393162,61.22839196144505,31.033533698741195,,
+laion_c,all6,cell,A110,24.629963497150996,63.99177504638953,33.36001296974835,,
+laion_c,all6,cell,A001,26.052424620132953,61.958220916108225,33.31858436545982,,
+laion_c,all6,cell,A101,27.273637820512818,63.966388541229115,34.816416187712825,,
+laion_c,all6,cell,A011,26.26239019468186,62.14821507770696,33.63854587761032,,
+laion_c,all6,cell,A111,27.399765550807217,64.14206098406548,35.03473217542733,,
+laion_c,all6,effect,"F|K2=0,D=0",,,,ACC,2.4255475427350426
+laion_c,all6,effect,"F|K2=1,D=0",,,,ACC,2.3810318732193743
+laion_c,all6,effect,"F|K2=0,D=1",,,,ACC,1.2212132003798644
+laion_c,all6,effect,"F|K2=1,D=1",,,,ACC,1.1373753561253572
+laion_c,all6,effect,"K2|F=0,D=0",,,,ACC,0.16656279677112806
+laion_c,all6,effect,"K2|F=1,D=0",,,,ACC,0.12204712725545974
+laion_c,all6,effect,"K2|F=0,D=1",,,,ACC,0.20996557454890663
+laion_c,all6,effect,"K2|F=1,D=1",,,,ACC,0.1261277302943995
+laion_c,all6,effect,"D|F=0,K2=0",,,,ACC,3.9700557929724596
+laion_c,all6,effect,"D|F=1,K2=0",,,,ACC,2.7657214506172814
+laion_c,all6,effect,"D|F=0,K2=1",,,,ACC,4.013458570750238
+laion_c,all6,effect,"D|F=1,K2=1",,,,ACC,2.769802053656221
+laion_c,all6,effect,interaction FxK2,,,,ACC,-0.06417675688508773
+laion_c,all6,effect,interaction FxD,,,,ACC,-1.2239954297245976
+laion_c,all6,effect,interaction K2xD,,,,ACC,0.023741690408359162
+laion_c,all6,effect,interaction FxK2xD,,,,ACC,-0.03932217473883881
+laion_c,all6,effect,"F|K2=0,D=0",,,,AUROC,2.888950505162498
+laion_c,all6,effect,"F|K2=1,D=0",,,,AUROC,2.763383084944479
+laion_c,all6,effect,"F|K2=0,D=1",,,,AUROC,2.0081676251208904
+laion_c,all6,effect,"F|K2=1,D=1",,,,AUROC,1.9938459063585228
+laion_c,all6,effect,"K2|F=0,D=0",,,,AUROC,0.8625765181436549
+laion_c,all6,effect,"K2|F=1,D=0",,,,AUROC,0.7370090979256361
+laion_c,all6,effect,"K2|F=0,D=1",,,,AUROC,0.18999416159873306
+laion_c,all6,effect,"K2|F=1,D=1",,,,AUROC,0.1756724428363654
+laion_c,all6,effect,"D|F=0,K2=0",,,,AUROC,1.5924054728068313
+laion_c,all6,effect,"D|F=1,K2=0",,,,AUROC,0.7116225927652238
+laion_c,all6,effect,"D|F=0,K2=1",,,,AUROC,0.9198231162619095
+laion_c,all6,effect,"D|F=1,K2=1",,,,AUROC,0.1502859376759531
+laion_c,all6,effect,interaction FxK2,,,,AUROC,-0.06994456949019323
+laion_c,all6,effect,interaction FxD,,,,AUROC,-0.825160029313782
+laion_c,all6,effect,interaction K2xD,,,,AUROC,-0.6169595058170962
+laion_c,all6,effect,interaction FxK2xD,,,,AUROC,0.11124570145565116
+laion_c,all6,effect,"F|K2=0,D=0",,,,H,2.379083965487389
+laion_c,all6,effect,"F|K2=1,D=0",,,,H,2.326479271007152
+laion_c,all6,effect,"F|K2=0,D=1",,,,H,1.497831822253005
+laion_c,all6,effect,"F|K2=1,D=1",,,,H,1.3961862978170103
+laion_c,all6,effect,"K2|F=0,D=0",,,,H,0.37029901664935494
+laion_c,all6,effect,"K2|F=1,D=0",,,,H,0.3176943221691175
+laion_c,all6,effect,"K2|F=0,D=1",,,,H,0.31996151215049906
+laion_c,all6,effect,"K2|F=1,D=1",,,,H,0.21831598771450444
+laion_c,all6,effect,"D|F=0,K2=0",,,,H,2.65534968336798
+laion_c,all6,effect,"D|F=1,K2=0",,,,H,1.7740975401335959
+laion_c,all6,effect,"D|F=0,K2=1",,,,H,2.6050121788691243
+laion_c,all6,effect,"D|F=1,K2=1",,,,H,1.6747192056789828
+laion_c,all6,effect,interaction FxK2,,,,H,-0.07712510945811601
+laion_c,all6,effect,interaction FxD,,,,H,-0.9057725582122629
+laion_c,all6,effect,interaction K2xD,,,,H,-0.07485791947673448
+laion_c,all6,effect,interaction FxK2xD,,,,H,-0.049040829955757204
+laion_c,confirmatory,cell,A000,22.082368827160494,60.36581544330139,30.66323468209184,,
+laion_c,confirmatory,cell,A100,24.507916369895536,63.25476594846389,33.04231864757923,,
+laion_c,confirmatory,cell,A010,22.24893162393162,61.22839196144505,31.033533698741195,,
+laion_c,confirmatory,cell,A110,24.629963497150996,63.99177504638953,33.36001296974835,,
+laion_c,confirmatory,cell,A001,26.052424620132953,61.958220916108225,33.31858436545982,,
+laion_c,confirmatory,cell,A101,27.273637820512818,63.966388541229115,34.816416187712825,,
+laion_c,confirmatory,cell,A011,26.26239019468186,62.14821507770696,33.63854587761032,,
+laion_c,confirmatory,cell,A111,27.399765550807217,64.14206098406548,35.03473217542733,,
+laion_c,confirmatory,effect,"F|K2=0,D=0",,,,ACC,2.4255475427350426
+laion_c,confirmatory,effect,"F|K2=1,D=0",,,,ACC,2.3810318732193743
+laion_c,confirmatory,effect,"F|K2=0,D=1",,,,ACC,1.2212132003798644
+laion_c,confirmatory,effect,"F|K2=1,D=1",,,,ACC,1.1373753561253572
+laion_c,confirmatory,effect,"K2|F=0,D=0",,,,ACC,0.16656279677112806
+laion_c,confirmatory,effect,"K2|F=1,D=0",,,,ACC,0.12204712725545974
+laion_c,confirmatory,effect,"K2|F=0,D=1",,,,ACC,0.20996557454890663
+laion_c,confirmatory,effect,"K2|F=1,D=1",,,,ACC,0.1261277302943995
+laion_c,confirmatory,effect,"D|F=0,K2=0",,,,ACC,3.9700557929724596
+laion_c,confirmatory,effect,"D|F=1,K2=0",,,,ACC,2.7657214506172814
+laion_c,confirmatory,effect,"D|F=0,K2=1",,,,ACC,4.013458570750238
+laion_c,confirmatory,effect,"D|F=1,K2=1",,,,ACC,2.769802053656221
+laion_c,confirmatory,effect,interaction FxK2,,,,ACC,-0.06417675688508773
+laion_c,confirmatory,effect,interaction FxD,,,,ACC,-1.2239954297245976
+laion_c,confirmatory,effect,interaction K2xD,,,,ACC,0.023741690408359162
+laion_c,confirmatory,effect,interaction FxK2xD,,,,ACC,-0.03932217473883881
+laion_c,confirmatory,effect,"F|K2=0,D=0",,,,AUROC,2.888950505162498
+laion_c,confirmatory,effect,"F|K2=1,D=0",,,,AUROC,2.763383084944479
+laion_c,confirmatory,effect,"F|K2=0,D=1",,,,AUROC,2.0081676251208904
+laion_c,confirmatory,effect,"F|K2=1,D=1",,,,AUROC,1.9938459063585228
+laion_c,confirmatory,effect,"K2|F=0,D=0",,,,AUROC,0.8625765181436549
+laion_c,confirmatory,effect,"K2|F=1,D=0",,,,AUROC,0.7370090979256361
+laion_c,confirmatory,effect,"K2|F=0,D=1",,,,AUROC,0.18999416159873306
+laion_c,confirmatory,effect,"K2|F=1,D=1",,,,AUROC,0.1756724428363654
+laion_c,confirmatory,effect,"D|F=0,K2=0",,,,AUROC,1.5924054728068313
+laion_c,confirmatory,effect,"D|F=1,K2=0",,,,AUROC,0.7116225927652238
+laion_c,confirmatory,effect,"D|F=0,K2=1",,,,AUROC,0.9198231162619095
+laion_c,confirmatory,effect,"D|F=1,K2=1",,,,AUROC,0.1502859376759531
+laion_c,confirmatory,effect,interaction FxK2,,,,AUROC,-0.06994456949019323
+laion_c,confirmatory,effect,interaction FxD,,,,AUROC,-0.825160029313782
+laion_c,confirmatory,effect,interaction K2xD,,,,AUROC,-0.6169595058170962
+laion_c,confirmatory,effect,interaction FxK2xD,,,,AUROC,0.11124570145565116
+laion_c,confirmatory,effect,"F|K2=0,D=0",,,,H,2.379083965487389
+laion_c,confirmatory,effect,"F|K2=1,D=0",,,,H,2.326479271007152
+laion_c,confirmatory,effect,"F|K2=0,D=1",,,,H,1.497831822253005
+laion_c,confirmatory,effect,"F|K2=1,D=1",,,,H,1.3961862978170103
+laion_c,confirmatory,effect,"K2|F=0,D=0",,,,H,0.37029901664935494
+laion_c,confirmatory,effect,"K2|F=1,D=0",,,,H,0.3176943221691175
+laion_c,confirmatory,effect,"K2|F=0,D=1",,,,H,0.31996151215049906
+laion_c,confirmatory,effect,"K2|F=1,D=1",,,,H,0.21831598771450444
+laion_c,confirmatory,effect,"D|F=0,K2=0",,,,H,2.65534968336798
+laion_c,confirmatory,effect,"D|F=1,K2=0",,,,H,1.7740975401335959
+laion_c,confirmatory,effect,"D|F=0,K2=1",,,,H,2.6050121788691243
+laion_c,confirmatory,effect,"D|F=1,K2=1",,,,H,1.6747192056789828
+laion_c,confirmatory,effect,interaction FxK2,,,,H,-0.07712510945811601
+laion_c,confirmatory,effect,interaction FxD,,,,H,-0.9057725582122629
+laion_c,confirmatory,effect,interaction K2xD,,,,H,-0.07485791947673448
+laion_c,confirmatory,effect,interaction FxK2xD,,,,H,-0.049040829955757204
