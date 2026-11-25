@@ -648,3 +648,13 @@ global residual in both). Q2 oracle (true labels, non-causal): on T, O-class - O
 O-group16 - O-global +0.05 (65/90) -> (b) fails -> NO-GO. Even the oracle global residual hurts (O-global - base
 -0.19 H, AUROC -0.47): pulling features toward their clean source version removes detection signal. Same message as
 A1 below: K2's gain is not "more accurate known features". Log logs/pilot_ck2_id.md, figure logs/ck2_whisker.png.
+
+## 2026-11-25 — PACE ablations A1 (K2 moment population) + A3 (unknown composition), spec PILOT_PACE_ABL.md — 3060
+A1 (PACE config, 90 units): K-all 77.77 H; routed-known 77.63 (-0.14, 12/90), size-matched random 77.77, routed-unknown
+77.80, true-known ORACLE 76.75 (-1.02, 3/90; AUROC -2.33). Verdict REFUTED: global K2 suffices, population separation is
+not needed. K2 is a detection mechanism (dACC +0.08, dAUROC +0.79 vs no K2) whose gain comes from the unknowns inside the
+batch moments: moments of the true knowns are the most accurate (lowest e_mu) yet the worst for H. A3 (F trajectory fixed
+at r=0.5): K2 - none dH -0.19 / +0.06 / +0.39 / +0.61 / +0.71 at r = 0.10 / 0.25 / 0.50 / 0.75 / 0.90 -> composition-
+sensitive at r=0.10 (replicates mechanism_factors). Paper: describe K2 as transductive mixed-batch standardisation; low
+unknown ratio is a stated limitation. Run reproduced byte-identically (md) on rerun. Logs logs/pilot_pace_abl.{md,json}.
+A2 (optimizer x lr) moved to the 5080 (E3 of Part 5).
