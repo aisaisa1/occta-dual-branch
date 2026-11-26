@@ -76,3 +76,36 @@ BATCH0 {"stream": "places365", "arm": "PS100", "seed": 1, "ref": "P1 cache", "eq
 | persistent | 63.96/79.65/70.77 | 65.44/80.25/71.95 | 66.01/80.80/72.54 | 66.09/80.00/72.23 | 66.79/80.24/72.77 | 66.67/80.12/72.65 |
 {"arm_reset": "RS65", "s_reset": 6.5, "arm_persistent": "PS80", "s_persistent": 8.0}
 {"(PS20 - RS20) - (PS10 - RS10)|h": 1.054, "(PS40 - RS40) - (PS10 - RS10)|h": 0.932, "(PS65 - RS65) - (PS10 - RS10)|h": 0.583, "(PS80 - RS80) - (PS10 - RS10)|h": 1.77, "(PS100 - RS100) - (PS10 - RS10)|h": 2.759}
+2026-11-26 18:22:41 GPU start (test)
+2026-11-26 18:22:41 START test RS65 textures s1
+BATCH0 {"stream": "textures", "arm": "RS65", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 18:54:17 START test RS65 textures s2
+BATCH0 {"stream": "textures", "arm": "RS65", "seed": 2, "ref": "A0", "equal": true}
+2026-11-26 19:25:13 START test RS65 textures s3
+BATCH0 {"stream": "textures", "arm": "RS65", "seed": 3, "ref": "A0", "equal": true}
+2026-11-26 19:55:12 START test RS65 inaturalist s1
+BATCH0 {"stream": "inaturalist", "arm": "RS65", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 20:26:12 START test RS65 inaturalist s2
+BATCH0 {"stream": "inaturalist", "arm": "RS65", "seed": 2, "ref": "A0", "equal": true}
+2026-11-26 20:57:38 START test RS65 inaturalist s3
+BATCH0 {"stream": "inaturalist", "arm": "RS65", "seed": 3, "ref": "A0", "equal": true}
+2026-11-26 21:27:22 START test RS65 sun s1
+BATCH0 {"stream": "sun", "arm": "RS65", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 21:57:58 START test RS65 sun s2
+BATCH0 {"stream": "sun", "arm": "RS65", "seed": 2, "ref": "A0", "equal": true}
+2026-11-26 22:29:28 START test RS65 sun s3
+BATCH0 {"stream": "sun", "arm": "RS65", "seed": 3, "ref": "A0", "equal": true}
+2026-11-26 23:00:22 START test RS65 ssb_hard s1
+BATCH0 {"stream": "ssb_hard", "arm": "RS65", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 23:31:10 START test RS65 ssb_hard s2
+BATCH0 {"stream": "ssb_hard", "arm": "RS65", "seed": 2, "ref": "A0", "equal": true}
+2026-11-27 00:02:28 START test RS65 ssb_hard s3
+BATCH0 {"stream": "ssb_hard", "arm": "RS65", "seed": 3, "ref": "A0", "equal": true}
+2026-11-27 00:33:32 START test RS65 ninco s1
+BATCH0 {"stream": "ninco", "arm": "RS65", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-27 01:04:16 START test RS65 ninco s2
+BATCH0 {"stream": "ninco", "arm": "RS65", "seed": 2, "ref": "A0", "equal": true}
+2026-11-27 01:35:34 START test RS65 ninco s3
+BATCH0 {"stream": "ninco", "arm": "RS65", "seed": 3, "ref": "A0", "equal": true}
+2026-11-27 02:06:07 DONE test RS65 (GATE4 PASS)
+2026-11-27 02:06:07 START test PS80 textures s1
