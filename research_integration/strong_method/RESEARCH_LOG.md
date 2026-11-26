@@ -658,3 +658,13 @@ at r=0.5): K2 - none dH -0.19 / +0.06 / +0.39 / +0.61 / +0.71 at r = 0.10 / 0.25
 sensitive at r=0.10 (replicates mechanism_factors). Paper: describe K2 as transductive mixed-batch standardisation; low
 unknown ratio is a stated limitation. Run reproduced byte-identically (md) on rerun. Logs logs/pilot_pace_abl.{md,json}.
 A2 (optimizer x lr) moved to the 5080 (E3 of Part 5).
+
+## 2026-11-26 — AGR identification (spec PILOT_AGR_ID.md, TRIADE agreement-gated class arbitration) — NO-GO
+Base reproduces config T (ACC 71.10, H 77.90). Q1: branches PO_LR / PO_LR_ALL disagree on 21.4% of knowns (stable over
+seeds); agree stratum ACC V 75.9 vs D 70.4, disagree stratum V 31.7 vs D 35.5 vs equal fusion 44.3 (union 51.1) -> (a)
+passes. Q2: two-weight grid (w_agree, w_disagree) in {0..1}^2: the optimum is (0.5, 0.5) = TRIADE itself; every
+departure lowers H (e.g. (0.5, 0.75) 77.61, (0.75, 0.5) 77.63) -> (b) fails -> NO-GO. Equal log-probability averaging
+already exploits the complementarity in both strata; the union headroom (82.4 / 51.1) needs a per-sample "who is right"
+signal that neither confidence (C3) nor branch agreement provides. Disagreement as unknown indicator AUROC 64.1 (weak).
+Fifth failed post-hoc layer on fixed logits (C1, C2, C3, CK2, AGR): post-hoc TRIADE enhancement is saturated.
+Log logs/pilot_agr_id.{md,json}.
