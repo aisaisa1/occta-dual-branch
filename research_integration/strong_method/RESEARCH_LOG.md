@@ -675,3 +675,16 @@ Z(V)+Z(A)+Z(D) 87.63 / 78.17; VA 86.90 / 77.82. DET3 - T2 +0.66 AUROC, +0.26 H, 
 streams (places +0.04 .. ssb_hard +0.43). Criterion >= +0.30 H with >= 60/90: wins pass, mean misses by 0.04 -> NO-GO
 under the frozen rule (threshold not moved; LAION confirmation not run). Descriptive: consistent but small; z-energy
 correlation V-A 0.855 (the two ViT branches are largely redundant), V-D 0.638, A-D 0.681. Log logs/pilot_det3_dev.{md,json}.
+
+## 2026-11-26 — d35 known-sample failure anatomy LAION-C vs IN-C (CPU, 3060, descriptive) + DINOv2 collapse finding
+IN-C: 68% knowns admitted (fused ACC 82.7) vs 32% rejected (46.4); both-wrong 24.3%, of which 57% have the true class in
+the fused top-5 (near misses). LAION-C: only 45% admitted; rejected ACC 17.1; both-wrong 67.2%, of which only 18.7% in
+top-5; fused median true-class rank 10, rank > 100 for 28% (DINO 46%): mostly ABSENT knowledge, not near misses, so
+re-ranking / prompt refinement cannot recover most of it. Corruption-specific fusion failure: DINOv2 collapses on
+mosaic (ACC 0.9) and sticker (0.08) and is weak on vertical_lines (6.3); the fixed 50/50 fusion then drags F down
+(mosaic F 22.5 -> fused 12.8, vertical 28.7 -> 23.6, sticker 4.1 -> 0.25), while DINO rescues luminance (65.0 vs F 44.0)
+and geometric_shapes (15.4 vs 6.3; F < DOCO there). Label-free signal (seed 1, 3 streams, quick check): per-batch
+effective number of predicted classes, DINO / ViT ratio: IN-C 0.69-0.95; LAION mosaic 0.07, sticker 0.02, vertical 0.30,
+geometric 0.26, glitched 0.55, luminance 0.77. Caveat: found by looking at LAION intensity 3 -> any fix must be confirmed
+on untouched data (LAION-C intensity 1 exists locally: D:/datasets/DOCO/*-L-6k/*/intensity_level_1).
+Log logs/d35_laion_cls_diag.md.
