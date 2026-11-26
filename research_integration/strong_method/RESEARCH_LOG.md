@@ -668,3 +668,10 @@ already exploits the complementarity in both strata; the union headroom (82.4 / 
 signal that neither confidence (C3) nor branch agreement provides. Disagreement as unknown indicator AUROC 64.1 (weak).
 Fifth failed post-hoc layer on fixed logits (C1, C2, C3, CK2, AGR): post-hoc TRIADE enhancement is saturated.
 Log logs/pilot_agr_id.{md,json}.
+
+## 2026-11-26 — DET3 identification (spec PILOT_DET3_ID.md, three-source detection score for TRIADE) — NO-GO (dev)
+IN-C dev, 90 units, ACC fixed 71.10: T2 (TRIADE) AUROC 86.97 / H 77.90; P2 (PACE score) 86.57 / 77.77; DET3
+Z(V)+Z(A)+Z(D) 87.63 / 78.17; VA 86.90 / 77.82. DET3 - T2 +0.66 AUROC, +0.26 H, 75/90 wins (p 2e-12), positive on all six
+streams (places +0.04 .. ssb_hard +0.43). Criterion >= +0.30 H with >= 60/90: wins pass, mean misses by 0.04 -> NO-GO
+under the frozen rule (threshold not moved; LAION confirmation not run). Descriptive: consistent but small; z-energy
+correlation V-A 0.855 (the two ViT branches are largely redundant), V-D 0.638, A-D 0.681. Log logs/pilot_det3_dev.{md,json}.
