@@ -33,3 +33,46 @@
 2026-11-25 17:21:52 GPU SHARED with 1641450, 1188 MiB; (1188 MiB used by others; timing of this run not used for cost tables)
 2026-11-25 17:21:52 START dev RS20
 2026-11-25 17:21:57 dev chain restarted (pid 1648721), tier-1 waiter restarted
+BATCH0 {"stream": "places365", "arm": "RS20", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-25 19:04:44 DONE dev RS20 (GATE3 PASS)
+2026-11-25 19:04:44 START dev RS40
+BATCH0 {"stream": "places365", "arm": "RS40", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-25 21:46:41 DONE dev RS40 (GATE3 PASS)
+2026-11-25 21:46:41 GPU SHARED with 2592482, 5634 MiB; (5634 MiB used by others; timing of this run not used for cost tables)
+2026-11-25 21:46:41 START dev RS65
+BATCH0 {"stream": "places365", "arm": "RS65", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 01:03:54 DONE dev RS65 (GATE3 PASS)
+2026-11-26 01:03:54 GPU SHARED with 3221964, 2304 MiB; (2304 MiB used by others; timing of this run not used for cost tables)
+2026-11-26 01:03:54 START dev RS80
+BATCH0 {"stream": "places365", "arm": "RS80", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 04:20:04 DONE dev RS80 (GATE3 PASS)
+2026-11-26 04:20:04 GPU SHARED with 3578764, 5634 MiB; (5634 MiB used by others; timing of this run not used for cost tables)
+2026-11-26 04:20:04 START dev RS100
+BATCH0 {"stream": "places365", "arm": "RS100", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 07:31:52 DONE dev RS100 (GATE3 PASS)
+2026-11-26 07:31:52 GPU SHARED with 87804, 3832 MiB; (3832 MiB used by others; timing of this run not used for cost tables)
+2026-11-26 07:31:52 START dev PS10
+BATCH0 {"stream": "places365", "arm": "PS10", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 10:46:04 DONE dev PS10 (GATE3 PASS)
+2026-11-26 10:46:04 GPU SHARED with 228696, 5594 MiB; (5594 MiB used by others; timing of this run not used for cost tables)
+2026-11-26 10:46:04 START dev PS20
+BATCH0 {"stream": "places365", "arm": "PS20", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 14:02:42 DONE dev PS20 (GATE3 PASS)
+2026-11-26 14:02:42 GPU SHARED with 937727, 5594 MiB; (5594 MiB used by others; timing of this run not used for cost tables)
+2026-11-26 14:02:42 START dev PS40
+BATCH0 {"stream": "places365", "arm": "PS40", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 17:21:02 DONE dev PS40 (GATE3 PASS)
+2026-11-26 17:21:02 GPU SHARED with 937727, 5594 MiB; (5594 MiB used by others; timing of this run not used for cost tables)
+2026-11-26 17:21:02 START dev PS80
+BATCH0 {"stream": "places365", "arm": "PS80", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 17:50:41 DONE dev PS80 (GATE3 PASS)
+2026-11-26 17:50:41 START dev PS100
+BATCH0 {"stream": "places365", "arm": "PS100", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-26 18:21:29 DONE dev PS100 (GATE3 PASS)
+2026-11-26 18:21:29 DEV COMPLETE
+| O | s=1 | s=2 | s=4 | s=6.5 | s=8 | s=10 |
+|---|---|---|---|---|---|---|
+| reset | 65.48/82.35/72.82 | 66.10/81.63/72.94 | 67.18/81.84/73.66 | 67.17/81.89/73.70 | 66.84/80.85/73.05 | 66.64/78.42/71.93 |
+| persistent | 63.96/79.65/70.77 | 65.44/80.25/71.95 | 66.01/80.80/72.54 | 66.09/80.00/72.23 | 66.79/80.24/72.77 | 66.67/80.12/72.65 |
+{"arm_reset": "RS65", "s_reset": 6.5, "arm_persistent": "PS80", "s_persistent": 8.0}
+{"(PS20 - RS20) - (PS10 - RS10)|h": 1.054, "(PS40 - RS40) - (PS10 - RS10)|h": 0.932, "(PS65 - RS65) - (PS10 - RS10)|h": 0.583, "(PS80 - RS80) - (PS10 - RS10)|h": 1.77, "(PS100 - RS100) - (PS10 - RS10)|h": 2.759}
