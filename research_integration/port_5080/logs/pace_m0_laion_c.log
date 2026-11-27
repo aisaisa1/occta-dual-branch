@@ -1,0 +1,106 @@
+[26/11/27 10:14:40] [conf.py:  387]: PyTorch Version: torch=2.11.0+cu128, cuda=12.8, cudnn=91900
+[26/11/27 10:14:40] [conf.py:  389]: BN:
+  EPS: 1e-05
+  MOM: 0.1
+CKPT_DIR: ./ckpt
+CORRUPTION:
+  DATASET: imagenet
+  ID_BENCHMARK: laion_c
+  NUM_EX: 5000
+  NUM_OOD_SAMPLES: 5000
+  OOD_DATASET: places365
+  SEVERITY: [3]
+  TYPE: ['mosaic', 'vertical_lines', 'glitched', 'luminance', 'geometric_shapes', 'sticker']
+CUDNN:
+  BENCHMARK: False
+DATA_DIR: /mnt/data_recovery/Dual Branch/data
+DESC: 
+FISHER_SIZE: 2000
+LOG_DEST: source_261127_101440_LCPL_ID5k-OOD5k.txt
+LOG_TIME: 261127_101440
+MODEL:
+  ADAPTATION: source
+  ARCH: Standard_VITB
+  EPISODIC: False
+  THIRD_MODEL_ADAPTATION: sar
+OPTIM:
+  BETA: 0.9
+  DAMPENING: 0.0
+  DIST_THRESHOLD: 30.0
+  DOCO_BETA: 0.5
+  DOCO_EMA_ALPHA: 0.999
+  DOCO_GMM_POOL_SIZE: 512
+  DOCO_PROMPT_NUM: 8
+  DPCORE_EMA_ALPHA: 0.999
+  DPCORE_PROMPT_NUM: 8
+  DPCORE_TEMP_TAU: 3.0
+  DPCORE_THR_RHO: 0.8
+  EATA_UNIENT_ALPHA: [1.0, 0.2]
+  EATA_UNIENT_CRITERION: ent_unf
+  EATA_UNIENT_D_MARGIN: 0.05
+  EATA_UNIENT_E_MARGIN: 2.763102111592855
+  EATA_UNIENT_FISHER_ALPHA: 2000.0
+  LR: 0.001
+  LR_SCRATCH_AGGRESSIVE: 0.2
+  LR_SCRATCH_NORMAL: 0.1
+  METHOD: Adam
+  MOMENTUM: 0.9
+  MT: 0.999
+  MT_ViDA: 0.999
+  NESTEROV: True
+  STEPS: 1
+  VARIANCE_THRESHOLD: 0.1
+  ViDALR: 5e-08
+  WD: 0.0
+RNG_SEED: 1
+SAVE_DIR: /home/aisya/DOCO_5080_rw/PACE_FINAL_EXPERIMENTS/01_main/source/laion_c/config
+SRC_NUM_SAMPLES: 300
+STAMP:
+  ALPHA: 0.8
+  NUM_AUG: 15
+TEST:
+  BATCH_SIZE: 64
+  ckpt: /mnt/d/stamp_lib/ckpt/vida_vit_cifar_ckpt/imagent_vit_vida.pt
+  vida_rank1: 1
+  vida_rank2: 128
+num_classes: 1000
+[26/11/27 10:14:41] [_builder.py:  196]: Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg2_in21k_ft_in1k)
+[26/11/27 10:14:41] [_hub.py:  184]: [timm/vit_base_patch16_224.augreg2_in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+[26/11/27 10:14:41] [octta_methods.py:   32]: test-time adaptation: NONE
+M0 laion_c places365 00_mosaic acc 1.76
+M0 laion_c places365 01_vertical_lines acc 5.25
+M0 laion_c places365 02_glitched acc 20.61
+M0 laion_c places365 03_luminance acc 10.44
+M0 laion_c places365 04_geometric_shapes acc 0.62
+M0 laion_c places365 05_sticker acc 0.62
+M0 laion_c textures 00_mosaic acc 1.76
+M0 laion_c textures 01_vertical_lines acc 5.25
+M0 laion_c textures 02_glitched acc 20.61
+M0 laion_c textures 03_luminance acc 10.44
+M0 laion_c textures 04_geometric_shapes acc 0.62
+M0 laion_c textures 05_sticker acc 0.62
+M0 laion_c inaturalist 00_mosaic acc 1.76
+M0 laion_c inaturalist 01_vertical_lines acc 5.25
+M0 laion_c inaturalist 02_glitched acc 20.61
+M0 laion_c inaturalist 03_luminance acc 10.44
+M0 laion_c inaturalist 04_geometric_shapes acc 0.62
+M0 laion_c inaturalist 05_sticker acc 0.62
+M0 laion_c sun 00_mosaic acc 1.76
+M0 laion_c sun 01_vertical_lines acc 5.25
+M0 laion_c sun 02_glitched acc 20.61
+M0 laion_c sun 03_luminance acc 10.44
+M0 laion_c sun 04_geometric_shapes acc 0.62
+M0 laion_c sun 05_sticker acc 0.62
+M0 laion_c ssb_hard 00_mosaic acc 1.76
+M0 laion_c ssb_hard 01_vertical_lines acc 5.25
+M0 laion_c ssb_hard 02_glitched acc 20.61
+M0 laion_c ssb_hard 03_luminance acc 10.44
+M0 laion_c ssb_hard 04_geometric_shapes acc 0.62
+M0 laion_c ssb_hard 05_sticker acc 0.62
+M0 laion_c ninco 00_mosaic acc 1.76
+M0 laion_c ninco 01_vertical_lines acc 5.25
+M0 laion_c ninco 02_glitched acc 20.61
+M0 laion_c ninco 03_luminance acc 10.44
+M0 laion_c ninco 04_geometric_shapes acc 0.62
+M0 laion_c ninco 05_sticker acc 0.62
+M0 COMPLETE laion_c 36
