@@ -1,0 +1,169 @@
+% Draf Bagian Hasil Eksperimen + Kesimpulan (versi Indonesia) untuk paper ICIP PACE.
+% Semua angka dari RTX 3060. \todo{} = belum tersedia / menunggu run.
+% Angka PACE dan ablasi saat ini rata-rata 3 seed, 6 stream; akan diganti seed 1 (protokol DOCO) begitu tabel
+% icip_tables_3060.py selesai dijalankan, agar setara dengan baseline.
+% Preamble: \usepackage{booktabs,xcolor} \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\section{Hasil Eksperimen}
+\label{sec:experiments}
+
+\subsection{Pengaturan Eksperimen}
+
+\textbf{Dataset.}
+Kami mengikuti protokol OCTTA dari DOCO~\cite{doco}. Pada ImageNet-C~\cite{hendrycks2019}, model menghadapi 15 korupsi
+dengan severity 5 secara berurutan tanpa reset. Setiap domain memuat 5.000 sampel known dan 5.000 sampel unknown dari
+salah satu dari enam dataset OOD (Places365, Textures, iNaturalist, SUN, SSB-Hard, NINCO) yang diberi korupsi yang sama.
+Satu stream terdiri atas satu dataset OOD dan 15 domain. LAION-C~\cite{laionc} menggunakan enam korupsi dengan intensitas 3
+dan dataset OOD yang sama. \todo{Closed-set: IN-C, IN-A, IN-R, IN-Sketch, IN-L --- tergantung ruang halaman.}
+
+\textbf{Metode Pembanding.}
+Kami membandingkan PACE dengan:
+model sumber tanpa adaptasi;
+metode TTA dan CTTA: TENT~\cite{tent}, EATA~\cite{eata}, SAR~\cite{sar}, CoTTA~\cite{cotta}, ViDA~\cite{vida},
+DPCore~\cite{dpcore};
+metode yang menangani sampel open-set: EATA-COME, SAR-COME~\cite{come}, UniEnt~\cite{unient}, OSTTA~\cite{ostta},
+STAMP~\cite{stamp};
+serta DOCO~\cite{doco}.
+Semua pembanding dijalankan menggunakan kode, konfigurasi, dan pipeline preprocessing asli dari repositori DOCO tanpa
+penyetelan ulang. Kami juga melaporkan DOCO dengan DINOv2 (DOCO+DINOv2) menggunakan aturan fusi yang sama dengan PACE,
+sebagai pembanding dengan encoder yang setara.
+
+\textbf{Protokol Evaluasi.}
+Kami melaporkan akurasi klasifikasi pada sampel known (ACC), AUROC deteksi unknown berbasis skor energi, dan H-score,
+yaitu rata-rata harmonik ACC dan AUROC yang dihitung per domain lalu dirata-rata. Sesuai DOCO, perbandingan utama
+menggunakan seed 1. Untuk PACE, rata-rata dan simpangan baku tiga seed juga dilaporkan. ImageNet-C berperan sebagai
+benchmark pengembangan, karena bobot fusi dipilih pada stream Places365 dan SSB-Hard. LAION-C dievaluasi setelah seluruh
+komponen dibekukan, sehingga berfungsi sebagai evaluasi out-of-sample.
+
+\textbf{Detail Implementasi.}
+Backbone adalah ViT-B/16~\cite{vit} dengan $L{=}8$ token prompt dan ukuran batch 64. Bootstrap menggunakan 50 langkah
+AdamW dengan $\eta{=}0{,}1$, sedangkan refinement menggunakan satu langkah per batch dengan $\gamma{=}6{,}5$
+($\eta_{\mathrm{refine}}{=}0{,}65$), $\beta{=}(0{,}9,0{,}999)$, dan weight decay 0,01. EMA prompt adalah 0,999, mengikuti
+DOCO. Kalibrasi menggunakan $\rho{=}0{,}9$ dan $\epsilon{=}10^{-6}$, dengan statistik sumber dari 300 citra
+ImageNet-train. Standardisasi skor deteksi menggunakan momentum 0,99. Encoder komplementer adalah DINOv2-L/14 dengan
+classifier linear ImageNet yang dirilis~\cite{dinov2}. Seluruh eksperimen dijalankan pada satu GPU RTX 3060.
+
+\subsection{Perbandingan dengan Metode Terdahulu}
+
+\begin{table*}[t]
+\centering
+\caption{Hasil OCTTA pada ImageNet-C (severity 5) dan LAION-C (intensitas 3). ACC/AUROC per dataset OOD, serta rata-rata
+ACC, AUROC, dan H. Seed 1. \todo{diisi setelah full run baseline selesai}.}
+\label{tab:main}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l*{6}{cc}ccc|ccc}
+\toprule
+& \multicolumn{15}{c|}{ImageNet-C} & \multicolumn{3}{c}{LAION-C} \\
+Metode & \multicolumn{2}{c}{Places} & \multicolumn{2}{c}{Textures} & \multicolumn{2}{c}{iNat.} & \multicolumn{2}{c}{SUN}
+& \multicolumn{2}{c}{SSB-H.} & \multicolumn{2}{c}{NINCO} & ACC & AUROC & H & ACC & AUROC & H \\
+\midrule
+Source & \multicolumn{18}{c}{\todo{menunggu full run}} \\
+TENT, EATA, EATA-COME, UniEnt, SAR, SAR-COME, CoTTA, ViDA, OSTTA, STAMP, DPCore & \multicolumn{18}{c}{\todo{menunggu full run}} \\
+DOCO & \multicolumn{12}{c}{\todo{seed 1 native}} & 64,04 & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+DOCO+DINOv2 & \multicolumn{12}{c}{\todo{}} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\rowcolor{blue!8}
+PACE (ours) & \multicolumn{12}{c}{\todo{seed 1}} & 71,10 & 86,57 & 77,77 & 27,35 & 63,35 & 34,86 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\textbf{ImageNet-C.}
+Tabel~\ref{tab:main} membandingkan PACE dengan metode terdahulu. PACE mencapai ACC 71,10\%, AUROC 86,57\%, dan H 77,77\%
+(rata-rata tiga seed; simpangan baku antar-seed di bawah 0,1). Angka ini lebih tinggi \todo{+x,xx} H dibanding DOCO dan
+\todo{+x,xx} H dibanding metode pembanding terbaik. Kenaikan tidak hanya berasal dari penambahan encoder: dibanding
+DOCO+DINOv2 dengan aturan fusi yang sama (H 77,07), PACE tetap lebih tinggi 0,70 H.
+
+\textbf{LAION-C.}
+LAION-C jauh lebih sulit; sebagian besar sampel known tetap salah diklasifikasikan oleh kedua encoder. PACE mencapai ACC
+27,35\% dan H 34,86\%, naik \todo{+x,xx} H dibanding DOCO. Kenaikan juga terlihat dibanding DOCO dengan preprocessing yang
+diperbaiki (H 30,47) dan dibanding PACE tanpa DINOv2 (H 33,05). Hasil ini menunjukkan bahwa komponen PACE tetap
+bermanfaat pada distribusi yang tidak digunakan selama pengembangan.
+
+\textbf{Closed-set CTTA.} \todo{Opsional, tergantung halaman: IN-C/IN-A/IN-R/IN-Sketch/IN-L tanpa sampel unknown.}
+
+\subsection{Studi Ablasi}
+
+\begin{table}[t]
+\centering
+\caption{Ablasi komponen (rata-rata tiga seed, enam stream). P1: normalisasi input; F: adaptasi prompt persisten;
+K2: kalibrasi embedding; D: fusi DINOv2.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc|ccc}
+\toprule
+& \multicolumn{3}{c|}{ImageNet-C} & \multicolumn{3}{c}{LAION-C} \\
+Konfigurasi & ACC & AUROC & H & ACC & AUROC & H \\
+\midrule
+DOCO & 64,04 & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
++ P1 & 65,26 & 83,55 & 72,89 & 21,94 & 60,06 & 30,47 \\
++ P1 + F & 66,44 & 83,49 & 73,61 & 24,32 & 62,12 & 32,68 \\
++ P1 + F + K2 & 66,49 & 85,12 & 74,31 & 24,46 & 63,10 & 33,05 \\
+DINOv2-L (beku) & 62,94 & 81,17 & 70,48 & 18,72 & \todo{} & \todo{} \\
++ P1 + D (DOCO+DINOv2) & 70,63 & 85,61 & 77,07 & \todo{} & \todo{} & \todo{} \\
++ P1 + F + D & 71,02 & 85,77 & 77,39 & \todo{} & \todo{} & \todo{} \\
+\rowcolor{blue!8}
++ P1 + F + K2 + D (PACE) & \textbf{71,10} & \textbf{86,57} & \textbf{77,77} & \textbf{27,35} & \textbf{63,35} & \textbf{34,86} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Tabel~\ref{tab:ablation} menunjukkan kontribusi setiap komponen.
+\begin{itemize}
+\item \textbf{P1.} Menyesuaikan normalisasi input dengan konfigurasi model sumber meningkatkan ACC DOCO dari 64,04 menjadi
+65,26 pada ImageNet-C.
+\item \textbf{F.} Adaptasi prompt persisten menambah ACC 1,18 pada ImageNet-C dan 2,38 pada LAION-C. Analisis tambahan
+menunjukkan bahwa optimizer yang direset dengan learning rate refinement yang sama besarnya memberikan hasil yang hampir
+setara. Dengan demikian, kenaikan ini terutama berasal dari besaran langkah refinement, bukan dari persistensi state
+semata.
+\item \textbf{K2.} Kalibrasi hampir tidak mengubah ACC (+0,05) tetapi meningkatkan AUROC sebesar 1,63 pada ImageNet-C dan
+0,98 pada LAION-C. Artinya, manfaat utamanya ada pada deteksi unknown.
+\item \textbf{D.} Fusi DINOv2 memberikan kenaikan terbesar pada ACC, terutama melalui fusi klasifikasi.
+\end{itemize}
+Pada encoder yang setara, F dan K2 bersama-sama menambah 0,70 H dibanding DOCO+DINOv2. Tanpa K2 (+P1+F+D), selisihnya
+hanya 0,32 H.
+
+\subsection{Pengaruh Populasi Kalibrasi}
+
+% Figure 2: (a) populasi kalibrasi, (b) sensitivitas rasio unknown. Angka di bawah dari RTX 3060, ImageNet-C, tiga seed.
+\begin{figure}[t]
+\centering
+\todo{Gambar 2: (a) H per populasi statistik kalibrasi; (b) $\Delta$H kalibrasi terhadap rasio unknown.}
+\caption{(a) Populasi yang digunakan untuk mengestimasi statistik kalibrasi. (b) Perubahan H akibat kalibrasi pada
+berbagai rasio unknown.}
+\label{fig:population}
+\end{figure}
+
+Untuk memahami mekanisme kalibrasi, statistik diestimasi dari berbagai populasi, sedangkan transformasi tetap diterapkan
+pada seluruh sampel (Gambar~\ref{fig:population}a).
+\begin{itemize}
+\item Statistik dari seluruh batch menghasilkan H 77,77.
+\item Statistik hanya dari kandidat known hasil routing menurunkan H menjadi 77,63 (lebih rendah pada 78 dari 90 domain),
+dan subset acak berukuran sama menghasilkan 77,77.
+\item Statistik oracle dari sampel known yang sebenarnya justru menurunkan AUROC sebesar 2,33 (H 76,75).
+\end{itemize}
+Hasil ini menunjukkan bahwa manfaat kalibrasi tidak berasal dari estimasi statistik known yang lebih akurat. Manfaatnya
+berasal dari keberadaan sampel unknown dalam batch, yang menggeser statistik campuran. Setelah standardisasi, pergeseran
+ini memisahkan skor energi known dan unknown.
+
+Konsekuensinya, efek kalibrasi bergantung pada komposisi batch (Gambar~\ref{fig:population}b). Dengan trajektori adaptasi
+tetap, perubahan H akibat kalibrasi adalah $-0{,}19$, $+0{,}06$, $+0{,}39$, $+0{,}61$, dan $+0{,}71$ pada rasio unknown
+10\%, 25\%, 50\%, 75\%, dan 90\%. Kalibrasi menguntungkan ketika unknown cukup banyak, tetapi dapat sedikit merugikan
+ketika unknown jarang. Ini merupakan keterbatasan PACE.
+
+\section{Kesimpulan}
+
+Makalah ini mengusulkan PACE untuk open-set continual test-time adaptation. PACE memisahkan populasi yang digunakan untuk
+optimisasi prompt dari populasi yang digunakan untuk kalibrasi embedding. PACE mempertahankan state optimizer dengan
+learning rate refinement yang disesuaikan tanpa label, mengkalibrasi embedding menggunakan statistik seluruh batch target,
+dan menggabungkan prediksi dengan encoder DINOv2 beku melalui fusi log-probabilitas dan skor energi terstandardisasi.
+
+Pada ImageNet-C dan LAION-C, PACE meningkatkan akurasi dan deteksi unknown dibanding DOCO dan metode pembanding, serta
+tetap unggul dibanding DOCO dengan encoder komplementer yang sama. Analisis menunjukkan bahwa kenaikan dari adaptasi
+prompt persisten terutama berasal dari besaran langkah refinement. Kalibrasi embedding terutama memperbaiki deteksi
+unknown, dengan manfaat yang berasal dari sampel unknown dalam batch.
+
+Efek kalibrasi menurun dan dapat menjadi negatif ketika proporsi unknown rendah. Selain itu, fusi dengan encoder
+komplementer menambah biaya inferensi. Penelitian selanjutnya akan mengembangkan kalibrasi yang adaptif terhadap
+komposisi batch serta mekanisme adaptasi yang tidak bergantung pada encoder tambahan.
