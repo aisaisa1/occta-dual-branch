@@ -1,6 +1,6 @@
 """ICIP PACE main-results figure: ACC vs AUROC per method with H-score iso-curves, (a) ImageNet-C, (b) LAION-C.
-Values = Avg. columns of the paper tables (tab:inc / tab:laionc): published baselines (DOCO paper) + local RTX 5080
-reproductions (3-seed means). Output: fig_main_scatter.pdf / .png next to this file.
+Values = Avg. columns of the paper tables (tab:inc / tab:laionc): published baselines (DOCO paper) + PACE only
+(RTX 5080, 3-seed mean); local reproductions (DOCO+P1, DINOv2-L, DOCO+DINOv2) are deliberately left out. Output: fig_main_scatter.pdf / .png next to this file.
   python -B research_integration/paper_icip/fig_main_scatter.py
 """
 from pathlib import Path
@@ -19,15 +19,13 @@ INC = [("Source", "pub", 49.8, 68.0, 56.4), ("Tent", "pub", 22.4, 50.9, 23.8), (
        ("ViDA", "pub", 53.0, 47.9, 48.4), ("UniEnt", "pub", 57.8, 77.0, 65.4), ("STAMP", "pub", 51.9, 73.8, 60.2),
        ("E-COME", "pub", 58.3, 75.5, 65.2), ("S-COME", "pub", 40.9, 63.0, 45.5), ("DPCore", "pub", 54.1, 76.2, 62.6),
        ("DOCO", "pub", 61.5, 82.7, 70.1),
-       ("DOCO (repr.)", "loc", 65.02, 83.53, 72.73), ("DINOv2-L", "loc", 62.21, 80.99, 69.91),
-       ("DOCO+DINOv2", "loc", 70.28, 85.55, 76.84), ("PACE (ours)", "ours", 70.79, 86.54, 77.57)]
+       ("PACE (ours)", "ours", 70.79, 86.54, 77.57)]
 LAI = [("Source", "pub", 16.2, 55.2, 19.1), ("Tent", "pub", 0.3, 50.9, 0.6), ("CoTTA", "pub", 16.1, 53.4, 18.5),
        ("EATA", "pub", 23.1, 57.5, 27.9), ("SAR", "pub", 7.5, 50.8, 9.6), ("OSTTA", "pub", 16.2, 50.4, 17.5),
        ("ViDA", "pub", 2.5, 44.0, 3.9), ("UniEnt", "pub", 23.8, 60.8, 29.3), ("STAMP", "pub", 15.9, 54.8, 19.5),
        ("E-COME", "pub", 15.5, 57.4, 19.9), ("S-COME", "pub", 0.1, 51.0, 0.3), ("DPCore", "pub", 23.1, 61.7, 30.3),
        ("DOCO", "pub", 25.4, 64.9, 32.7),
-       ("DOCO (repr.)", "loc", 22.08, 60.37, 30.66), ("DINOv2-L", "loc", 18.72, 58.08, 24.21),
-       ("DOCO+DINOv2", "loc", 26.05, 61.96, 33.32), ("PACE (ours)", "ours", 27.40, 64.14, 35.03)]
+       ("PACE (ours)", "ours", 27.40, 64.14, 35.03)]
 
 STYLE = {"pub": dict(c=GRAY, m="o", s=22, z=3), "loc": dict(c=BLUE, m="s", s=24, z=4), "ours": dict(c=ORANGE, m="*", s=110, z=5)}
 # label offsets in points (dx, dy) and alignment; tuned after rendering
@@ -85,10 +83,9 @@ def main():
     panel(axs[0], INC, POS_INC, "(a) ImageNet-C", (45, 90), (18, 75), [30, 40, 50, 60, 70, 75, 80])
     panel(axs[1], LAI, POS_LAI, "(b) LAION-C", (42, 68), (-1, 31), [10, 20, 25, 30, 35])
     hs = [plt.Line2D([], [], ls="", marker=STYLE[g]["m"], color=STYLE[g]["c"], markersize=ms, label=lb)
-          for g, lb, ms in (("pub", "Reported baselines (DOCO paper)", 5), ("loc", "Our reproduction (RTX 5080, 3 seeds)", 5),
-                            ("ours", "PACE (ours)", 9))]
+          for g, lb, ms in (("pub", "Reported baselines (DOCO paper)", 5), ("ours", "PACE (ours, RTX 5080, 3 seeds)", 9))]
     hs.append(plt.Line2D([], [], color="#d9d8d4", lw=0.9, label="H-score iso-curve"))
-    fig.legend(handles=hs, loc="upper center", ncol=4, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, 1.02))
+    fig.legend(handles=hs, loc="upper center", ncol=3, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(rect=(0, 0, 1, 0.92), w_pad=1.5)
     fig.savefig(OUT.with_suffix(".pdf"), bbox_inches="tight")
     fig.savefig(OUT.with_suffix(".png"), dpi=300, bbox_inches="tight")
