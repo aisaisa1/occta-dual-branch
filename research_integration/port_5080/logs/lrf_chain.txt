@@ -109,3 +109,34 @@ BATCH0 {"stream": "ninco", "arm": "RS65", "seed": 2, "ref": "A0", "equal": true}
 BATCH0 {"stream": "ninco", "arm": "RS65", "seed": 3, "ref": "A0", "equal": true}
 2026-11-27 02:06:07 DONE test RS65 (GATE4 PASS)
 2026-11-27 02:06:07 START test PS80 textures s1
+BATCH0 {"stream": "textures", "arm": "PS80", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-27 02:37:15 START test PS80 textures s2
+BATCH0 {"stream": "textures", "arm": "PS80", "seed": 2, "ref": "A0", "equal": true}
+2026-11-27 03:08:26 START test PS80 textures s3
+BATCH0 {"stream": "textures", "arm": "PS80", "seed": 3, "ref": "A0", "equal": true}
+2026-11-27 03:38:53 START test PS80 inaturalist s1
+BATCH0 {"stream": "inaturalist", "arm": "PS80", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-27 04:09:52 START test PS80 inaturalist s2
+BATCH0 {"stream": "inaturalist", "arm": "PS80", "seed": 2, "ref": "A0", "equal": true}
+2026-11-27 04:40:27 START test PS80 inaturalist s3
+BATCH0 {"stream": "inaturalist", "arm": "PS80", "seed": 3, "ref": "A0", "equal": true}
+2026-11-27 05:11:55 START test PS80 sun s1
+BATCH0 {"stream": "sun", "arm": "PS80", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-27 05:42:35 START test PS80 sun s2
+BATCH0 {"stream": "sun", "arm": "PS80", "seed": 2, "ref": "A0", "equal": true}
+2026-11-27 06:13:28 START test PS80 sun s3
+BATCH0 {"stream": "sun", "arm": "PS80", "seed": 3, "ref": "A0", "equal": true}
+2026-11-27 06:44:02 START test PS80 ssb_hard s1
+BATCH0 {"stream": "ssb_hard", "arm": "PS80", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-27 07:13:43 START test PS80 ssb_hard s2
+BATCH0 {"stream": "ssb_hard", "arm": "PS80", "seed": 2, "ref": "A0", "equal": true}
+2026-11-27 07:46:16 START test PS80 ssb_hard s3
+BATCH0 {"stream": "ssb_hard", "arm": "PS80", "seed": 3, "ref": "A0", "equal": true}
+2026-11-27 08:16:02 START test PS80 ninco s1
+BATCH0 {"stream": "ninco", "arm": "PS80", "seed": 1, "ref": "P1 cache", "equal": true}
+2026-11-27 08:47:27 START test PS80 ninco s2
+BATCH0 {"stream": "ninco", "arm": "PS80", "seed": 2, "ref": "A0", "equal": true}
+2026-11-27 09:17:57 START test PS80 ninco s3
+BATCH0 {"stream": "ninco", "arm": "PS80", "seed": 3, "ref": "A0", "equal": true}
+2026-11-27 09:48:36 DONE test PS80 (GATE4 PASS)
+2026-11-27 09:48:36 TEST COMPLETE
