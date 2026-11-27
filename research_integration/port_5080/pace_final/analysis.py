@@ -36,10 +36,51 @@ M = ("acc", "auroc", "h")
 GIT = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
 
 
+def load_m0():
+    """M0 Source-only ViT (no adaptation, deterministic): one inference per domain, identical for seeds 1-3 (copied as 3 units so
+    paired tests line up; seed variance is 0). Classification = argmax, detection = energy lse(logits), as for every arm."""
+    from sklearn.metrics import roc_auc_score
+    from research_integration.dual_backbone.final_system import hm, lse
+    rows = []
+    for bn in CONF:
+        for st in ST:
+            fs = sorted((EXP / "01_main/source" / bn / st).glob("*.npz"))
+            if len(fs) != (15 if bn == "imagenet_c" else 6):
+                return []
+            for i, f in enumerate(fs):
+                z = np.load(f); L = z["logits"].astype(np.float32); y = z["labels"]; kn = y >= 0
+                acc = 100 * float((L.argmax(1)[kn] == y[kn]).mean()); u = 100 * float(roc_auc_score(kn, lse(L)))
+                for sd in (1, 2, 3):
+                    rows.append({"benchmark": bn, "stream": st, "seed": sd, "experiment": "E1", "arm": "M0", "domain_index": i,
+                                 "domain": f.stem.split("_", 1)[1], "acc": acc, "auroc": u, "h": 100 * hm(acc / 100, u / 100)})
+    return rows
+
+
+def h3_units():
+    """E3 test per-domain metrics from strong_method/LRF_SELECT.json arms (tables_part4.stream_seed, imported, unchanged)."""
+    sel_f = REPO / "research_integration/strong_method/LRF_SELECT.json"
+    if not sel_f.is_file():
+        return None
+    from research_integration.port_5080 import tables_part4 as T4
+    sel = json.loads(sel_f.read_text())
+    rows = []
+    for arm in (sel["arm_reset"], sel["arm_persistent"]):
+        for st in CONF["imagenet_c"]:
+            for sd in (1, 2, 3):
+                rr = T4.stream_seed(st, sd, arm)
+                if rr is None:
+                    return None
+                rows += [{"arm": arm, "stream": st, "seed": sd, "domain_index": i, **r} for i, r in enumerate(rr)]
+    return rows, sel
+
+
 def load():
     rows, diag = [], []
     for f in sorted((EXP / "_posthoc").glob("*.json")):
         j = json.loads(f.read_text()); rows += j["rows"]; diag += j["diag"]
+    m0 = load_m0()
+    if m0:
+        rows += m0; E1NAME["M0"] = ("E1", "M0")
     return rows, diag
 
 
@@ -259,12 +300,39 @@ def main():
             for m in ("acc", "auroc"):
                 r = paired(D, bn, E1NAME[a], E1NAME[b], m)
                 tests.append({"id": "secondary", "benchmark": bn, "comparison": f"{a}-{b}", "metric": m.upper(), **r})
-    wjson(EXP / "paper_outputs/stats_family_partial.json", {"family_p": fam, "note": "H3 (E3) added after the E3 test; Holm over the full family"})
+    # ---------- H3 (E3, amendment A2-2): persistent@s*_p - reset@s*_r, F alone and PACE config, IN-C 5 test streams x 3 seeds
+    h3 = h3_units()
+    if h3 is not None:
+        e3rows, sel = h3
+        wcsv(EXP / "03_optimizer/e3_test_per_domain.csv", e3rows)
+        for cfg in ("F", "PACE"):
+            for m in M:
+                units = {}
+                for st in CONF["imagenet_c"]:
+                    units[st] = [float(np.mean([r[f"{cfg}|{m}"] for r in e3rows if r["stream"] == st and r["seed"] == sd and r["arm"] == sel["arm_persistent"]]))
+                                 - float(np.mean([r[f"{cfg}|{m}"] for r in e3rows if r["stream"] == st and r["seed"] == sd and r["arm"] == sel["arm_reset"]]))
+                                 for sd in (1, 2, 3)]
+                r = boot(units)
+                d = np.concatenate(list(units.values()))
+                r.update(wins=int((d > 0).sum()), losses=int((d < 0).sum()), ties=int((d == 0).sum()))
+                cmp_ = f"{sel['arm_persistent']}-{sel['arm_reset']} ({cfg})"
+                if cfg == "F" and m == "h":
+                    fam["H3"] = r["p"]
+                    r["rule"] = "mean >= +0.50 and CI_lo > 0"; r["supported"] = bool(r["mean"] >= 0.50 and r["ci_lo"] > 0)
+                    tests.append({"id": "H3", "benchmark": "imagenet_c", "comparison": cmp_, "metric": "H", **r})
+                else:
+                    tests.append({"id": "secondary", "benchmark": "imagenet_c", "comparison": cmp_, "metric": m.upper(), **r})
+    full = "H3" in fam
+    wjson(EXP / "paper_outputs/stats_family_partial.json" if not full else EXP / "paper_outputs/stats_family.json",
+          {"family_p": fam, "note": "Holm over the full primary family" if full else "H3 (E3) added after the E3 test; Holm over the full family"})
     hp = holm(fam)
     for t in tests:
         if t["id"] in hp:
-            t["p_holm_partial"] = hp[t["id"]]
-    wcsv(EXP / "paper_outputs/paired_statistical_tests_stage2.csv", tests)
+            t["p_holm" if full else "p_holm_partial"] = hp[t["id"]]
+    for t in tests:
+        if t["id"].startswith(("H1", "H2", "H4")) and "p_holm" in t:
+            t["supported"] = bool(t["ci_lo"] > 0 and t["p_holm"] < 0.05)
+    wcsv(EXP / ("paper_outputs/paired_statistical_tests.csv" if full else "paper_outputs/paired_statistical_tests_stage2.csv"), tests)
     # ---------- E8 B0 (idle-GPU timing of Part 2)
     eff = json.loads((REPO / "research_integration/port_5080/TABLES_PART2_5080.json").read_text())["efficiency"]
     be = []
@@ -276,7 +344,7 @@ def main():
     wcsv(EXP / "08_efficiency/branch_efficiency.csv", be)
     rep = {"parity": par, "e6d_corr": e6d, "failure_cases_M5-M4": fails,
            "key": {bn: {mk: {m: float(np.mean([cell(D, bn, s, ea, m) for s in CONF[bn]])) for m in M} for mk, ea in E1NAME.items()} for bn in CONF},
-           "tests": [{k: t[k] for k in ("id", "benchmark", "comparison", "metric", "mean", "ci_lo", "ci_hi", "p") if k in t} | ({"p_holm_partial": t["p_holm_partial"]} if "p_holm_partial" in t else {})
+           "tests": [{k: t[k] for k in ("id", "benchmark", "comparison", "metric", "mean", "ci_lo", "ci_hi", "p") if k in t} | {k: t[k] for k in ("p_holm_partial", "p_holm", "supported", "noninferior", "wins", "losses") if k in t}
                      for t in tests if t["id"] != "secondary"]}
     wjson(EXP / "paper_outputs/stage2_summary.json", rep)
     print(json.dumps(rep, indent=1, default=float)[:6000])
