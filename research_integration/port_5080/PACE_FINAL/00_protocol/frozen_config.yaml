@@ -149,6 +149,7 @@ experiments:
     B2: "TRIADE budget-limited, matched wall clock: both trajectories refine on a fixed periodic subset of batches, rate from B0 idle-GPU timings so that ViT time = PACE time (ViT + DINO forward); rate written here before the run"
     timing: "only on an idle GPU (CUDA sync, same warm-up); shared-GPU runs are accuracy-only"
     B1_harness: "strong_method/run_e8.py arms PO_LR_B1E (class, refine on even batches) + PO_LR_B1O_ALL (score, refine on odd batches); IN-C seed 1, 6 streams; gate: batch 0 == P1 cache"
+    B1_gate_amendment_G1: "2026-11-27, after the runs, before any B1 result was read: the gate above is only valid for PO_LR_B1E; PO_LR_B1O_ALL admits every sample from batch 0 (as native PO_LR_ALL), so its batch 0 is compared with native PO_LR_ALL batch 0 (logits and routing, bitwise). Observed: B1O_ALL vs P1 cache unequal on 6/6 streams (expected, native PO_LR_ALL is unequal too); vs PO_LR_ALL equal on 6/6 (batches 0 and 1)"
     B2_status: "BLOCKED until an idle-GPU calibration: the refine rate needs idle-GPU timing of a no-refine ViT trajectory (only idle-GPU timing is valid, user decision 2026-11-25)"
   E9:
     gamma: [1, 2, 4, 6.5, 8, 10]        # E3 persistent trajectories PS10..PS100 on dev
