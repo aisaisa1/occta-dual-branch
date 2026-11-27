@@ -11,6 +11,9 @@ import runpy
 import sys
 
 sys.path.insert(0, os.getcwd())   # same import root as `python octta_main.py` run from imagenet/
+if os.environ.get("DOCO_HANG_DUMP"):   # diagnostics only: dump all thread stacks to stderr every N s
+    import faulthandler
+    faulthandler.dump_traceback_later(int(os.environ["DOCO_HANG_DUMP"]), repeat=True)
 
 import torch.utils.checkpoint as tuc
 import timm.models._manipulate as M

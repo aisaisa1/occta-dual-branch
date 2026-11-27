@@ -22,7 +22,8 @@ PY = REPO / "reproduction_setup/.runtime/mamba/envs/doco/python.exe"
 DATA = "D:/datasets/DOCO"
 OUT = Path("E:/DOCO_BASELINES")
 DATASETS = ["places365", "textures", "inaturalist", "sun", "ssb-hard", "ninco_ood_classes"]
-VIDA_CKPT = "E:/DOCO_CHECKPOINTS/imagent_vit_vida.pt"
+HANG_S = 20 * 60   # no log/output change for 20 min -> treat as hung (Windows DataLoader deadlock seen once in EATA smoke)
+VIDA_CKPT ="E:/DOCO_CHECKPOINTS/imagent_vit_vida.pt"
 LAION_TYPES = ["mosaic", "vertical_lines", "glitched", "luminance", "geometric_shapes", "sticker"]
 
 
@@ -88,8 +89,28 @@ def main():
             env = dict(os.environ, HF_HUB_OFFLINE="1", PYTHONNOUSERSITE="1", PYTHONUTF8="1",
                        HF_HOME=str(REPO / "reproduction_setup/.runtime/hf-cache"),
                        TORCH_HOME=str(REPO / "reproduction_setup/.runtime/torch-cache"))   # as run_command.py; no download
-            with open(d / "stdout.log", "w", encoding="utf-8") as o, open(d / "stderr.log", "w", encoding="utf-8") as e:
-                rc = subprocess.run(cmd, cwd=REPO / "imagenet", stdout=o, stderr=e, env=env).returncode
+            rc, tries = None, 0
+            while rc is None or (rc == "HUNG" and tries < 3):
+                tries += 1
+                if rc == "HUNG":   # keep the hung attempt's logs, start clean (native run is deterministic)
+                    hung = OUT / "_failed" / f"hang_{a.bench}_{m}_{ds}_{int(time.time())}"
+                    hung.mkdir(parents=True, exist_ok=True)
+                    for p in list(d.iterdir()):
+                        p.rename(hung / p.name)
+                with open(d / "stdout.log", "w", encoding="utf-8") as o, open(d / "stderr.log", "w", encoding="utf-8") as e:
+                    pr = subprocess.Popen(cmd, cwd=REPO / "imagenet", stdout=o, stderr=e, env=env)
+                    while pr.poll() is None:
+                        time.sleep(30)
+                        if time.time() - max(f.stat().st_mtime for f in d.iterdir()) > HANG_S:
+                            subprocess.run(["taskkill", "/T", "/F", "/PID", str(pr.pid)], capture_output=True)
+                            pr.wait(); break
+                    rc = pr.returncode if pr.returncode is not None else "HUNG"
+                    if time.time() - max(f.stat().st_mtime for f in d.iterdir()) > HANG_S and not done(d):
+                        rc = "HUNG"
+                if rc not in (0, "HUNG") and "OutOfMemoryError" in (d / "stderr.log").read_text(encoding="utf-8", errors="ignore"):
+                    rc = "HUNG"   # Windows WDDM spurious OOM under system-commit pressure: retry (deterministic run)
+                    time.sleep(90)
+                print(f"  attempt {tries}: rc={rc}", flush=True)
             st = {"method": m, "dataset": ds, "bench": a.bench, "rc": rc, "wall_s": time.time() - t0, "smoke": a.smoke,
                   "cmd": cmd}
             (d / "process_status.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
