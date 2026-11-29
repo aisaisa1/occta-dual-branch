@@ -1,0 +1,107 @@
+% Teks Hasil Eksperimen + Kesimpulan (versi Indonesia), mengacu ke blok tabel milik penulis:
+% tab:inc, tab:laionc, tab:closed_set, tab:pace_ablation, tab:efficiency (semua lokal = RTX 5080, rata-rata 3 seed).
+% Angka di luar tabel (IK bootstrap, TRIADE, E3, populasi) dari PACE_FINAL / TABLES_PART2_5080 / TABLES_PART4_5080 (5080).
+
+\label{sec:results}
+Evaluasi dilakukan untuk menjawab tiga pertanyaan:
+(1) apakah PACE dapat meningkatkan klasifikasi dan deteksi OOD sekaligus;
+(2) seberapa besar pengaruh optimisasi prompt, kalibrasi fitur, dan penggabungan prediksi terhadap hasil tersebut; dan
+(3) apakah kalibrasi representasi dapat memberikan manfaat yang mendekati penggunaan cabang adaptasi kedua.
+Pengujian mencakup kinerja keseluruhan, kontribusi setiap komponen, kestabilan hasil pada berbagai kondisi target, dan
+biaya adaptasi.
+
+\subsection{Perbandingan dengan Metode Terdahulu}
+
+\textbf{ImageNet-C.}
+Tabel~\ref{tab:inc} menunjukkan bahwa PACE mencapai ACC dan AUROC tertinggi pada keenam dataset OOD, dengan rata-rata ACC
+70,79\%, AUROC 86,54\%, dan H-score 77,57\%. Hasil ini lebih tinggi 7,5 H dibanding DOCO yang dipublikasikan dan 4,84 H
+dibanding reproduksi DOCO kami. Metode pembanding lain berada di bawah 66 H. Sebagian kenaikan berasal dari encoder
+komplementer, sehingga kami juga membandingkan PACE dengan DOCO+DINOv2 yang menggunakan encoder dan aturan fusi yang sama.
+PACE tetap unggul 0,73 H. Pada lima stream di luar Places365, keunggulannya 0,79 H dengan interval kepercayaan 95\%
+[0,62; 1,00], dan PACE unggul pada seluruh 15 kombinasi stream--seed. Peningkatan terbesar terjadi pada AUROC SSB-Hard-C
+($+1{,}80$), dataset OOD yang paling mirip secara semantik dengan kelas known.
+
+\textbf{LAION-C.}
+LAION-C jauh lebih sulit: ACC seluruh metode berada di bawah 30\%, dan sebagian besar sampel known tetap salah
+diklasifikasikan oleh kedua encoder. Tabel~\ref{tab:laionc} menunjukkan bahwa PACE mencapai rata-rata ACC 27,40\% dan
+H-score 35,03\%, tertinggi di antara seluruh metode. Keunggulan terhadap DOCO+DINOv2 bahkan lebih besar daripada pada
+ImageNet-C, yaitu 1,72 H (IK 95\% [1,04; 2,32]), dengan PACE unggul pada 17 dari 18 kombinasi stream--seed. LAION-C tidak
+digunakan selama pengembangan, sehingga hasil ini menunjukkan bahwa manfaat PACE tidak terbatas pada benchmark tempat
+konfigurasinya disusun. Meski demikian, AUROC rata-rata PACE (64,14\%) masih sedikit di bawah DOCO yang dipublikasikan
+(64,9\%). Kenaikan H pada LAION-C terutama berasal dari akurasi klasifikasi.
+
+\textbf{Closed-set CTTA.}
+Tanpa sampel unknown (Tabel~\ref{tab:closed_set}), PACE mencapai akurasi 70,33\% pada ImageNet-C dan rata-rata 52,69\%
+pada lima benchmark. Kenaikan pada ImageNet-A, -R, dan -Sketch sebagian besar berasal dari DINOv2. Pada ketiga benchmark
+tersebut, DINOv2-L tanpa adaptasi (52,20\%, 57,02\%, 59,24\%) bahkan melampaui PACE, karena prompt ViT yang diadaptasi
+jauh lebih lemah pada distribusi tersebut. Dibanding DOCO+DINOv2, PACE tetap lebih tinggi pada kelima benchmark
+($+0{,}11$ hingga $+2{,}38$).
+
+\subsection{Studi Ablasi}
+
+Tabel~\ref{tab:pace_ablation} menguraikan kontribusi setiap komponen terhadap DOCO+P1.
+\begin{itemize}
+\item \textbf{Adaptasi prompt persisten (F)} menambah 0,73 H pada ImageNet-C dan 2,38 H pada LAION-C, terutama melalui
+akurasi. Untuk memisahkan efek persistensi dari besaran langkah, kami membandingkan optimizer persisten dan optimizer yang
+direset dengan grid learning rate refinement yang sama. Learning rate terbaik masing-masing dipilih pada Places365. Pada
+lima stream lainnya, selisih H keduanya hanya $+0{,}16$ (IK 95\% [$-0{,}18$; $0{,}50$]). Kenaikan dari F karena itu
+terutama berasal dari besaran langkah refinement, bukan dari persistensi state semata.
+\item \textbf{Kalibrasi embedding (K2)} hampir tidak mengubah ACC ($+0{,}07$), tetapi meningkatkan AUROC sebesar 1,72
+pada ImageNet-C. Manfaat utamanya ada pada deteksi unknown.
+\item \textbf{Fusi klasifikasi DINOv2} memberikan kenaikan terbesar ($+4{,}47$ ACC).
+\item \textbf{Fusi deteksi DINOv2} menambah 1,43 AUROC.
+\end{itemize}
+Menghilangkan F atau K2 dari sistem lengkap menurunkan H masing-masing 0,39 dan 0,41 pada ImageNet-C, serta 1,39 dan 0,21
+pada LAION-C. Kedua komponen tetap berkontribusi meskipun encoder komplementer sudah digunakan.
+
+\subsection{Kalibrasi Representasi dibanding Cabang Adaptasi Kedua}
+
+Alternatif untuk meningkatkan deteksi adalah menambahkan cabang prompt kedua yang diadaptasi menggunakan seluruh sampel
+target, seperti pada varian dua cabang kami. Tanpa DINOv2, cabang kedua meningkatkan H dari 73,46 menjadi 74,42 pada
+ImageNet-C. K2 mencapai 74,20 tanpa cabang tambahan, sehingga memperoleh 77\% dari kenaikan tersebut. Pada LAION-C, K2
+(33,36) bahkan sedikit lebih tinggi daripada cabang kedua (33,27). Setelah fusi DINOv2, H PACE (77,57) setara dengan
+sistem dua cabang (77,51 tanpa K2; 77,64 dengan K2). Selisih terhadap sistem dua cabang dengan K2 tidak signifikan: $+0{,}07$ H pada ImageNet-C (IK 95\%
+[$-0{,}17$; $0{,}37$]) dan $-0{,}18$ H pada LAION-C (IK 95\% [$-0{,}50$; $0{,}11$]).
+Namun, cabang kedua tetap unggul dalam AUROC pada LAION-C (66,19 vs.\ 64,14). Ketika jumlah langkah optimisasi kedua
+sistem disamakan, PACE unggul 0,41 H (IK 95\% [0,05; 0,81], seed 1).
+
+\textbf{Biaya.}
+Tabel~\ref{tab:efficiency} menunjukkan bahwa F dan K2 hampir tidak menambah waktu terhadap DOCO (1,02$\times$), karena
+kalibrasi berjalan di CPU dalam waktu kurang dari satu detik per domain. Waktu tambahan PACE (1,61$\times$) seluruhnya
+berasal dari encoder komplementer dan setara dengan DOCO+DINOv2 (1,59$\times$). Sebagai pembanding, sistem dua cabang
+dengan DINOv2 membutuhkan 2,93$\times$ waktu DOCO. Dengan demikian, PACE mencapai H yang setara dengan biaya sekitar 55\%
+dari sistem dua cabang.
+
+\subsection{Mekanisme dan Keterbatasan Kalibrasi}
+
+Untuk memahami sumber manfaat K2, statistik kalibrasi diestimasi dari berbagai populasi, sedangkan transformasi tetap
+diterapkan pada seluruh sampel (tanpa DINOv2, ImageNet-C):
+\begin{itemize}
+\item Dibanding statistik seluruh batch, statistik yang hanya berasal dari kandidat known hasil routing menurunkan H
+sebesar 0,28 (IK 95\% [$-0{,}41$; $-0{,}17$]).
+\item Subset acak berukuran sama menghasilkan H yang hampir sama dengan seluruh batch. Jadi yang menentukan adalah sampel
+mana yang dipakai, bukan jumlahnya.
+\item Statistik oracle dari sampel known yang sebenarnya menurunkan AUROC menjadi 80,70.
+\item Statistik oracle dari sampel unknown saja menghasilkan AUROC tertinggi (87,68).
+\end{itemize}
+Manfaat K2 dengan demikian tidak berasal dari estimasi statistik known yang lebih akurat. Manfaatnya berasal dari sampel
+unknown dalam batch, yang menggeser statistik campuran. Setelah standardisasi, pergeseran ini memisahkan skor energi known
+dan unknown. Konsekuensinya, efek K2 bergantung pada komposisi batch: manfaatnya menurun dan dapat menjadi negatif ketika
+proporsi unknown rendah (sekitar 10\%). Ini merupakan keterbatasan PACE.
+
+\section{Kesimpulan}
+
+Makalah ini mengusulkan PACE untuk open-set continual test-time adaptation. PACE memisahkan populasi yang digunakan untuk
+optimisasi prompt dari populasi yang digunakan untuk kalibrasi embedding. PACE mempertahankan state optimizer dengan
+learning rate refinement yang disesuaikan tanpa label, mengkalibrasi embedding menggunakan statistik seluruh batch target,
+dan menggabungkan prediksi dengan encoder DINOv2 beku melalui fusi log-probabilitas dan skor energi terstandardisasi.
+
+Pada ImageNet-C dan LAION-C, PACE mencapai H-score tertinggi di antara metode yang dibandingkan dan tetap unggul dibanding
+DOCO dengan encoder komplementer yang sama. Keunggulan ini lebih besar pada LAION-C, yang tidak digunakan selama
+pengembangan. Kalibrasi embedding memperoleh sebagian besar manfaat cabang adaptasi kedua dengan biaya tambahan yang dapat
+diabaikan. Analisis menunjukkan bahwa kenaikan dari adaptasi prompt persisten terutama berasal dari besaran langkah
+refinement, sedangkan kalibrasi terutama memperbaiki deteksi melalui informasi dari sampel unknown dalam batch.
+
+Manfaat kalibrasi menurun ketika proporsi unknown rendah, dan encoder komplementer menambah biaya inferensi sekitar 1,6
+kali. Penelitian selanjutnya akan mengembangkan kalibrasi yang adaptif terhadap komposisi batch serta mekanisme adaptasi
+yang tidak bergantung pada encoder tambahan.

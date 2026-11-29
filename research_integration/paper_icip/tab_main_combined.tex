@@ -1,0 +1,42 @@
+% Tabel gabungan OCTTA + closed-set. Published = DOCO paper; Local = RTX 5080, rata-rata 3 seed.
+% Closed-set Avg. = rata-rata IN-C, IN-A, IN-R, IN-Sketch, IN-L (lokal: TABLES_PACE_5080_paper.tex, tab:closed).
+% "--" = tidak dilaporkan di paper DOCO (SAR, S-COME tidak ada di tabel closed-set mereka).
+\begin{table}[t]
+\centering
+\caption{Perbandingan kinerja (\%) pada skenario OCTTA dan closed-set. ImageNet-C dan LAION-C: rata-rata enam dataset
+OOD. Closed-set: rata-rata ACC IN-C, IN-A, IN-R, IN-Sketch, dan IN-L. Hasil lokal: RTX 5080, rata-rata tiga seed;
+-- = tidak dilaporkan.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{3}{c}{\textbf{ImageNet-C}} & \multicolumn{3}{c}{\textbf{LAION-C}} & \textbf{Closed} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-8}
+ & ACC & AUC & H & ACC & AUC & H & Avg. ACC \\
+\midrule
+\multicolumn{8}{l}{\textit{Published results}} \\
+Source           & 49.8 & 68.0 & 56.4 & 16.2 & 55.2 & 19.1 & 36.9 \\
+Tent~\cite{tent}     & 22.4 & 50.9 & 23.8 & 0.3 & 50.9 & 0.6 & 35.9 \\
+CoTTA~\cite{cotta}   & 49.5 & 64.5 & 54.8 & 16.1 & 53.4 & 18.5 & 37.0 \\
+EATA~\cite{eata}     & 52.9 & 67.3 & 57.8 & 23.1 & 57.5 & 27.9 & 41.4 \\
+SAR~\cite{sar}       & 50.4 & 61.5 & 54.3 & 7.5 & 50.8 & 9.6 & -- \\
+OSTTA~\cite{ostta}   & 56.2 & 61.9 & 58.5 & 16.2 & 50.4 & 17.5 & 39.1 \\
+ViDA~\cite{vida}     & 53.0 & 47.9 & 48.4 & 2.5 & 44.0 & 3.9 & 36.1 \\
+UniEnt~\cite{unient} & 57.8 & 77.0 & 65.4 & 23.8 & 60.8 & 29.3 & 40.8 \\
+STAMP~\cite{stamp}   & 51.9 & 73.8 & 60.2 & 15.9 & 54.8 & 19.5 & 37.4 \\
+E-COME~\cite{come}   & 58.3 & 75.5 & 65.2 & 15.5 & 57.4 & 19.9 & 40.2 \\
+S-COME~\cite{come}   & 40.9 & 63.0 & 45.5 & 0.1 & 51.0 & 0.3 & -- \\
+DPCore~\cite{dpcore} & 54.1 & 76.2 & 62.6 & 23.1 & 61.7 & 30.3 & 42.2 \\
+DOCO~\cite{doco}     & 61.5 & 82.7 & 70.1 & 25.4 & \textbf{64.9} & 32.7 & 43.1 \\
+\midrule
+\multicolumn{8}{l}{\textit{Local results}} \\
+DOCO+P1              & 65.02 & 83.53 & 72.73 & 22.08 & 60.37 & 30.66 & 38.43 \\
+DINOv2-L (frozen)    & 62.21 & 80.99 & 69.91 & 18.72 & 58.08 & 24.21 & 49.88 \\
+DOCO+DINOv2          & \underline{70.28} & \underline{85.55} & \underline{76.84} & \underline{26.05} & 61.96 & \underline{33.32} & \underline{51.51} \\
+\rowcolor{pink!18}
+\textbf{PACE (Ours)} & \textbf{70.79} & \textbf{86.54} & \textbf{77.57} & \textbf{27.40} & \underline{64.14} & \textbf{35.03} & \textbf{52.69} \\
+\bottomrule
+\end{tabular}}
+\end{table}

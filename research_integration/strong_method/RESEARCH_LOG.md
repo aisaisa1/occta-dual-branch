@@ -638,3 +638,53 @@ confident but less accurate (62.9 vs 66.5 ACC): confidence is not reliability he
 stays at 0.50 +- 0.01 (no effect, PACE+AWdet - PACE 0.00). LAION not run (spec: only for a dev-passing base).
 Three label-free post-hoc mechanisms on top of TRIADE (C1 divergence, C2 gated K2, C3 adaptive fusion) failed dev; the
 post-hoc layer over fixed logits looks saturated. Log logs/pilot_aw_dev.md.
+
+## 2026-11-25 — CK2 identification (spec PILOT_CK2_ID.md, TRIADE) — NO-GO; class-conditional K2 line closed
+Clean pairing: 4,992 ImageNet val originals of the IN-C knowns through the source ViT-B (clean top-1 84.3%); residual
+d = f_K2 - f_clean. Q1: between-class share eta2 0.27-0.32 vs permuted null 0.194 (95% 0.194) -> 15/15 corruptions
+significant (a passes): the residual IS class-dependent. But with ~5 knowns per class per domain the per-class
+deviation is mostly noise (whisker: true-label boxes only slightly above the null boxes; ||mean_c - mean|| ~4x the
+global residual in both). Q2 oracle (true labels, non-causal): on T, O-class - O-global -0.99 H (13/90, AUROC -2.62),
+O-group16 - O-global +0.05 (65/90) -> (b) fails -> NO-GO. Even the oracle global residual hurts (O-global - base
+-0.19 H, AUROC -0.47): pulling features toward their clean source version removes detection signal. Same message as
+A1 below: K2's gain is not "more accurate known features". Log logs/pilot_ck2_id.md, figure logs/ck2_whisker.png.
+
+## 2026-11-25 — PACE ablations A1 (K2 moment population) + A3 (unknown composition), spec PILOT_PACE_ABL.md — 3060
+A1 (PACE config, 90 units): K-all 77.77 H; routed-known 77.63 (-0.14, 12/90), size-matched random 77.77, routed-unknown
+77.80, true-known ORACLE 76.75 (-1.02, 3/90; AUROC -2.33). Verdict REFUTED: global K2 suffices, population separation is
+not needed. K2 is a detection mechanism (dACC +0.08, dAUROC +0.79 vs no K2) whose gain comes from the unknowns inside the
+batch moments: moments of the true knowns are the most accurate (lowest e_mu) yet the worst for H. A3 (F trajectory fixed
+at r=0.5): K2 - none dH -0.19 / +0.06 / +0.39 / +0.61 / +0.71 at r = 0.10 / 0.25 / 0.50 / 0.75 / 0.90 -> composition-
+sensitive at r=0.10 (replicates mechanism_factors). Paper: describe K2 as transductive mixed-batch standardisation; low
+unknown ratio is a stated limitation. Run reproduced byte-identically (md) on rerun. Logs logs/pilot_pace_abl.{md,json}.
+A2 (optimizer x lr) moved to the 5080 (E3 of Part 5).
+
+## 2026-11-26 — AGR identification (spec PILOT_AGR_ID.md, TRIADE agreement-gated class arbitration) — NO-GO
+Base reproduces config T (ACC 71.10, H 77.90). Q1: branches PO_LR / PO_LR_ALL disagree on 21.4% of knowns (stable over
+seeds); agree stratum ACC V 75.9 vs D 70.4, disagree stratum V 31.7 vs D 35.5 vs equal fusion 44.3 (union 51.1) -> (a)
+passes. Q2: two-weight grid (w_agree, w_disagree) in {0..1}^2: the optimum is (0.5, 0.5) = TRIADE itself; every
+departure lowers H (e.g. (0.5, 0.75) 77.61, (0.75, 0.5) 77.63) -> (b) fails -> NO-GO. Equal log-probability averaging
+already exploits the complementarity in both strata; the union headroom (82.4 / 51.1) needs a per-sample "who is right"
+signal that neither confidence (C3) nor branch agreement provides. Disagreement as unknown indicator AUROC 64.1 (weak).
+Fifth failed post-hoc layer on fixed logits (C1, C2, C3, CK2, AGR): post-hoc TRIADE enhancement is saturated.
+Log logs/pilot_agr_id.{md,json}.
+
+## 2026-11-26 — DET3 identification (spec PILOT_DET3_ID.md, three-source detection score for TRIADE) — NO-GO (dev)
+IN-C dev, 90 units, ACC fixed 71.10: T2 (TRIADE) AUROC 86.97 / H 77.90; P2 (PACE score) 86.57 / 77.77; DET3
+Z(V)+Z(A)+Z(D) 87.63 / 78.17; VA 86.90 / 77.82. DET3 - T2 +0.66 AUROC, +0.26 H, 75/90 wins (p 2e-12), positive on all six
+streams (places +0.04 .. ssb_hard +0.43). Criterion >= +0.30 H with >= 60/90: wins pass, mean misses by 0.04 -> NO-GO
+under the frozen rule (threshold not moved; LAION confirmation not run). Descriptive: consistent but small; z-energy
+correlation V-A 0.855 (the two ViT branches are largely redundant), V-D 0.638, A-D 0.681. Log logs/pilot_det3_dev.{md,json}.
+
+## 2026-11-26 — d35 known-sample failure anatomy LAION-C vs IN-C (CPU, 3060, descriptive) + DINOv2 collapse finding
+IN-C: 68% knowns admitted (fused ACC 82.7) vs 32% rejected (46.4); both-wrong 24.3%, of which 57% have the true class in
+the fused top-5 (near misses). LAION-C: only 45% admitted; rejected ACC 17.1; both-wrong 67.2%, of which only 18.7% in
+top-5; fused median true-class rank 10, rank > 100 for 28% (DINO 46%): mostly ABSENT knowledge, not near misses, so
+re-ranking / prompt refinement cannot recover most of it. Corruption-specific fusion failure: DINOv2 collapses on
+mosaic (ACC 0.9) and sticker (0.08) and is weak on vertical_lines (6.3); the fixed 50/50 fusion then drags F down
+(mosaic F 22.5 -> fused 12.8, vertical 28.7 -> 23.6, sticker 4.1 -> 0.25), while DINO rescues luminance (65.0 vs F 44.0)
+and geometric_shapes (15.4 vs 6.3; F < DOCO there). Label-free signal (seed 1, 3 streams, quick check): per-batch
+effective number of predicted classes, DINO / ViT ratio: IN-C 0.69-0.95; LAION mosaic 0.07, sticker 0.02, vertical 0.30,
+geometric 0.26, glitched 0.55, luminance 0.77. Caveat: found by looking at LAION intensity 3 -> any fix must be confirmed
+on untouched data (LAION-C intensity 1 exists locally: D:/datasets/DOCO/*-L-6k/*/intensity_level_1).
+Log logs/d35_laion_cls_diag.md.

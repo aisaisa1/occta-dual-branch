@@ -1,0 +1,57 @@
+% Sumber: occta/setup-5080 research_integration/port_5080/PACE_FINAL/04_population/population_ablation.csv
+%         dan 05_unknown_ratio/e5a_summary.csv. RTX 5080. Tanpa cabang DINOv2 (F + K2 saja).
+\begin{table}[t]
+\centering
+\caption{Pengaruh populasi estimasi statistik K2 (RTX 5080, rata-rata tiga seed, rata-rata enam dataset OOD, tanpa
+DINOv2). $N_\mathrm{eff}$ = rata-rata jumlah sampel per batch yang dipakai estimasi; Unk. = proporsi unknown di
+dalamnya (ImageNet-C). Baris \textit{oracle} memakai label dan hanya bersifat diagnostik.}
+\label{tab:population}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Populasi K2}} & \multicolumn{3}{c}{\textbf{ImageNet-C}} & \multicolumn{3}{c}{\textbf{LAION-C}} & \multirow{2}{*}{$N_\mathrm{eff}$} & \multirow{2}{*}{Unk.} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & ACC & AUC & H & ACC & AUC & H & & \\
+\midrule
+Tanpa K2 (F)                    & 66.25 & 83.39 & 73.46 & 24.51 & 63.25 & 33.04 & --   & --   \\
+\rowcolor{pink!18}
+Semua target (PACE)             & 66.32 & 85.11 & 74.20 & 24.63 & \textbf{63.99} & 33.36 & 64.0 & 0.50 \\
+Routed known                    & 66.29 & 84.25 & 73.85 & 24.55 & 63.92 & 33.23 & 30.8 & 0.29 \\
+Routed rejected                 & 66.33 & \textbf{85.20} & \textbf{74.24} & 24.67 & 63.75 & \textbf{33.38} & 33.2 & 0.69 \\
+Acak, $N$ = routed              & 66.31 & 85.04 & 74.17 & 24.62 & 63.88 & 33.33 & 30.8 & 0.50 \\
+Acak subset target, $N$ = routed & 66.31 & 85.03 & 74.17 & 24.62 & 63.85 & 33.32 & 30.8 & 0.50 \\
+\midrule
+\textit{Oracle: known saja}     & 66.35 & 80.59 & 72.34 & 24.67 & 57.94 & 32.29 & 32.0 & 0.00 \\
+\textit{Oracle: unknown saja}   & 66.24 & 87.61 & 75.16 & 24.56 & 68.36 & 33.96 & 32.0 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Sensitivitas terhadap proporsi unknown $r$ (ImageNet-C, RTX 5080, seed 1, eksploratif; adaptasi dijalankan
+ulang pada setiap $r$; 6 stream $\times$ 15 domain; tanpa DINOv2). $\Delta$H: selisih terhadap F, CI 95\% bootstrap
+dengan klaster = stream. Pada $r=0$ hanya ACC yang terdefinisi.}
+\label{tab:ratio}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Metode}} & \textbf{$r$=0} & \multicolumn{3}{c}{\textbf{$r$=0.10}} & \multicolumn{3}{c}{\textbf{$r$=0.25}} & \multicolumn{3}{c}{\textbf{$r$=0.50}} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+ & ACC & ACC & AUC & H & ACC & AUC & H & ACC & AUC & H \\
+\midrule
+DOCO+P1               & 64.93 & 64.67 & 80.43 & 71.31 & 65.66 & 82.21 & 72.65 & 64.95 & 83.60 & 72.71 \\
+F                     & 65.44 & 65.60 & 79.79 & 71.67 & 66.30 & 81.59 & 72.78 & 66.20 & 83.53 & 73.48 \\
+F+K2 routed known     & 65.53 & 65.67 & 80.42 & 71.98 & 66.33 & 82.32 & 73.11 & 66.25 & 84.38 & 73.87 \\
+\rowcolor{pink!18}
+F+K2 semua target     & \textbf{65.60} & \textbf{65.74} & \textbf{81.42} & \textbf{72.41} & \textbf{66.38} & \textbf{83.51} & \textbf{73.61} & \textbf{66.27} & \textbf{85.22} & \textbf{74.21} \\
+\midrule
+$\Delta$H semua target $-$ F       & -- & \multicolumn{3}{c}{+0.74 [0.61, 0.85]} & \multicolumn{3}{c}{+0.83 [0.59, 1.06]} & \multicolumn{3}{c}{+0.73 [0.48, 0.94]} \\
+$\Delta$H semua target $-$ routed  & -- & \multicolumn{3}{c}{+0.43 [0.19, 0.64]} & \multicolumn{3}{c}{+0.51 [0.24, 0.78]} & \multicolumn{3}{c}{+0.34 [0.19, 0.51]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
