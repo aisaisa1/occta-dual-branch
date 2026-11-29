@@ -1,0 +1,12 @@
+item,value
+Backbone,"ViT-B/16 augreg2 in21k-ft-in1k, frozen; 8 prompt tokens"
+Second encoder,"DINOv2-L/14 linear head (official), frozen, forward only"
+DOCO (all arms),"AdamW lr 0.1, wd 0.01; 50 bootstrap steps, 1 refine step/batch; FIFO 512, KMeans k 2; batch 64"
+F (PACE),persistent AdamW state over batches and domains; refine lr x 6.5 (gamma); bootstrap native lr
+K2 (PACE),"affine moment alignment of reconstructed CLS features; EMA rho 0.9, eps 1e-6, all 64 samples, stream-continual"
+Fusion (PACE),"cls: mean of log-softmax; det: RunningZ(lse ViT) + RunningZ(lse DINO), EMA 0.99, past batches"
+TRIADE,"two prompts: PO_LR (class) + PO_LR_ALL (score), K2 on both, DINO fusion"
+Data,"IN-C sev 5, 15 domains; LAION-C int 3, 6 domains; 6 OOD streams; 4992 known + 4992 unknown / domain"
+Seeds / dev,seeds 1-3 (prompt init); dev = IN-C places365 seed 1 (excluded from IN-C confirmatory means)
+Statistics,"cluster bootstrap over streams, B 10000, CI95; Holm over the primary family H1a-d, H2a/b, H3, H4a/b, H5a/b"
+Machine,"RTX 5080 16 GiB, torch 2.11 cu128; 3060 numbers never mixed"
