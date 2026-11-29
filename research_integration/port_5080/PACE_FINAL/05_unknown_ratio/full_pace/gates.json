@@ -1,0 +1,66 @@
+{
+ "D1": {
+  "pass": true,
+  "rows": [
+   {
+    "stream": "places365",
+    "n": 256,
+    "argmax_agreement": 1.0,
+    "max_abs_logit_diff": 0.0
+   },
+   {
+    "stream": "textures",
+    "n": 256,
+    "argmax_agreement": 1.0,
+    "max_abs_logit_diff": 0.0
+   },
+   {
+    "stream": "inaturalist",
+    "n": 256,
+    "argmax_agreement": 1.0,
+    "max_abs_logit_diff": 0.0
+   },
+   {
+    "stream": "sun",
+    "n": 256,
+    "argmax_agreement": 1.0,
+    "max_abs_logit_diff": 0.0
+   },
+   {
+    "stream": "ssb_hard",
+    "n": 256,
+    "argmax_agreement": 1.0,
+    "max_abs_logit_diff": 0.0
+   },
+   {
+    "stream": "ninco",
+    "n": 256,
+    "argmax_agreement": 1.0,
+    "max_abs_logit_diff": 0.0
+   }
+  ]
+ },
+ "r0_closed_available": true,
+ "S0": {
+  "pass": true,
+  "note": "S1 and S2 call fused() on the same outputs.npz array and DINO array; only `vk` differs"
+ },
+ "S1_parity": {
+  "pass": true,
+  "A101": {
+   "new": 77.1580854565613,
+   "E2_seed1": 77.1580854565613,
+   "equal": true
+  },
+  "A111": {
+   "new": 77.5685675161392,
+   "E2_seed1": 77.5685675161392,
+   "equal": true
+  }
+ },
+ "S2_parity": {
+  "pass": true,
+  "rows_compared": 1080,
+  "mismatch": []
+ }
+}

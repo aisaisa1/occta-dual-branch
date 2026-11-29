@@ -51,3 +51,43 @@ system (all CIs cover 0), and the system ranking is unchanged under the reversed
 
 Not computed (tier 2 budget / data): E5A source-target discrepancy and calibration A/c, E5B, E10 S2, seeds 2-3, LAION-C,
 TRIADE rows (no PO_LR_ALL runs).
+
+## E5A full PACE (A8)
+
+Amendment A8 (PART 8): S1 = A101 F+DINOv2, S2 = A111 PACE on the E5A lists; same PO_LR trajectory and DINOv2-L logits, K2 the
+only difference. IN-C, seed 1, exploratory; CI95 = cluster bootstrap over the 6 OOD streams (B 10000); no p-value claim.
+Gates (D1, S0, S1-parity, S2-parity) all PASS (`05_unknown_ratio/full_pace/validation_report.md`). The last column is copied
+from `e5a_summary.csv` (ViT-only, F+K2 all-target − F); the two K2 effects are shown side by side, never merged.
+
+| r | F+DINO ACC | F+DINO AUROC | F+DINO H | PACE ACC | PACE AUROC | PACE H | ΔH [CI95] | ΔH ViT-only (F+K2 − F) [CI95] |
+|---|---|---|---|---|---|---|---|---|
+| 0 (closed) | 70.15 | N/A | N/A | 70.19 | N/A | N/A | N/A (ΔACC +0.04) | N/A (ΔACC +0.16) |
+| 0.10 | 70.22 | 83.97 | 76.19 | 70.26 | 84.74 | 76.52 | +0.33 [0.27, 0.40] | +0.74 [0.61, 0.85] |
+| 0.25 | 70.64 | 84.73 | 76.73 | 70.68 | 85.63 | 77.13 | +0.40 [0.30, 0.50] | +0.83 [0.59, 1.06] |
+| 0.50 | 70.66 | 85.76 | 77.16 | 70.75 | 86.58 | 77.57 | +0.41 [0.34, 0.48] | +0.73 [0.48, 0.94] |
+| 0.75 / 0.90 | pending | | | | | | | PART 7 not run on this machine |
+
+ΔAUROC (S2 − S1) +0.77 [0.58, 0.93] / +0.90 [0.64, 1.19] / +0.82 [0.55, 1.04]; ΔACC +0.04 / +0.04 / +0.10 (all CI > 0) at
+r 0.10 / 0.25 / 0.50. Routing is identical for S1 and S2 (same trajectory). Cost scaled from B0 (idle GPU): 91.8 / 111.0 /
+166.5 s per domain at r 0.10 / 0.25 / 0.50 for both; K2 adds 0.10 / 0.12 / 0.18 s CPU per domain; peak VRAM 14.50 GiB parallel,
+9.17 GiB sequential (`runtime_memory_summary.csv`). Figure `05_unknown_ratio/full_pace/F6b_e5a_k2_delta.{pdf,png}`.
+
+Analysis (seed 1, exploratory):
+1. K2 improves H at every native r: ΔH > 0 with CI > 0 at r 0.10 / 0.25 / 0.50, positive in 18/18 stream-ratio cells and in
+   89 / 88 / 85 of 90 domains.
+2. ΔH(r) rises slightly from r 0.10 (+0.33) to 0.25 / 0.50 (+0.40 / +0.41), but the CIs overlap; there is no evidence of a
+   trend, and monotonicity cannot be claimed from three points and one seed.
+3. With DINOv2 the K2 gain is about half the ViT-only gain at every r (0.45x / 0.48x / 0.56x). At r 0.50 the difference is
+   0.41 − 0.73 = −0.32 H, in line with the factorial K2xD interaction on IN-C (−0.26 H in T4); the reduction is stable across r.
+4. Yes, DINOv2 shrinks K2's contribution, and it is through AUROC: ΔAUROC drops from +1.64 / +1.92 / +1.69 (ViT-only) to
+   +0.77 / +0.90 / +0.82, while ΔACC is small in both settings (+0.04 to +0.10 vs +0.07 to +0.14). DINOv2's own energy already
+   supplies much of the detection signal that K2 adds on the ViT branch.
+5. r <= 0.5: ACC does not degrade with r (F+DINO 70.22 / 70.64 / 70.66, PACE 70.26 / 70.68 / 70.75; closed set 70.15 / 70.19).
+   The known sets at r 0.10 / 0.25 / 0.50 are nearly the same images (4952 / 4992 / 4992 known per domain) so this is close
+   to like-for-like. r > 0.5: not available (PART 7); when added, ACC there uses a smaller, different known set and must not be
+   compared across the 0.5 boundary.
+6. At r > 0.5 the populations are non-native (known reduced, unknown fixed at 5000, rule_gt_0_5), so the batches, routing
+   and adaptation trajectory differ from the official protocol; ΔH there is a sensitivity reading only, plotted with hollow
+   markers, and cannot be pooled with r <= 0.5 or with Table V.
+7. More seeds: recommended (seeds 2-3 at r 0.10 / 0.25, and r 0.75 / 0.90 after PART 7) because the CI is over streams only,
+   not over seeds. Not run: tier 3, needs a new decision.

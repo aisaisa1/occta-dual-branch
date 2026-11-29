@@ -1,0 +1,21 @@
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+r025/places365 00_gaussian_noise done     0.5s
+r025/places365 01_shot_noise done     0.8s
+r025/places365 02_impulse_noise done     1.0s
+r025/places365 03_defocus_blur done     1.3s
+r025/places365 04_glass_blur done     1.5s
+r025/places365 05_motion_blur done     1.7s
+r025/places365 06_zoom_blur done     2.0s
+r025/places365 07_snow done     2.2s
+r025/places365 08_frost done     2.5s
+r025/places365 09_fog done     2.7s
+r025/places365 10_brightness done     2.9s
+r025/places365 11_contrast done     3.2s
+r025/places365 12_elastic_transform done     3.4s
+r025/places365 13_pixelate done     3.6s
+r025/places365 14_jpeg_compression done     3.9s
