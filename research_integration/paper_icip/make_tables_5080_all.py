@@ -105,8 +105,8 @@ def t_tests():
     body = []
     for r in rs:
         cmp_ = lab.get(r["comparison"], r"K2: fraksi pasangan bersih (WC$-$CW), F$\to$F+K2")
-        met = r["metric"] if r["metric"] else r"pasangan (\%)"
-        if not r["metric"]:   # H4: stored as a fraction; FINAL_TABLES.md reports it in percent
+        met = r"pasangan (\%)" if r["id"].startswith("H4") else r["metric"]
+        if r["id"].startswith("H4"):   # stored as a fraction; FINAL_TABLES.md reports it in percent
             r = dict(r, **{c: str(100 * float(r[c])) for c in ("mean", "ci_lo", "ci_hi")})
         if r["noninferior"]:
             st = "non-inferior" if r["noninferior"] == "True" else "tidak terbukti"
