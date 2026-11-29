@@ -2,7 +2,7 @@
  (a) leave-one-out drop in ACC / AUROC from the full PACE (factorial_ablation.csv cells, RTX 5080, 3 seeds, 6 OOD);
  (b) ImageNet-C H-score vs. wall time per domain (branch_efficiency.csv; H from factorial / Part 2 tables, RTX 5080);
  (c) population used for the K2 moments, dAUROC vs. no K2 (population_ablation.csv, avg over 6 OOD, RTX 5080);
- (d) unknown-ratio sensitivity of K2 with the F trajectory fixed at r = 0.50 (pilot_pace_abl.md A3, RTX 3060, seeds 1-3).
+ (d) unknown-ratio sensitivity of K2, adaptation re-run at each ratio (5080 E5A, seed 1, exploratory).
 Numbers are copied from those files (paths below); no machine is mixed inside a panel.
   python -B research_integration/paper_icip/fig_pace_analysis.py
 """
@@ -31,9 +31,11 @@ EFF = [("DOCO+P1", 103.9, 72.73, "base", 0), ("PACE w/o DINOv2", 105.5, 74.20, "
 POP0 = {"inc": 83.39, "lai": 63.25}
 POP = [("All target (PACE)", 85.11, 63.99, 0), ("Routed known", 84.25, 63.92, 0), ("Routed rejected", 85.20, 63.75, 0),
        ("Random, N matched", 85.03, 63.85, 0), ("True known", 80.59, 57.94, 1), ("True unknown", 87.61, 68.36, 1)]
-# (d) dH = K2 - no K2 at unknown ratio r (F trajectory fixed at r = 0.50)
-R = [0.10, 0.25, 0.50, 0.75, 0.90]
-DH = {"PACE": [-0.19, 0.06, 0.39, 0.61, 0.71], "PACE w/o DINOv2": [-0.26, 0.17, 0.70, 1.07, 1.22]}
+# (d) 5080 E5A (TIER2_REPORT.md, e5a_summary.csv; seed 1, exploratory): adaptation re-run natively at each unknown ratio,
+#     no DINOv2 logits exist for r 0.10 / 0.25 -> F / K2 rows only. dH vs F; CI95 = cluster bootstrap over 6 OOD streams.
+R = [0.10, 0.25, 0.50]
+DH_ALL = [0.741, 0.835, 0.730]; CI_ALL = [(0.609, 0.853), (0.591, 1.058), (0.479, 0.943)]
+DH_RK = [71.9818 - 71.6698, 73.1085 - 72.7795, 73.8739 - 73.4839]
 
 
 def style(ax, xgrid=False, ygrid=True):
@@ -130,17 +132,15 @@ def panel_c(ax):
 
 def panel_d(ax):
     ax.axhline(0, color=RULE, lw=0.7)
-    ax.axvline(0.5, color=GRID, lw=0.8, ls=":")
-    ax.text(0.51, 1.28, "evaluation\nprotocol", fontsize=5.5, color=MUTED, va="top")
-    for name, c, m in (("PACE w/o DINOv2", BLUE, "o"), ("PACE", ORANGE, "*")):
-        ax.plot(R, DH[name], color=c, lw=1.6, zorder=2)
-        ax.scatter(R, DH[name], c=c, marker=m, s=60 if m == "*" else 20, edgecolors="white", linewidths=0.6, zorder=3)
-        ax.text(0.92, DH[name][-1], name, fontsize=6, color=INK, va="center", ha="left",
-                fontweight="bold" if name == "PACE" else "normal")
-    ax.axhspan(-0.45, 0, color="#f3f2ef", zorder=0)
-    ax.text(0.12, -0.36, "calibration hurts", fontsize=5.6, color=MUTED, style="italic")
+    lo = [DH_ALL[i] - CI_ALL[i][0] for i in range(len(R))]; hi = [CI_ALL[i][1] - DH_ALL[i] for i in range(len(R))]
+    ax.plot(R, DH_RK, color=BLUE, lw=1.4, ls="--", zorder=2)
+    ax.scatter(R, DH_RK, c=BLUE, marker="o", s=20, edgecolors="white", linewidths=0.6, zorder=3)
+    ax.errorbar(R, DH_ALL, yerr=[lo, hi], color=ORANGE, lw=1.6, capsize=2.5, capthick=0.8, elinewidth=0.8, zorder=4)
+    ax.scatter(R, DH_ALL, c=ORANGE, marker="D", s=22, edgecolors="white", linewidths=0.6, zorder=5)
+    ax.text(0.515, DH_ALL[-1] + 0.02, "all target (PACE w/o DINOv2)", fontsize=6, color=INK, fontweight="bold", va="center")
+    ax.text(0.515, DH_RK[-1], "routed known", fontsize=6, color=INK, va="center")
     ax.set_xticks(R); ax.set_xticklabels([f"{int(r * 100)}%" for r in R])
-    ax.set_xlim(0.05, 1.12); ax.set_ylim(-0.45, 1.4)
+    ax.set_xlim(0.04, 0.78); ax.set_ylim(-0.1, 1.15)
     ax.set_xlabel("Unknown proportion in the stream", fontsize=7)
     ax.set_ylabel(r"$\Delta$H from K2 (pp)", fontsize=7)
     style(ax)
