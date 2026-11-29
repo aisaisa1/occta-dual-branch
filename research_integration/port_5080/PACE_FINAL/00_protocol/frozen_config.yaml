@@ -151,6 +151,9 @@ experiments:
     B1_harness: "strong_method/run_e8.py arms PO_LR_B1E (class, refine on even batches) + PO_LR_B1O_ALL (score, refine on odd batches); IN-C seed 1, 6 streams; gate: batch 0 == P1 cache"
     B1_gate_amendment_G1: "2026-11-27, after the runs, before any B1 result was read: the gate above is only valid for PO_LR_B1E; PO_LR_B1O_ALL admits every sample from batch 0 (as native PO_LR_ALL), so its batch 0 is compared with native PO_LR_ALL batch 0 (logits and routing, bitwise). Observed: B1O_ALL vs P1 cache unequal on 6/6 streams (expected, native PO_LR_ALL is unequal too); vs PO_LR_ALL equal on 6/6 (batches 0 and 1)"
     B2_status: "BLOCKED until an idle-GPU calibration: the refine rate needs idle-GPU timing of a no-refine ViT trajectory (only idle-GPU timing is valid, user decision 2026-11-25)"
+    B2_calibration: "2026-11-29 11:54-12:11, idle GPU (no other compute process before/after each run), places365 seed 1, domains 0-1, separate work root 08_efficiency/work_b2cal, harness pace_final/run_sm_e8b2.py; mean s/domain: PO_LR 145.6, PO_LR_B2N (no refine) 117.2, PO_LR_ALL 144.2, PO_LR_B2N_ALL 109.0; PACE = PO_LR + DINOv2-L B0 61.1 = 206.7"
+    B2_rate: "p = (PACE - T_noref_class - T_noref_score) / (sum of refine overheads) = -0.30 < 0 (domain 1 only, no warm-up: -1.6): two ViT trajectories cost more than PACE even with zero refinement after the bootstrap; no matched-wall-clock rate exists"
+    B2_outcome: "INFEASIBLE, not run (no new decision: the B2 definition has no admissible rate). Reported as: TRIADE's two-trajectory forward alone (226 s/domain) exceeds PACE (207 s/domain, ViT refine + DINO forward) on the 5080; B1 (matched backward) remains the budget-limited comparison"
   E9:
     gamma: [1, 2, 4, 6.5, 8, 10]        # E3 persistent trajectories PS10..PS100 on dev
     rho: [0, 0.5, 0.7, 0.9, 0.95, 0.99]  # 0 = batch-only moments
