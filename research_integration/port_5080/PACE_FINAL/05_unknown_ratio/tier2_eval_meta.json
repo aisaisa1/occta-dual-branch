@@ -1,0 +1,14 @@
+{
+ "label": "exploratory (tier 2, seed 1)",
+ "E5A_ratios": [
+  0,
+  0.1,
+  0.25,
+  0.5
+ ],
+ "E10_orders": [
+  "S0 official (main)",
+  "S1 reversed"
+ ],
+ "no_dino_for_E5A": true
+}

@@ -163,10 +163,32 @@ def f5_f7():
     save(fig, "F7_optimizer_trajectories")
 
 
+def f6():
+    S = rd(EXP / "05_unknown_ratio/e5a_summary.csv")
+    if not S:
+        SKIPPED.append("F6: unknown ratio (E5A, tier 2)"); return
+    fig, axs = plt.subplots(1, 3, figsize=(11, 3.2))
+    for ax, m in zip(axs, ("ACC", "AUROC", "H")):
+        for n in ("DOCO", "F", "F+K2 routed-known", "F+K2 all-target"):
+            R = [r for r in S if r["system"] == n and not r.get("metric")]
+            R = [r for r in R if r[m] not in ("", "nan")]
+            x = [float(r["ratio"]) for r in R]; y = [float(r[m]) for r in R]
+            if m in ("ACC", "H") and all(r.get(f"{m}_ci_lo") for r in R if float(r["ratio"]) > 0):
+                lo = [float(r[f"{m}_ci_lo"]) if r.get(f"{m}_ci_lo") else v for r, v in zip(R, y)]
+                hi = [float(r[f"{m}_ci_hi"]) if r.get(f"{m}_ci_hi") else v for r, v in zip(R, y)]
+                ax.errorbar(x, y, yerr=[np.subtract(y, lo), np.subtract(hi, y)], marker="o", ms=3, capsize=2, label=n)
+            else:
+                ax.plot(x, y, marker="o", ms=3, label=n)
+        ax.set_xlabel("unknown ratio r"); ax.set_ylabel(f"{m} (%)"); ax.set_xticks([0, 0.1, 0.25, 0.5])
+        ax.set_title(m + (" (r 0: N/A)" if m != "ACC" else " (r 0: closed set)"))
+    axs[0].legend(fontsize=7)
+    fig.suptitle("E5A unknown ratio, ImageNet-C seed 1 (exploratory); CI95 = cluster bootstrap over 6 OOD streams", fontsize=9)
+    save(fig, "F6_unknown_ratio")
+
+
 def main():
-    for f in (f1, f2, f3, f4, f8, f5_f7):
+    for f in (f1, f2, f3, f4, f8, f5_f7, f6):
         f()
-    SKIPPED.append("F6: unknown ratio (E5A, tier 2)") if not (EXP / "05_unknown_ratio/unknown_ratio.csv").is_file() else None
     print({"figures": sorted(p.name for p in FIG.glob("*.png")), "skipped": SKIPPED})
 
 
