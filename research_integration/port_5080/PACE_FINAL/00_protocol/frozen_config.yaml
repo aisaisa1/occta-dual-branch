@@ -183,6 +183,9 @@ budget:   # researcher decision 2026-11-25, before any run of these experiments 
   E10: "run S1 (reversed) only, seed 1, IN-C, arms A0 and PO_LR; S2, PO_LR_ALL, seeds 2-3, LAION not run"
   tier2_label: "exploratory (1 seed); no confirmatory claim from tier 2"
   continue: "automatic after each stage report; stop only for HARD FAIL / BLOCKED (that experiment only) or a new decision"
+  E5A_amendment_A7: "researcher decision 2026-11-29, after tier 2 was reported, before any r>0.5 list or run exists:
+    run r 0.75 and 0.90 (seed 1, 6 IN-C streams, arms A0 and PO_LR, no DINO) under the locked E5.rule_gt_0_5;
+    label exploratory + non-native; no confirmatory claim; r <= 0.5 rows unchanged"
 
 gpu:
   sharing: "accuracy runs may share the GPU with other users' jobs while the total stays < 14 GiB (user decision 2026-11-25), logged; those jobs are never touched"
