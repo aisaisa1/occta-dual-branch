@@ -1,4 +1,5 @@
-"""E5A DOCO+P1 cache (seed 1) for the unknown-ratio lists of e5_lists.py (r = 0.10 / 0.25, IN-C, one OOD stream per call).
+"""E5A DOCO+P1 cache (seed 1) for the unknown-ratio lists of e5_lists.py (r = 0.10 / 0.25; r = 0.75 / 0.90 non-native under
+amendment A7 with NUM_EX 1666 / 555, NUM_OOD 5000; IN-C, one OOD stream per call).
 
 Same archived runtime and code path as build_p1.py / build_p1_closed.py (`e0028_compat` run_stream), with only these
 in-memory changes (upstream and frozen files untouched):
@@ -40,7 +41,8 @@ import octta_data  # noqa: E402
 from torch.utils.data import DataLoader  # noqa: E402
 
 LISTS = Path(os.environ["VRDD_5080_ROOT"]) / "PACE_FINAL_EXPERIMENTS/05_unknown_ratio/lists"
-NUM_OOD = {"r010": 555, "r025": 1666}
+NUM_OOD = {"r010": 555, "r025": 1666, "r075": 5000, "r090": 5000}
+NUM_EX = {"r075": 1666, "r090": 555}  # r > 0.5 (amendment A7, E5.rule_gt_0_5): known reduced; r <= 0.5 keeps native NUM_EX
 
 
 def list_path(rk, stream):
@@ -71,11 +73,13 @@ def patch_runtime(rk, stream):
         cfg, args = orig_cfg(*a, **kw)
         cfg.defrost()
         cfg.CORRUPTION.NUM_OOD_SAMPLES = NUM_OOD[rk]
+        if rk in NUM_EX:
+            cfg.CORRUPTION.NUM_EX = NUM_EX[rk]
         return cfg, args
     rt.load_native_config = load_cfg_e5
     return {"ratio": rk, "samples": n, "known": n_id, "unknown": n_ood, "batches": nb,
             "patched": ["EXPECTED_*", f"run_official_domain(156->{nb})", f"validate_domain_complete(156->{nb})",
-                        f"load_native_config(NUM_OOD={NUM_OOD[rk]})"],
+                        f"load_native_config(NUM_OOD={NUM_OOD[rk]}" + (f", NUM_EX={NUM_EX[rk]})" if rk in NUM_EX else ")")],
             "run_official_domain_src_sha256": hashlib.sha256(inspect.getsource(src_run).encode()).hexdigest(),
             "validate_domain_complete_src_sha256": hashlib.sha256(inspect.getsource(src_val).encode()).hexdigest()}
 
