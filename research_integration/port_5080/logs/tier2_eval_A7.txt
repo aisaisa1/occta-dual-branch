@@ -1,0 +1,92 @@
+E5A 0.0 DOCO 64.93 nan nan route_precision=100.0 known_recall=56.6
+E5A 0.0 F 65.44 nan nan route_precision=100.0 known_recall=56.4
+E5A 0.0 F+K2 all-target 65.6 nan nan route_precision=100.0 known_recall=56.4
+E5A 0.0 F+K2 routed-known 65.53 nan nan route_precision=100.0 known_recall=56.4
+   0.0 F+K2 all-target - F+K2 routed-known ACC 0.07 [nan, nan]
+   0.0 F+K2 all-target - F ACC 0.16 [nan, nan]
+   0.0 F - DOCO ACC 0.51 [nan, nan]
+   0.0 F+K2 all-target - DOCO ACC 0.67 [nan, nan]
+E5A 0.1 DOCO 64.67 80.43 71.31 route_precision=95.8 known_recall=58.4
+E5A 0.1 F 65.6 79.79 71.67 route_precision=96.0 known_recall=58.8
+E5A 0.1 F+K2 all-target 65.74 81.42 72.41 route_precision=96.0 known_recall=58.8
+E5A 0.1 F+K2 routed-known 65.67 80.42 71.98 route_precision=96.0 known_recall=58.8
+   0.1 F+K2 all-target - F+K2 routed-known ACC 0.07 [0.06, 0.09]
+   0.1 F+K2 all-target - F+K2 routed-known H 0.43 [0.19, 0.64]
+   0.1 F+K2 all-target - F ACC 0.14 [0.11, 0.18]
+   0.1 F+K2 all-target - F H 0.74 [0.61, 0.85]
+   0.1 F - DOCO ACC 0.93 [0.63, 1.28]
+   0.1 F - DOCO H 0.36 [0.1, 0.6]
+   0.1 F+K2 all-target - DOCO ACC 1.07 [0.77, 1.42]
+   0.1 F+K2 all-target - DOCO H 1.1 [0.92, 1.31]
+E5A 0.25 DOCO 65.66 82.21 72.65 route_precision=88.2 known_recall=63.0
+E5A 0.25 F 66.3 81.59 72.78 route_precision=88.3 known_recall=62.4
+E5A 0.25 F+K2 all-target 66.38 83.51 73.61 route_precision=88.3 known_recall=62.4
+E5A 0.25 F+K2 routed-known 66.33 82.32 73.11 route_precision=88.3 known_recall=62.4
+   0.25 F+K2 all-target - F+K2 routed-known ACC 0.06 [0.04, 0.07]
+   0.25 F+K2 all-target - F+K2 routed-known H 0.51 [0.24, 0.78]
+   0.25 F+K2 all-target - F ACC 0.09 [0.06, 0.12]
+   0.25 F+K2 all-target - F H 0.83 [0.59, 1.06]
+   0.25 F - DOCO ACC 0.63 [0.44, 0.82]
+   0.25 F - DOCO H 0.12 [-0.15, 0.4]
+   0.25 F+K2 all-target - DOCO ACC 0.72 [0.53, 0.91]
+   0.25 F+K2 all-target - DOCO H 0.96 [0.71, 1.31]
+E5A 0.5 DOCO 64.95 83.6 72.71 route_precision=70.4 known_recall=67.8
+E5A 0.5 F 66.2 83.53 73.48 route_precision=70.5 known_recall=68.0
+E5A 0.5 F+K2 all-target 66.27 85.22 74.21 route_precision=70.5 known_recall=68.0
+E5A 0.5 F+K2 routed-known 66.25 84.38 73.87 route_precision=70.5 known_recall=68.0
+   0.5 F+K2 all-target - F+K2 routed-known ACC 0.02 [-0.02, 0.06]
+   0.5 F+K2 all-target - F+K2 routed-known H 0.34 [0.19, 0.51]
+   0.5 F+K2 all-target - F ACC 0.07 [0.03, 0.11]
+   0.5 F+K2 all-target - F H 0.73 [0.48, 0.94]
+   0.5 F - DOCO ACC 1.25 [0.81, 1.79]
+   0.5 F - DOCO H 0.77 [0.12, 1.3]
+   0.5 F+K2 all-target - DOCO ACC 1.32 [0.85, 1.86]
+   0.5 F+K2 all-target - DOCO H 1.5 [0.95, 2.04]
+E5A 0.75 DOCO 61.8 81.47 69.73 route_precision=39.0 known_recall=66.8
+E5A 0.75 F 65.06 83.21 72.61 route_precision=41.5 known_recall=69.9
+E5A 0.75 F+K2 all-target 65.16 84.74 73.3 route_precision=41.5 known_recall=69.9
+E5A 0.75 F+K2 routed-known 65.15 84.37 73.15 route_precision=41.5 known_recall=69.9
+   0.75 F+K2 all-target - F+K2 routed-known ACC 0.01 [-0.02, 0.04]
+   0.75 F+K2 all-target - F+K2 routed-known H 0.15 [0.06, 0.25]
+   0.75 F+K2 all-target - F ACC 0.1 [0.05, 0.15]
+   0.75 F+K2 all-target - F H 0.68 [0.42, 0.94]
+   0.75 F - DOCO ACC 3.26 [1.82, 5.46]
+   0.75 F - DOCO H 2.88 [1.48, 5.33]
+   0.75 F+K2 all-target - DOCO ACC 3.36 [1.96, 5.53]
+   0.75 F+K2 all-target - DOCO H 3.56 [2.3, 5.74]
+E5A 0.9 DOCO 59.29 79.8 67.51 route_precision=16.7 known_recall=67.6
+E5A 0.9 F 62.91 82.34 70.85 route_precision=17.2 known_recall=71.2
+E5A 0.9 F+K2 all-target 63.05 83.82 71.53 route_precision=17.2 known_recall=71.2
+E5A 0.9 F+K2 routed-known 62.99 83.71 71.46 route_precision=17.2 known_recall=71.2
+   0.9 F+K2 all-target - F+K2 routed-known ACC 0.05 [-0.04, 0.15]
+   0.9 F+K2 all-target - F+K2 routed-known H 0.07 [-0.12, 0.27]
+   0.9 F+K2 all-target - F ACC 0.14 [0.09, 0.19]
+   0.9 F+K2 all-target - F H 0.67 [0.42, 0.96]
+   0.9 F - DOCO ACC 3.62 [2.82, 4.64]
+   0.9 F - DOCO H 3.35 [2.21, 4.58]
+   0.9 F+K2 all-target - DOCO ACC 3.76 [2.94, 4.75]
+   0.9 F+K2 all-target - DOCO H 4.02 [3.03, 5.09]
+E10 S0 DOCO 64.95 83.6 72.71 route_precision=70.4 known_recall=67.8
+E10 S1 DOCO 65.11 83.43 72.73 route_precision=70.3 known_recall=67.5
+   S1 - S0 DOCO ACC 0.16 [-0.22, 0.55]
+   S1 - S0 DOCO H 0.01 [-0.39, 0.46]
+E10 S0 F 66.2 83.53 73.48 route_precision=70.5 known_recall=68.0
+E10 S1 F 66.28 83.63 73.55 route_precision=70.2 known_recall=67.7
+   S1 - S0 F ACC 0.08 [-0.07, 0.25]
+   S1 - S0 F H 0.07 [-0.21, 0.33]
+E10 S0 F+K2 66.27 85.22 74.21 route_precision=70.5 known_recall=68.0
+E10 S1 F+K2 66.34 85.27 74.27 route_precision=70.2 known_recall=67.7
+   S1 - S0 F+K2 ACC 0.07 [-0.06, 0.22]
+   S1 - S0 F+K2 H 0.06 [-0.2, 0.32]
+E10 S0 PACE (F+K2+DINO) 70.75 86.58 77.57 route_precision=70.5 known_recall=68.0
+E10 S1 PACE (F+K2+DINO) 70.8 86.76 77.67 route_precision=70.2 known_recall=67.7
+   S1 - S0 PACE (F+K2+DINO) ACC 0.05 [-0.06, 0.16]
+   S1 - S0 PACE (F+K2+DINO) H 0.1 [-0.05, 0.27]
+   S0 PACE (F+K2+DINO) - DOCO H 4.85 [4.36, 5.44]
+   S0 PACE (F+K2+DINO) - F+K2 H 3.35 [3.18, 3.53]
+   S0 F+K2 - F H 0.73 [0.48, 0.94]
+   S0 F - DOCO H 0.77 [0.12, 1.3]
+   S1 PACE (F+K2+DINO) - DOCO H 4.94 [4.56, 5.33]
+   S1 PACE (F+K2+DINO) - F+K2 H 3.4 [3.17, 3.66]
+   S1 F+K2 - F H 0.72 [0.46, 0.94]
+   S1 F - DOCO H 0.82 [0.34, 1.16]

@@ -1,0 +1,13 @@
+ratio,stream,domains,batches_per_domain,k2_n_eff_mean,k2_fallback_batches_total,k2_fallback_fraction,note
+0.75,places365,15,104,26.915384615384614,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.75,textures,15,104,26.76282051282051,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.75,inaturalist,15,104,23.982692307692307,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.75,sun,15,104,26.817948717948713,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.75,ssb_hard,15,104,31.755769230769225,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.75,ninco,15,104,27.73846153846154,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.9,places365,15,86,25.82403100775194,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.9,textures,15,86,26.617829457364337,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.9,inaturalist,15,86,24.899224806201552,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.9,sun,15,86,25.162015503875974,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.9,ssb_hard,15,86,31.169767441860465,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+0.9,ninco,15,86,27.295348837209303,0,0.0,"exploratory, seed 1, non-native (known reduced), cluster = stream (6)"

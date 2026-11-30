@@ -176,13 +176,20 @@ def f6():
             if m in ("ACC", "H") and all(r.get(f"{m}_ci_lo") for r in R if float(r["ratio"]) > 0):
                 lo = [float(r[f"{m}_ci_lo"]) if r.get(f"{m}_ci_lo") else v for r, v in zip(R, y)]
                 hi = [float(r[f"{m}_ci_hi"]) if r.get(f"{m}_ci_hi") else v for r, v in zip(R, y)]
-                ax.errorbar(x, y, yerr=[np.subtract(y, lo), np.subtract(hi, y)], marker="o", ms=3, capsize=2, label=n)
+                ln = ax.errorbar(x, y, yerr=[np.subtract(y, lo), np.subtract(hi, y)], capsize=2, label=n)[0]
             else:
-                ax.plot(x, y, marker="o", ms=3, label=n)
-        ax.set_xlabel("unknown ratio r"); ax.set_ylabel(f"{m} (%)"); ax.set_xticks([0, 0.1, 0.25, 0.5])
+                ln = ax.plot(x, y, label=n)[0]
+            # filled markers: native r <= 0.5; hollow: non-native r > 0.5 (amendment A7, known reduced)
+            for xi, yi in zip(x, y):
+                ax.plot([xi], [yi], marker="o", ms=4, color=ln.get_color(), mfc=ln.get_color() if xi <= 0.5 else "white")
+        ax.set_xlabel("unknown ratio r"); ax.set_ylabel(f"{m} (%)")
+        ax.set_xticks([0, 0.1, 0.25, 0.5] + ([0.75, 0.9] if any(float(r["ratio"]) > 0.5 for r in S) else []))
+        if any(float(r["ratio"]) > 0.5 for r in S):
+            ax.axvline(0.5, color="0.6", lw=0.6, ls=":")
         ax.set_title(m + (" (r 0: N/A)" if m != "ACC" else " (r 0: closed set)"))
     axs[0].legend(fontsize=7)
-    fig.suptitle("E5A unknown ratio, ImageNet-C seed 1 (exploratory); CI95 = cluster bootstrap over 6 OOD streams", fontsize=9)
+    fig.suptitle("E5A unknown ratio, ImageNet-C seed 1 (exploratory); CI95 = cluster bootstrap over 6 OOD streams"
+                 + ("; hollow = non-native r > 0.5" if any(float(r["ratio"]) > 0.5 for r in S) else ""), fontsize=9)
     save(fig, "F6_unknown_ratio")
 
 

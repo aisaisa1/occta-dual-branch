@@ -28,6 +28,11 @@ from research_integration.port_5080.pace_final.analysis import boot, wcsv, wjson
 ST = ["places365", "textures", "inaturalist", "sun", "ssb_hard", "ninco"]
 MIR = REPO / "research_integration/port_5080/PACE_FINAL"
 S1 = list(reversed(CORR_C))
+# PART 7 (amendment A7): r 0.75 / 0.90, non-native (E5.rule_gt_0_5); included once all 6 streams are COMPLETE (pace_e5_high.sh)
+NOTE_HIGH = "exploratory, seed 1, non-native (known reduced), cluster = stream (6)"
+HIGH = tuple((rk, r) for rk, r in (("r075", 0.75), ("r090", 0.90))
+             if all(len(list((EXP / f"05_unknown_ratio/work_{rk}/DOCO_SM/runs/main" / st / "PO_LR").glob("*/COMPLETE.json"))) == 15
+                    for st in ST))
 
 
 def bench(p1, runs, corr):
@@ -78,7 +83,7 @@ def e5_stream(b, st, r, sst=None):
 def e5a():
     rows = []
     rows += e5_stream(T2.BENCH["closed"], "closed", 0.0, sst="places365")
-    for rk, r in (("r010", 0.10), ("r025", 0.25)):
+    for rk, r in (("r010", 0.10), ("r025", 0.25)) + HIGH:
         b = bench(EXP / f"05_unknown_ratio/P1_{rk}/P1", EXP / f"05_unknown_ratio/work_{rk}/DOCO_SM/runs", CORR_C)
         for st in ST:
             rows += e5_stream(b, st, r)
@@ -87,7 +92,7 @@ def e5a():
     wcsv(EXP / "05_unknown_ratio/e5a_per_domain.csv", rows)
     systems = list(dict.fromkeys(x["system"] for x in rows))
     summ = []
-    for r in (0.0, 0.10, 0.25, 0.5):
+    for r in (0.0, 0.10, 0.25, 0.5) + tuple(r for _, r in HIGH):
         R = [x for x in rows if x["ratio"] == r]
         sts = list(dict.fromkeys(x["stream"] for x in R))
         for n in systems:
@@ -101,6 +106,8 @@ def e5a():
                 if len(sts) > 1 and not np.isnan(rec[m.upper()]):
                     bt = boot({st: [float(np.mean([x[m] for x in Q if x["stream"] == st]))] for st in sts})
                     rec[f"{m.upper()}_ci_lo"], rec[f"{m.upper()}_ci_hi"] = bt["ci_lo"], bt["ci_hi"]
+            if r > 0.5:
+                rec["note"] = NOTE_HIGH
             summ.append(rec)
         if len(sts) > 1:
             for a, c in (("F+K2 all-target", "F+K2 routed-known"), ("F+K2 all-target", "F"), ("F", "DOCO"), ("F+K2 all-target", "DOCO")):
@@ -108,13 +115,24 @@ def e5a():
                     units = {st: [float(np.mean([x[m] for x in R if x["system"] == a and x["stream"] == st]))
                                   - float(np.mean([x[m] for x in R if x["system"] == c and x["stream"] == st]))] for st in sts}
                     summ.append({"ratio": r, "system": f"{a} - {c}", "metric": m.upper(), **boot(units),
-                                 "note": "exploratory, seed 1, cluster = stream (6)"})
+                                 "note": NOTE_HIGH if r > 0.5 else "exploratory, seed 1, cluster = stream (6)"})
         else:
             for a, c in (("F+K2 all-target", "F+K2 routed-known"), ("F+K2 all-target", "F"), ("F", "DOCO"), ("F+K2 all-target", "DOCO")):
                 d = [x["acc"] for x in R if x["system"] == a]; e = [x["acc"] for x in R if x["system"] == c]
                 summ.append({"ratio": r, "system": f"{a} - {c}", "metric": "ACC", "mean": float(np.mean(d) - np.mean(e)),
                              "note": "closed set, one stream (15 domains): no CI; AUROC / H N/A"})
     wcsv(EXP / "05_unknown_ratio/e5a_summary.csv", summ)
+    if HIGH:  # descriptive, r > 0.5 only: routed-known K2 effective N and fallback batches (< 2 routed -> EMA not updated)
+        fb = []
+        for _, r in HIGH:
+            for st in ST:
+                Q = [x for x in rows if x["ratio"] == r and x["stream"] == st and x["system"] == "F+K2 routed-known"]
+                fb.append({"ratio": r, "stream": st, "domains": len(Q), "batches_per_domain": Q[0]["n"] // 64,
+                           "k2_n_eff_mean": float(np.nanmean([x["k2_n_eff"] for x in Q])),
+                           "k2_fallback_batches_total": int(sum(x["k2_fallback_batches"] for x in Q)),
+                           "k2_fallback_fraction": float(sum(x["k2_fallback_batches"] for x in Q)) / sum(x["n"] // 64 for x in Q),
+                           "note": NOTE_HIGH})
+        wcsv(EXP / "05_unknown_ratio/e5a_high_k2_fallback.csv", fb)
     return summ
 
 
@@ -181,12 +199,12 @@ def e10():
 
 def main():
     s5, s10 = e5a(), e10()
-    for d, fs in (("05_unknown_ratio", ("e5a_per_domain.csv", "e5a_summary.csv")),
+    for d, fs in (("05_unknown_ratio", ("e5a_per_domain.csv", "e5a_summary.csv") + (("e5a_high_k2_fallback.csv",) if HIGH else ())),
                   ("10_continual", ("e10_per_domain.csv", "e10_summary.csv", "e10_by_position.csv"))):
         (MIR / d).mkdir(parents=True, exist_ok=True)
         for f in fs:
             shutil.copy(EXP / d / f, MIR / d / f)
-    wjson(EXP / "05_unknown_ratio/tier2_eval_meta.json", {"label": "exploratory (tier 2, seed 1)", "E5A_ratios": [0, 0.10, 0.25, 0.50],
+    wjson(EXP / "05_unknown_ratio/tier2_eval_meta.json", {"label": "exploratory (tier 2, seed 1)", "E5A_ratios": [0, 0.10, 0.25, 0.50] + [r for _, r in HIGH],
           "E10_orders": ["S0 official (main)", "S1 reversed"], "no_dino_for_E5A": True})
     for r in s5 + s10:
         k = r.get("ratio", r.get("order"))

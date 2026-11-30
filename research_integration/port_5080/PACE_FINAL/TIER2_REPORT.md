@@ -52,6 +52,48 @@ system (all CIs cover 0), and the system ranking is unchanged under the reversed
 Not computed (tier 2 budget / data): E5A source-target discrepancy and calibration A/c, E5B, E10 S2, seeds 2-3, LAION-C,
 TRIADE rows (no PO_LR_ALL runs).
 
+## E5A r 0.75 / 0.90 (amendment A7)
+
+Amendment A7 (PART 7, committed `02c489d` before any r > 0.5 list or run): r 0.75 / 0.90 under the locked E5.rule_gt_0_5,
+seed 1, 6 IN-C streams, arms A0 and PO_LR, no DINO. Label: exploratory, seed 1, non-native (known reduced, unknown fixed 5000).
+Lists: ID = prefix of the r 0.50 ID list, OOD set = the r 0.50 OOD set (gate G5 PASS, plus G1-G4, 6/6 streams; every OOD
+source has >= 5000 unique images, so no stream used fewer). Actual N per domain after drop_last:
+
+| r | NUM_ID | NUM_OOD | N kept | known | unknown | batches | unknown fraction |
+|---|---|---|---|---|---|---|---|
+| 0.75 | 1666 | 5000 | 6656 | 1664 | 4992 | 104 | 0.750 |
+| 0.90 | 555 | 5000 | 5504 | 551 | 4953 | 86 | 0.900 |
+
+GPU 2026-11-30 09:30-16:37 (idle GPU, never shared): GPU smoke (places365 domain 0, both ratios) PASS; 12/12 stream-ratio
+cells COMPLETE (15/15 domains) with PO_LR batch 0 == new P1 cache; none BLOCKED. Rows r 0 / 0.10 / 0.25 / 0.50 of
+`e5a_per_domain.csv` / `e5a_summary.csv` are bit-identical to the previous version (checked before commit).
+
+| r | system | ACC | AUROC | H |
+|---|---|---|---|---|
+| 0.75 | DOCO | 61.80 | 81.47 | 69.73 |
+| 0.75 | F | 65.06 | 83.21 | 72.61 |
+| 0.75 | F+K2 routed-known | 65.15 | 84.37 | 73.15 |
+| 0.75 | F+K2 all-target | 65.16 | 84.74 | 73.30 |
+| 0.90 | DOCO | 59.29 | 79.80 | 67.51 |
+| 0.90 | F | 62.91 | 82.34 | 70.85 |
+| 0.90 | F+K2 routed-known | 62.99 | 83.71 | 71.46 |
+| 0.90 | F+K2 all-target | 63.05 | 83.82 | 71.53 |
+
+Paired dH (CI95), r 0.75 / 0.90: F+K2 all - routed-known +0.15 [0.06, 0.25] / +0.07 [-0.12, 0.27]; F+K2 all - F
++0.68 [0.42, 0.94] / +0.67 [0.42, 0.96]; F - DOCO +2.88 [1.48, 5.33] / +3.35 [2.21, 4.58]; F+K2 all - DOCO
++3.56 [2.30, 5.74] / +4.02 [3.03, 5.09].
+
+Descriptive (`e5a_high_k2_fallback.csv`): routed-known K2 effective N per batch 24-32 (r 0.75) and 25-31 (r 0.90), with 0
+fallback batches, although only ~16 / ~6 known images per batch exist. Routing at high r admits many unknowns (route precision
+41.5 % at r 0.75, 17.2 % at r 0.90), so the "routed-known" moments are mostly unknown samples there. This is a finding about
+DOCO routing at high unknown fractions, not a bug.
+
+ACC at r > 0.5 is computed over 1664 / 551 known images per domain, a subset of the r <= 0.5 known set, so ACC across the
+r = 0.5 boundary is not fully comparable; AUROC and H are more comparable. Reading (seed 1, exploratory): the all-target K2
+gain over F stays about the same at r 0.75 / 0.90 (+0.68 / +0.67) as at r <= 0.5 (+0.73 to +0.83); the all-target advantage
+over routed-known shrinks at high r (CI covers 0 at r 0.90); DOCO loses more than F at high r, so F - DOCO grows. Figure F6
+(hollow markers = non-native r > 0.5).
+
 ## E5A full PACE (A8)
 
 Amendment A8 (PART 8): S1 = A101 F+DINOv2, S2 = A111 PACE on the E5A lists; same PO_LR trajectory and DINOv2-L logits, K2 the
