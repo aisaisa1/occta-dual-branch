@@ -688,3 +688,11 @@ effective number of predicted classes, DINO / ViT ratio: IN-C 0.69-0.95; LAION m
 geometric 0.26, glitched 0.55, luminance 0.77. Caveat: found by looking at LAION intensity 3 -> any fix must be confirmed
 on untouched data (LAION-C intensity 1 exists locally: D:/datasets/DOCO/*-L-6k/*/intensity_level_1).
 Log logs/d35_laion_cls_diag.md.
+
+## 2026-12-02 — CK2 granularity sweep (spec PILOT_CK2_KSWEEP.md, descriptive) — no k beats global K2
+Gate PASS (base / O-global / O-group16 / O-class reproduce pilot_ck2_id.md exactly). Oracle residual per k-means group of
+head rows, k = 1..1000, 90 units. T (TRIADE+DINOv2+K2): dH vs base -0.19 (k 1), -0.13 (k 8), -0.12 (k 32, best,
+29/90), -0.14 (k 128), -0.24 (k 256), -1.18 (k 1000). Clear trade-off: dACC rises monotonically with k up to 256
+(+0.01 -> +0.40; TK +0.03 -> +0.52) while dAUROC falls (-0.47 -> -1.23; TK -0.87 -> -2.90); H flat below k 64, then
+drops. Even with true labels no granularity beats global K2 on H; the k = 16 of PILOT_CK2_ID was not an unlucky
+choice. Log logs/ck2_k_sweep.{md,json}, figure logs/fig_ck2_k_sweep.pdf.
