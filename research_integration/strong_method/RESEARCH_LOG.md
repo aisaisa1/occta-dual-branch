@@ -696,3 +696,13 @@ head rows, k = 1..1000, 90 units. T (TRIADE+DINOv2+K2): dH vs base -0.19 (k 1), 
 (+0.01 -> +0.40; TK +0.03 -> +0.52) while dAUROC falls (-0.47 -> -1.23; TK -0.87 -> -2.90); H flat below k 64, then
 drops. Even with true labels no granularity beats global K2 on H; the k = 16 of PILOT_CK2_ID was not an unlucky
 choice. Log logs/ck2_k_sweep.{md,json}, figure logs/fig_ck2_k_sweep.pdf.
+
+## 2026-12-02 — CCMA stage 0 (spec PILOT_CCMA.md): oracle ceiling — GO
+Composition-controlled moment alignment: K2 batch moments from weighted samples so that the unknown share of the
+weights equals q* (q* = pbar gives K2). Oracle weights (true labels), A3 protocol, 90 units; gate PASS (none / K-all
+reproduce pilot_pace_abl.json). PACE, A* = q* 1.00, kappa 0, joint: dH vs K-all +1.75 / +1.08 / +0.60 / +0.30 / +0.16 at
+r 0.10 / 0.25 / 0.50 / 0.75 / 0.90 (81, 81, 81, 78, 75 / 90 wins); dAUROC +3.99 at r 0.10; ACC unchanged (det-only arm
+within 0.08 H of joint, 89-90/90 wins). The gain is largest exactly where K2 fails (r 0.10: K2 - none -0.19, CCMA
+oracle - none +1.56). Monotone in q* at every r; shrinkage kappa 32 slightly worse everywhere. q* < realised stream
+share (e.g. q* 0.5 at r 0.9) hurts. Stage 1 (label-free GMM posterior, w_max 5) launched as frozen.
+Log logs/ccma_stage0.{md,json}, figure logs/fig_ccma_stage0.pdf.
