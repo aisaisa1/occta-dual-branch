@@ -717,3 +717,15 @@ r 0.50; p AUROC ~78) yet lose -0.22 H where the oracle gains +0.34. Composition 
 BY the detection score are a score-biased subset (same lesson as routed P2/P3 in E4), whereas oracle draws are random
 within each label group. Any further variant needs a selection signal independent of the score it calibrates (new
 frozen spec; not run). Log logs/ccma_stage1.{md,json}.
+
+## 2026-12-02 — K2 oracle mechanism (spec PILOT_K2_MECH.md, descriptive): the MEAN carries the unknown-population gain
+Gate PASS. N 32 oracle populations, mu and sd sourced separately, 90 units. FK dH vs K-all: UN-both +0.93, UN-mu +0.78
+(85/90), UN-sd +0.20; KN-both -1.84, KN-mu -1.27, KN-sd -0.38; RND all ~0 (N 32 vs 64 is irrelevant). PACE: UN-mu +0.48
+of UN-both +0.60. Reading (pre-stated): UN -> "mean carries it"; KN -> both/interaction (mean 69%).
+Consequence: replacing the batch mean by the unknown mean is m' = m + Delta, i.e. K'(f) = K(f) - sd_src * Delta / s for
+every sample, i.e. ONE constant feature translation = one per-class logit offset c = -W (sd_src * Delta / s). Energy view
+(FK): UN-mu lowers unknown lse (7.84 -> 7.77) and tightens it, d' 1.77 -> 1.94; CLS-norm gap known - unknown 3.06 -> 4.09
+(consistent with d26: detection gain is mostly CLS magnitude). Centering on the unknowns puts them at the reference
+point and displaces the knowns. Point 3 (cross-dimension covariance) not pursued: scale share ~20%.
+Label-free target is therefore a single vector (unknown centroid / known-unknown mean direction), not per-sample weights.
+Log logs/k2_mech.{md,json}.
