@@ -729,3 +729,13 @@ every sample, i.e. ONE constant feature translation = one per-class logit offset
 point and displaces the knowns. Point 3 (cross-dimension covariance) not pursued: scale share ~20%.
 Label-free target is therefore a single vector (unknown centroid / known-unknown mean direction), not per-sample weights.
 Log logs/k2_mech.{md,json}.
+
+## 2026-12-02 — UDIR (spec PILOT_UDIR.md): label-free unknown-mean recentring by DINOv2 energy -> NO-GO
+Gate PASS. mu from a selected subset, sd from the whole batch, A3 ratios, 90 units. PACE D32 (primary) dH vs K-all:
+r 0.10 +0.05, 0.25 +0.12, 0.50 +0.11 (73/90; rule needs +0.30), 0.75 -0.01, 0.90 -0.08. (a) fail, (b) pass, (c) pass
+(D32 - R32 +0.11, 74/90) -> NO-GO; K2 stays. Oracle O-UN32: +1.39 / +0.87 / +0.48 / +0.23 / +0.12 (PACE).
+FK D32: +0.16 / +0.29 / +0.24 / +0.04 / -0.10. V32 (raw ViT energy) ~ D32 -> independence of the selector is not the
+bottleneck. Key reading: at r 0.90 D32 has 97% unknown purity yet -0.08 vs oracle +0.12; at r 0.75 91% purity -> 0.
+The top-energy unknowns are the FARTHEST ones; their mean is not the unknown centroid. Purity is not enough, the
+selected set must be representative of the unknown population. The gain is real but small (+0.1 H, consistent wins)
+at r <= 0.5 and turns negative at high r. Log logs/udir.{md,json}.
