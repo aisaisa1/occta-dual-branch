@@ -706,3 +706,14 @@ within 0.08 H of joint, 89-90/90 wins). The gain is largest exactly where K2 fai
 oracle - none +1.56). Monotone in q* at every r; shrinkage kappa 32 slightly worse everywhere. q* < realised stream
 share (e.g. q* 0.5 at r 0.9) hurts. Stage 1 (label-free GMM posterior, w_max 5) launched as frozen.
 Log logs/ccma_stage0.{md,json}, figure logs/fig_ccma_stage0.pdf.
+
+## 2026-12-02 — CCMA stage 1 (spec PILOT_CCMA.md): label-free — NO-GO
+A* from stage 0 (q* 1, kappa 0, joint), p_i = GMM posterior (larger-mean component) on a FIFO of 512 u = -lse(V
+calibrated with the state before the batch), w_max 5; 6 parallel stream processes, gate PASS. PACE dH vs K-all:
++0.01 / +0.02 / -0.22 / -0.47 / -0.64 at r 0.10 / 0.25 / 0.50 / 0.75 / 0.90 (r 0.50 39/90 wins); vs permuted control at
+r 0.50 -0.18 (42/90). (a) fail, (b) pass, (c) fail -> NO-GO; K2 stays the PACE calibration. FK worse (-0.55 at r 0.50).
+Key diagnostic: the label-free weights reach a HIGHER unknown share than the oracle q* 0.75 arm (0.82 vs 0.75 at
+r 0.50; p AUROC ~78) yet lose -0.22 H where the oracle gains +0.34. Composition is not the only variable: samples chosen
+BY the detection score are a score-biased subset (same lesson as routed P2/P3 in E4), whereas oracle draws are random
+within each label group. Any further variant needs a selection signal independent of the score it calibrates (new
+frozen spec; not run). Log logs/ccma_stage1.{md,json}.
