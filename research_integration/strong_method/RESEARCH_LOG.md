@@ -739,3 +739,22 @@ bottleneck. Key reading: at r 0.90 D32 has 97% unknown purity yet -0.08 vs oracl
 The top-energy unknowns are the FARTHEST ones; their mean is not the unknown centroid. Purity is not enough, the
 selected set must be representative of the unknown population. The gain is real but small (+0.1 H, consistent wins)
 at r <= 0.5 and turns negative at high r. Log logs/udir.{md,json}.
+
+## 2026-12-04 — CALPOP (spec PILOT_CALPOP.md, theory note CALPOP_THEORY_AND_SCOPE.md): composition-balanced K2 -> NO-GO
+Gate PASS (none / K-all at every r, K-rk / K-ru / K-orc at r 0.50 reproduce pilot_pace_abl.json). 3060 replay only.
+PACE BAL-0.5 dH vs K-all: +0.01 (58/90) / +0.02 / +0.00 / +0.00 / +0.02 at r 0.10 / 0.25 / 0.50 / 0.75 / 0.90.
+(a) fail (+0.30 needed at r 0.10), (b) pass, (c) pass -> NO-GO; K2 stays. Every BAL-l is within |dH| <= 0.11 (PACE and
+FK) at every r: the balanced operator is essentially K2. Oracle K-unk (all true unknowns): +1.77 / +1.08 / +0.60 / +0.30 /
++0.16 (PACE, 75-81/90), K-orc -0.37 ... -2.21: the composition ordering holds for ORACLE populations.
+Why the label-free arms cannot use it: (1) routing barely separates composition. Unknown share of R / U = 0.05 / 0.21 at
+r 0.10 and 0.78 / 0.95 at r 0.90, so pi_eff = l pi_R + (1-l) pi_U stays within ~0.1 of the batch for every l (BAL-0.5:
+0.87 vs 0.90 at r 0.10). (2) Even the shift that exists does not act like composition: linear interpolation between
+K-unk / K-all / K-orc predicts K-rk -0.20 ... -0.42 and K-ru +0.08 ... +0.27; observed K-rk -0.01 ... -0.14 (~1/3) and
+K-ru -0.08 ... +0.03 (~0 or reversed). Score-selected subsets are not random draws within their label group, the same
+lesson as CCMA stage 1 and UDIR. The mixture identity is exact but describes oracle draws only.
+Theory-note prediction 2 (BAL-0.5 hurts at r 0.90) REFUTED (+0.02, 54/90): it assumed precise routing; lambda weights
+R vs U, not known vs unknown, and with pi_R 0.22 the shift toward known is only 0.03.
+Probe: s(mu_src) = lse(W mu_src + b) = 6.891 lies below EVERY sample in every arm (fraction above = 1.000 throughout), so
+the "unknowns pushed into the flat-logit region at mu_src" hypothesis is not supported. What moves is the KNOWN score:
+K-unk raises mean s known 8.62 -> 10.95 at r 0.10 while unknown changes 7.88 -> 8.43 (consistent with K2_MECH: centring
+on unknowns displaces the knowns outward). Log logs/calpop.{md,json}.
