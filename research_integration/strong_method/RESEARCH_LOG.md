@@ -758,3 +758,15 @@ Probe: s(mu_src) = lse(W mu_src + b) = 6.891 lies below EVERY sample in every ar
 the "unknowns pushed into the flat-logit region at mu_src" hypothesis is not supported. What moves is the KNOWN score:
 K-unk raises mean s known 8.62 -> 10.95 at r 0.10 while unknown changes 7.88 -> 8.43 (consistent with K2_MECH: centring
 on unknowns displaces the knowns outward). Log logs/calpop.{md,json}.
+
+## 2026-12-05 — SM12 ML-late harness (PROTOCOL_SM12_MLLATE.md, frozen 1249b21): ready, no GPU run
+run_sm12.py generated from run_sm11.py by make_run_sm12.py (10 asserted replacements; arms PO_LR_MLL3 = CLS layers
+10-12, PO_LR_MLL2 = 11-12, PO_LR optimizer and lr x 6.5, persistent AdamW state, per-layer loss terms logged; ML / PO_ML
+unchanged). run_sm_linux allowlists run_sm12. sm12_unit_test.py (CPU, pinned ViT-B, native loss, real src_stats_ml.pt)
+ALL PASS: M0 generated file == generator output; M1 (gate T1) layer set {12} == PO_LR bitwise over 3 refine steps
+(outputs, losses, prompt grads, prompts, AdamW state; max diff 0); M2 (gate T2) per-layer loop == forward_features and
+layers_cls_features_with_prompts bitwise; M3 MLL3 loss == hand mean of the 3 terms + 0.5 L_reg (grad diff 0), NaN
+source rows of excluded layers do not leak; M4 bootstrap native (lr 0.1), refine lr 0.65; M5 ML identical to run_sm11.
+3060 src_stats_ml.pt sha256 2fb04f78cf31a8c5822e6608c61076220d659a3891025403f504b6a3487c726e (gate T3: 5080 copy must
+match). Observed on a random batch: layer terms 22.0 / 34.6 / 59.4 (L10 / L11 / L12), i.e. the native layer-12 term
+gets 1/3 of the stat weight, as frozen (same averaging as ML). Screen waits for PART 10 GPU work + user authorisation.
