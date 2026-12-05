@@ -1,0 +1,22 @@
+# PART 11 (PART11_5080_SM12_MLLATE_PROMPT.md), RTX 5080. Written and committed before any SM12 number or GPU job.
+amendment_A11: "PART 11, researcher decision 2026-12-05, before any number; SM12 ML-late screen per PROTOCOL_SM12_MLLATE.md (frozen 1249b21): arms PO_LR_MLL3 / PO_LR_MLL2, Places365 seed 1; selection = higher mean F ACC; PASS = dACC >= +0.50 and >= 9/15 domains, no domain < PO_LR - 5 pp, PACE H >= PO_LR PACE H - 0.10"
+protocol: research_integration/strong_method/PROTOCOL_SM12_MLLATE.md (frozen 1249b21)
+harness: research_integration.strong_method.run_sm12 (VRDD_HARNESS=run_sm12), equal to make_run_sm12.py output (unit test M0)
+arms:
+  PO_LR_MLL3: {layers: [10, 11, 12], optimizer: "persistent AdamW, lr 0.1 x 6.5 (as PO_LR)"}
+  PO_LR_MLL2: {layers: [11, 12], optimizer: "as PO_LR"}
+  PO_LR: "reference = existing 5080 seed-1 run runs/main/places365/PO_LR (15/15 COMPLETE), not re-run"
+stream: {dataset: places365, seed: 1, domains: 15, order: "MLL3 then MLL2", one GPU job at a time}
+pre_gpu_gates_2026_12_05:
+  T3_src_stats_ml_sha256: "2fb04f78cf31a8c5822e6608c61076220d659a3891025403f504b6a3487c726e (PASS, equal to 3060 reference)"
+  checkpoint_sha256: "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b (== R.PINS['checkpoint'])"
+  unit_test: "sm12_unit_test ALL PASS (M0-M5; M1 max out/grad diff 0.0, M2 0.0)"
+  analyzer_gate: "sm12_analyze gate_vs_tables_part2_max_abs_diff 0.0; both arms complete: false"
+  inputs: "PO_LR 15 COMPLETE.json; DINOv2-L lc places365 15 npz; IN-C P1 cache places365 present"
+environment_note: >-
+  Data drive nvme0n1p2 (NTFS) refused by the ntfs3 driver (dirty volume, 'recommended to use chkdsk'); mounted read-only
+  via udisks (ntfs-3g, fuseblk) at /media/aisya/Data instead of /mnt/data_recovery (no root available). The 165
+  overlay symlinks under ~/DOCO_5080_rw were retargeted /mnt/data_recovery/... -> /media/aisya/Data/... (original
+  targets saved in ~/DOCO_5080_rw/symlinks_mnt_data_recovery.bak.tsv); VRDD_DATA_ROOT, VRDD_P1_ROOT, DB1_CAND_ROOT
+  overridden after sourcing env_5080.sh (tracked env file unchanged). Same files, path only.
+part10_note: "PART 10 (prompt b1a29e5) has not been run on this machine; no PART 10 job running or queued at SM12 start."
