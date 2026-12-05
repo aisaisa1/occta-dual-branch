@@ -688,3 +688,90 @@ effective number of predicted classes, DINO / ViT ratio: IN-C 0.69-0.95; LAION m
 geometric 0.26, glitched 0.55, luminance 0.77. Caveat: found by looking at LAION intensity 3 -> any fix must be confirmed
 on untouched data (LAION-C intensity 1 exists locally: D:/datasets/DOCO/*-L-6k/*/intensity_level_1).
 Log logs/d35_laion_cls_diag.md.
+
+## 2026-12-02 — CK2 granularity sweep (spec PILOT_CK2_KSWEEP.md, descriptive) — no k beats global K2
+Gate PASS (base / O-global / O-group16 / O-class reproduce pilot_ck2_id.md exactly). Oracle residual per k-means group of
+head rows, k = 1..1000, 90 units. T (TRIADE+DINOv2+K2): dH vs base -0.19 (k 1), -0.13 (k 8), -0.12 (k 32, best,
+29/90), -0.14 (k 128), -0.24 (k 256), -1.18 (k 1000). Clear trade-off: dACC rises monotonically with k up to 256
+(+0.01 -> +0.40; TK +0.03 -> +0.52) while dAUROC falls (-0.47 -> -1.23; TK -0.87 -> -2.90); H flat below k 64, then
+drops. Even with true labels no granularity beats global K2 on H; the k = 16 of PILOT_CK2_ID was not an unlucky
+choice. Log logs/ck2_k_sweep.{md,json}, figure logs/fig_ck2_k_sweep.pdf.
+
+## 2026-12-02 — CCMA stage 0 (spec PILOT_CCMA.md): oracle ceiling — GO
+Composition-controlled moment alignment: K2 batch moments from weighted samples so that the unknown share of the
+weights equals q* (q* = pbar gives K2). Oracle weights (true labels), A3 protocol, 90 units; gate PASS (none / K-all
+reproduce pilot_pace_abl.json). PACE, A* = q* 1.00, kappa 0, joint: dH vs K-all +1.75 / +1.08 / +0.60 / +0.30 / +0.16 at
+r 0.10 / 0.25 / 0.50 / 0.75 / 0.90 (81, 81, 81, 78, 75 / 90 wins); dAUROC +3.99 at r 0.10; ACC unchanged (det-only arm
+within 0.08 H of joint, 89-90/90 wins). The gain is largest exactly where K2 fails (r 0.10: K2 - none -0.19, CCMA
+oracle - none +1.56). Monotone in q* at every r; shrinkage kappa 32 slightly worse everywhere. q* < realised stream
+share (e.g. q* 0.5 at r 0.9) hurts. Stage 1 (label-free GMM posterior, w_max 5) launched as frozen.
+Log logs/ccma_stage0.{md,json}, figure logs/fig_ccma_stage0.pdf.
+
+## 2026-12-02 — CCMA stage 1 (spec PILOT_CCMA.md): label-free — NO-GO
+A* from stage 0 (q* 1, kappa 0, joint), p_i = GMM posterior (larger-mean component) on a FIFO of 512 u = -lse(V
+calibrated with the state before the batch), w_max 5; 6 parallel stream processes, gate PASS. PACE dH vs K-all:
++0.01 / +0.02 / -0.22 / -0.47 / -0.64 at r 0.10 / 0.25 / 0.50 / 0.75 / 0.90 (r 0.50 39/90 wins); vs permuted control at
+r 0.50 -0.18 (42/90). (a) fail, (b) pass, (c) fail -> NO-GO; K2 stays the PACE calibration. FK worse (-0.55 at r 0.50).
+Key diagnostic: the label-free weights reach a HIGHER unknown share than the oracle q* 0.75 arm (0.82 vs 0.75 at
+r 0.50; p AUROC ~78) yet lose -0.22 H where the oracle gains +0.34. Composition is not the only variable: samples chosen
+BY the detection score are a score-biased subset (same lesson as routed P2/P3 in E4), whereas oracle draws are random
+within each label group. Any further variant needs a selection signal independent of the score it calibrates (new
+frozen spec; not run). Log logs/ccma_stage1.{md,json}.
+
+## 2026-12-02 — K2 oracle mechanism (spec PILOT_K2_MECH.md, descriptive): the MEAN carries the unknown-population gain
+Gate PASS. N 32 oracle populations, mu and sd sourced separately, 90 units. FK dH vs K-all: UN-both +0.93, UN-mu +0.78
+(85/90), UN-sd +0.20; KN-both -1.84, KN-mu -1.27, KN-sd -0.38; RND all ~0 (N 32 vs 64 is irrelevant). PACE: UN-mu +0.48
+of UN-both +0.60. Reading (pre-stated): UN -> "mean carries it"; KN -> both/interaction (mean 69%).
+Consequence: replacing the batch mean by the unknown mean is m' = m + Delta, i.e. K'(f) = K(f) - sd_src * Delta / s for
+every sample, i.e. ONE constant feature translation = one per-class logit offset c = -W (sd_src * Delta / s). Energy view
+(FK): UN-mu lowers unknown lse (7.84 -> 7.77) and tightens it, d' 1.77 -> 1.94; CLS-norm gap known - unknown 3.06 -> 4.09
+(consistent with d26: detection gain is mostly CLS magnitude). Centering on the unknowns puts them at the reference
+point and displaces the knowns. Point 3 (cross-dimension covariance) not pursued: scale share ~20%.
+Label-free target is therefore a single vector (unknown centroid / known-unknown mean direction), not per-sample weights.
+Log logs/k2_mech.{md,json}.
+
+## 2026-12-02 — UDIR (spec PILOT_UDIR.md): label-free unknown-mean recentring by DINOv2 energy -> NO-GO
+Gate PASS. mu from a selected subset, sd from the whole batch, A3 ratios, 90 units. PACE D32 (primary) dH vs K-all:
+r 0.10 +0.05, 0.25 +0.12, 0.50 +0.11 (73/90; rule needs +0.30), 0.75 -0.01, 0.90 -0.08. (a) fail, (b) pass, (c) pass
+(D32 - R32 +0.11, 74/90) -> NO-GO; K2 stays. Oracle O-UN32: +1.39 / +0.87 / +0.48 / +0.23 / +0.12 (PACE).
+FK D32: +0.16 / +0.29 / +0.24 / +0.04 / -0.10. V32 (raw ViT energy) ~ D32 -> independence of the selector is not the
+bottleneck. Key reading: at r 0.90 D32 has 97% unknown purity yet -0.08 vs oracle +0.12; at r 0.75 91% purity -> 0.
+The top-energy unknowns are the FARTHEST ones; their mean is not the unknown centroid. Purity is not enough, the
+selected set must be representative of the unknown population. The gain is real but small (+0.1 H, consistent wins)
+at r <= 0.5 and turns negative at high r. Log logs/udir.{md,json}.
+
+## 2026-12-04 — CALPOP (spec PILOT_CALPOP.md, theory note CALPOP_THEORY_AND_SCOPE.md): composition-balanced K2 -> NO-GO
+Gate PASS (none / K-all at every r, K-rk / K-ru / K-orc at r 0.50 reproduce pilot_pace_abl.json). 3060 replay only.
+PACE BAL-0.5 dH vs K-all: +0.01 (58/90) / +0.02 / +0.00 / +0.00 / +0.02 at r 0.10 / 0.25 / 0.50 / 0.75 / 0.90.
+(a) fail (+0.30 needed at r 0.10), (b) pass, (c) pass -> NO-GO; K2 stays. Every BAL-l is within |dH| <= 0.11 (PACE and
+FK) at every r: the balanced operator is essentially K2. Oracle K-unk (all true unknowns): +1.77 / +1.08 / +0.60 / +0.30 /
++0.16 (PACE, 75-81/90), K-orc -0.37 ... -2.21: the composition ordering holds for ORACLE populations.
+Why the label-free arms cannot use it: (1) routing barely separates composition. Unknown share of R / U = 0.05 / 0.21 at
+r 0.10 and 0.78 / 0.95 at r 0.90, so pi_eff = l pi_R + (1-l) pi_U stays within ~0.1 of the batch for every l (BAL-0.5:
+0.87 vs 0.90 at r 0.10). (2) Even the shift that exists does not act like composition: linear interpolation between
+K-unk / K-all / K-orc predicts K-rk -0.20 ... -0.42 and K-ru +0.08 ... +0.27; observed K-rk -0.01 ... -0.14 (~1/3) and
+K-ru -0.08 ... +0.03 (~0 or reversed). Score-selected subsets are not random draws within their label group, the same
+lesson as CCMA stage 1 and UDIR. The mixture identity is exact but describes oracle draws only.
+Theory-note prediction 2 (BAL-0.5 hurts at r 0.90) REFUTED (+0.02, 54/90): it assumed precise routing; lambda weights
+R vs U, not known vs unknown, and with pi_R 0.22 the shift toward known is only 0.03.
+Probe: s(mu_src) = lse(W mu_src + b) = 6.891 lies below EVERY sample in every arm (fraction above = 1.000 throughout), so
+the "unknowns pushed into the flat-logit region at mu_src" hypothesis is not supported. What moves is the KNOWN score:
+K-unk raises mean s known 8.62 -> 10.95 at r 0.10 while unknown changes 7.88 -> 8.43 (consistent with K2_MECH: centring
+on unknowns displaces the knowns outward). Log logs/calpop.{md,json}.
+
+## 2026-12-05 — SM12 ML-late harness (PROTOCOL_SM12_MLLATE.md, frozen 1249b21): ready, no GPU run
+run_sm12.py generated from run_sm11.py by make_run_sm12.py (10 asserted replacements; arms PO_LR_MLL3 = CLS layers
+10-12, PO_LR_MLL2 = 11-12, PO_LR optimizer and lr x 6.5, persistent AdamW state, per-layer loss terms logged; ML / PO_ML
+unchanged). run_sm_linux allowlists run_sm12. sm12_unit_test.py (CPU, pinned ViT-B, native loss, real src_stats_ml.pt)
+ALL PASS: M0 generated file == generator output; M1 (gate T1) layer set {12} == PO_LR bitwise over 3 refine steps
+(outputs, losses, prompt grads, prompts, AdamW state; max diff 0); M2 (gate T2) per-layer loop == forward_features and
+layers_cls_features_with_prompts bitwise; M3 MLL3 loss == hand mean of the 3 terms + 0.5 L_reg (grad diff 0), NaN
+source rows of excluded layers do not leak; M4 bootstrap native (lr 0.1), refine lr 0.65; M5 ML identical to run_sm11.
+3060 src_stats_ml.pt sha256 2fb04f78cf31a8c5822e6608c61076220d659a3891025403f504b6a3487c726e (gate T3: 5080 copy must
+match). Observed on a random batch: layer terms 22.0 / 34.6 / 59.4 (L10 / L11 / L12), i.e. the native layer-12 term
+gets 1/3 of the stat weight, as frozen (same averaging as ML). Screen waits for PART 10 GPU work + user authorisation.
+- 2026-12-05 SM12 5080 package: PART11_5080_SM12_MLLATE_PROMPT.md (amendment A11 before any number; GPU only after PART 10),
+  sm12_screen.sh (re-checks T3 sha, waits for a free GPU, MLL3 then MLL2, then verdict), sm12_analyze.py (F / F+K2 / PACE per
+  arm via the tables_part2 code path; gate: PO_LR PACE rows == tables_part2.stream_seed 'F+K2+DINOv2'). Dry run on 3060
+  runs (stand-in arms PO_LR_ALL / PO_LR): gate max diff 0.0; PO_LR vs itself dH 0 -> a fails as it should; PO_LR_ALL
+  dACC -2.66. sm12_unit_test re-run ALL PASS (env SM12_SRC_ML / SM12_CKPT for the 5080).
