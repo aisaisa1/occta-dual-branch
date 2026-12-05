@@ -770,3 +770,8 @@ source rows of excluded layers do not leak; M4 bootstrap native (lr 0.1), refine
 3060 src_stats_ml.pt sha256 2fb04f78cf31a8c5822e6608c61076220d659a3891025403f504b6a3487c726e (gate T3: 5080 copy must
 match). Observed on a random batch: layer terms 22.0 / 34.6 / 59.4 (L10 / L11 / L12), i.e. the native layer-12 term
 gets 1/3 of the stat weight, as frozen (same averaging as ML). Screen waits for PART 10 GPU work + user authorisation.
+- 2026-12-05 SM12 5080 package: PART11_5080_SM12_MLLATE_PROMPT.md (amendment A11 before any number; GPU only after PART 10),
+  sm12_screen.sh (re-checks T3 sha, waits for a free GPU, MLL3 then MLL2, then verdict), sm12_analyze.py (F / F+K2 / PACE per
+  arm via the tables_part2 code path; gate: PO_LR PACE rows == tables_part2.stream_seed 'F+K2+DINOv2'). Dry run on 3060
+  runs (stand-in arms PO_LR_ALL / PO_LR): gate max diff 0.0; PO_LR vs itself dH 0 -> a fails as it should; PO_LR_ALL
+  dACC -2.66. sm12_unit_test re-run ALL PASS (env SM12_SRC_ML / SM12_CKPT for the 5080).

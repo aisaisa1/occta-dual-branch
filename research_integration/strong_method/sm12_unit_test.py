@@ -29,7 +29,8 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "imagenet"))
 CKPT = REPO / ("reproduction_setup/.runtime/hf-cache/hub/models--timm--vit_base_patch16_224.augreg2_in21k_ft_in1k/"
                "snapshots/063c6c38a5d8510b2e57df480445e94b231dad2c/model.safetensors")
-SRC_ML = Path("E:/DOCO_SM/src_stats_ml.pt")
+SRC_ML = Path(__import__("os").environ.get("SM12_SRC_ML", "E:/DOCO_SM/src_stats_ml.pt"))   # 5080: $VRDD_WORK_ROOT/DOCO_SM/...
+CKPT = Path(__import__("os").environ.get("SM12_CKPT", str(CKPT)))
 
 
 class Fake:
