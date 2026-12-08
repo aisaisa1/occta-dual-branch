@@ -82,6 +82,16 @@ selisih yang diketahui di ON-R (batch 64 vs 128 pada cuBLAS).
   online.
 - Ambang tidak diubah setelah angka keluar.
 
+## 6b. Aturan keputusan (ditambahkan peneliti 2026-12-08, sebelum run apa pun)
+
+| Hasil | Keputusan |
+|---|---|
+| ON-R lulus + ON-N lulus | Angka naskah tetap (replay). Catat selisih maksimum ON-N (logit, skor S, argmax, ΔACC/ΔAUROC/ΔH) untuk satu kalimat di bagian metodologi. Lanjut ke Fig 2(b) dan sweep ρ/δ. |
+| ON-R lulus + ON-N gagal | Laporkan angka online untuk semua baris Tabel II/III yang terdampak, yaitu setiap baris yang memakai replay K2 dan/atau fusi DINOv2. Di Part 11 hanya Textures seed 1 yang dijalankan online, jadi: tulis daftar baris terdampak, angka online yang sudah ada, dan perkiraan biaya GPU untuk run online lengkap, lalu **berhenti menunggu keputusan** sebelum run online tambahan. Fig 2(b) tetap dihitung, tetapi diberi label "replay, ON-N gagal" dan belum dipakai di naskah. Sweep ρ/δ tidak dijalankan. |
+| ON-R gagal | **Berhenti.** Laporkan sumber selisih (ViT, K2, DINOv2, RunningZ, atau urutan batch), dengan domain dan batch pertama tempat selisih muncul. Bagian lain tidak dijalankan. |
+
+Satu catatan, karena G0 dijalankan lebih dulu: kalau G0 gagal, keputusannya sama dengan "ON-R gagal".
+
 ## 7. Biaya online 4 konfigurasi
 
 - **Konfigurasi:**

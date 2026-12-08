@@ -1,7 +1,8 @@
 # PART 11 (RTX 5080): online-vs-replay check, cost of 4 configs, full-PACE unknown-ratio figure, rho/delta sensitivity
 
-Researcher approval 2026-12-08: PREREG_ONLINE.md approved, including the ON-R / ON-N split and its thresholds. This
-prompt is explicit GPU permission for section A and, only if time allows, section D. Sections B and C are CPU only.
+Researcher approval 2026-12-08: PREREG_ONLINE.md approved, including the ON-R / ON-N split, its thresholds and the
+decision rules of its §6b. This prompt is explicit GPU permission for section A only (plus the small DINOv2 inference
+for missing ids in B2, if any). Sections B and C are CPU only. **Seeds 2-3 for the ratio figure are NOT part of PART 11.**
 One GPU job of ours at a time; GPU must be idle (`nvidia-smi`, no other process) for every timed run in A3.
 
 Read first, on main: `research_integration/port_5080/AUDIT_ICIP/AUDIT_ICIP.md` and `PREREG_ONLINE.md`. They hold the
@@ -10,7 +11,7 @@ audited facts:
 - system VRAM/time in the paper are sums of separately measured components (`tables_part2.py:232-233`);
 - DINOv2 is measured offline at batch 128.
 
-Order: **A → B → C**, with **D** optional and last on the GPU. B and C may run on the CPU while D uses the GPU.
+Order: **(1) A → (2) B → (3) C**, strictly sequential, gated by the decision table in §E below.
 Continue automatically after each stage report. Stop only on HARD FAIL, BLOCKED (that section only), or a decision
 outside this prompt.
 
@@ -24,8 +25,8 @@ outside this prompt.
   `grep -c $'\r'` miscounts.
 - End commit messages with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 - Before any number, commit `PACE_FINAL/experiment_config.yaml` amendment **A11**: "PART 11, researcher decision
-  2026-12-08; A = PREREG_ONLINE.md verbatim; B exploratory seed 1 (+ seeds 2-3 if D runs); C sensitivity on LAION-C,
-  defaults never changed; rules in this prompt fixed now". Copy PREREG_ONLINE.md unchanged to
+  2026-12-08; A = PREREG_ONLINE.md verbatim; B exploratory seed 1; C sensitivity on LAION-C, defaults never changed;
+  decision table §E and PREREG §6b fixed now". Copy PREREG_ONLINE.md unchanged to
   `PACE_FINAL/13_online/PREREG_ONLINE.md` in the same commit.
 
 ## A. Online PACE vs replay, and online cost (GPU, about 2-2.5 h)
@@ -136,8 +137,7 @@ n clusters, native flag, seeds), `fig2b.pdf`, `fig2b.png`, `RATIO.md`.
 
 ## C. rho / delta sensitivity of full PACE on LAION-C (CPU replay, about 30 min)
 
-**Precondition (fixed):** run C only if **both ON-R and ON-N passed** in A. Otherwise mark C BLOCKED and report;
-running C online needs a new decision.
+**Precondition (fixed, §E):** run C only if **both ON-R and ON-N passed** in A. Otherwise C is not run.
 
 **C1. Grid.** One factor at a time, the other at its default:
 - K2 EMA ρ ∈ {0.8, 0.9, 0.95}, with δ = 0.99;
@@ -160,27 +160,7 @@ That is 5 distinct configs. Everything else is frozen.
 
 **Outputs** in `PACE_FINAL/15_sensitivity/`: `sensitivity.csv`, `SENSITIVITY.md`.
 
-## D. Optional: seeds 2-3 for the ratio figure (GPU, about 13 h)
-
-**When:** run only after A and B are COMPLETE and the GPU is otherwise free. Stop after any stream-ratio cell if the
-researcher needs the GPU.
-
-**D1. Runs.**
-- PO_LR (the F trajectory) at r 0.10/0.25/0.75/0.90 for seeds 2 and 3, 6 streams.
-- r 0.50 seeds 2-3 already exist.
-- Lists: the PART 7 / E5A builder with the seed-k order of the main runs. Gate: every list's sha256 is recorded, and
-  the r 0.50 seed-k list reproduces the stored seed-k manifest.
-- No A0 needed: the K2 effect only uses F and F+K2.
-- DINOv2: reuse by sample id; the order changes, the images do not.
-
-**D2.** Recompute B for seeds 1-3:
-- unit = (stream, domain), seed mean;
-- same bootstrap;
-- write `ratio_full.csv` rows with seeds "1-3" next to the seed-1 rows;
-- redraw `fig2b.pdf` from the 3-seed rows;
-- keep the seed-1 figure as `fig2b_seed1.pdf`.
-
-## E. Expected wall time (RTX 5080, GPU idle)
+## D. Expected wall time (RTX 5080, GPU idle)
 
 | Section | Device | Estimate | Basis |
 |---|---|---|---|
@@ -189,9 +169,16 @@ researcher needs the GPU.
 | A4 snapshot run | GPU | about 5 min | 1 extra run |
 | B (incl. possible DINOv2 for missing ids) | CPU (+ small GPU) | 20-40 min | replay as PART 8 |
 | C | CPU | 20-30 min | 5 configs × 108 units replay |
-| D, 48 stream runs | GPU | about 13 h | about 5.5-6.7k images per domain × 10.55 ms/image × 15 domains, about 16 min per stream run |
 
-Total without D: **about 3 h**. With D: **about 16 h** (B and C overlap with D on the CPU).
+Total: **about 3 h** (about 2.2 h GPU + about 1 h CPU). If ON-R fails, A stops early and the run ends there.
+
+## E. Decision table (fixed before any number; same as PREREG_ONLINE.md §6b)
+
+| Outcome of A | What happens next |
+|---|---|
+| G0 fails, or ON-R fails | **STOP the whole PART 11.** Report the source of the difference (ViT, K2, DINOv2, RunningZ or batch order) with the first domain and batch where it appears. Do not run A3 cost, B or C. |
+| ON-R passes, ON-N passes | Paper numbers stay (replay). Record the maximum ON-N differences (logit, S, argmax %, ΔACC/ΔAUROC/ΔH) for one methodology sentence. Run A3, then B, then C. |
+| ON-R passes, ON-N fails | Run A3 (cost), then list every Table II/III row affected (each row using replayed K2 and/or DINOv2 fusion), give the online numbers available (Textures seed 1) and the GPU estimate for a full online rerun, then **stop and wait for a decision**. B is still computed, but every output is labelled "replay; ON-N failed; not for the paper". C is not run. |
 
 ## F. Final report
 
@@ -200,4 +187,4 @@ Append "PART 11 (A11)" to TIER2_REPORT.md:
 - the online cost table next to the summed-component table, with the differences named;
 - the Fig 2(b) statements from RATIO.md;
 - the sensitivity sentence from SENSITIVITY.md;
-- what is still single-seed.
+- what is still single-seed (all of B; seeds 2-3 are a later, separate decision).
