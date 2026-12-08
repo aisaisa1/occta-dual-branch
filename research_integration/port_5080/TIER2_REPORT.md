@@ -20,3 +20,11 @@ exploratory, label "replay; PART 11 A ON-R FAIL (literal), replay within 0.01 H 
 K2 ΔH CI95 lower bound > 0 at all five ratios for both systems; the effect is smaller with DINOv2 at 5/5 ratios
 (r 0.10: PACE full +0.33 vs ViT-only +0.74; r 0.90: +0.36 vs +0.67). r > 0.5 is non-native (A7).
 PART 11 C not run (A failed, §E). Files `PACE_FINAL/14_ratio_full/`; commit f6162c9.
+
+## PART 10 (A10), K2 plug-in, B1 + B2 seed 1, 2026-12-09 overnight
+
+Wrapper gate, G-parity, G-head, G-lin, G-score PASS for ostta / eataunient / doco; STAMP BLOCKED from code (G-lin).
+IN-C energy ΔH: ostta +2.85 [+0.75, +4.95], eataunient −0.60 [−1.98, +0.65], doco +0.49 [+0.36, +0.61];
+LAION-C energy ΔH: +5.29 / +1.07 / +0.38. Native-score ΔH positive for all 6 (method, bench) cells. §6 rule:
+**claim G SUPPORTED** (a 2/3, b 3/3, c none). GPU ≈ 6 h (B1 4.4 h, B2 1.8 h). B3 (seeds 2-3) running.
+Files `PACE_FINAL/10_k2_plugin/`.

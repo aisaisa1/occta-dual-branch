@@ -1,0 +1,23 @@
+{
+ "claim_G": "SUPPORTED",
+ "valid": [
+  "ostta",
+  "eataunient",
+  "doco"
+ ],
+ "a_methods_pass": [
+  "ostta",
+  "doco"
+ ],
+ "b_methods_pass": [
+  "ostta",
+  "eataunient",
+  "doco"
+ ],
+ "c_violations": [],
+ "rule": "section 6 (fixed in A10)",
+ "G_parity": {
+  "max_abs_dH_vs_01_main_M2": 0.0,
+  "pass": true
+ }
+}
