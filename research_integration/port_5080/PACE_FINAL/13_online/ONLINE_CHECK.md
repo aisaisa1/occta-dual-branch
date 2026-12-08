@@ -87,3 +87,14 @@ The second is a reproducibility finding about the stored PO_LR runs (one KMeans 
 vs replay. Its effect on this stream's PACE means is ≤ 0.02 pp (H 78.099 → 78.091). Whether the paper may keep the
 replay numbers, and whether to rerun or accept this, is the researcher's decision. Per §E, PART 11 stops here and the
 summed-component cost table is not replaced (A3 not run).
+
+## Closure (researcher decision 2026-12-08, amendment `amendment_A11_closure_2026_12_08` in `../experiment_config.yaml`)
+
+1. The ON-R **FAIL stands literally**. Its sources are (a) the DINOv2 batch 64 vs 128 numerical difference (max 2.1e-5
+   fp32) and (b) the stored PO_LR trajectory, which is not bitwise reproducible from domain 10 on because of one K-Means
+   admission flip.
+2. Evidence that the replay is correct: domains 00-09 metric differences 0.0000 pp; 15-domain stream-mean H replay
+   78.099 vs ON-R 78.091 vs ON-N 78.089 (≤ 0.01 pp).
+3. **Sentence allowed in the paper:** the replay matches the online evaluation within 0.01 H-score points on the tested
+   stream (Textures, seed 1, stream mean; per-domain |ΔH| reaches 0.11 pp).
+4. No trajectory rerun; the ≤ 0.02 pp effect is accepted. A3, A4, B and C are not run. **PART 11 is closed.**

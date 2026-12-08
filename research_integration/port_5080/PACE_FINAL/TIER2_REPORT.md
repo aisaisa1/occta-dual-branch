@@ -156,3 +156,6 @@ seed 1, 15 domains, online in one process (frozen harness PO_LR → K2 → DINOv
 - Cost table: not measured (A3 not run); the paper's summed-component table stands unreplaced. Fig 2(b) and the
   sensitivity sentence: not produced. Only the B membership check ran (CPU, no numbers): 1,890 r 0.75/0.90 ids are absent
   from the r 0.50 DINOv2 cache (`14_ratio_full/dino_reuse_manifest.csv`).
+- **Closure (researcher decision 2026-12-08, `amendment_A11_closure_2026_12_08`):** the FAIL stands literally. Paper
+  sentence: the replay matches the online evaluation within 0.01 H-score points on the tested stream (Textures seed 1,
+  stream mean). No trajectory rerun (the ≤ 0.02 pp effect is accepted). A3/A4/B/C not run; PART 11 closed.

@@ -14,3 +14,12 @@ part11:
   order: [A, B, C]
   C_precondition: "run C only if both ON-R and ON-N pass in A (§E)"
   data: "5080 only; no 3060 file, number or figure"
+amendment_A11_closure_2026_12_08: >-
+  Researcher decision 2026-12-08, after the PART 11 A results (0aff074). (1) The ON-R FAIL stands literally; no threshold is
+  changed. Sources of the failure: (a) DINOv2 numerical difference between batch 64 (online) and batch 128 (cache),
+  max 2.1e-5 in fp32; (b) the stored PO_LR trajectory (Textures seed 1) is not bitwise reproducible from domain 10 on,
+  because of one K-Means admission flip (domain 10, batch 2). Evidence that the replay is correct: domains 0-9 metric
+  differences 0.0000 pp (ON-R); 15-domain stream-mean H replay 78.099 vs ON-R 78.091 vs ON-N 78.089 (<= 0.01 pp).
+  Conclusion allowed in the paper: the replay matches the online evaluation within 0.01 H-score points on the tested
+  stream (Textures, seed 1, stream mean; per-domain |dH| up to 0.11 pp). (2) No trajectory rerun; the <= 0.02 pp effect is
+  accepted. (3) A3, A4, B and C are not run; PART 11 is closed.
