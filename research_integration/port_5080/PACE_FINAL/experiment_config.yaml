@@ -1,0 +1,16 @@
+# PACE_FINAL amendments not tied to one experiment folder.
+# A7: 00_protocol/frozen_config.yaml; A8: 05_unknown_ratio/full_pace/experiment_config.yaml;
+# A9 / A10: prompts only (2b93d96, b1a29e5), never committed as amendments; A12: ../sm12/experiment_config.yaml.
+amendment_A11: >-
+  PART 11, researcher decision 2026-12-08; A = PREREG_ONLINE.md verbatim; B exploratory seed 1; C sensitivity on
+  LAION-C, defaults never changed; decision table §E and PREREG §6b fixed now.
+  A11 di-commit setelah A12 (SM12, b8108c7); penomoran amandemen tidak mencerminkan urutan waktu; urutan sah = urutan
+  commit.
+part11:
+  prompt: research_integration/port_5080/PART11_5080_ONLINE_RATIO_SENS_PROMPT.md
+  prereg: 13_online/PREREG_ONLINE.md   # byte-identical copy of ../AUDIT_ICIP/PREREG_ONLINE.md
+  outputs: {A: 13_online/, B: 14_ratio_full/, C: 15_sensitivity/}
+  note_folders: "09_sensitivity (existing) is unrelated to PART 11 C."
+  order: [A, B, C]
+  C_precondition: "run C only if both ON-R and ON-N pass in A (§E)"
+  data: "5080 only; no 3060 file, number or figure"
