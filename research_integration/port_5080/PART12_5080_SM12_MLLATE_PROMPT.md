@@ -1,4 +1,4 @@
-# PART 11 (RTX 5080): SM12 ML-late screen (PROTOCOL_SM12_MLLATE.md, frozen 1249b21)
+# PART 12 (RTX 5080): SM12 ML-late screen (PROTOCOL_SM12_MLLATE.md, frozen 1249b21)
 
 Question: does adding the CLS moment terms of ViT blocks 10-11 to DOCO's native layer-12 alignment term raise the ACC
 of F = PO_LR, without lowering PACE H (F + K2 + DINOv2)? Arms PO_LR_MLL3 (layers 10, 11, 12) and PO_LR_MLL2 (11, 12),
@@ -19,7 +19,7 @@ decision outside this prompt.
   failure stop and report.
 - Commit to setup-5080, no npz/pt. Text files LF (check with Python `open(f,'rb').read().count(b'\r\n')`; `grep -c $'\r'`
   can miscount). End commit messages with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
-- Commit `experiment_config.yaml` with amendment **A11** ("PART 11, researcher decision 2026-12-05, before any number;
+- Commit `experiment_config.yaml` with amendment **A12** ("PART 12, researcher decision 2026-12-05, before any number;
   SM12 ML-late screen per PROTOCOL_SM12_MLLATE.md (frozen 1249b21): arms PO_LR_MLL3 / PO_LR_MLL2, Places365 seed 1;
   selection = higher mean F ACC; PASS = dACC >= +0.50 and >= 9/15 domains, no domain < PO_LR - 5 pp, PACE H >= PO_LR
   PACE H - 0.10") before the first GPU job.

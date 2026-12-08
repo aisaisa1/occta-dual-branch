@@ -1,5 +1,5 @@
-# PART 11 (PART11_5080_SM12_MLLATE_PROMPT.md), RTX 5080. Written and committed before any SM12 number or GPU job.
-amendment_A11: "PART 11, researcher decision 2026-12-05, before any number; SM12 ML-late screen per PROTOCOL_SM12_MLLATE.md (frozen 1249b21): arms PO_LR_MLL3 / PO_LR_MLL2, Places365 seed 1; selection = higher mean F ACC; PASS = dACC >= +0.50 and >= 9/15 domains, no domain < PO_LR - 5 pp, PACE H >= PO_LR PACE H - 0.10"
+# PART 12 (PART12_5080_SM12_MLLATE_PROMPT.md), RTX 5080. Written and committed before any SM12 number or GPU job.
+amendment_A12: "PART 12, researcher decision 2026-12-05, before any number; SM12 ML-late screen per PROTOCOL_SM12_MLLATE.md (frozen 1249b21): arms PO_LR_MLL3 / PO_LR_MLL2, Places365 seed 1; selection = higher mean F ACC; PASS = dACC >= +0.50 and >= 9/15 domains, no domain < PO_LR - 5 pp, PACE H >= PO_LR PACE H - 0.10"
 protocol: research_integration/strong_method/PROTOCOL_SM12_MLLATE.md (frozen 1249b21)
 harness: research_integration.strong_method.run_sm12 (VRDD_HARNESS=run_sm12), equal to make_run_sm12.py output (unit test M0)
 arms:
@@ -20,3 +20,7 @@ environment_note: >-
   targets saved in ~/DOCO_5080_rw/symlinks_mnt_data_recovery.bak.tsv); VRDD_DATA_ROOT, VRDD_P1_ROOT, DB1_CAND_ROOT
   overridden after sourcing env_5080.sh (tracked env file unchanged). Same files, path only.
 part10_note: "PART 10 (prompt b1a29e5) has not been run on this machine; no PART 10 job running or queued at SM12 start."
+relabel_2026_12_08: >-
+  Researcher decision 2026-12-08: this SM12 amendment, first committed as A11 / PART 11 in 0e34510 (before any SM12
+  number or GPU job), is relabelled A12 / PART 12 because PART 11 / A11 is taken by the online ratio-sensitivity plan
+  (PART11_5080_ONLINE_RATIO_SENS_PROMPT.md, 4c36a9b). Content, gates and timing unchanged; label only.
