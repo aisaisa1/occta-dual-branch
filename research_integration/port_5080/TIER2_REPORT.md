@@ -12,3 +12,11 @@ Gate vs TABLES_PART2 max |Δ| 0.0. Frozen rule (dACC ≥ +0.50 and PACE H ≥ �
 **PO_LR_MLL2** (dACC +0.91 vs PO_LR, 11/15 domains up, min −0.56; PACE F+K2+DINOv2 H 77.77 vs 76.90, +0.87, 15/15 up).
 MLL3: dACC +0.31 (8/15 up), PACE H +0.79. Per the queue, no further seed or stream without an amendment
 (**decision needed**). Files: `strong_method/SM12_REPORT.json`, `port_5080/sm12/runs/`, `port_5080/logs/sm12_*`; commit b1b1d00.
+
+## PART 11 B (A11), Fig 2(b), 2026-12-08 overnight
+
+Gates P8-parity (540 rows bitwise) and S0 PASS; 1,890 DINOv2 ids newly inferred, 1,092,510 reused. IN-C seed 1,
+exploratory, label "replay; PART 11 A ON-R FAIL (literal), replay within 0.01 H per closure amendment".
+K2 ΔH CI95 lower bound > 0 at all five ratios for both systems; the effect is smaller with DINOv2 at 5/5 ratios
+(r 0.10: PACE full +0.33 vs ViT-only +0.74; r 0.90: +0.36 vs +0.67). r > 0.5 is non-native (A7).
+PART 11 C not run (A failed, §E). Files `PACE_FINAL/14_ratio_full/`; commit f6162c9.
