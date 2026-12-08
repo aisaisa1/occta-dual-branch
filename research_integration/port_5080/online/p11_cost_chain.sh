@@ -2,8 +2,8 @@
 # PART 11 A3/A4: online cost of 4 configs, mode ON-N, Textures domain 01 from the stored domain-00 boundary of its trajectory.
 # 3 repeats, configs rotated by the first 3 rows of a 4x4 Latin square; fresh process per run; GPU must be idle before each.
 # Domain-00 boundary dirs are symlinks (nothing copied): PO_LR -> main/textures/PO_LR/00_gaussian_noise;
-# A0 seed 1 -> P1 cache textures/domains/00_gaussian_noise (+ a COMPLETE.json marker; the harness A0 parity gate then checks
-# every batch of domain 01 bitwise against the P1 cache, and the domain-01 boundary against P1).
+# A0 seed 1 -> p11_a0src/textures/A0/00_gaussian_noise (fresh A0 domain-00 run, bitwise gated against the P1 cache; the harness
+# A0 parity gate also checks every batch of domain 01 and the domain-01 boundary against P1).
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 source research_integration/port_5080/online/env_p11.sh
@@ -19,8 +19,7 @@ for rep in 1 2 3; do
       if [ "$arm" = PO_LR ]; then
         for f in COMPLETE.json boundary_state.pt po_state.pt; do ln -s "$R/main/textures/PO_LR/00_gaussian_noise/$f" "$d/$f"; done
       else
-        ln -s "$VRDD_P1_ROOT/textures/domains/00_gaussian_noise/boundary_state.pt" "$d/boundary_state.pt"
-        echo '{"complete": true, "note": "PART 11 A3 marker: boundary_state.pt is a symlink to the P1 cache domain 00 (A0 seed 1)"}' > "$d/COMPLETE.json"
+        for f in COMPLETE.json boundary_state.pt; do ln -s "$R/p11_a0src/textures/A0/00_gaussian_noise/$f" "$d/$f"; done
       fi
     fi
     n=$(nvidia-smi --query-compute-apps=pid --format=csv,noheader | wc -l)

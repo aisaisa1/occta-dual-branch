@@ -159,3 +159,10 @@ seed 1, 15 domains, online in one process (frozen harness PO_LR → K2 → DINOv
 - **Closure (researcher decision 2026-12-08, `amendment_A11_closure_2026_12_08`):** the FAIL stands literally. Paper
   sentence: the replay matches the online evaluation within 0.01 H-score points on the tested stream (Textures seed 1,
   stream mean). No trajectory rerun (the ≤ 0.02 pp effect is accepted). A3/A4/B/C not run; PART 11 closed.
+- **A3/A4 online cost (researcher decision 2026-12-08, outside §E, `8e474d2`):** Textures domain 01, ViT and DINOv2 in one GPU
+  process, 3 repeats. Peak allocated: DOCO+P1 3.687, PACE ViT-only 3.688, DOCO+DINOv2 4.840, PACE full 4.840 GiB (std 0).
+  Peak reserved: 4.570 / 4.531 / 5.574 / 5.922 GiB. GPU compute per domain: 65.7 / 67.9 / 128.3 / 130.9 s.
+  PACE ViT-only vs DOCO+P1 = +1.09 MiB allocated: the PersistentAdamW state (~49 KiB) plus within-trajectory spread. The
+  peak follows the number of admitted samples (≈ 78 MiB each, in the `forward_and_adapt` backward). The paper's
+  9.17 vs 7.35 GiB is a reserved-maximum artefact over different run sets. No accumulating tensor (growth 0 MiB).
+  Details: `13_online/ONLINE_CHECK.md`, `13_online/cost_online.csv`.

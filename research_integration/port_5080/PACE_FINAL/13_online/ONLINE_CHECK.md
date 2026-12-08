@@ -98,3 +98,100 @@ summed-component cost table is not replaced (A3 not run).
 3. **Sentence allowed in the paper:** the replay matches the online evaluation within 0.01 H-score points on the tested
    stream (Textures, seed 1, stream mean; per-domain |ΔH| reaches 0.11 pp).
 4. No trajectory rerun; the ≤ 0.02 pp effect is accepted. A3, A4, B and C are not run. **PART 11 is closed.**
+
+## A3 / A4 online cost (researcher decision 2026-12-08, `amendment_A11_cost_2026_12_08`, committed `8e474d2` before measuring)
+
+Run outside §E. One process per run, with the ViT (frozen harness) and DINOv2-L both on the GPU; DINOv2 runs online on
+the same 64 images, with no cache. Setup:
+- Textures domain 01 (shot_noise), 156 batches of 64.
+- Each run starts from the domain-00 boundary of its own trajectory:
+  - PO_LR: the stored `main` run;
+  - A0: fresh run `p11_a0src`, bitwise gated against the P1 cache on every batch and on the boundary.
+- Batch 0 is warm-up and is not counted. 3 repeats, configs rotated by the first 3 rows of a 4×4 Latin square, fresh
+  process each time, GPU idle before each run.
+- Before each config: `torch.cuda.empty_cache()`, `reset_peak_memory_stats()`, `synchronize()`.
+- Peak memory is read per batch, with a reset after each read; the reported peak is the max over batches 1-155.
+- Code: `online/pace_online.py --cost`, `online/p11_cost_chain.sh`. Every run is a row in `cost_online.csv`, plus
+  mean / std rows and one diagnostic row.
+
+| config | peak **allocated** GiB | peak reserved GiB | GPU compute s (b1-155) | ms/img (GPU) | wall s/domain (harness, incl. image loading) |
+|---|---|---|---|---|---|
+| DOCO+P1 (A0) | **3.687 ± 0.000** | 4.570 ± 0.000 | 65.7 ± 0.6 | 6.62 ± 0.06 | 109.3 ± 28.0 |
+| PACE ViT-only (PO_LR + K2) | **3.688 ± 0.000** | 4.531 ± 0.000 | 67.9 ± 0.8 | 6.84 ± 0.08 | 410.7 ± 36.6 (see note: 118.0 with 1 BLAS thread) |
+| DOCO+DINOv2 (A0 + DINOv2 + LOGP/RunningZ) | **4.840 ± 0.000** | 5.574 ± 0.000 | 128.3 ± 0.2 | 12.93 ± 0.02 | 197.3 ± 13.0 |
+| PACE full (PO_LR + K2 + DINOv2 + fusion) | **4.840 ± 0.000** | 5.922 ± 0.000 | 130.9 ± 0.5 | 13.20 ± 0.05 | 188.9 ± 6.2 |
+
+Mean ± std (ddof 1) over the 3 repeats. Memory is exactly repeatable (std 0); in MiB the allocated peaks are 3775.4 /
+3776.5 / 4956.5 / 4956.2.
+
+**Next to the paper's summed-component table** (`TABLES_PART2_5080.json` → `efficiency`):
+
+| system | paper VRAM (reserved, max over runs; parallel = sum) | online peak reserved / allocated | paper s/domain (sum of components) | online wall s/domain |
+|---|---|---|---|---|
+| DOCO+P1 | 7.35 | 4.57 / 3.69 | 103.9 | 109.3 |
+| PACE ViT-only | 9.17 | 4.53 / 3.69 | 105.5 | 410.7 (118.0 with 1 BLAS thread) |
+| DOCO+DINOv2 | 12.69 parallel / 7.35 sequential | 5.57 / 4.84 | 165.6 | 197.3 |
+| PACE full | 14.50 parallel / 9.17 sequential | 5.92 / 4.84 | 167.2 | 188.9 |
+
+The differences have three sources:
+1. The paper's VRAM is the **maximum `max_memory_reserved` over 254 / 378 runs** (all streams, seeds, benchmarks).
+   Here it is one domain, read in one process.
+2. The paper's "parallel" value **sums** two peaks measured in separate processes. Online, the ViT and DINOv2 share
+   one process and one caching allocator. DINOv2 adds 1,181 MiB allocated, which is exactly its weight footprint (pre-batch baseline 1878.4 vs 697.3 MiB; peak
+   4956.5 vs 3775.4 MiB). Its inference activations do not raise the peak, which stays in the ViT adaptation backward.
+3. The paper's DINOv2 time was measured offline at batch 128 with 8 DataLoader workers. Online, the 64 images are
+   decoded a second time on the main thread for the DINOv2 transform, which adds wall time outside the GPU (wall 189-197 s
+   vs GPU 128-131 s).
+
+**Wall time of PACE ViT-only:**
+- The 410.7 s is CPU contention, not GPU cost. Its GPU compute is 67.9 s, against 65.7 s for DOCO+P1.
+- A diagnostic run with `OPENBLAS_NUM_THREADS=1` (not one of the 3 repeats) gives a 118.0 s wall, with the same
+  67.8 s GPU, the same peak and the same ACC.
+- Cause: the K2 float64 matmul (`(x − μ)/σ · σ_s + μ_s` then `@ W.T`, `pace_online.py:k2_on_features`) runs on
+  OpenBLAS with 24 threads, which then compete with the harness's single-threaded image decoding between batches.
+- In PACE full, the DINOv2 forward and second decode sit between these calls, and the slowdown does not appear there
+  (188.9 s). For a fair cost figure, K2 should run with 1 BLAS thread or on the GPU.
+- The wall times of all configs also include image decoding from the ntfs-3g data disk. Its spread (A0: 89.6 to
+  140.0 s) is disk / page-cache noise, so **GPU compute is the stable time metric**.
+
+**A4, accumulated tensors:** `memory_allocated()` after every batch grows by **0.00 MiB** from batch 1 to batch 155 in all
+12 runs (threshold 64 MiB). Nothing accumulates, so no `memory_snapshot()` run was needed and nothing was changed.
+
+### Where the PACE ViT-only vs DOCO+P1 memory difference comes from
+
+Measured in the same domain and process setup, **the difference is +1.09 MiB allocated (3776.5 vs 3775.4 MiB, +0.03 %),
+and −39 MiB reserved.** F and K2 do not add a meaningful tensor:
+
+1. **PersistentAdamW state** (`strong_method/run_sm8.py:65-83`):
+   - `exp_avg` and `exp_avg_sq` of `model.model.prompts` ([8, 768] fp32, 6,144 elements, 24 KiB each) plus `step`;
+   - loaded from `po_state.pt` at `run_sm8.py:292-293`;
+   - measured in the pre-batch baseline: +49,664 B = 2 × 24,576 B + `step` + 512-B allocator rounding (697.356 vs
+     697.309 MiB);
+   - during each refine step, `PersistentAdamW.build` clones the state into the new AdamW (`run_sm8.py:75`), and
+     `harvest` clones it back after the step (`run_sm8.py:83`). That is at most about another 48 KiB at a time. DOCO's
+     native AdamW (A0) creates the same two buffers at its own `step`, so only the carried copy is extra.
+2. **K2 online** (`online/pace_online.py:102-103`, `head_hook`; `:105-119`, `features_for`):
+   - the hook on `vit.head` keeps references to the head input / output of each head call of the batch
+     (≤ 64 × 768 and 64 × 1000 fp32 per call; `.detach().float()` on fp32 is an alias, so no copy), until the K2 step
+     reads the matching rows;
+   - `features_for` builds a [64, m, 1000] bool comparison (≤ 4 MiB transient, after the backward);
+   - K2 itself runs on the CPU (float64 numpy), so it uses no GPU memory.
+3. **What actually sets the peak** for both configs is the number of samples DOCO admits for adaptation in the batch:
+   - `forward_and_adapt` (`imagenet/method/doco.py:409-431`) runs `model.forward_features(x)` with autograd on the
+     admitted samples (`:410`) and keeps the activations until `loss.backward()` (`:430`);
+   - a per-batch fit gives peak ≈ 796 MiB + 78.4 MiB × n_admitted, for A0 and for PO_LR alike (slopes 78.41 vs 78.45);
+   - both runs peak at a batch with n_admitted = 38 (A0 batch 32, PO_LR batch 67);
+   - between batches with the same n_admitted, the peak varies by −5.8 to +11.3 MiB, from batch content and the
+     size of the OOD inference forward. So the 1.09 MiB cannot be split exactly between items 1-2 and the different
+     trajectory; it lies inside that spread.
+4. **Reserved is lower for PACE ViT-only** (4.531 vs 4.570 GiB). This is caching-allocator history (block sizes that
+   follow the varying admitted counts), not a tensor of F.
+
+**Consequence for the paper's 9.17 vs 7.35 GiB:**
+- That difference is not a tensor of F. It comes from comparing `max_memory_reserved` maxima over different run sets.
+- In the IN-C runs that I could scan (182 A0 and 270 PO_LR runs), the largest reserved peak is 7.350 GiB for A0 and
+  8.654 GiB for PO_LR. Both peaks occur in a run whose largest batch admitted 47 samples (ssb_hard, jpeg_compression).
+- So at the same admission count, reserved differs by 1.3 GiB between runs. Reserved follows the allocator's history,
+  while allocated follows n_admitted (correlation of max n_admitted with peak reserved: 0.69-0.70).
+- The paper should report `max_memory_allocated` (here 3.69 GiB for both) or say that F adds about 49 KiB of optimizer
+  state.

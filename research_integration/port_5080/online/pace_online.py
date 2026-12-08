@@ -89,6 +89,7 @@ class Online:
         self.timing = []  # per batch: (gpu_interval_s, mem_allocated_after)
         self.timed = False
         self.batch = 0
+        self.batch_peaks = []  # cost mode: (peak_alloc, peak_reserved, n_admitted, n) per batch
 
     def load_dino_batch(self, paths):
         if self.dino_on:
@@ -151,7 +152,10 @@ class Online:
         self.head_equals_k2_W = bool(isinstance(head, torch.nn.Linear) and
                                      np.array_equal(head.weight.detach().double().cpu().numpy(), FK.W) and
                                      np.array_equal(head.bias.detach().double().cpu().numpy(), FK.B))
-        head.register_forward_hook(self.head_hook)
+        if self.k2_on:  # the feature hook is part of the K2 online cost only
+            head.register_forward_hook(self.head_hook)
+        self.prompt_numel = int(model.model.prompts.numel())
+        self.prompt_dtype = str(model.model.prompts.dtype)
         native = model.forward
         depth = [0]
 
@@ -161,12 +165,19 @@ class Online:
             depth[0] += 1
             try:
                 self.head_calls = []
-                torch.cuda.synchronize(); t0 = time.perf_counter()
+                torch.cuda.synchronize()
+                if self.batch == 0:
+                    self.alloc_before_b0 = torch.cuda.memory_allocated()
+                t0 = time.perf_counter()
                 o = native(*a, **k)
                 res = self.after_forward(o) if (self.k2_on or self.dino_on) else {}
                 torch.cuda.synchronize(); dt = time.perf_counter() - t0
                 self.head_calls = []
                 self.timing.append((dt, torch.cuda.memory_allocated(), time.perf_counter()))
+                if self.timed:  # per-batch peaks (reset after reading, so batch 0 = warm-up can be excluded)
+                    self.batch_peaks.append((torch.cuda.max_memory_allocated(), torch.cuda.max_memory_reserved(),
+                                             int(o[4].sum()), int(o[4].numel())))
+                    torch.cuda.reset_peak_memory_stats()
                 self.batch += 1
                 if not self.timed:
                     for kk, v in res.items():
@@ -225,6 +236,9 @@ def run_cost(cfg, tag):
     t_load = time.perf_counter() - T_PROC
     install_wrappers(onl)
     onl.timed = True
+    # researcher procedure 2026-12-08: before each config (fresh process; DINOv2 already loaded on the GPU; the frozen harness
+    # builds the ViT inside S.run and calls reset_peak_memory_stats again right before its batch loop, run_sm8.py:329)
+    torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize()
     S.run(arm, 1, None, tag, 1)
     out = S.RUNS / tag / STREAM / arm / f"01_{S.G.DOMAINS[1]}"
     m = json.loads((out / "metrics.json").read_text())
@@ -237,13 +251,20 @@ def run_cost(cfg, tag):
            "proc_wall_s": time.perf_counter() - T_PROC, "model_load_s_before_harness": t_load,
            "harness_runtime_s": m["runtime_s"], "timed_span_s_b1_155": span, "gpu_compute_s_b1_155": gpu,
            "ms_per_image_gpu": 1000 * gpu / (155 * 64), "ms_per_image_span": 1000 * span / (155 * 64),
-           "peak_reserved_gib": torch.cuda.max_memory_reserved() / 2**30,
-           "peak_allocated_gib": torch.cuda.max_memory_allocated() / 2**30,
+           "peak_allocated_gib": max(p[0] for p in onl.batch_peaks[1:]) / 2**30,  # batches 1-155 (warm-up excluded)
+           "peak_reserved_gib": max(p[1] for p in onl.batch_peaks[1:]) / 2**30,
+           "peak_allocated_gib_incl_b0": max(p[0] for p in onl.batch_peaks) / 2**30,
+           "peak_reserved_gib_incl_b0": max(p[1] for p in onl.batch_peaks) / 2**30,
+           "alloc_before_b0_mib": onl.alloc_before_b0 / 2**20,
+           "argmax_peak_batch": int(np.argmax([p[0] for p in onl.batch_peaks[1:]])) + 1,
+           "per_batch_peak_alloc_mib": [p[0] / 2**20 for p in onl.batch_peaks],
+           "per_batch_n_admitted": [p[2] for p in onl.batch_peaks],
+           "prompt_numel": onl.prompt_numel, "prompt_dtype": onl.prompt_dtype,
            "alloc_b1_mib": mem[1] / 2**20, "alloc_b155_mib": mem[155] / 2**20,
            "alloc_growth_mib": (mem[155] - mem[1]) / 2**20, "alloc_per_batch_mib": [x / 2**20 for x in mem],
            "acc": m.get("acc"), "device": torch.cuda.get_device_name(0)}
     (out / "cost.json").write_text(json.dumps(res, indent=1))
-    print("COST", json.dumps({k: v for k, v in res.items() if k != "alloc_per_batch_mib"}), flush=True)
+    print("COST", json.dumps({k: v for k, v in res.items() if not k.startswith(("alloc_per", "per_batch"))}), flush=True)
 
 
 if __name__ == "__main__":
