@@ -3,3 +3,4 @@
 2026-12-08 21:53:36	PART11_C	SKIPPED	A (ON-R) failed: C not run per §E
 2026-12-08 21:53:40	PART10_stamp	BLOCKED	G-lin from code: output = mean of softmax over views (imagenet/method/stamp.py:186-217); no GPU run
 2026-12-08 21:55:29	PART10_wrapper_gate	PASS	PACE_FINAL/10_k2_plugin/wrapper_gate.json
+2026-12-08 21:55:47	PART10_source_moments	DONE	source_moments_report.md
