@@ -1,0 +1,55 @@
+{
+ "mismatch": [],
+ "missing_per_seed": [
+  "imagenet_c F",
+  "laion_c F",
+  "imagenet_c w/o K2",
+  "laion_c w/o K2",
+  "imagenet_c w/o F",
+  "laion_c w/o F",
+  "imagenet_c w/o D-cls",
+  "laion_c w/o D-cls",
+  "imagenet_c w/o D-det",
+  "laion_c w/o D-det"
+ ],
+ "doco_dino_inc": {
+  "ACC": 70.2793358262108,
+  "AUROC": 85.55044962966387,
+  "H": 76.83973792311899,
+  "ACC_sd": 0.189322609446602,
+  "AUROC_sd": 0.1513999151053516
+ },
+ "doco_dino_laion": {
+  "ACC": 26.052424620132957,
+  "AUROC": 61.95822091610822,
+  "H": 33.31858436545982,
+  "ACC_sd": 0.45933497059047834,
+  "AUROC_sd": 0.906309458416953
+ },
+ "pace_sd": {
+  "imagenet_c": {
+   "computed_ddof1": [
+    0.06479132976729761,
+    0.045239006929799444,
+    0.045457091918298664
+   ],
+   "deck": [
+    0.06,
+    0.05,
+    0.05
+   ]
+  },
+  "laion_c": {
+   "computed_ddof1": [
+    0.16552776002544534,
+    0.5295862266377256,
+    0.19913037657953786
+   ],
+   "deck": [
+    0.17,
+    0.53,
+    0.2
+   ]
+  }
+ }
+}
