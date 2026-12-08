@@ -133,3 +133,26 @@ Analysis (seed 1, exploratory):
    markers, and cannot be pooled with r <= 0.5 or with Table V.
 7. More seeds: recommended (seeds 2-3 at r 0.10 / 0.25, and r 0.75 / 0.90 after PART 7) because the CI is over streams only,
    not over seeds. Not run: tier 3, needs a new decision.
+
+## PART 11 (A11): online PACE vs replay — STOPPED at A (ON-R failed, §E)
+
+Amendment A11 (`experiment_config.yaml`, `ef278ab`) and the PREREG_ONLINE copy were committed before any number. Textures
+seed 1, 15 domains, online in one process (frozen harness PO_LR → K2 → DINOv2-L batch 64 → LOGP + RunningZ). Details:
+`13_online/ONLINE_CHECK.md`.
+
+- **ON-R: FAIL.** **ON-N: FAIL** (fused argmax 96.54 % < 99.9 %). By §E the whole PART 11 stops: A3 cost, A4, B (Fig 2(b))
+  and C (ρ/δ sensitivity) were not run. Whether the paper may keep the replay numbers is the researcher's decision; the
+  evidence below shows the replay itself is not the problem.
+- Source 1, **DINOv2 batch 64 vs 128** (domain 00, batch 0): at batch 128 the in-process forward equals the cache
+  bitwise; at batch 64, fp32 |Δ| ≤ 2.1e-5. That is > 1 fp16 ulp on near-zero logits (43,171 of 149.76 M elements; never on
+  |x| ≥ 1), so the approved ≤ 1-ulp exception does not apply literally.
+- Source 2, **ViT routing**, domain 10 batch 2: one sample flips DOCO's KMeans admission, and the PO_LR trajectory
+  diverges for domains 10-14. The plain frozen harness (no online code), started from the byte-identical stored domain-09
+  boundary, reproduces the online run, not the stored 2026-11-23 run. The thread count does not matter. So the stored
+  trajectory is not bitwise reproducible today from domain 10 on; the cause (environment change or image bytes) could not
+  be isolated (`/mnt/data_recovery` not mounted).
+- Domains 00-09 (identical ViT trajectory): ON-R K2 logits ≤ 7.1e-15, metric differences 0.0000 pp, argmax ≥ 99.99 %;
+  ON-N ≤ 0.02 pp. Stream H (15 domains): replay 78.099, ON-R 78.091, ON-N 78.089.
+- Cost table: not measured (A3 not run); the paper's summed-component table stands unreplaced. Fig 2(b) and the
+  sensitivity sentence: not produced. Only the B membership check ran (CPU, no numbers): 1,890 r 0.75/0.90 ids are absent
+  from the r 0.50 DINOv2 cache (`14_ratio_full/dino_reuse_manifest.csv`).

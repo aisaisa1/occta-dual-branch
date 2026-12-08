@@ -1,0 +1,24 @@
+{
+ "det=False|batch=128": {
+  "fp16_bitwise_equal_cache": true,
+  "fp16_diff_elems": 0,
+  "max_abs_fp32_vs_cache": 0.0076465606689453125
+ },
+ "det=False|batch=64": {
+  "fp16_bitwise_equal_cache": false,
+  "fp16_diff_elems": 967,
+  "max_abs_fp32_vs_cache": 0.00765228271484375
+ },
+ "det=True|batch=128": {
+  "fp16_bitwise_equal_cache": true,
+  "fp16_diff_elems": 0,
+  "max_abs_fp32_vs_cache": 0.0076465606689453125
+ },
+ "det=True|batch=64": {
+  "fp16_bitwise_equal_cache": false,
+  "fp16_diff_elems": 967,
+  "max_abs_fp32_vs_cache": 0.00765228271484375
+ },
+ "b64_vs_b128_same_flags_max_abs_fp32": 2.09808349609375e-05,
+ "det_on_vs_off_b128_max_abs_fp32": 0.0
+}
