@@ -1,0 +1,12 @@
+{
+ "P8_parity": {
+  "pass": true,
+  "rows_compared": 540,
+  "mismatch": []
+ },
+ "S0": {
+  "pass": true,
+  "note": "S1/S2 call fused() on the same PO_LR outputs.npz array and the same DINO array; only vk differs"
+ },
+ "n_units_high": 180
+}
