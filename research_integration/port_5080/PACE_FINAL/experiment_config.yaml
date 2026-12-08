@@ -23,3 +23,15 @@ amendment_A11_closure_2026_12_08: >-
   Conclusion allowed in the paper: the replay matches the online evaluation within 0.01 H-score points on the tested
   stream (Textures, seed 1, stream mean; per-domain |dH| up to 0.11 pp). (2) No trajectory rerun; the <= 0.02 pp effect is
   accepted. (3) A3, A4, B and C are not run; PART 11 is closed.
+amendment_A11_cost_2026_12_08: >-
+  Researcher decision 2026-12-08, after the PART 11 closure: run only A3 (online cost) and A4 (accumulated tensors), outside
+  the §E decision table. Online in one process, ViT and DINOv2 both on the GPU, no DINOv2 cache. 4 configs: DOCO+P1 (A0),
+  PACE ViT-only (PO_LR + K2), DOCO+DINOv2 (A0 + DINOv2 + LOGP/RunningZ), PACE full (PO_LR + K2 + DINOv2 + fusion). One
+  ImageNet-C domain: Textures domain 01 (shot_noise), from the domain-00 boundary of its own trajectory (PO_LR: stored
+  main run; A0: a fresh A0 seed-1 domain-00 run, bitwise gated against the P1 cache, because the P1 boundary carries a
+  different protocol tag). Batch 0 = warm-up, not counted; 3 repeats; configs rotated by the first 3 rows of a 4x4 Latin
+  square; fresh process per run; GPU idle before each run. Before each config: torch.cuda.empty_cache(),
+  torch.cuda.reset_peak_memory_stats(), torch.cuda.synchronize(). Primary memory metric: max_memory_allocated over
+  batches 1-155; also max_memory_reserved; mean ± std over 3 repeats. A4: memory_allocated after every batch, growth > 64
+  MiB from batch 1 to batch 155 = accumulating, then one extra untimed run with torch.cuda.memory_snapshot(); nothing is
+  fixed. Also explain the PACE ViT-only vs DOCO+P1 memory difference with tensors and code lines.
