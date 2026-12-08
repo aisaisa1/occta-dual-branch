@@ -1,3 +1,5 @@
 2026-12-08 17:56:36	PART12_SM12	DONE	see strong_method/SM12_REPORT.json
 2026-12-08 21:53:36	PART11_B	DONE	PACE_FINAL/14_ratio_full/RATIO.md
 2026-12-08 21:53:36	PART11_C	SKIPPED	A (ON-R) failed: C not run per §E
+2026-12-08 21:53:40	PART10_stamp	BLOCKED	G-lin from code: output = mean of softmax over views (imagenet/method/stamp.py:186-217); no GPU run
+2026-12-08 21:55:29	PART10_wrapper_gate	PASS	PACE_FINAL/10_k2_plugin/wrapper_gate.json
