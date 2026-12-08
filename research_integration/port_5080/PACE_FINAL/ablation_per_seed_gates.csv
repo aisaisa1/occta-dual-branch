@@ -1,0 +1,43 @@
+benchmark,row,metric,vs_TABLES_PART2_json,pass_json,vs_factorial_csv,pass_factorial
+IN-C,PACE (full),ACC,0.0,True,0.0,True
+IN-C,PACE (full),AUROC,0.0,True,0.0,True
+IN-C,PACE (full),H,0.0,True,0.0,True
+IN-C,F,ACC,1.4210854715202004e-14,True,1.4210854715202004e-14,True
+IN-C,F,AUROC,0.0,True,0.0,True
+IN-C,F,H,1.4210854715202004e-14,True,1.4210854715202004e-14,True
+IN-C,w/o K2,ACC,0.0,True,0.0,True
+IN-C,w/o K2,AUROC,2.842170943040401e-14,True,2.842170943040401e-14,True
+IN-C,w/o K2,H,0.0,True,0.0,True
+IN-C,w/o F,ACC,0.0,True,0.0,True
+IN-C,w/o F,AUROC,0.0,True,0.0,True
+IN-C,w/o F,H,0.0,True,0.0,True
+IN-C,w/o D-cls,ACC,1.4210854715202004e-14,True,,
+IN-C,w/o D-cls,AUROC,0.0,True,,
+IN-C,w/o D-cls,H,0.0,True,,
+IN-C,w/o D-det,ACC,0.0,True,,
+IN-C,w/o D-det,AUROC,0.0,True,,
+IN-C,w/o D-det,H,0.0,True,,
+IN-C,DOCO+P1 (reference),ACC,0.0,True,0.0,True
+IN-C,DOCO+P1 (reference),AUROC,0.0,True,0.0,True
+IN-C,DOCO+P1 (reference),H,0.0,True,0.0,True
+LAION-C,PACE (full),ACC,0.0,True,0.0,True
+LAION-C,PACE (full),AUROC,0.0,True,0.0,True
+LAION-C,PACE (full),H,0.0,True,0.0,True
+LAION-C,F,ACC,0.0,True,0.0,True
+LAION-C,F,AUROC,1.4210854715202004e-14,True,1.4210854715202004e-14,True
+LAION-C,F,H,0.0,True,0.0,True
+LAION-C,w/o K2,ACC,0.0,True,0.0,True
+LAION-C,w/o K2,AUROC,0.0,True,0.0,True
+LAION-C,w/o K2,H,1.4210854715202004e-14,True,1.4210854715202004e-14,True
+LAION-C,w/o F,ACC,0.0,True,0.0,True
+LAION-C,w/o F,AUROC,1.4210854715202004e-14,True,1.4210854715202004e-14,True
+LAION-C,w/o F,H,0.0,True,0.0,True
+LAION-C,w/o D-cls,ACC,3.552713678800501e-15,True,,
+LAION-C,w/o D-cls,AUROC,0.0,True,,
+LAION-C,w/o D-cls,H,0.0,True,,
+LAION-C,w/o D-det,ACC,0.0,True,,
+LAION-C,w/o D-det,AUROC,1.4210854715202004e-14,True,,
+LAION-C,w/o D-det,H,0.0,True,,
+LAION-C,DOCO+P1 (reference),ACC,3.552713678800501e-15,True,3.552713678800501e-15,True
+LAION-C,DOCO+P1 (reference),AUROC,0.0,True,0.0,True
+LAION-C,DOCO+P1 (reference),H,3.552713678800501e-15,True,3.552713678800501e-15,True
