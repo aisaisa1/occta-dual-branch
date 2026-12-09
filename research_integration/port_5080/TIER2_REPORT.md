@@ -28,3 +28,11 @@ IN-C energy ΔH: ostta +2.85 [+0.75, +4.95], eataunient −0.60 [−1.98, +0.65]
 LAION-C energy ΔH: +5.29 / +1.07 / +0.38. Native-score ΔH positive for all 6 (method, bench) cells. §6 rule:
 **claim G SUPPORTED** (a 2/3, b 3/3, c none). GPU ≈ 6 h (B1 4.4 h, B2 1.8 h). B3 (seeds 2-3) running.
 Files `PACE_FINAL/10_k2_plugin/`.
+
+## SM13 (A13, A13-G3) TRIADE-MLL2 stage 2, 2026-12-10
+
+T-M1 = TRIADE+DINOv2+K2 with PO_LR_MLL2 in the class branch (AUROC unchanged by construction). Gates G1 0.0, G3 True.
+IN-C (5 streams × 15 domains, seed mean, 75 units): mean ΔH +0.209, CI95 [+0.141, +0.275], wins 51/75 → CONFIRMED-IN-C.
+LAION-C (36 units): mean ΔH +1.544, wins 34/36, min stream mean +0.749 (ssb_hard) → NO-HARM.
+**Verdict CONFIRMED** (TRIADE-MLL2 improves TRIADE). Places365 dev seeds 1-3 +0.298. GPU ≈ 13 h.
+Files `PACE_FINAL/16_triade_mll2/STAGE2.md`, `verdict.json`, `stage2_per_domain.csv`.
