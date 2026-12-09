@@ -1,0 +1,26 @@
+{
+ "gates": {
+  "G1_max_abs": 0.0,
+  "G2_max_abs": 0.0,
+  "G3": false,
+  "pass": false
+ },
+ "stage1": {
+  "mean_dH": 0.36421817871609125,
+  "wins": 13,
+  "min_dH": -0.2152148613710807,
+  "mean_dACC": 0.5702457264957275,
+  "mean_dAUROC": 0.0,
+  "T|acc": 70.58360042735042,
+  "T|auroc": 86.74737806986906,
+  "T|h": 77.70328980383016,
+  "T-M1|acc": 71.15384615384616,
+  "T-M1|auroc": 86.74737806986906,
+  "T-M1|h": 78.06750798254626,
+  "PACE-MLL2|acc": 71.15384615384616,
+  "PACE-MLL2|auroc": 86.03481943973605,
+  "PACE-MLL2|h": 77.76833999130193
+ },
+ "verdict": "BLOCKED",
+ "blocked_cause": "G3 as implemented in sm13_analyze.py also required the per-sample 'used' arrays of PO_LR, PO_LR_MLL2 and PO_LR_ALL to be equal. 'used' is the per-batch admission mask written by the harness (run_sm12.py:477-509, n_used), an adaptation output that legitimately differs between arms (PO_LR_ALL admits all 9984; PO_LR 4334-5395; PO_LR_MLL2 4422-5204 per domain). The protocol's G3 asks only for identical labels and sample order. Labels of PO_LR, PO_LR_MLL2, PO_LR_ALL and the DINOv2 cache are identical in all 15 domains. Implementation defect, not a data defect; not corrected after the numbers were printed -> 'perlu keputusan'. Stage 2 not started (A13: BLOCKED -> stop)."
+}
