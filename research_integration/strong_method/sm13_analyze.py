@@ -5,8 +5,9 @@ Systems, per (benchmark, stream, seed), domains in order with continual K2 / Run
   T-M1  = the same with PO_LR_MLL2 in the class branch only (own K2 state); score path unchanged
   PACE-MLL2 = F+K2+DINOv2 with PO_LR_MLL2 (descriptive)
 Gates: G1 T == tables_part2.stream_seed row 'TRIADE+DINOv2+K2' per domain (<= 1e-9); G2 (stage 1) PACE-MLL2 ==
-sm12_analyze.rows_for('PO_LR_MLL2') per domain (<= 1e-9); G3 labels and 'used' arrays of PO_LR_MLL2, PO_LR_ALL and the
-DINOv2 cache identical per domain (the stored outputs carry no sample ids; label sequence + used mask is the check).
+sm12_analyze.rows_for('PO_LR_MLL2') per domain (<= 1e-9); G3 (as amended in A13-G3) label sequences of PO_LR, PO_LR_MLL2,
+PO_LR_ALL and the DINOv2 cache identical per domain (the stored outputs carry no sample ids, so the label sequence is the
+sample-order check; the per-arm 'used' admission masks differ by design and are not compared).
   python -B -m research_integration.strong_method.sm13_analyze stage1
   python -B -m research_integration.strong_method.sm13_analyze stage2
 Writes PACE_FINAL/16_triade_mll2/.
@@ -50,8 +51,7 @@ def stream(bn, st, seed):
         if zf is None or zm is None or za is None or not fd.is_file():
             return None, f"{bn} {st} s{seed} {k}: PO_LR={zf is not None} {ARM}={zm is not None} PO_LR_ALL={za is not None} DINO={fd.is_file()}"
         zd = np.load(fd); y = zf["labels"]
-        g3 &= bool(np.array_equal(zm["labels"], y) and np.array_equal(za["labels"], y) and np.array_equal(zd["labels"], y)
-                   and np.array_equal(zm["used"], za["used"]) and np.array_equal(zf["used"], zm["used"]))
+        g3 &= bool(np.array_equal(zm["labels"], y) and np.array_equal(za["labels"], y) and np.array_equal(zd["labels"], y))
         KF, KM, KA = kF(zf["logits"]), kM(zm["logits"]), kA(za["logits"])
         lpd, ed = logsm(zd["logits"]), lse(zd["logits"])
         sT = zT[0](lse(KA)) + zT[1](ed)
@@ -97,9 +97,11 @@ def stage1():
         res.update({"rule_a": a, "rule_b": b_, "rule_c": c})
         verdict = "GO" if (a and b_ and c) else "NO-GO"
     (OUT / "gates.json").write_text(json.dumps({"gates": gates, "stage1": res, "verdict": verdict}, indent=1))
-    L = ["# SM13 / TRIADE-MLL2, stage 1 (A13): Places365 (dev), seed 1, IN-C sev 5, RTX 5080", "",
+    L = ["# SM13 / TRIADE-MLL2, stage 1 (A13, rerun after A13-G3): Places365 (dev), seed 1, IN-C sev 5, RTX 5080", "",
+         "First run (9a6d308) was BLOCKED by an analysis-code defect in G3 (used masks compared); amendment A13-G3 (b685ada) "
+         "restores G3 to the protocol text. Stage-1 numbers had been seen before the correction; no threshold or rule changed.", "",
          f"Gates: G1 (T == tables_part2 'TRIADE+DINOv2+K2', per domain) max |Δ| {gates['G1_max_abs']:.1e}; "
-         f"G2 (PACE-MLL2 == sm12_analyze MLL2 PACE row) max |Δ| {g2:.1e}; G3 (labels and used masks identical) {gates['G3']} → "
+         f"G2 (PACE-MLL2 == sm12_analyze MLL2 PACE row) max |Δ| {g2:.1e}; G3 (label sequences identical, A13-G3) {gates['G3']} → "
          f"**{'PASS' if gates['pass'] else 'FAIL'}**", "",
          "| domain | T ACC | T-M1 ACC | T AUROC | T-M1 AUROC | T H | T-M1 H | ΔH |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {r['domain']} | {r['T|acc']:.2f} | {r['T-M1|acc']:.2f} | {r['T|auroc']:.2f} | {r['T-M1|auroc']:.2f} | {r['T|h']:.2f} | "

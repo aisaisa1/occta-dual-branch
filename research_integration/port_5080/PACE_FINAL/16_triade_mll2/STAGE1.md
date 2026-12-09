@@ -1,10 +1,8 @@
-# SM13 / TRIADE-MLL2, stage 1 (A13): **BLOCKED** (G3 implementation defect, see below); stage 2 not started
+# SM13 / TRIADE-MLL2, stage 1 (A13, rerun after A13-G3): Places365 (dev), seed 1, IN-C sev 5, RTX 5080
 
-**Why BLOCKED.** G1 (0.0) and G2 (0.0) pass. G3 failed only because `sm13_analyze.py` also compared the per-sample `used` arrays across arms. `used` is the per-batch admission mask written by the harness (`run_sm12.py:477-509`), which legitimately differs between arms (PO_LR_ALL 9984/9984; PO_LR 4334-5395; PO_LR_MLL2 4422-5204 per domain). The protocol's G3 asks for identical labels and sample order only; labels of PO_LR, PO_LR_MLL2, PO_LR_ALL and the DINOv2 cache are identical in every domain (the stored outputs carry no sample ids). The defect is in our gate code, not in the data. It was not corrected after the numbers below had been printed: **perlu keputusan**. Per A13 (BLOCKED → stop) stage 2 was not started.
+First run (9a6d308) was BLOCKED by an analysis-code defect in G3 (used masks compared); amendment A13-G3 (b685ada) restores G3 to the protocol text. Stage-1 numbers had been seen before the correction; no threshold or rule changed.
 
-The numbers below were computed by the same run; under the protocol they are **not a verdict** ("any failure → BLOCKED, no verdict read").
-
-Gates: G1 (T == tables_part2 'TRIADE+DINOv2+K2', per domain) max |Δ| 0.0e+00; G2 (PACE-MLL2 == sm12_analyze MLL2 PACE row) max |Δ| 0.0e+00; G3 (labels and used masks identical) False → **FAIL**
+Gates: G1 (T == tables_part2 'TRIADE+DINOv2+K2', per domain) max |Δ| 0.0e+00; G2 (PACE-MLL2 == sm12_analyze MLL2 PACE row) max |Δ| 0.0e+00; G3 (label sequences identical, A13-G3) True → **PASS**
 
 | domain | T ACC | T-M1 ACC | T AUROC | T-M1 AUROC | T H | T-M1 H | ΔH |
 |---|---|---|---|---|---|---|---|
@@ -29,4 +27,4 @@ Descriptive: PACE-MLL2 ACC 71.15, AUROC 86.03, H 77.77 (T-M1 ACC equals PACE-MLL
 
 Rule (frozen): GO iff (a) mean ΔH ≥ +0.30, (b) ΔH > 0 in ≥ 10/15 domains, (c) no domain ΔH < −1.00.
 
-(a) +0.364 · (b) 13/15 · (c) min -0.22 → **BLOCKED**
+(a) +0.364 · (b) 13/15 · (c) min -0.22 → **GO**
