@@ -5,8 +5,8 @@ Native runs through the read-only wrapper `k2_plugin/run_native_logits.py` (wrap
 identical on ostta / Places365 / gaussian_noise, `wrapper_gate.json`). K2 = `posthoc.K2G` replayed on the dumped
 logits (state reset at stream start, continual over domains, batches of 64 in native order). Primary source moments =
 A0-matched (`source_moments_report.md`); the transported 3060 DOCO statistics are a sensitivity row. ΔX = M+K2 − M,
-mean over units; CI95 = cluster bootstrap over the 6 streams (`analysis.boot`). B3 (IN-C seeds 2-3) was still running
-when this file was written; it does not enter the §6 rule.
+mean over units; CI95 = cluster bootstrap over the 6 streams (`analysis.boot`). B3 (IN-C seeds 2-3) is reported below; it
+does not enter the §6 rule.
 
 ## Validity (validity_checks.md)
 
@@ -44,3 +44,18 @@ Sensitivity (3060 statistics): same sign everywhere except eataunient IN-C energ
 **Claim G: SUPPORTED** (`DECISION.json`). Caveat stated with the claim: for EATA-UniEnt on IN-C the energy-score gain
 is not significant (−0.60, CI spans 0, 43/90 wins) although its native-score gain is +1.85 (89/90). Single seed.
 Figure: `fig_k2_plugin.pdf/png`.
+
+## B3: IN-C seeds 2 and 3 (outside the §6 rule; seed stability)
+
+| method | score | seed 1 ΔH | seed 2 ΔH [CI95] (wins) | seed 3 ΔH [CI95] (wins) |
+|---|---|---|---|---|
+| ostta | energy | +2.85 | +3.00 [+0.93, +5.13] (73/90) | +3.00 [+0.90, +5.08] (75/90) |
+| ostta | native | +3.77 | +3.88 [+2.69, +5.22] (90/90) | +3.88 [+2.74, +5.16] (90/90) |
+| eataunient | energy | −0.60 | −1.31 [−2.97, +0.32] (40/90) | −0.84 [−2.32, +0.56] (39/90) |
+| eataunient | native | +1.85 | +1.69 [+1.18, +2.21] (86/90) | +1.81 [+1.38, +2.25] (88/90) |
+| doco | energy | +0.49 | +0.42 [+0.24, +0.62] (84/90) | +0.70 [+0.54, +0.84] (90/90) |
+| doco | native | +0.55 | +0.44 [+0.24, +0.65] (83/90) | +0.73 [+0.59, +0.88] (90/90) |
+
+The seed-1 pattern holds at seeds 2 and 3: ostta and doco positive with CI lower bound > 0 on both scores;
+EATA-UniEnt positive with its native score and negative, not significant, with the energy score at every seed
+(always fewer than half the units won). B1/B2 rows were recomputed with B3 present and are unchanged (max |Δ| 3e-14).

@@ -258,8 +258,9 @@ def main():
         d = stream_dir("imagenet_c", m, 1, STREAMS[0])
         G[m] = gates(m) if (d / "STREAM.json").is_file() else {"method": m, "note": "no B1 places365 run"}
     par = g_parity()
-    heads_all = {m: all(r.get("head_unchanged") for r in inv if r["method"] == m and r["status"] == "present") for m in METHODS}
-    valid = [m for m in METHODS if G[m].get("G_lin_pass") and G[m].get("G_head_unchanged_run") and heads_all[m]]
+    heads_all = {m: (all(r.get("head_unchanged") for r in inv if r["method"] == m and r["status"] == "present")
+                     if any(r["method"] == m and r["status"] == "present" for r in inv) else "n/a (not run)") for m in METHODS}
+    valid = [m for m in METHODS if G[m].get("G_lin_pass") and G[m].get("G_head_unchanged_run") and heads_all[m] is True]
     V = ["# PART 10 validity checks", "", f"G-parity (K2G on our F logits, Textures seed 1, vs 01_main M2 per domain): "
          f"max |dH| {par['max_abs_dH_vs_01_main_M2']:.2e} -> {'PASS' if par['pass'] else 'FAIL'}", "",
          "| method | adapted params (code) | head start == source | head unchanged (all streams) | G-lin frac < 1e-4 | G-lin max rel | "
