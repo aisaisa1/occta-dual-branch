@@ -1,0 +1,16 @@
+# SM13 / TRIADE-MLL2 on the RTX 5080. Amendment A13. Committed before any stage-1 number is computed.
+amendment_A13:
+  protocol: research_integration/strong_method/PROTOCOL_SM13_TRIADE_MLL2.md
+  protocol_commit: >-
+    fa7e507 on origin/main (frozen 2026-12-09), cherry-picked unchanged onto setup-5080 as a1a46f7.
+  stage2_authorisation_2026_12_09: >-
+    Researcher authorises Stage 2 GPU in advance (2026-12-09): if Stage 1 = GO, start Stage 2 immediately; if NO-GO or
+    BLOCKED, stop.
+  stage2_execution: >-
+    As in the protocol: PO_LR_MLL2 (run_sm12.py, no retuning) on IN-C textures / inaturalist / sun / ssb_hard / ninco
+    seeds 1-3 and places365 seeds 2-3, then LAION-C intensity 3, 6 streams x seeds 1-3. One GPU job at a time; commit
+    and push after each stream. Verdict with the protocol's stage-2 rule (CONFIRMED-IN-C and NO-HARM). PO_LR_ALL_MLL2
+    is not run (T-M2 needs a separate amendment). Final report PACE_FINAL/16_triade_mll2/STAGE2.md.
+  note_by_construction: >-
+    Stated before any number: T and T-M1 share the unknown score (Z(lse K2(PO_LR_ALL)) + Z(lse DINOv2), own K2 and
+    RunningZ states, tables_part2.py), so their AUROC is identical per domain and dH comes from dACC only.
