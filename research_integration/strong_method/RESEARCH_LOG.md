@@ -775,3 +775,13 @@ gets 1/3 of the stat weight, as frozen (same averaging as ML). Screen waits for 
   arm via the tables_part2 code path; gate: PO_LR PACE rows == tables_part2.stream_seed 'F+K2+DINOv2'). Dry run on 3060
   runs (stand-in arms PO_LR_ALL / PO_LR): gate max diff 0.0; PO_LR vs itself dH 0 -> a fails as it should; PO_LR_ALL
   dACC -2.66. sm12_unit_test re-run ALL PASS (env SM12_SRC_ML / SM12_CKPT for the 5080).
+
+## 2026-12-09 — SM13 / SM14 frozen (TRIADE enhancement at adaptation time), no number yet
+- SM13 (PROTOCOL_SM13_TRIADE_MLL2.md, fa7e507): PO_LR_MLL2 (SM12 PASS) as TRIADE's class branch; stage 1 CPU screen on the
+  5080 Places365 seed-1 logits, GO dH >= +0.30 with >= 10/15 wins; stage 2 GPU confirmation pre-authorised on GO.
+- SM14 (PROTOCOL_SM14_DACL.md): DINOv2-anchored complementarity loss for TRIADE's detection branch A:
+  L_A = L_DOCO + lambda * rho_B(r_A, r_V)^2, r = batch energy residual after regressing out the frozen DINOv2 energy;
+  whole batch, no score-selected subset (CCMA / UDIR / CALPOP lesson); targets the V-A redundancy (z-energy r 0.855, DET3).
+  lambda 1 / 10 (+ 0 as bitwise gate arm). Harness run_sm14.py from run_sm12.py (8 asserted replacements), sm14_dacl.py,
+  sm14_unit_test.py 16/16 PASS (CPU, 3060). GPU screen Places365 seed 1 only after SM13 stage 2; GO dH >= +0.30,
+  >= 10/15 wins, no domain < -1.00.
