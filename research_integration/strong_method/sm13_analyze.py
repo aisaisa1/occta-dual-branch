@@ -161,8 +161,39 @@ def stage2():
                   "claim": "TRIADE-MLL2 improves TRIADE" if inc["CONFIRMED_IN_C"] and lc["NO_HARM"] else "not confirmed; TRIADE stays as is",
                   "verdict": "CONFIRMED" if inc["CONFIRMED_IN_C"] and lc["NO_HARM"] else "NOT CONFIRMED"})
     (OUT / "verdict.json").write_text(json.dumps(v, indent=1))
+    write_stage2_md(v, rows)
     print(json.dumps(v, indent=1))
     return v
+
+
+def write_stage2_md(v, rows):
+    L = ["# SM13 / TRIADE-MLL2, stage 2 (A13, A13-G3): confirmation, RTX 5080", "",
+         "T-M1 = TRIADE+DINOv2+K2 with PO_LR_MLL2 in the class branch only (run_sm12.py, no retuning). Stage 1 GO "
+         "(Places365 seed 1: ΔH +0.364, 13/15, min −0.22; gates after A13-G3), stage 2 started under the A13 pre-authorisation.", "",
+         f"Gates: G1 (T == tables_part2 'TRIADE+DINOv2+K2', all streams/seeds) max |Δ| {v.get('G1_max_abs')}; label sequences identical: {v.get('G3')}.", ""]
+    if v.get("missing"):
+        L += ["**Missing inputs:**", ""] + [f"- {m}" for m in v["missing"]] + [""]
+    if v["verdict"] == "BLOCKED":
+        L += ["**Verdict: BLOCKED** (a gate failed or inputs are missing; no rule read).", ""]
+    else:
+        i, l = v["IN_C"], v["LAION_C"]
+        L += ["## IN-C confirmatory (5 streams × 15 domains, seed mean, 75 units; Places365 excluded as dev)", "",
+              f"mean ΔH {i['mean_dH']:+.3f}, CI95 [{i['ci_lo']:+.3f}, {i['ci_hi']:+.3f}] (cluster bootstrap over {i['n_clusters']} "
+              f"stream-seed clusters, B 10000, seed 0), wins {i['wins']}/75; mean ΔACC {i['mean_dACC']:+.3f}, mean ΔAUROC {i['mean_dAUROC']:+.3f} "
+              f"→ CONFIRMED-IN-C: **{i['CONFIRMED_IN_C']}** (rule: mean > 0, CI lower > 0, ≥ 45/75 wins).", "",
+              "| stream | " + " | ".join(f"s{sd} ΔH" for sd in (1, 2, 3)) + " | seed-mean ΔH |", "|---|---|---|---|---|"]
+        for st in INC_CONF + ["places365"]:
+            per = [np.mean([r["dh"] for r in rows if r["benchmark"] == "imagenet_c" and r["stream"] == st and r["seed"] == sd] or [np.nan]) for sd in (1, 2, 3)]
+            L.append(f"| {st}{' (dev)' if st == 'places365' else ''} | " + " | ".join(f"{x:+.3f}" for x in per) + f" | {np.nanmean(per):+.3f} |")
+        L += ["", "## LAION-C (6 streams × 6 domains, seed mean, 36 units)", "",
+              f"mean ΔH {l['mean_dH']:+.3f}, wins {l['wins']}/36, mean ΔACC {l['mean_dACC']:+.3f}; stream means: "
+              + ", ".join(f"{k} {x:+.3f}" for k, x in l["stream_mean_dH"].items())
+              + f" → NO-HARM: **{l['NO_HARM']}** (rule: mean ≥ −0.10, no stream < −0.50).", "",
+              f"Places365 (dev) seeds 1-3 mean ΔH {v['places365_dev_mean_dH_s123']:+.3f} (not in the rule).", "",
+              f"## Verdict: **{v['verdict']}** — {v['claim']}", "",
+              "Paper numbers are not changed by this study; if the claim holds, any change is a separate decision (protocol).", ""]
+    L += ["Per domain: `stage2_per_domain.csv`; verdict: `verdict.json`.", ""]
+    (OUT / "STAGE2.md").write_text("\n".join(L))
 
 
 if __name__ == "__main__":

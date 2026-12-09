@@ -1,8 +1,8 @@
-# SM14 / DACL gates (A14), RTX 5080
+# SM14 / DACL gates (A14, SM14-A1), RTX 5080
 
 | gate | status | evidence |
 |---|---|---|
 | T0 | **PASS** | `sm14_unit_test` ALL PASS 16/16 on the 5080 (`t0_unit_test.txt`); make_run_sm14 output == run_sm14.py |
-| T1 | **PASS** | SM14_K2_SRC = `research_integration/port_5080/source_stats_3060.pt` (the file final_tables_k2.py:26 loads for every tables_part2 K2 row), sha256 1646764d75ebaf1198311ff7ed0c128cfdc0d3bd3f07a8d1fd0f2b3addaaf6ed; SM14_DROOT = `$DB0_OUT/dinov2_l14_lc` (== tables_part2 BENCH imagenet_c dino), per-file sha256 of the 15 Places365 domains in `gates.json` |
-| G0 | pending | GPU; waits until SM13 stage 2 has finished (researcher order) |
+| T1 | **PASS** | SM14_K2_SRC = `/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt` sha256 1646764d75ebaf1198311ff7ed0c128cfdc0d3bd3f07a8d1fd0f2b3addaaf6ed (final_tables_k2.py:26, used by every tables_part2 K2 row); SM14_DROOT = `/home/aisya/DOCO_5080_rw/DB0/dinov2_l14_lc` (== tables_part2 IN-C DINOv2 root; LAION-C uses its `laion_c/` subfolder as tables_part2), Places365 manifest sha256 20da5af37f30076e8f14be9c9a091080d637d2f70635709792fbbe129ac5dead |
+| G0 | pending | GPU, after SM13 stage 2 |
 | E0 | pending | analysis |
