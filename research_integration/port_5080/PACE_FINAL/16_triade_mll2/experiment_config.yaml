@@ -14,3 +14,14 @@ amendment_A13:
   note_by_construction: >-
     Stated before any number: T and T-M1 share the unknown score (Z(lse K2(PO_LR_ALL)) + Z(lse DINOv2), own K2 and
     RunningZ states, tables_part2.py), so their AUROC is identical per domain and dH comes from dACC only.
+amendment_A13_G3_2026_12_09:
+  decision: researcher, 2026-12-09, after stage 1 returned BLOCKED (commit 9a6d308)
+  text: >-
+    G3 implemented as in the protocol text (labels and sample order only); the used-mask comparison was an
+    analysis-code defect, not a protocol gate. Stage-1 numbers were seen before this correction (ΔH +0.364, 13/15,
+    min −0.22); no threshold or rule changed; stage-2 rules unchanged.
+  implementation: >-
+    sm13_analyze.py G3 compares, per domain, the label sequences of PO_LR, PO_LR_MLL2, PO_LR_ALL and the DINOv2 cache
+    (the stored outputs carry no sample ids, so the label sequence is the sample-order check); the per-arm 'used'
+    admission masks are no longer compared. Stage 1 rerun after this commit; if GO, stage 2 starts under the A13
+    pre-authorisation.
