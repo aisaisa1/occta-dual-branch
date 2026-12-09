@@ -62,3 +62,8 @@ allowlist + `run_sm14`.
 
 ## Outputs
 PACE_FINAL/17_triade_dacl/: GATES.md, gates.json, SCREEN.md, screen_per_domain.csv, verdict.json.
+
+## Amendment SM14-A1 (2026-12-09, researcher decision, before any SM14 number)
+Confirmation is pre-authorised: if the screen is GO, start the confirmation runs immediately with the selected lambda
+(same arm, no retuning, rules of "After the screen" unchanged). NO-GO or any BLOCKED gate: stop. Order unchanged
+(after SM13 stage 2; one GPU job at a time).
