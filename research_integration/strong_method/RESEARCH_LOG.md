@@ -785,3 +785,14 @@ gets 1/3 of the stat weight, as frozen (same averaging as ML). Screen waits for 
   lambda 1 / 10 (+ 0 as bitwise gate arm). Harness run_sm14.py from run_sm12.py (8 asserted replacements), sm14_dacl.py,
   sm14_unit_test.py 16/16 PASS (CPU, 3060). GPU screen Places365 seed 1 only after SM13 stage 2; GO dH >= +0.30,
   >= 10/15 wins, no domain < -1.00.
+
+## 2026-12-09 — DSA stage 0 (PILOT_DSA0.md, frozen 2d1f175): NO-GO; full-space recolouring found as a lead
+3060 IN-C logits, identification only; base T ACC 71.10 (= CK2 / DET3 base). Q0: neighbour directions are not
+low-dimensional (top-32 energy 0.118 vs dimension share 0.042). Q1: corruption damage share in S32 0.051-0.055 (~dimension
+share); variance in S32 INFLATES (ratio 0.96-1.37), more than outside S (0.97-1.13), and the in/out ratio tracks the ACC loss
+(Spearman +0.94 over 15 corruptions): the shrinkage hypothesis is wrong, blur = spread. Q2 on T: O-DSA32 +0.00 (48/90),
+O-DSA32 - O-RND32 0.00, MIX-DSA32 +0.00 -> (a) fail, (b) fail, (c) pass -> NO-GO; DSA closed. All 16/32/64, diagonal,
+random and W-PC subspace arms are within +-0.04. Descriptive arm O-FULL (full 768-d covariance recolouring of the class
+feature to the clean source, knowns-only whole-domain statistics, oracle population): TK +1.45 ACC (90/90), T +0.78 ACC
+(90/90), dH +0.48. The gain needs the whole space (cross-dimension covariance), not a head-derived subspace; whether it
+survives a label-free population and causal estimation is untested (not a pre-registered question here).
