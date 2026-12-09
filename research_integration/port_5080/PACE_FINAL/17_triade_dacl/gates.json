@@ -1,0 +1,37 @@
+{
+ "T0": {
+  "sm14_unit_test": "ALL PASS (16/16)",
+  "make_run_sm14_equals_run_sm14": true,
+  "log": "t0_unit_test.txt",
+  "pass": true
+ },
+ "T1": {
+  "SM14_K2_SRC": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt",
+  "SM14_K2_SRC_sha256": "1646764d75ebaf1198311ff7ed0c128cfdc0d3bd3f07a8d1fd0f2b3addaaf6ed",
+  "SM14_K2_SRC_is_tables_part2_source": "final_tables_k2.py:26 loads this file; tables_part2 imports final_tables_k2.K2",
+  "SM14_DROOT": "/home/aisya/DOCO_5080_rw/DB0/dinov2_l14_lc",
+  "SM14_DROOT_is_tables_part2_dino": true,
+  "places365_domain_files": 15,
+  "places365_files_sha256": {
+   "00_gaussian_noise.npz": "2cec3b3a9fe0bc66621d3444d1389223d5118979a3c8debb4572923bf244a9c3",
+   "01_shot_noise.npz": "589b882ee86378b3cbe2a2bf5d955ffa23a8c2d424c8c20dedb291294024ee8a",
+   "02_impulse_noise.npz": "2a046c2717f053f861586113321199d5321834ceaf9a363360458bd591118ad7",
+   "03_defocus_blur.npz": "50b7f4a73d1387629bb96e11bfb56f168de64eea01764a180d0d1f6dcb9ac81d",
+   "04_glass_blur.npz": "fd66e12f406a7d912be312c1634ca3c7d1a24d371d3aea7023abf3640b145e2f",
+   "05_motion_blur.npz": "9c90436da38a1244d8ee29c3d879c00afb368029ca5d31df9c0832c086eec05a",
+   "06_zoom_blur.npz": "23c78b9ff91e3a41ab5b11edb3ff5b96b2241327a568e740f9c81ea038454e0a",
+   "07_snow.npz": "32a05e7d0ec41c3da7e85f1ebe5456c59144e766af6dca8f31e89741b303549e",
+   "08_frost.npz": "82f07626d11d9ed089bbf490a588c8d97bad9e7b7a5aeb3348abc2f147c07d1c",
+   "09_fog.npz": "2bcc48dd3937996a9c1e9df0c8ceb6d280f8c4777119c2d076b8cb6e34e0e9a9",
+   "10_brightness.npz": "b174a29e6ebc3438b41d45c83a0eda027528faed0e8e2d19a086cd7db1e0998d",
+   "11_contrast.npz": "708d14a6b9e158058133ba820be15dcbb040b29f3a1750ef7c41f9acece1fb80",
+   "12_elastic_transform.npz": "d7be18ee33e84bcc6b8a4f040007ce46617dd0d745d95259ae390b386d14b2a8",
+   "13_pixelate.npz": "522b7208f988c2c68713c793508e5ac91e5dd7ec9fc7a9e9b8a4079647964c0a",
+   "14_jpeg_compression.npz": "ad15425a12a21d0c076c6e672724251cb8f6bf71740128fc6dd564b598e010fd"
+  },
+  "places365_manifest_sha256": "20da5af37f30076e8f14be9c9a091080d637d2f70635709792fbbe129ac5dead",
+  "pass": true
+ },
+ "G0": "pending: GPU, runs only after SM13 stage 2 has finished (protocol 'Order')",
+ "E0": "pending (analysis)"
+}

@@ -1,0 +1,21 @@
+/home/aisya/work/occta-dual-branch/research_integration/strong_method/sm14_unit_test.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  check("U3_invariant_to_dino_component", ok0 and abs(float(r0) - float(r1)) < 1e-10, f"{float(r0):.6f} {float(r1):.6f}")
+PASS U0_generator_matches_file 
+PASS U1_k2_equals_reference max 2.84e-14
+PASS U2_affine_equals_k2_features 
+PASS U2b_affine_none_before_first_block 
+PASS U3_invariant_to_dino_component -0.142400 -0.142400
+PASS U3b_rho_one_for_proportional_residuals 1.000000000000
+PASS U3c_grad_reaches_eA 
+PASS U3d_constant_eV_skipped 
+PASS U4_lambda0_identity 
+PASS U4b_lambda10_adds_term 
+PASS U5_energy_graph_equals_numpy 
+PASS U5b_in_loop_adds_term 
+PASS U5c_grad_reaches_features 
+PASS U5d_rejects_partial_batch 
+PASS U5e_no_state_no_term 
+PASS U6_linux_allowlist 
+ALL PASS
+rc=0

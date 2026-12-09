@@ -37,7 +37,7 @@ from research_integration.e0028_compat import integrity, stream_start  # noqa: E
 import importlib  # noqa: E402
 # VRDD_HARNESS selects the frozen harness module: run_sm8 (default), run_sm10 (PROTOCOL_SM10, arm PO_LR_EG), run_xd (PROTOCOL_DB1_E3, arms PO_LR_XD05/PO_LR_XD10) or run_dcp (AUDIT_DCP.md, DCP arms)
 HARNESS = os.environ.get("VRDD_HARNESS", "run_sm8")
-if HARNESS not in ("run_sm8", "run_sm10", "run_xd", "run_dcp", "run_sm11", "run_lrf", "run_e8", "run_sm12"):  # run_sm11: PROTOCOL_SM11 (PO_LR_LN3/LN4); run_lrf: A2 (PART4); run_e8: PACE E8 B1; run_sm12: PROTOCOL_SM12_MLLATE (PO_LR_MLL3/MLL2)
+if HARNESS not in ("run_sm8", "run_sm10", "run_xd", "run_dcp", "run_sm11", "run_lrf", "run_e8", "run_sm12", "run_sm14"):  # run_sm11: PROTOCOL_SM11 (PO_LR_LN3/LN4); run_lrf: A2 (PART4); run_e8: PACE E8 B1; run_sm12: PROTOCOL_SM12_MLLATE (PO_LR_MLL3/MLL2); run_sm14: PROTOCOL_SM14_DACL (PO_LR_DACL*_ALL)
     raise SystemExit(f"unknown VRDD_HARNESS {HARNESS}")
 S = importlib.import_module(f"research_integration.strong_method.{HARNESS}")  # module import: __main__ block not run
 
