@@ -32,6 +32,20 @@
   "places365_manifest_sha256": "20da5af37f30076e8f14be9c9a091080d637d2f70635709792fbbe129ac5dead",
   "pass": true
  },
- "G0": "pending: GPU, runs only after SM13 stage 2 has finished (protocol 'Order')",
+ "G0": {
+  "gate_run": "/home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/sm14gate/places365/PO_LR_DACL0_ALL/00_gaussian_noise",
+  "reference": "/home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/main/places365/PO_LR_ALL/00_gaussian_noise",
+  "n_rows": 1280,
+  "batches": 20,
+  "logits_bitwise": true,
+  "used_bitwise": true,
+  "labels_equal": true,
+  "refine_logged": 19,
+  "dacl_ok": 19,
+  "rho_finite": true,
+  "rho_mean": 0.8713243352739435,
+  "rho2_mean": 0.7615902782732176,
+  "pass": true
+ },
  "E0": "pending (analysis)"
 }
