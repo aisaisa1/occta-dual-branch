@@ -811,3 +811,13 @@ S_ku is therefore not a paper metric. K2 leaves R_cls essentially unchanged (+0.
 candidate figure = (a) stability vs plasticity, (c) R_cls vs ACC. Log logs/diag_driftsep.{md,json,png}.
 Draft paper text: paper_icip/sec_theory_k2.tex (Proposition mixture identity, verified numerically; Remarks mechanism and
 complexity 2BCd MAC, < 0.01% of a ViT-B forward).
+
+## 2026-12-09 — FCR stage 0b (spec PILOT_FCR0.md, frozen ea441b4; CPU, 3060, seed 1, 90 units) — NO-GO
+Base T ACC 71.16 / AUROC 86.90 / H 77.91. O-FULL (oracle known population, whole domain) dACC +0.76 (90/90), dH +0.46;
+MIX-FULL (all samples, whole domain, label-free but non-causal) dACC +0.82 (88/90), dH +0.51 -> the label-free population
+is NOT the problem. MIX-EMA (causal: batch-64 covariance, EMA 0.9, shrinkage 0.1; decision arm) dACC +0.10 (51/90),
+dH +0.05 -> fails (a) >= +0.40 / 60 and (b) >= +0.25 -> NO-GO; the causal 768x768 estimate is the bottleneck for ACC.
+Descriptive, not decided: MIX-EMA-VA (same causal estimator also on branch A, score from recoloured A) AUROC 86.90 -> 89.62
+(+2.72), H +1.29. Caveat: the target covariance came from the clean versions of the same test knowns (proxy); a real
+method must use source-train statistics. Next: stage 0c (detection side, train-image target, diagonal control), frozen
+before running. C3 (corruption-covariance consistency) not started.
