@@ -821,3 +821,12 @@ Descriptive, not decided: MIX-EMA-VA (same causal estimator also on branch A, sc
 (+2.72), H +1.29. Caveat: the target covariance came from the clean versions of the same test knowns (proxy); a real
 method must use source-train statistics. Next: stage 0c (detection side, train-image target, diagonal control), frozen
 before running. C3 (corruption-covariance consistency) not started.
+
+## 2026-12-09 — FCR stage 0c (spec PILOT_FCR0C.md, frozen 6d28f3a; CPU, 3060, seed 1, 90 units) — NO-GO (wins)
+Parity: base 71.16 / 86.90, A-VALCLEAN AUROC 89.62 = 0b MIX-EMA-VA (pass). Source-train target (30k ImageNet-train CLS):
+A-TRAIN dAUROC +2.18 (57/90, p 1.3e-6), dH +1.01; diagonal control A-DIAG-TRAIN -0.02 (full - diag +2.21) -> the gain is
+entirely off-diagonal (K2 already does the diagonal). Leak reference A-VALCLEAN +2.72 (63/90): leak accounts for ~0.5.
+Rule: (a) needs >= 60/90 -> fail at 57/90; (b) pass; (c) pass -> NO-GO (threshold not moved). Per stream A-TRAIN dAUROC:
+ssb_hard +8.32, ninco +3.62, textures +1.92, places +0.36, inaturalist -0.44, sun -0.69 -> large on near-OOD / weak-detection
+streams, slightly harmful on two far-OOD streams. Per the frozen spec the FCR line is closed; any near-OOD follow-up would be
+a new hypothesis formed after seeing these per-stream numbers and needs untouched data (seeds 2-3 + LAION-C) to be credible.
