@@ -153,7 +153,7 @@ def figure(rows):
         u = sel(s1, m=m)
         ax[0].scatter(np.mean([r["cos"] for r in u]), np.mean([r["acc"] for r in u]), s=46, color=c, ec="white", lw=1.5,
                       zorder=3)
-        ax[0].annotate(m, (np.mean([r["cos"] for r in u]), np.mean([r["acc"] for r in u])), xytext=(5, 3),
+        ax[0].annotate(m, (np.mean([r["cos"] for r in u]), np.mean([r["acc"] for r in u])), xytext=(-38, 4) if m == "K2(V)" else (5, 3),
                        textcoords="offset points", fontsize=7, color=INK)
         ax[1].plot(range(15), [np.mean([r["cos"] for r in sel(s1, m=m, di=i)]) for i in range(15)], color=c, lw=2,
                    label=m)

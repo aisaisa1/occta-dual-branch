@@ -796,3 +796,18 @@ random and W-PC subspace arms are within +-0.04. Descriptive arm O-FULL (full 76
 feature to the clean source, knowns-only whole-domain statistics, oracle population): TK +1.45 ACC (90/90), T +0.78 ACC
 (90/90), dH +0.48. The gain needs the whole space (cross-dimension covariance), not a head-derived subspace; whether it
 survives a label-free population and causal estimation is untested (not a pre-registered question here).
+
+## 2026-12-09 — DIAG_DRIFTSEP (spec PILOT_DRIFTSEP.md, frozen 3992450; descriptive, CPU, 3060, identification only)
+Seed 1 (90 units), cos of method feature to the clean-source feature of the same image: V 0.691 > K2(V) 0.687 > DOCO†
+0.680 > A 0.646 (CKA and clean-prediction agreement same order); ACC V 66.54, DOCO† 65.57, A 63.35. V dominates DOCO† on
+both axes (no stability-plasticity trade-off for the persistent step-matched update); A is worse on both, at every domain
+index (gap largest at domain 4 glass_blur, 0.086) but the gap does not grow along the stream (no accumulating drift).
+Q1: R_cls = tr(Sw)/tr(Sb) above the clean source (0.729) in 87-90/90 units for every method (1.15-1.20). Q2: R_cls vs ACC
+Spearman -0.92..-0.955; R_cls/R_clean vs ACC loss +0.954 -> replicates the DSA variance finding with a scale-free metric.
+Q3 AGAINST expectation: K2 lowers the feature-space known-unknown Fisher separation S_ku (K2(V)-V -0.0057, 0/270; K2(A)-A
+-0.0020, 1/270), and DOCO† has the highest S_ku but the lowest AUROC -> centroid separation in feature space does not
+explain energy AUROC; K2 and the ALL branch act through the head (energy / norm), in line with Remark rem:mixture caveats.
+S_ku is therefore not a paper metric. K2 leaves R_cls essentially unchanged (+0.004). Paper use: rerun on 5080 outputs;
+candidate figure = (a) stability vs plasticity, (c) R_cls vs ACC. Log logs/diag_driftsep.{md,json,png}.
+Draft paper text: paper_icip/sec_theory_k2.tex (Proposition mixture identity, verified numerically; Remarks mechanism and
+complexity 2BCd MAC, < 0.01% of a ViT-B forward).
