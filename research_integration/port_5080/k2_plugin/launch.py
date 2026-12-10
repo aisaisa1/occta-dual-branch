@@ -46,7 +46,11 @@ def run_one(a, m, ds, root):
             extra += ["CORRUPTION.TYPE", str(a.types.split(","))]
         entry = (str(REPO / "research_integration/port_5080/k2_plugin/run_native_logits.py") if a.entry == "wrapped"
                  else "octta_main.py")
-        cmd = [sys.executable, "-B", entry, "--cfg", str(cfg), "--data_dir", DATA, "RNG_SEED", str(a.seed), *extra,
+        if a.gc:  # PART 18 (A18): gradient checkpointing (memory only), only after a plain OOM twice
+            entry = [str(REPO / "research_integration/port_5080/baselines18/gc_run.py"), entry]
+        else:
+            entry = [entry]
+        cmd = [sys.executable, "-B", *entry, "--cfg", str(cfg), "--data_dir", DATA, "RNG_SEED", str(a.seed), *extra,
                "CORRUPTION.OOD_DATASET", ds, "CORRUPTION.NUM_OOD_SAMPLES", "5000", "CORRUPTION.NUM_EX", "5000",
                "TEST.BATCH_SIZE", "64", "OPTIM.DOCO_BETA", "0.5", "OPTIM.DOCO_PROMPT_NUM", "8", "SAVE_DIR", str(d)]
         env = dict(os.environ, K2P_OUT=str(d))
@@ -55,7 +59,7 @@ def run_one(a, m, ds, root):
         with open(d / "stdout.log", "w") as fo:
             rc = subprocess.call(cmd, cwd=REPO / "imagenet", stdout=fo, stderr=subprocess.STDOUT, env=env)
         (d / "launch.json").write_text(json.dumps({"cmd": cmd, "rc": rc, "wall_s": time.time() - t0, "attempt": attempt,
-                                                   "entry": a.entry}, indent=1))
+                                                   "entry": a.entry, "gc": a.gc}, indent=1))
         ok = rc == 0 and (a.entry == "native" or (d / "STREAM.json").is_file())
         if ok:
             print(f"OK {m}/{ds} {time.time() - t0:.0f}s", flush=True); return "OK"
@@ -75,6 +79,7 @@ def main():
     ap.add_argument("--root", default="runs")
     ap.add_argument("--types", default="")
     ap.add_argument("--entry", choices=["wrapped", "native"], default="wrapped")
+    ap.add_argument("--gc", action="store_true", help="PART 18: run through baselines18/gc_run.py (timm grad checkpointing)")
     a = ap.parse_args()
     root = BASE / a.root
     status = {}

@@ -1,0 +1,21 @@
+{
+ "native_lines": [
+  "[gaussian_noise5]: ACC=59.72%",
+  "  [Entropy]: AUC=70.56%, FPR@95=86.18%, OSCR@FPR95=59.58%, AUOSCR=49.32%, H-Score=64.69%",
+  "  [MLS]:     AUC=66.68%, FPR@95=86.52%, OSCR@FPR95=59.60%, AUOSCR=45.74%, H-Score=63.00%",
+  "  [Energy]:  AUC=63.49%, FPR@95=88.56%, OSCR@FPR95=59.38%, AUOSCR=42.27%, H-Score=61.55%",
+  "  [MSP]:     AUC=69.71%, FPR@95=87.66%, OSCR@FPR95=59.62%, AUOSCR=49.39%, H-Score=64.32%"
+ ],
+ "wrapped_lines": [
+  "[gaussian_noise5]: ACC=59.72%",
+  "  [Entropy]: AUC=70.56%, FPR@95=86.18%, OSCR@FPR95=59.58%, AUOSCR=49.32%, H-Score=64.69%",
+  "  [MLS]:     AUC=66.68%, FPR@95=86.52%, OSCR@FPR95=59.60%, AUOSCR=45.74%, H-Score=63.00%",
+  "  [Energy]:  AUC=63.49%, FPR@95=88.56%, OSCR@FPR95=59.38%, AUOSCR=42.27%, H-Score=61.55%",
+  "  [MSP]:     AUC=69.71%, FPR@95=87.66%, OSCR@FPR95=59.62%, AUOSCR=49.39%, H-Score=64.32%"
+ ],
+ "identical": true,
+ "order_verified": true,
+ "order_rule": "seed_draw_then_randperm",
+ "finite": true,
+ "n": 9984
+}

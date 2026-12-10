@@ -1,0 +1,136 @@
+{
+ "note": "PART 18 (A18): COST_ESTIMATE.json from the smoke log (wrapped IN-C places365 domain 0 and LAION domain 0, GPU idle).\nUpper bound per tier = smoke wall (one domain incl. process start, model load and source statistics) x domains x 6 streams;\nlower bound subtracts the source-method load overhead (the process start + load part of a 1-domain run, estimated as the\n'source' smoke wall, which has no adaptation). Shared-GPU hours are not measured: expected >= idle (stated).",
+ "methods": {
+  "source": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 21,
+    "hours_upper_idle": 0.53,
+    "hours_lower_idle": 0.04,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 20,
+    "hours_upper_idle": 0.2,
+    "hours_lower_idle": 0.03,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "tent": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 40,
+    "hours_upper_idle": 1.0,
+    "hours_lower_idle": 0.51,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 39,
+    "hours_upper_idle": 0.39,
+    "hours_lower_idle": 0.22,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "eata": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 71,
+    "hours_upper_idle": 1.77,
+    "hours_lower_idle": 1.28,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 68,
+    "hours_upper_idle": 0.68,
+    "hours_lower_idle": 0.51,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "eatacome": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 50,
+    "hours_upper_idle": 1.25,
+    "hours_lower_idle": 0.76,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 44,
+    "hours_upper_idle": 0.44,
+    "hours_lower_idle": 0.27,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "sar": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 73,
+    "hours_upper_idle": 1.82,
+    "hours_lower_idle": 1.33,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 74,
+    "hours_upper_idle": 0.74,
+    "hours_lower_idle": 0.57,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "sarcome": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 74,
+    "hours_upper_idle": 1.85,
+    "hours_lower_idle": 1.36,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 72,
+    "hours_upper_idle": 0.72,
+    "hours_lower_idle": 0.55,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "dpcore": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 116,
+    "hours_upper_idle": 2.9,
+    "hours_lower_idle": 2.41,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 106,
+    "hours_upper_idle": 1.06,
+    "hours_lower_idle": 0.89,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "stamp": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 339,
+    "hours_upper_idle": 8.47,
+    "hours_lower_idle": 7.99,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 340,
+    "hours_upper_idle": 3.4,
+    "hours_lower_idle": 3.23,
+    "hours_shared": "not measured (>= idle)"
+   }
+  },
+  "cotta(GC)": {
+   "B1_imagenet_c": {
+    "smoke_wall_s": 124,
+    "hours_upper_idle": 3.1,
+    "hours_lower_idle": 2.61,
+    "hours_shared": "not measured (>= idle)"
+   },
+   "B2_laion_c": {
+    "smoke_wall_s": 127,
+    "hours_upper_idle": 1.27,
+    "hours_lower_idle": 1.1,
+    "hours_shared": "not measured (>= idle)"
+   }
+  }
+ },
+ "total_hours_upper_idle": 31.59,
+ "total_hours_lower_idle": 25.66,
+ "blocked": {
+  "vida": "checkpoint missing (INVENTORY.md)"
+ }
+}
