@@ -34,3 +34,12 @@ OK eatacome/ssb-hard 547s
 OK eatacome/ninco_ood_classes 491s
 STATUS {"eatacome/places365": "OK", "eatacome/textures": "OK", "eatacome/inaturalist": "OK", "eatacome/sun": "OK", "eatacome/ssb-hard": "OK", "eatacome/ninco_ood_classes": "OK"}
 2026-12-11 00:53:01	END	imagenet_c	eatacome	rc=0
+2026-12-11 00:53:04	START	imagenet_c	sar	other_compute_procs=0
+OK sar/places365 1009s
+OK sar/textures 1002s
+OK sar/inaturalist 982s
+OK sar/sun 1023s
+OK sar/ssb-hard 1030s
+OK sar/ninco_ood_classes 1033s
+STATUS {"sar/places365": "OK", "sar/textures": "OK", "sar/inaturalist": "OK", "sar/sun": "OK", "sar/ssb-hard": "OK", "sar/ninco_ood_classes": "OK"}
+2026-12-11 02:34:23	END	imagenet_c	sar	rc=0
