@@ -47,5 +47,9 @@
   "rho2_mean": 0.7615902782732176,
   "pass": true
  },
- "E0": "pending (analysis)"
+ "E0": {
+  "max_abs": 0.0,
+  "labels_equal": true,
+  "pass": true
+ }
 }

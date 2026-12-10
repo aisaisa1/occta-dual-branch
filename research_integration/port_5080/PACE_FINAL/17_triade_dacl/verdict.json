@@ -1,0 +1,40 @@
+{
+ "verdict": "NO-GO",
+ "selected": "PO_LR_DACL1_ALL",
+ "T": {
+  "mean_H": 77.70328980383016,
+  "mean_AUROC": 86.74737806986906,
+  "mean_ACC": 70.58360042735042,
+  "mean_rVA": 0.8134829900603665
+ },
+ "arms": {
+  "PO_LR_DACL1_ALL": {
+   "mean_H": 77.26157928293202,
+   "mean_dH": -0.44171052089814206,
+   "wins": 7,
+   "min_dH": -2.7972310287645428,
+   "mean_dAUROC": -1.1092745722215436,
+   "mean_rVA": 0.7511608203090653,
+   "mean_rho": 0.61203711155612,
+   "branchA_acc": 61.58253205128204,
+   "runtime_s_mean": 393.85477259379115,
+   "peak_gib_max": 6.2265625,
+   "prompt_norm_end_mean": 146.45518849690754
+  },
+  "PO_LR_DACL10_ALL": {
+   "mean_H": 68.81180478607797,
+   "mean_dH": -8.891485017752212,
+   "wins": 0,
+   "min_dH": -12.786242737735236,
+   "mean_dAUROC": -19.29535065934555,
+   "mean_rVA": 0.1830447283449929,
+   "mean_rho": 0.09422787090841804,
+   "branchA_acc": 57.5173611111111,
+   "runtime_s_mean": 425.631212802794,
+   "peak_gib_max": 6.2265625,
+   "prompt_norm_end_mean": 157.47605641682944
+  }
+ },
+ "dacl0_gate_domain0_rho_mean": 0.8713243352739435,
+ "rule": "GO iff mean dH >= +0.30, >= 10/15 wins, no domain dH < -1.00 (selected = higher mean H)"
+}
