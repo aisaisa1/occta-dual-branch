@@ -7,3 +7,12 @@ OK source/ssb-hard 291s
 OK source/ninco_ood_classes 276s
 STATUS {"source/places365": "OK", "source/textures": "OK", "source/inaturalist": "OK", "source/sun": "OK", "source/ssb-hard": "OK", "source/ninco_ood_classes": "OK"}
 2026-12-10 22:13:48	END	imagenet_c	source	rc=0
+2026-12-10 22:13:52	START	imagenet_c	tent	other_compute_procs=0
+OK tent/places365 539s
+OK tent/textures 542s
+OK tent/inaturalist 539s
+OK tent/sun 541s
+OK tent/ssb-hard 561s
+OK tent/ninco_ood_classes 541s
+STATUS {"tent/places365": "OK", "tent/textures": "OK", "tent/inaturalist": "OK", "tent/sun": "OK", "tent/ssb-hard": "OK", "tent/ninco_ood_classes": "OK"}
+2026-12-10 23:08:15	END	imagenet_c	tent	rc=0
