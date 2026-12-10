@@ -2,7 +2,9 @@
 
 Goal: one table in the format of the DOCO paper's efficiency table, all numbers from this 5080:
 
-| Method | Update | Memory (MB) IN-C / LAION | Time (rel. Tent) IN-C / LAION | H (%) LAION / IN-C |
+| Method | Update | Memory (MB) IN-C / LAION | Time (rel. Tent) IN-C / LAION | ACC (%) IN-C / LAION | AUROC (%) IN-C / LAION | H (%) IN-C / LAION |
+
+**Every result table reports ACC, AUROC and H (all three), never H alone.**
 
 with every native comparator and our systems, and an explicit breakdown of what the second encoder (DINOv2-L) costs.
 Also the full per-OOD accuracy table for every comparator (PART 6 section 4, never run on the 5080).
@@ -88,17 +90,18 @@ retry later if not).
 ## 4. Tables and figures (CPU)
 Script `research_integration/port_5080/baselines18/report18.py` (new). Outputs in `research_integration/port_5080/BASELINES_18/`:
 - `TABLE_EFFICIENCY_5080.md` / `.tex`: DOCO-table format (Method | Update | Memory MB IN-C/LAION | Time rel. Tent IN-C/LAION |
-  H LAION/IN-C), rows = 13 native methods, then DOCO+P1, PACE w/o DINOv2, DOCO+DINOv2, PACE, TRIADE+DINOv2+K2. Extra columns:
-  encoders, s/domain, rel. DOCO native, memory torch-reserved. H column: native score as the main value, energy H in a
-  second column; comparators seed 1; ours seed 1 AND 3-seed mean from TABLES_PART2_5080 (copied, not recomputed; marked).
+  ACC IN-C/LAION | AUROC IN-C/LAION | H IN-C/LAION), rows = 13 native methods, then DOCO+P1, PACE w/o DINOv2, DOCO+DINOv2, PACE, TRIADE+DINOv2+K2. Extra columns:
+  encoders, s/domain, rel. DOCO native, memory torch-reserved. ACC is score-independent; AUROC and H: native score as the main value, energy AUROC and
+  energy H in extra columns; comparators seed 1; ours seed 1 AND 3-seed mean from TABLES_PART2_5080 (copied, not recomputed; marked).
   Footnote: our rows use P1 preprocessing as part of the method.
 - `TABLE_BASELINES_5080.md` / `.tex` and `baselines_per_domain.csv` exactly as PART 6 section 4 (per-OOD ACC / AUROC, avg
   ACC / AUROC / H; native and energy; IN-C and LAION separate; best bold, second underlined).
 - Figures (PDF + PNG, publication style, labelled units): F1 H vs time (rel. Tent), F2 H vs memory (NVML MB), each with
   IN-C and LAION panels, our systems highlighted, marker shape = number of encoders; F3 two-encoder breakdown bar (time and
   memory of ViT-B part vs DINOv2 part for DOCO+DINOv2, PACE, TRIADE).
-- Paired (descriptive): PACE - DOCO native, PACE w/o DINOv2 - DOCO native, PACE - strongest comparator (H, seed 1, cluster
-  bootstrap per stream as Part 5).
+- Paired (descriptive): PACE - DOCO native, PACE w/o DINOv2 - DOCO native, TRIADE - DOCO native, PACE - strongest
+  comparator, for ACC, AUROC and H each (seed 1, cluster bootstrap per stream as Part 5).
+- Figures F1/F2: one version per metric (ACC, AUROC, H) on the y-axis.
 
 ## 5. Queue and report
 1. CPU sections 1 and the A18 commit now.
