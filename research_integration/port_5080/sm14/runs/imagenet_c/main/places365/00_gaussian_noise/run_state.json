@@ -1,10 +1,10 @@
 {
- "arm": "PO_LR_DACL1_ALL",
+ "arm": "PO_LR_DACL10_ALL",
  "domain": "gaussian_noise",
  "index": 0,
  "tag": "main",
  "status": "COMPLETE",
- "started": "2026-12-10T05:01:49",
+ "started": "2026-12-10T06:42:15",
  "events": [
   {
    "image_root": {
@@ -18,7 +18,7 @@
   {
    "stream_start": true,
    "stream": "places365",
-   "build_s": 0.4813811390195042,
+   "build_s": 0.43409025005530566,
    "config_identity_sha256": "d9e2641b0e53ce56ab100f90639868f6becc3b2918fbea5c52f831e10dad611f",
    "runtime_contract_equal_initial_state": true
   },
@@ -62,6 +62,6 @@
   "batches": 156,
   "no_adapt_batches": 0
  },
- "finished": "2026-12-10T05:08:54",
+ "finished": "2026-12-10T06:51:28",
  "peak_reserved_gib": 6.2265625
 }

@@ -1,10 +1,10 @@
 {
- "arm": "PO_LR_DACL1_ALL",
+ "arm": "PO_LR_DACL10_ALL",
  "domain": "motion_blur",
  "index": 5,
  "tag": "main",
  "status": "COMPLETE",
- "started": "2026-12-10T05:35:16",
+ "started": "2026-12-10T07:18:41",
  "events": [
   {
    "image_root": {
@@ -25,7 +25,7 @@
     "storage_disjoint": true,
     "prompt_device": "cuda:0"
    },
-   "resumed_from": "/home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/main/places365/PO_LR_DACL1_ALL/04_glass_blur/boundary_state.pt"
+   "resumed_from": "/home/aisya/DOCO_5080_rw/work/DOCO_SM/runs/main/places365/PO_LR_DACL10_ALL/04_glass_blur/boundary_state.pt"
   },
   {
    "src_ml_sha256": "2fb04f78cf31a8c5822e6608c61076220d659a3891025403f504b6a3487c726e",
@@ -67,6 +67,6 @@
   "batches": 156,
   "no_adapt_batches": 0
  },
- "finished": "2026-12-10T05:42:26",
+ "finished": "2026-12-10T07:26:10",
  "peak_reserved_gib": 6.2265625
 }
