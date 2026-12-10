@@ -36,3 +36,11 @@ IN-C (5 streams × 15 domains, seed mean, 75 units): mean ΔH +0.209, CI95 [+0.1
 LAION-C (36 units): mean ΔH +1.544, wins 34/36, min stream mean +0.749 (ssb_hard) → NO-HARM.
 **Verdict CONFIRMED** (TRIADE-MLL2 improves TRIADE). Places365 dev seeds 1-3 +0.298. GPU ≈ 13 h.
 Files `PACE_FINAL/16_triade_mll2/STAGE2.md`, `verdict.json`, `stage2_per_domain.csv`.
+
+## SM14 (A14) TRIADE-DACL screen, Places365 seed 1, 2026-12-10
+
+Gates T0 (16/16), T1 (sha256 recorded), G0 (λ 0 bitwise parity, 1280 rows, ρ finite 19/19), E0 (max |Δ| 0.0) PASS.
+DACL1: mean ΔH −0.442, wins 7/15, min −2.80 (noise domains), ΔAUROC −1.11, r(V,A) 0.751 vs T 0.813, ρ 0.612.
+DACL10: mean ΔH −8.891, wins 0/15, ΔAUROC −19.30, r(V,A) 0.183, ρ 0.094.
+Selected DACL1 (higher H) → **NO-GO**; no confirmation run. GPU ≈ 3.5 h.
+Files `PACE_FINAL/17_triade_dacl/SCREEN.md`, `GATES.md`, `verdict.json`, `screen_per_domain.csv`.
