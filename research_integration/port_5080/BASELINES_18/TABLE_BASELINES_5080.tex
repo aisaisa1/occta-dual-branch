@@ -1,0 +1,100 @@
+% IN-C native
+\begin{tabular}{lccccccccccccccc}
+\toprule
+Method & Places. ACC & Places. AUROC & Texture ACC & Texture AUROC & iNatur. ACC & iNatur. AUROC & SUN ACC & SUN AUROC & SSB-H. ACC & SSB-H. AUROC & NINCO ACC & NINCO AUROC & Avg. ACC & Avg. AUROC & Avg. H \\
+\midrule
+Source & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+Tent & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+EATA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+E-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+SAR & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+S-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+OSTTA & 56.99 & 68.66 & 57.29 & 67.78 & 56.97 & 78.78 & 56.98 & 69.67 & 56.17 & 62.17 & 58.05 & 71.63 & 57.08 & 69.78 & 62.22 \\
+UniEnt & 57.74 & 73.02 & 61.36 & 78.34 & 59.16 & 89.10 & 60.75 & 81.89 & 61.08 & 62.96 & 61.11 & 74.87 & 60.20 & 76.70 & 66.85 \\
+STAMP & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DPCore & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+CoTTA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ViDA & BLOCKED (ViDA checkpoint missing) &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DOCO & 63.89 & 79.26 & \underline{63.69} & 81.51 & 63.62 & 95.80 & 63.64 & 89.72 & 64.53 & 65.45 & 63.72 & 78.78 & 63.85 & 81.75 & 71.29 \\
+PACE (ours, s1)$^\dagger$ & \underline{70.58} & 84.78 & \textbf{70.44} & \underline{87.89} & \underline{71.02} & 98.05 & \textbf{70.91} & 93.97 & \textbf{70.72} & \textbf{71.38} & \underline{70.85} & \underline{83.39} & \underline{70.75} & 86.58 & 77.57 \\
+TRIADE+DINOv2+K2 (ours, s1)$^\dagger$ & \underline{70.58} & \textbf{86.75} & \textbf{70.44} & 87.87 & \underline{71.02} & \textbf{98.31} & \textbf{70.91} & \textbf{94.81} & \textbf{70.72} & 69.65 & \underline{70.85} & 83.17 & \underline{70.75} & \underline{86.76} & \underline{77.61} \\
+PACE (ours, 3-seed, copied)$^\dagger$ & \textbf{70.76} & 84.75 & \textbf{70.44} & 87.84 & \textbf{71.03} & 98.03 & \underline{70.76} & 93.96 & \underline{70.68} & \underline{71.18} & \textbf{71.08} & \textbf{83.47} & \textbf{70.79} & 86.54 & 77.57 \\
+TRIADE+DINOv2+K2 (ours, 3-seed, copied)$^\dagger$ & \textbf{70.76} & \underline{86.70} & \textbf{70.44} & \textbf{87.97} & \textbf{71.03} & \underline{98.27} & \underline{70.76} & \underline{94.80} & \underline{70.68} & 69.91 & \textbf{71.08} & 83.02 & \textbf{70.79} & \textbf{86.78} & \textbf{77.64} \\
+\bottomrule
+\end{tabular}
+
+% IN-C energy
+\begin{tabular}{lccccccccccccccc}
+\toprule
+Method & Places. ACC & Places. AUROC & Texture ACC & Texture AUROC & iNatur. ACC & iNatur. AUROC & SUN ACC & SUN AUROC & SSB-H. ACC & SSB-H. AUROC & NINCO ACC & NINCO AUROC & Avg. ACC & Avg. AUROC & Avg. H \\
+\midrule
+Source & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+Tent & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+EATA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+E-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+SAR & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+S-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+OSTTA & 56.99 & 63.62 & 57.29 & 63.17 & 56.97 & 76.75 & 56.98 & 66.52 & 56.17 & 63.11 & 58.05 & 68.49 & 57.08 & 66.94 & 61.00 \\
+UniEnt & 57.74 & 73.35 & 61.36 & 82.67 & 59.16 & 90.68 & 60.75 & 84.48 & 61.08 & 62.66 & 61.11 & 73.44 & 60.20 & 77.88 & 67.24 \\
+STAMP & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DPCore & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+CoTTA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ViDA & BLOCKED (ViDA checkpoint missing) &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DOCO & 63.89 & 80.73 & \underline{63.69} & 84.43 & 63.62 & 96.38 & 63.64 & 92.25 & 64.53 & 66.10 & 63.72 & 78.54 & 63.85 & 83.07 & 71.78 \\
+PACE (ours, s1)$^\dagger$ & \underline{70.58} & 84.78 & \textbf{70.44} & \underline{87.89} & \underline{71.02} & 98.05 & \textbf{70.91} & 93.97 & \textbf{70.72} & \textbf{71.38} & \underline{70.85} & \underline{83.39} & \underline{70.75} & 86.58 & 77.57 \\
+TRIADE+DINOv2+K2 (ours, s1)$^\dagger$ & \underline{70.58} & \textbf{86.75} & \textbf{70.44} & 87.87 & \underline{71.02} & \textbf{98.31} & \textbf{70.91} & \textbf{94.81} & \textbf{70.72} & 69.65 & \underline{70.85} & 83.17 & \underline{70.75} & \underline{86.76} & \underline{77.61} \\
+PACE (ours, 3-seed, copied)$^\dagger$ & \textbf{70.76} & 84.75 & \textbf{70.44} & 87.84 & \textbf{71.03} & 98.03 & \underline{70.76} & 93.96 & \underline{70.68} & \underline{71.18} & \textbf{71.08} & \textbf{83.47} & \textbf{70.79} & 86.54 & 77.57 \\
+TRIADE+DINOv2+K2 (ours, 3-seed, copied)$^\dagger$ & \textbf{70.76} & \underline{86.70} & \textbf{70.44} & \textbf{87.97} & \textbf{71.03} & \underline{98.27} & \underline{70.76} & \underline{94.80} & \underline{70.68} & 69.91 & \textbf{71.08} & 83.02 & \textbf{70.79} & \textbf{86.78} & \textbf{77.64} \\
+\bottomrule
+\end{tabular}
+
+% LAION-C native
+\begin{tabular}{lccccccccccccccc}
+\toprule
+Method & Places. ACC & Places. AUROC & Texture ACC & Texture AUROC & iNatur. ACC & iNatur. AUROC & SUN ACC & SUN AUROC & SSB-H. ACC & SSB-H. AUROC & NINCO ACC & NINCO AUROC & Avg. ACC & Avg. AUROC & Avg. H \\
+\midrule
+Source & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+Tent & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+EATA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+E-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+SAR & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+S-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+OSTTA & 8.64 & 50.18 & 7.99 & 48.81 & 7.67 & 42.01 & 7.92 & 49.99 & 9.11 & 53.41 & 8.67 & 52.15 & 8.33 & 49.43 & 12.11 \\
+UniEnt & 18.56 & 58.13 & 18.31 & 60.59 & 18.24 & 64.06 & 19.30 & 64.20 & 19.53 & 52.58 & 19.48 & 57.20 & 18.90 & 59.46 & 26.36 \\
+STAMP & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DPCore & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+CoTTA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ViDA & BLOCKED (ViDA checkpoint missing) &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DOCO & 24.04 & 59.55 & 19.94 & 56.24 & 18.69 & 62.83 & 18.28 & 60.93 & 24.33 & 53.06 & 19.69 & 57.40 & 20.83 & 58.33 & 28.94 \\
+PACE (ours, s1)$^\dagger$ & \underline{27.96} & 62.31 & \underline{27.35} & 60.85 & \textbf{26.16} & 74.13 & \textbf{28.37} & 69.01 & \underline{27.17} & \underline{56.71} & \underline{26.27} & 61.97 & \underline{27.21} & 64.17 & 34.84 \\
+TRIADE+DINOv2+K2 (ours, s1)$^\dagger$ & \underline{27.96} & 62.15 & \underline{27.35} & \textbf{62.77} & \textbf{26.16} & \textbf{81.52} & \textbf{28.37} & \textbf{73.97} & \underline{27.17} & \textbf{57.06} & \underline{26.27} & \underline{62.81} & \underline{27.21} & \textbf{66.71} & \underline{35.15} \\
+PACE (ours, 3-seed, copied)$^\dagger$ & \textbf{28.03} & \underline{63.10} & \textbf{27.44} & 60.73 & \underline{25.40} & 72.02 & \underline{28.26} & 70.28 & \textbf{28.51} & 56.43 & \textbf{26.77} & 62.30 & \textbf{27.40} & 64.14 & 35.03 \\
+TRIADE+DINOv2+K2 (ours, 3-seed, copied)$^\dagger$ & \textbf{28.03} & \textbf{63.30} & \textbf{27.44} & \underline{61.63} & \underline{25.40} & \underline{80.96} & \underline{28.26} & \underline{72.75} & \textbf{28.51} & 55.59 & \textbf{26.77} & \textbf{62.90} & \textbf{27.40} & \underline{66.19} & \textbf{35.22} \\
+\bottomrule
+\end{tabular}
+
+% LAION-C energy
+\begin{tabular}{lccccccccccccccc}
+\toprule
+Method & Places. ACC & Places. AUROC & Texture ACC & Texture AUROC & iNatur. ACC & iNatur. AUROC & SUN ACC & SUN AUROC & SSB-H. ACC & SSB-H. AUROC & NINCO ACC & NINCO AUROC & Avg. ACC & Avg. AUROC & Avg. H \\
+\midrule
+Source & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+Tent & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+EATA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+E-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+SAR & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+S-COME & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+OSTTA & 8.64 & 48.64 & 7.99 & 47.20 & 7.67 & 41.66 & 7.92 & 48.84 & 9.11 & 54.46 & 8.67 & 51.90 & 8.33 & 48.78 & 11.99 \\
+UniEnt & 18.56 & 57.33 & 18.31 & \textbf{64.82} & 18.24 & 63.78 & 19.30 & 65.82 & 19.53 & 52.67 & 19.48 & 56.59 & 18.90 & 60.17 & 26.42 \\
+STAMP & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DPCore & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+CoTTA & pending &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ViDA & BLOCKED (ViDA checkpoint missing) &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+DOCO & 24.04 & 60.63 & 19.94 & 60.31 & 18.69 & 66.72 & 18.28 & 64.69 & 24.33 & 53.62 & 19.69 & 57.86 & 20.83 & 60.64 & 29.25 \\
+PACE (ours, s1)$^\dagger$ & \underline{27.96} & 62.31 & \underline{27.35} & 60.85 & \textbf{26.16} & 74.13 & \textbf{28.37} & 69.01 & \underline{27.17} & \underline{56.71} & \underline{26.27} & 61.97 & \underline{27.21} & 64.17 & 34.84 \\
+TRIADE+DINOv2+K2 (ours, s1)$^\dagger$ & \underline{27.96} & 62.15 & \underline{27.35} & \underline{62.77} & \textbf{26.16} & \textbf{81.52} & \textbf{28.37} & \textbf{73.97} & \underline{27.17} & \textbf{57.06} & \underline{26.27} & \underline{62.81} & \underline{27.21} & \textbf{66.71} & \underline{35.15} \\
+PACE (ours, 3-seed, copied)$^\dagger$ & \textbf{28.03} & \underline{63.10} & \textbf{27.44} & 60.73 & \underline{25.40} & 72.02 & \underline{28.26} & 70.28 & \textbf{28.51} & 56.43 & \textbf{26.77} & 62.30 & \textbf{27.40} & 64.14 & 35.03 \\
+TRIADE+DINOv2+K2 (ours, 3-seed, copied)$^\dagger$ & \textbf{28.03} & \textbf{63.30} & \textbf{27.44} & 61.63 & \underline{25.40} & \underline{80.96} & \underline{28.26} & \underline{72.75} & \textbf{28.51} & 55.59 & \textbf{26.77} & \textbf{62.90} & \textbf{27.40} & \underline{66.19} & \textbf{35.22} \\
+\bottomrule
+\end{tabular}
+

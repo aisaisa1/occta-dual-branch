@@ -1,0 +1,25 @@
+\begin{tabular}{lllcccccccccc}
+\toprule
+Method & Update & Enc. & Memory MB IN-C & Memory MB LAION & Time rel. Tent IN-C & Time rel. Tent LAION & ACC IN-C & ACC LAION & AUROC IN-C & AUROC LAION & H IN-C & H LAION \\
+\midrule
+Source & – & 1 & 1386 $\pm$ 0 & 1386 $\pm$ 0 & 0.49 & 0.51 & pending & pending & pending & pending & pending & pending \\
+Tent & Norm & 1 & 6218 $\pm$ 0 & 6218 $\pm$ 0 & 1.00 & 1.00 & pending & pending & pending & pending & pending & pending \\
+EATA & Norm & 1 & 10864 $\pm$ 0 & 11020 $\pm$ 0 & 1.03 & 1.05 & pending & pending & pending & pending & pending & pending \\
+E-COME & Norm & 1 & 6156 $\pm$ 0 & 10776 $\pm$ 0 & 1.04 & 0.62 & pending & pending & pending & pending & pending & pending \\
+SAR & Norm & 1 & 6220 $\pm$ 0 & 6220 $\pm$ 0 & 1.95 & 1.97 & pending & pending & pending & pending & pending & pending \\
+S-COME & Norm & 1 & 6220 $\pm$ 0 & 6220 $\pm$ 0 & 1.93 & 1.96 & pending & pending & pending & pending & pending & pending \\
+OSTTA & Norm & 1 & 11090 $\pm$ 0 & 11090 $\pm$ 0 & 1.43 & 1.45 & 57.08 & 8.33 & 69.78 & 49.43 & 62.22 & 12.11 \\
+UniEnt & Norm & 1 & 11814 $\pm$ 0 & 11814 $\pm$ 0 & 1.46 & 1.51 & 60.20 & 18.90 & 76.70 & 59.46 & 66.85 & 26.36 \\
+STAMP & Norm & 1 & 8322 $\pm$ 0 & 9644 $\pm$ 0 & 9.25 & 9.47 & pending & pending & pending & pending & pending & pending \\
+DPCore & Prompts & 1 & 9654 $\pm$ 0 & 9500 $\pm$ 0 & 2.13 & 2.18 & pending & pending & pending & pending & pending & pending \\
+CoTTA & All & 1 & OOM (plain) / 4948 GC & OOM (plain) / 4948 GC & 3.31 & 3.48 & pending & pending & pending & pending & pending & pending \\
+ViDA & Adapters & 1 & – & – & – & – & – & – & – & – & – & – \\
+DOCO & Prompts & 1 & 5462 $\pm$ 0 & 4826 $\pm$ 0 & 1.95 & 1.95 & 63.85 & 20.83 & 81.75 & 58.33 & 71.29 & 28.94 \\
+DOCO+P1 & Prompts & 1 & 5080 $\pm$ 0 & 5142 $\pm$ 0 & 3.17 & 3.30 & 64.95 & 22.51 & 83.60 & 61.63 & 72.71 & 31.41 \\
+PACE w/o DINOv2 & Prompts & 1 & 5040 $\pm$ 0 & 5030 $\pm$ 0 & 12.24 & 11.90 & 66.27 & 24.44 & 85.22 & 64.09 & 74.21 & 33.17 \\
+DOCO+DINOv2 & Prompts & 2 & 6108 $\pm$ 0 & 6282 $\pm$ 0 & 5.80 & 6.38 & 70.29 & 26.22 & 85.66 & 62.91 & 76.89 & 33.74 \\
+PACE & Prompts & 2 & 6464 $\pm$ 0 & 5980 $\pm$ 0 & 5.68 & 5.78 & 70.75 & 27.21 & 86.58 & 64.17 & 77.57 & 34.84 \\
+TRIADE+DINOv2+K2 & Prompts (x2) & 3 & 6772 [14454] & 6772 [14444] & 26.55 & 28.21 & 70.75 & 27.21 & 86.76 & 66.71 & 77.61 & 35.15 \\
+DINOv2-L alone (frozen) & – & 1 & 2642 $\pm$ 0 & 2642 $\pm$ 0 & 2.85 & 4.20 & – & – & – & – & – & – \\
+\bottomrule
+\end{tabular}

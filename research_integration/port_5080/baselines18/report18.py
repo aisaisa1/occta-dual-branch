@@ -51,6 +51,8 @@ CORR = {"imagenet_c": ["gaussian_noise", "shot_noise", "impulse_noise", "defocus
                        "snow", "frost", "fog", "brightness", "contrast", "elastic_transform", "pixelate", "jpeg_compression"],
         "laion_c": ["mosaic", "vertical_lines", "glitched", "luminance", "geometric_shapes", "sticker"]}
 BN = {"imagenet_c": "IN-C", "laion_c": "LAION-C"}
+K2_WALL_NOTE = ("; wall time includes CPU thread contention of the K2 float64 numpy step without DINOv2 (GPU compute ~70 s/domain, same as DOCO+P1; "
+                "diagnostic OPENBLAS_NUM_THREADS=1 gives ~118 s, PACE_FINAL/13_online/ONLINE_CHECK.md:146); protocol unchanged, perlu keputusan")
 OURS = {"DOCO+P1": ("DOCO+P1", "A0", "Prompts", 1), "PACE w/o DINOv2": ("F+K2", "VIT_K2", "Prompts", 1),
         "DOCO+DINOv2": ("DOCO+DINOv2", "A0_DINO", "Prompts", 2), "PACE": ("F+K2+DINOv2", "PACE", "Prompts", 2),
         "TRIADE+DINOv2+K2": ("TRIADE+DINOv2+K2", None, "Prompts (x2)", 3)}
@@ -274,7 +276,8 @@ def eff_rows(summ):
     for name, (arm, cfg, upd, enc) in OURS.items():
         if cfg:
             out.append({"name": name, "key": name, "update": upd, "enc": enc, "native": False,
-                        "cells": {b: cell(cfg_row(cfg), b) for b in ("imagenet_c", "laion_c")}, "note": "P1 is part of the method"})
+                        "cells": {b: cell(cfg_row(cfg), b) for b in ("imagenet_c", "laion_c")},
+                        "note": "P1 is part of the method" + (K2_WALL_NOTE if cfg == "VIT_K2" else "")})
     tri = {}
     for b in ("imagenet_c", "laion_c"):
         parts = [cell("PACE w/o DINOv2", b), cell("TRIADE branch PO_LR_ALL+K2", b), cell("DINOv2-L alone", b)]
@@ -285,7 +288,7 @@ def eff_rows(summ):
         else:
             tri[b] = None
     out.append({"name": "TRIADE+DINOv2+K2", "key": "TRIADE+DINOv2+K2", "update": "Prompts (x2)", "enc": 3, "native": False,
-                "cells": tri, "note": "COMPOSED, not measured: time = sum of PACE w/o DINOv2 + PO_LR_ALL+K2 + DINOv2 alone; memory = sequential max (parallel sum in brackets)"})
+                "cells": tri, "note": "COMPOSED, not measured: time = sum of PACE w/o DINOv2 + PO_LR_ALL+K2 + DINOv2 alone; memory = sequential max (parallel sum in brackets)" + K2_WALL_NOTE})
     out.append({"name": "DINOv2-L alone (frozen)", "key": "DINOv2-L alone", "update": "–", "enc": 1, "native": False,
                 "cells": {b: cell("DINOv2-L alone", b) for b in ("imagenet_c", "laion_c")}, "note": "breakdown component"})
     return out

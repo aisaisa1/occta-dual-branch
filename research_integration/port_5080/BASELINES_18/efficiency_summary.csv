@@ -1,0 +1,20 @@
+Method,Update,Enc.,Memory MB IN-C,Memory MB LAION,Time rel. Tent IN-C,Time rel. Tent LAION,ACC IN-C,ACC LAION,AUROC IN-C,AUROC LAION,H IN-C,H LAION,s/domain IN-C,s/domain LAION,rel. DOCO IN-C,rel. DOCO LAION,torch reserved MB IN-C,torch reserved MB LAION,AUROC energy IN-C,AUROC energy LAION,H energy IN-C,H energy LAION,ours 3-seed ACC/AUROC/H IN-C,ours 3-seed ACC/AUROC/H LAION
+Source,–,1,1386 ± 0,1386 ± 0,0.49,0.51,pending,pending,pending,pending,pending,pending,17.8,18.2,0.25,0.26,1020,1020,–,–,–,–,–,–
+Tent,Norm,1,6218 ± 0,6218 ± 0,1.00,1.00,pending,pending,pending,pending,pending,pending,36.1,35.4,0.51,0.51,5818,5818,–,–,–,–,–,–
+EATA,Norm,1,10864 ± 0,11020 ± 0,1.03,1.05,pending,pending,pending,pending,pending,pending,37.3,37.2,0.53,0.54,10464,10620,–,–,–,–,–,–
+E-COME,Norm,1,6156 ± 0,10776 ± 0,1.04,0.62,pending,pending,pending,pending,pending,pending,37.6,21.8,0.54,0.32,5756,10376,–,–,–,–,–,–
+SAR,Norm,1,6220 ± 0,6220 ± 0,1.95,1.97,pending,pending,pending,pending,pending,pending,70.5,69.8,1.00,1.01,5820,5820,–,–,–,–,–,–
+S-COME,Norm,1,6220 ± 0,6220 ± 0,1.93,1.96,pending,pending,pending,pending,pending,pending,69.6,69.4,0.99,1.01,5820,5820,–,–,–,–,–,–
+OSTTA,Norm,1,11090 ± 0,11090 ± 0,1.43,1.45,57.08,8.33,69.78,49.43,62.22,12.11,51.7,51.2,0.74,0.74,10690,10690,66.94,48.78,61.00,11.99,–,–
+UniEnt,Norm,1,11814 ± 0,11814 ± 0,1.46,1.51,60.20,18.90,76.70,59.46,66.85,26.36,52.7,53.4,0.75,0.78,11414,11414,77.88,60.17,67.24,26.42,–,–
+STAMP,Norm,1,8322 ± 0,9644 ± 0,9.25,9.47,pending,pending,pending,pending,pending,pending,334.0,335.0,4.76,4.87,7922,9244,–,–,–,–,–,–
+DPCore,Prompts,1,9654 ± 0,9500 ± 0,2.13,2.18,pending,pending,pending,pending,pending,pending,76.7,77.1,1.09,1.12,9246,9092,–,–,–,–,–,–
+CoTTA,All,1,OOM (plain) / 4948 GC,OOM (plain) / 4948 GC,3.31,3.48,pending,pending,pending,pending,pending,pending,119.6,123.3,1.70,1.79,4540,4540,–,–,–,–,–,–
+ViDA,Adapters,1,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–,–
+DOCO,Prompts,1,5462 ± 0,4826 ± 0,1.95,1.95,63.85,20.83,81.75,58.33,71.29,28.94,70.2,68.8,1.00,1.00,5062,4426,83.07,60.64,71.78,29.25,–,–
+DOCO+P1,Prompts,1,5080 ± 0,5142 ± 0,3.17,3.30,64.95,22.51,83.60,61.63,72.71,31.41,114.6,116.8,1.63,1.70,4680,4742,= main,= main,= main,= main,65.02 / 83.53 / 72.73,22.08 / 60.37 / 30.66
+PACE w/o DINOv2,Prompts,1,5040 ± 0,5030 ± 0,12.24,11.90,66.27,24.44,85.22,64.09,74.21,33.17,441.6,420.9,6.29,6.11,4640,4630,= main,= main,= main,= main,66.32 / 85.11 / 74.20,24.63 / 63.99 / 33.36
+DOCO+DINOv2,Prompts,2,6108 ± 0,6282 ± 0,5.80,6.38,70.29,26.22,85.66,62.91,76.89,33.74,209.3,225.7,2.98,3.28,5708,5882,= main,= main,= main,= main,70.28 / 85.55 / 76.84,26.05 / 61.96 / 33.32
+PACE,Prompts,2,6464 ± 0,5980 ± 0,5.68,5.78,70.75,27.21,86.58,64.17,77.57,34.84,205.1,204.7,2.92,2.97,6064,5580,= main,= main,= main,= main,70.79 / 86.54 / 77.57,27.40 / 64.14 / 35.03
+TRIADE+DINOv2+K2,Prompts (x2),3,6772 [14454],6772 [14444],26.55,28.21,70.75,27.21,86.76,66.71,77.61,35.15,958.3,998.3,13.65,14.50,6372,6372,= main,= main,= main,= main,70.79 / 86.78 / 77.64,27.40 / 66.19 / 35.22
+DINOv2-L alone (frozen),–,1,2642 ± 0,2642 ± 0,2.85,4.20,–,–,–,–,–,–,102.8,148.8,1.46,2.16,2276,2276,–,–,–,–,–,–
