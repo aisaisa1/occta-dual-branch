@@ -47,3 +47,9 @@ efficiency_protocol_fixed_A18:
 outputs: research_integration/port_5080/BASELINES_18/
 runs_root: $VRDD_5080_ROOT/BASELINES_18 (no npz/pt committed)
 rules: "no changes to DOCO upstream, imagenet/method/*.py, octta_*.py, native cfgs; labels for evaluation only; no downloads; failures to failures/; no deletion"
+
+notes_after_A18:   # recorded 2026-12-10, before any accuracy or efficiency number of a comparator was seen
+  prompt_update_29ac7a1: "prompt updated on origin after the A18 commit (every table reports ACC, AUROC and H; paired stats and F1/F2 per metric). Report-only change (section 4); GPU protocol unchanged; adopted."
+  cotta_gc: "plain CoTTA OOMs at 16 GB on batch 0 (anchor forward, cotta.py:97) in both attempts (smoke18.log). The prompt's identity proof vs a plain 20-batch run is impossible because plain does not fit even one batch. CoTTA therefore runs through baselines18/gc_run.py (= gc_main.py patch: timm non-reentrant checkpointing, RNG state preserved, numerics identical by construction); wrapper gate under GC PASS. Memory cell: 'OOM at 16 GB (plain)' + GC number, labelled."
+  launch_gc_flag: "k2_plugin/launch.py gained --gc (entry through gc_run.py); default behaviour unchanged"
+  efficiency_test: "3 test measurements (tent, PACE, DINOv2 alone; LAION) under BASELINES_18_efftest/efftest_runs.csv were a runner check only; not used in any table"
