@@ -1,0 +1,111 @@
+row,method,bench,repeat,order,s_domain01,ms_img,nvml_peak_mib,torch_alloc_peak_mib,torch_reserved_peak_mib,gpu_idle_check,git_commit,config_hash,status
+source,source,imagenet_c,1,0,17.498,1.7526,1386,844,1020,idle,f8d1e4a,b9b28465d889e6f6,OK
+tent,tent,imagenet_c,1,1,36.525,3.6583,6218,5544,5818,idle,f8d1e4a,90d20ed63d33294a,OK
+eata,eata,imagenet_c,1,2,38.999,3.9062,10864,10044,10464,idle,f8d1e4a,8103246d4d59e839,OK
+eatacome,eatacome,imagenet_c,1,3,38.339,3.84,6156,5545,5756,idle,f8d1e4a,85db440611326222,OK
+sar,sar,imagenet_c,1,4,72.365,7.2481,6220,5544,5820,idle,f8d1e4a,236aed4156740d36,OK
+sarcome,sarcome,imagenet_c,1,5,69.615,6.9727,6220,5544,5820,idle,f8d1e4a,0b5e5f2075d574d1,OK
+ostta,ostta,imagenet_c,1,6,51.545,5.1627,11090,10360,10690,idle,f8d1e4a,26648b9f335c48c7,OK
+eataunient,eataunient,imagenet_c,1,7,52.684,5.2768,11814,10997,11414,idle,f8d1e4a,238a03c7245a6cff,OK
+stamp,stamp,imagenet_c,1,8,333.381,33.3915,8322,6559,7922,idle,f8d1e4a,7d7852243b0bac81,OK
+dpcore,dpcore,imagenet_c,1,9,77.252,7.7376,9654,8876,9246,idle,f8d1e4a,3676524f600aba08,OK
+cotta,cotta,imagenet_c,1,10,,,15326,,,idle,f8d1e4a,87d9ca5a4b62bc88,OOM
+doco,doco,imagenet_c,1,11,70.224,7.0336,5462,3929,5062,idle,f8d1e4a,30a610b06d843835,OK
+cotta (GC),cotta,imagenet_c,1,12,118.165,11.8354,4948,3473,4540,idle,f8d1e4a,5a2a6abe25317560,OK
+DOCO+P1,DOCO+P1,imagenet_c,1,13,119.282,11.9473,5080,3775,4680,idle,f8d1e4a,76abf36a33baca87,OK
+PACE w/o DINOv2,PACE w/o DINOv2,imagenet_c,1,14,434.102,43.4798,5040,3776,4640,idle,f8d1e4a,a36f29574f1933e4,OK
+DOCO+DINOv2,DOCO+DINOv2,imagenet_c,1,15,197.1,19.7416,6108,4956,5708,idle,f8d1e4a,8dc071a9291162e1,OK
+PACE,PACE,imagenet_c,1,16,211.644,21.1983,6464,4956,6064,idle,f8d1e4a,2f56f10642edc093,OK
+TRIADE branch PO_LR_ALL+K2,TRIADE branch PO_LR_ALL+K2,imagenet_c,1,17,353.213,35.3779,6772,5814,6372,idle,f8d1e4a,1931d889cedc5fc0,OK
+DINOv2-L alone,DINOv2-L alone,imagenet_c,1,18,107.177,10.7348,2642,2088,2276,idle,f8d1e4a,d334904f70dd31c8,OK
+source,source,laion_c,1,0,17.823,1.7851,1386,844,1020,idle,f8d1e4a,4011520d7be86ccf,OK
+tent,tent,laion_c,1,1,35.302,3.5359,6218,5544,5818,idle,f8d1e4a,04441022301f8e7f,OK
+eata,eata,laion_c,1,2,37.45,3.751,11020,10365,10620,idle,f8d1e4a,43c6f4f20c3655cf,OK
+eatacome,eatacome,laion_c,1,3,22.058,2.2093,10776,10032,10376,idle,f8d1e4a,cfbeb21d99ebabe9,OK
+sar,sar,laion_c,1,4,70.074,7.0186,6220,5544,5820,idle,f8d1e4a,c67d7ef0ccc2202a,OK
+sarcome,sarcome,laion_c,1,5,69.927,7.0039,6220,5544,5820,idle,f8d1e4a,382d9af99c99696a,OK
+ostta,ostta,laion_c,1,6,51.71,5.1793,11090,10360,10690,idle,f8d1e4a,48b0208ea579db6d,OK
+eataunient,eataunient,laion_c,1,7,53.614,5.37,11814,10997,11414,idle,f8d1e4a,ef18cd631840e950,OK
+stamp,stamp,laion_c,1,8,334.57,33.5106,9644,7486,9244,idle,f8d1e4a,e022d3583679df98,OK
+dpcore,dpcore,laion_c,1,9,77.416,7.754,9500,8837,9092,idle,f8d1e4a,c16e7fe9148efc0e,OK
+cotta,cotta,laion_c,1,10,,,15326,,,idle,f8d1e4a,f0ecd1c1b0ecb4fc,OOM
+doco,doco,laion_c,1,11,69.532,6.9643,4826,3696,4426,idle,f8d1e4a,ee2c4da5d5c1e368,OK
+cotta (GC),cotta,laion_c,1,12,117.817,11.8005,4948,3473,4540,idle,f8d1e4a,3adb561e051b2d1b,OK
+DOCO+P1,DOCO+P1,laion_c,1,13,122.56,12.2756,5142,4087,4742,idle,f8d1e4a,76abf36a33baca87,OK
+PACE w/o DINOv2,PACE w/o DINOv2,laion_c,1,14,439.345,44.0049,5030,3696,4630,idle,f8d1e4a,a36f29574f1933e4,OK
+DOCO+DINOv2,DOCO+DINOv2,laion_c,1,15,216.061,21.6407,6282,5269,5882,idle,f8d1e4a,8dc071a9291162e1,OK
+PACE,PACE,laion_c,1,16,223.338,22.3696,5980,4877,5580,idle,f8d1e4a,2f56f10642edc093,OK
+TRIADE branch PO_LR_ALL+K2,TRIADE branch PO_LR_ALL+K2,laion_c,1,17,425.668,42.635,6772,5814,6372,idle,f8d1e4a,1931d889cedc5fc0,OK
+DINOv2-L alone,DINOv2-L alone,laion_c,1,18,141.399,14.1626,2642,2088,2276,idle,f8d1e4a,d334904f70dd31c8,OK
+ostta,ostta,imagenet_c,2,0,51.751,5.1834,11090,10360,10690,idle,f8d1e4a,26648b9f335c48c7,OK
+eataunient,eataunient,imagenet_c,2,1,52.745,5.283,11814,10997,11414,idle,f8d1e4a,238a03c7245a6cff,OK
+stamp,stamp,imagenet_c,2,2,333.711,33.4246,8322,6559,7922,idle,f8d1e4a,7d7852243b0bac81,OK
+dpcore,dpcore,imagenet_c,2,3,76.384,7.6507,9654,8876,9246,idle,f8d1e4a,3676524f600aba08,OK
+doco,doco,imagenet_c,2,5,70.943,7.1057,5462,3929,5062,idle,f8d1e4a,30a610b06d843835,OK
+cotta (GC),cotta,imagenet_c,2,6,120.015,12.0208,4948,3473,4540,idle,f8d1e4a,5a2a6abe25317560,OK
+DOCO+P1,DOCO+P1,imagenet_c,2,7,108.248,10.8421,5080,3775,4680,idle,f8d1e4a,76abf36a33baca87,OK
+PACE w/o DINOv2,PACE w/o DINOv2,imagenet_c,2,8,428.956,42.9643,5040,3776,4640,idle,f8d1e4a,a36f29574f1933e4,OK
+DOCO+DINOv2,DOCO+DINOv2,imagenet_c,2,9,222.149,22.2505,6108,4956,5708,idle,f8d1e4a,8dc071a9291162e1,OK
+PACE,PACE,imagenet_c,2,10,203.115,20.3441,6464,4956,6064,idle,f8d1e4a,2f56f10642edc093,OK
+TRIADE branch PO_LR_ALL+K2,TRIADE branch PO_LR_ALL+K2,imagenet_c,2,11,439.224,43.9928,6772,5814,6372,idle,f8d1e4a,1931d889cedc5fc0,OK
+DINOv2-L alone,DINOv2-L alone,imagenet_c,2,12,104.536,10.4704,2642,2088,2276,idle,f8d1e4a,d334904f70dd31c8,OK
+source,source,imagenet_c,2,13,17.522,1.755,1386,844,1020,idle,f8d1e4a,b9b28465d889e6f6,OK
+tent,tent,imagenet_c,2,14,36.321,3.6379,6218,5544,5818,idle,f8d1e4a,90d20ed63d33294a,OK
+eata,eata,imagenet_c,2,15,36.421,3.6479,10864,10044,10464,idle,f8d1e4a,8103246d4d59e839,OK
+eatacome,eatacome,imagenet_c,2,16,37.146,3.7205,6156,5545,5756,idle,f8d1e4a,85db440611326222,OK
+sar,sar,imagenet_c,2,17,70.011,7.0123,6220,5544,5820,idle,f8d1e4a,236aed4156740d36,OK
+sarcome,sarcome,imagenet_c,2,18,69.692,6.9804,6220,5544,5820,idle,f8d1e4a,0b5e5f2075d574d1,OK
+ostta,ostta,laion_c,2,0,50.81,5.0892,11090,10360,10690,idle,f8d1e4a,48b0208ea579db6d,OK
+eataunient,eataunient,laion_c,2,1,53.655,5.3741,11814,10997,11414,idle,f8d1e4a,ef18cd631840e950,OK
+stamp,stamp,laion_c,2,2,334.621,33.5157,9644,7486,9244,idle,f8d1e4a,e022d3583679df98,OK
+dpcore,dpcore,laion_c,2,3,76.554,7.6677,9500,8837,9092,idle,f8d1e4a,c16e7fe9148efc0e,OK
+doco,doco,laion_c,2,5,68.011,6.812,4826,3696,4426,idle,f8d1e4a,ee2c4da5d5c1e368,OK
+cotta (GC),cotta,laion_c,2,6,127.002,12.7206,4948,3473,4540,idle,f8d1e4a,3adb561e051b2d1b,OK
+DOCO+P1,DOCO+P1,laion_c,2,7,107.038,10.7209,5142,4087,4742,idle,f8d1e4a,76abf36a33baca87,OK
+PACE w/o DINOv2,PACE w/o DINOv2,laion_c,2,8,437.846,43.8547,5030,3696,4630,idle,f8d1e4a,a36f29574f1933e4,OK
+DOCO+DINOv2,DOCO+DINOv2,laion_c,2,9,247.245,24.7641,6282,5269,5882,idle,f8d1e4a,8dc071a9291162e1,OK
+PACE,PACE,laion_c,2,10,198.153,19.847,5980,4877,5580,idle,f8d1e4a,2f56f10642edc093,OK
+TRIADE branch PO_LR_ALL+K2,TRIADE branch PO_LR_ALL+K2,laion_c,2,11,426.934,42.7619,6772,5814,6372,idle,f8d1e4a,1931d889cedc5fc0,OK
+DINOv2-L alone,DINOv2-L alone,laion_c,2,12,141.129,14.1355,2642,2088,2276,idle,f8d1e4a,d334904f70dd31c8,OK
+source,source,laion_c,2,13,18.884,1.8914,1386,844,1020,idle,f8d1e4a,4011520d7be86ccf,OK
+tent,tent,laion_c,2,14,35.42,3.5477,6218,5544,5818,idle,f8d1e4a,04441022301f8e7f,OK
+eata,eata,laion_c,2,15,36.639,3.6697,11020,10365,10620,idle,f8d1e4a,43c6f4f20c3655cf,OK
+eatacome,eatacome,laion_c,2,16,22.074,2.211,10776,10032,10376,idle,f8d1e4a,cfbeb21d99ebabe9,OK
+sar,sar,laion_c,2,17,69.121,6.9232,6220,5544,5820,idle,f8d1e4a,c67d7ef0ccc2202a,OK
+sarcome,sarcome,laion_c,2,18,69.126,6.9237,6220,5544,5820,idle,f8d1e4a,382d9af99c99696a,OK
+cotta (GC),cotta,imagenet_c,3,0,120.721,12.0915,4948,3473,4540,idle,f8d1e4a,5a2a6abe25317560,OK
+DOCO+P1,DOCO+P1,imagenet_c,3,1,116.227,11.6413,5080,3775,4680,idle,f8d1e4a,76abf36a33baca87,OK
+PACE w/o DINOv2,PACE w/o DINOv2,imagenet_c,3,2,461.831,46.2571,5040,3776,4640,idle,f8d1e4a,a36f29574f1933e4,OK
+DOCO+DINOv2,DOCO+DINOv2,imagenet_c,3,3,208.729,20.9063,6108,4956,5708,idle,f8d1e4a,8dc071a9291162e1,OK
+PACE,PACE,imagenet_c,3,4,200.645,20.0966,6464,4956,6064,idle,f8d1e4a,2f56f10642edc093,OK
+TRIADE branch PO_LR_ALL+K2,TRIADE branch PO_LR_ALL+K2,imagenet_c,3,5,449.136,44.9856,6772,5814,6372,idle,f8d1e4a,1931d889cedc5fc0,OK
+DINOv2-L alone,DINOv2-L alone,imagenet_c,3,6,96.738,9.6893,2642,2088,2276,idle,f8d1e4a,d334904f70dd31c8,OK
+source,source,imagenet_c,3,7,18.463,1.8493,1386,844,1020,idle,f8d1e4a,b9b28465d889e6f6,OK
+tent,tent,imagenet_c,3,8,35.439,3.5496,6218,5544,5818,idle,f8d1e4a,90d20ed63d33294a,OK
+eata,eata,imagenet_c,3,9,36.528,3.6587,10864,10044,10464,idle,f8d1e4a,8103246d4d59e839,OK
+eatacome,eatacome,imagenet_c,3,10,37.27,3.733,6156,5545,5756,idle,f8d1e4a,85db440611326222,OK
+sar,sar,imagenet_c,3,11,69.067,6.9178,6220,5544,5820,idle,f8d1e4a,236aed4156740d36,OK
+sarcome,sarcome,imagenet_c,3,12,69.431,6.9543,6220,5544,5820,idle,f8d1e4a,0b5e5f2075d574d1,OK
+ostta,ostta,imagenet_c,3,13,51.733,5.1815,11090,10360,10690,idle,f8d1e4a,26648b9f335c48c7,OK
+eataunient,eataunient,imagenet_c,3,14,52.687,5.2771,11814,10997,11414,idle,f8d1e4a,238a03c7245a6cff,OK
+stamp,stamp,imagenet_c,3,15,334.969,33.5506,8322,6559,7922,idle,f8d1e4a,7d7852243b0bac81,OK
+dpcore,dpcore,imagenet_c,3,16,76.487,7.6609,9654,8876,9246,idle,f8d1e4a,3676524f600aba08,OK
+doco,doco,imagenet_c,3,18,69.521,6.9633,5462,3929,5062,idle,f8d1e4a,30a610b06d843835,OK
+cotta (GC),cotta,laion_c,3,0,124.939,12.5139,4948,3473,4540,idle,f8d1e4a,3adb561e051b2d1b,OK
+DOCO+P1,DOCO+P1,laion_c,3,1,120.931,12.1124,5142,4087,4742,idle,f8d1e4a,76abf36a33baca87,OK
+PACE w/o DINOv2,PACE w/o DINOv2,laion_c,3,2,385.612,38.623,5030,3696,4630,idle,f8d1e4a,a36f29574f1933e4,OK
+DOCO+DINOv2,DOCO+DINOv2,laion_c,3,3,213.742,21.4085,6282,5269,5882,idle,f8d1e4a,8dc071a9291162e1,OK
+PACE,PACE,laion_c,3,4,192.518,19.2826,5980,4877,5580,idle,f8d1e4a,2f56f10642edc093,OK
+TRIADE branch PO_LR_ALL+K2,TRIADE branch PO_LR_ALL+K2,laion_c,3,5,433.183,43.3877,6772,5814,6372,idle,f8d1e4a,1931d889cedc5fc0,OK
+DINOv2-L alone,DINOv2-L alone,laion_c,3,6,163.786,16.4048,2642,2088,2276,idle,f8d1e4a,d334904f70dd31c8,OK
+source,source,laion_c,3,7,17.882,1.7911,1386,844,1020,idle,f8d1e4a,4011520d7be86ccf,OK
+tent,tent,laion_c,3,8,35.435,3.5492,6218,5544,5818,idle,f8d1e4a,04441022301f8e7f,OK
+eata,eata,laion_c,3,9,37.533,3.7593,11020,10365,10620,idle,f8d1e4a,43c6f4f20c3655cf,OK
+eatacome,eatacome,laion_c,3,10,21.226,2.126,10776,10032,10376,idle,f8d1e4a,cfbeb21d99ebabe9,OK
+sar,sar,laion_c,3,11,70.061,7.0173,6220,5544,5820,idle,f8d1e4a,c67d7ef0ccc2202a,OK
+sarcome,sarcome,laion_c,3,12,69.262,6.9373,6220,5544,5820,idle,f8d1e4a,382d9af99c99696a,OK
+ostta,ostta,laion_c,3,13,50.997,5.1078,11090,10360,10690,idle,f8d1e4a,48b0208ea579db6d,OK
+eataunient,eataunient,laion_c,3,14,52.792,5.2877,11814,10997,11414,idle,f8d1e4a,ef18cd631840e950,OK
+stamp,stamp,laion_c,3,15,335.712,33.625,9644,7486,9244,idle,f8d1e4a,e022d3583679df98,OK
+dpcore,dpcore,laion_c,3,16,77.312,7.7436,9500,8837,9092,idle,f8d1e4a,c16e7fe9148efc0e,OK
+doco,doco,laion_c,3,18,68.982,6.9093,4826,3696,4426,idle,f8d1e4a,ee2c4da5d5c1e368,OK
