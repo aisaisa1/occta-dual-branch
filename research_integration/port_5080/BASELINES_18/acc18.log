@@ -1,0 +1,9 @@
+2026-12-10 21:45:11	START	imagenet_c	source	other_compute_procs=0
+OK source/places365 295s
+OK source/textures 293s
+OK source/inaturalist 292s
+OK source/sun 271s
+OK source/ssb-hard 291s
+OK source/ninco_ood_classes 276s
+STATUS {"source/places365": "OK", "source/textures": "OK", "source/inaturalist": "OK", "source/sun": "OK", "source/ssb-hard": "OK", "source/ninco_ood_classes": "OK"}
+2026-12-10 22:13:48	END	imagenet_c	source	rc=0

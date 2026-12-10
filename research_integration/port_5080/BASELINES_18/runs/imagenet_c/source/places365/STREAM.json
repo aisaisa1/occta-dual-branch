@@ -1,0 +1,121 @@
+{
+ "method": "source",
+ "ood": "places365",
+ "benchmark": "imagenet_c",
+ "seed": 1,
+ "head_start": {
+  "head": "6ff52ad7a014dadd49afda0a58a404e66ae78ce528f2a21460393cb14de5dc6b"
+ },
+ "domains": [
+  {
+   "domain": "00_gaussian_noise",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "fa8ffa8e4c8a00c2df50087d0836bf75b7d14f4e5bcf64f53aa312d30a4cc6af"
+  },
+  {
+   "domain": "01_shot_noise",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "cfbb7a667927ff89950ecbadfc3fe0c305ccb27c7d3377b5eeef92782bb10300"
+  },
+  {
+   "domain": "02_impulse_noise",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "4a187da1545624ce7fce8993ca6b9a843e92e5cb27c13ae219fcd093b206056a"
+  },
+  {
+   "domain": "03_defocus_blur",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "48a3a6bb50084cea4a4661f8b1f59399191501b7aa3b9a7367340ff24745f4a1"
+  },
+  {
+   "domain": "04_glass_blur",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "c614259407075477c3d5276863f26b557cc605a008447e82820ab2752df9ef56"
+  },
+  {
+   "domain": "05_motion_blur",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "31f10002fe250f0289464ee0c7692c19ec7e8fa2b15f19987782017eafbb1ae4"
+  },
+  {
+   "domain": "06_zoom_blur",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "5ab4bfea4b17d0b937f46d4e99c9705a80b1ba2aa34a3d1c756ac505e087132f"
+  },
+  {
+   "domain": "07_snow",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "1b09bbecbdd68e46526d089011341540d1136eafe1cdc907a35a397754a59a1f"
+  },
+  {
+   "domain": "08_frost",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "5686cab94c95288978fe4a422e84d97e3fddf9aa3aa885248a61ffb7bd228e32"
+  },
+  {
+   "domain": "09_fog",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "e6d08b383917643fba3f47933fa44bbbfda597e287c7df2576ddf5bdf77eb4ac"
+  },
+  {
+   "domain": "10_brightness",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "5ae14db43eb96d925330c5dd9578bfdd3df8f26bf4a5b403468f3ef290f45ac3"
+  },
+  {
+   "domain": "11_contrast",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "997d7fb9091a6abb0f4fabe05a0ac648a7bfdb8a369aa548d5e0c89d57e20cf8"
+  },
+  {
+   "domain": "12_elastic_transform",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "e97a77b91bc3f143e05a0dcae073d8eb1b3d6835eece5f1b3d4487bb03adc940"
+  },
+  {
+   "domain": "13_pixelate",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "228b26c0b7b6e26521bae4c0cd74e2746a38ef361c6a28dffce022344540fb13"
+  },
+  {
+   "domain": "14_jpeg_compression",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "4d25c392f0e7bbe23ec422590232a2ffc5214f1e9aa18ecedc4a43175697db10"
+  }
+ ],
+ "head_end": {
+  "head": "6ff52ad7a014dadd49afda0a58a404e66ae78ce528f2a21460393cb14de5dc6b"
+ },
+ "head_unchanged": true,
+ "complete": true
+}
