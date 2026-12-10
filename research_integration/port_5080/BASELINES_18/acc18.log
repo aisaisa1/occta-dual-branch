@@ -43,3 +43,12 @@ OK sar/ssb-hard 1030s
 OK sar/ninco_ood_classes 1033s
 STATUS {"sar/places365": "OK", "sar/textures": "OK", "sar/inaturalist": "OK", "sar/sun": "OK", "sar/ssb-hard": "OK", "sar/ninco_ood_classes": "OK"}
 2026-12-11 02:34:23	END	imagenet_c	sar	rc=0
+2026-12-11 02:34:28	START	imagenet_c	sarcome	other_compute_procs=0
+OK sarcome/places365 1044s
+OK sarcome/textures 1045s
+OK sarcome/inaturalist 1042s
+OK sarcome/sun 1045s
+OK sarcome/ssb-hard 1059s
+OK sarcome/ninco_ood_classes 1044s
+STATUS {"sarcome/places365": "OK", "sarcome/textures": "OK", "sarcome/inaturalist": "OK", "sarcome/sun": "OK", "sarcome/ssb-hard": "OK", "sarcome/ninco_ood_classes": "OK"}
+2026-12-11 04:19:06	END	imagenet_c	sarcome	rc=0
