@@ -1,0 +1,49 @@
+part: 18
+title: "PART 18 (RTX 5080): all native comparators + efficiency table (memory, time, H) incl. the two-encoder cost"
+prompt: research_integration/port_5080/PART18_5080_BASELINES_EFFICIENCY_PROMPT.md
+prompt_commit: c7b1bb5
+amendment_A18:
+  date: 2026-12-10
+  text: "PART 18, researcher decision 2026-12-10, before any number; native comparators B1 + B2 seed 1; efficiency protocol of section 3 fixed now"
+  committed_before_any_gpu_job: true
+device: RTX 5080 16 GB (5080 numbers only; no 3060 numbers)
+
+accuracy:
+  tiers:
+    B1: {bench: imagenet_c, severity: 5, seed: 1, domains: 15, script_definition: imgnetcXratio_octta.sh}
+    B2: {bench: laion_c, intensity: 3, seed: 1, domains: 6, script_definition: laioncXseverity_octta.sh}
+  streams: [places365, textures, inaturalist, sun, ssb-hard, ninco_ood_classes]
+  protocol: "native cfg imagenet/cfgs/ood_<m>.yaml, A0 transform, native evaluator, no P1, no tuning; NUM_EX 5000, NUM_OOD 5000, bs 64, DOCO_BETA 0.5, DOCO_PROMPT_NUM 8; continual, reset at stream start only"
+  runner: research_integration/port_5080/k2_plugin/launch.py (--entry wrapped -> run_native_logits.py), K2P_ROOT=$VRDD_5080_ROOT/BASELINES_18
+  reuse_part10: [ostta, eataunient, doco]   # K2_PLUGIN/runs, B1 + B2 seed 1 (complete, sample ids identical; INVENTORY.md)
+  new_methods_order: [source, tent, eata, eatacome, sar, sarcome, dpcore, stamp, cotta, vida]
+  wrapper_gate: "per new method once: native octta_main.py vs wrapped, IN-C places365 domain 0 (identical log lines, order verified); this run doubles as the IN-C smoke; plus a LAION places365 domain-0 wrapped smoke"
+  oom: "retry once; then gradient-checkpointing launcher (baselines_3060/gc_main.py contract) with a 20-batch identity proof; memory cell then 'OOM at 16 GB (plain)' + GC number"
+  gpu_sharing: "accuracy runs may share the GPU (total VRAM < 14 GiB), logged as shared"
+
+efficiency_protocol_fixed_A18:
+  workload: {stream: textures, seed: 1, imagenet_c: [00_gaussian_noise, 01_shot_noise], laion_c: [00_mosaic, 01_vertical_lines]}
+  process: "fresh process per measurement; GPU idle check before each start (nvidia-smi --query-compute-apps empty), else wait and retry"
+  time: "wall time of domain 01 only, from just before the first batch is requested to after the domain's metric/outputs are written; ms per image = time / n(domain 01). Time (rel.) = time / Tent on the same benchmark; also / DOCO native"
+  memory_primary: "peak per-process GPU memory from NVML via 'nvidia-smi --query-compute-apps=pid,used_memory -lms 50' (pynvml is not installed; no download), over the whole process (natives: domains 00+01)"
+  memory_secondary: "torch max_memory_allocated / max_memory_reserved; MB = MiB, integers"
+  repeats: "3 per row, order rotated by Latin-square rows (as PART 11 A3); mean and sd; 1 repeat for a method whose domain takes > 20 min (stated)"
+  natives: "13 methods through run_native_logits.py (imported unchanged by baselines18/eff_native.py, which only adds timers and torch peaks); the wrapper has no logit-dump switch, so the dump is ON for every native row (same for all)"
+  ours:
+    harness: "online/pace_online.py Online / install_wrappers (PART 11 A3), domain 01 from the stored domain-00 boundary, through baselines18/eff_ours.py (new file; IN-C and LAION; adds NVML and the PO_LR_ALL config needed for TRIADE)"
+    rows:
+      DOCO+P1: {cfg: A0, encoders: ViT-B}
+      PACE_wo_DINOv2: {cfg: VIT_K2, encoders: ViT-B}
+      DOCO+DINOv2: {cfg: A0_DINO, encoders: ViT-B + DINOv2-L}
+      PACE: {cfg: PACE, encoders: ViT-B + DINOv2-L}
+      TRIADE+DINOv2+K2: {encoders: 2x ViT-B + DINOv2-L, mode: "COMPOSED, not measured (time = VIT_K2 + PO_LR_ALL_K2 + DINOv2-alone; memory = sequential max and parallel sum)"}
+    triade_note: "a single-process TRIADE needs two interleaved run_sm8 trajectories per batch; S.run owns its batch loop, so this is not possible without touching the frozen harness -> COMPOSED as allowed by the prompt"
+    boundaries: "IN-C: PO_LR main/textures, PO_LR_ALL main/textures, A0 p11_a0src/textures (symlinks). LAION: PO_LR and PO_LR_ALL L_main/textures; A0 LAION textures domain 00 run first with the same harness (tag b18_a0src)"
+    memory_scope_note: "our rows run domain 01 only (prompt); their NVML/torch peaks cover the domain-01 process (model load included), not domain 00"
+  dino_alone: "baselines18/dino_alone.py: frozen DINOv2-L lc, batch 64, domain-01 images of the same workload, same loading code as PACE (PIL + dino_transform), tf32 off"
+  breakdown: "PACE - PACE w/o DINOv2, DOCO+DINOv2 - DOCO+P1, DINOv2 alone (time and memory)"
+  columns: [row, method, bench, repeat, order, s_domain01, ms_img, nvml_peak_mib, torch_alloc_peak_mib, torch_reserved_peak_mib, gpu_idle_check, git_commit, config_hash]
+
+outputs: research_integration/port_5080/BASELINES_18/
+runs_root: $VRDD_5080_ROOT/BASELINES_18 (no npz/pt committed)
+rules: "no changes to DOCO upstream, imagenet/method/*.py, octta_*.py, native cfgs; labels for evaluation only; no downloads; failures to failures/; no deletion"
