@@ -137,3 +137,12 @@ OK sarcome/ssb-hard 421s
 OK sarcome/ninco_ood_classes 421s
 STATUS {"sarcome/places365": "OK", "sarcome/textures": "OK", "sarcome/inaturalist": "OK", "sarcome/sun": "OK", "sarcome/ssb-hard": "OK", "sarcome/ninco_ood_classes": "OK"}
 2026-12-11 22:16:47	END	laion_c	sarcome	rc=0
+2026-12-11 22:16:50	START	laion_c	dpcore	other_compute_procs=0
+OK dpcore/places365 857s
+OK dpcore/textures 640s
+OK dpcore/inaturalist 504s
+OK dpcore/sun 546s
+OK dpcore/ssb-hard 503s
+OK dpcore/ninco_ood_classes 571s
+STATUS {"dpcore/places365": "OK", "dpcore/textures": "OK", "dpcore/inaturalist": "OK", "dpcore/sun": "OK", "dpcore/ssb-hard": "OK", "dpcore/ninco_ood_classes": "OK"}
+2026-12-11 23:17:13	END	laion_c	dpcore	rc=0
