@@ -1,0 +1,95 @@
+{
+ "stream": "sun",
+ "result": {
+  "status": "COMPLETE",
+  "stream": "sun",
+  "arm": "P1",
+  "marker": {
+   "schema": "doco-table1-stream-complete-v1",
+   "protocol_version": "doco-table1-laion-p1-v1-i1",
+   "protocol_hash": "471112ac4e592c3eb14380df3b9c12c7d3d069d256bb5b193b4b87b2a1352406",
+   "arm": "P1",
+   "stream": "sun",
+   "status": "COMPLETE",
+   "corruption_order": [
+    "mosaic",
+    "vertical_lines",
+    "glitched",
+    "luminance",
+    "geometric_shapes",
+    "sticker"
+   ],
+   "domains": [
+    {
+     "domain_index": 0,
+     "corruption": "mosaic",
+     "complete_marker_sha256": "37113bfcd78c7a15773591c78738e875845e16bc4c6b60737201fe1b05ec1c07",
+     "sample_id_sha256": "17d8fa6a46cfc9120afcf2b5d9beb76f1bab97b5330f9424daedee5b9847a0b6"
+    },
+    {
+     "domain_index": 1,
+     "corruption": "vertical_lines",
+     "complete_marker_sha256": "8cff85077463193f969ec87269ae70152fd0b838ef68b64b3dfd570282073187",
+     "sample_id_sha256": "729f7868df4e53af20b84a0e146f2b45939a905ed04f402136cd5f81002b6496"
+    },
+    {
+     "domain_index": 2,
+     "corruption": "glitched",
+     "complete_marker_sha256": "f3f8274d01c17a28eaa6176d79d00c82e1a24d137a2a65aa119d7661915a620d",
+     "sample_id_sha256": "2019ac72aff6c1ea4bedb480dd10645a0c59dae9c7a7058479d7b2161c9509dc"
+    },
+    {
+     "domain_index": 3,
+     "corruption": "luminance",
+     "complete_marker_sha256": "4117bba31974f9d83849c33c3d4793841673df3123e359705a518bfe89871e09",
+     "sample_id_sha256": "56aee359031abb113f181424eb04674cbb1d9a2d55bc9006b8b35fae39b8dbdc"
+    },
+    {
+     "domain_index": 4,
+     "corruption": "geometric_shapes",
+     "complete_marker_sha256": "8656c324b8f309453651f197d9d9f7e5eff3735a7849a5679f8a092acfa37464",
+     "sample_id_sha256": "2b3f32da5e5a6b96cb08204b6666f9d65b0c852b7de9fd783f4d1d695af41b45"
+    },
+    {
+     "domain_index": 5,
+     "corruption": "sticker",
+     "complete_marker_sha256": "efc4c84f11646271cd62258b7c0098d2c1372de864f367cc3cb772702c77458e",
+     "sample_id_sha256": "446ce0f59edd199593a72df33158f8279ed5b324012b36f496d586c32c086e60"
+    }
+   ],
+   "initial_state_sha256": "edf5677060223a9f7e34495bb9781af80a116c704589260d4bab5774e0414d66",
+   "stream_state_leak": false,
+   "reset_only_at_domain_zero": true
+  }
+ },
+ "runtime_s": 437.8467794279568,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "device": "NVIDIA GeForce RTX 5080",
+ "data_root": "/media/aisya/Data/Dual Branch/data",
+ "smoke_domains": null,
+ "amendment_A1_source_stats": {
+  "source_stats": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt",
+  "std_hash": "d02947c73d0f56d39ece1a636bbc0d07bb4de7c89e7ca698b6e5cb130605dc57",
+  "mean_hash": "3a9583545dd8b4263de5a92051fe2685b022157e960be25b3ae763bff19ee1ad"
+ },
+ "sha256": {
+  "sun/ARM_PARITY.json": "1f7a1207fb91f0812a8f22d83b68873043b9d7a1ad918c1a43a934337d80ef46",
+  "sun/INITIAL_STATE.json": "edf5677060223a9f7e34495bb9781af80a116c704589260d4bab5774e0414d66",
+  "sun/PROGRESS.json": "d6ca123f2c649f9a96e91ea7beadf3fe57a83bda5c788b73b7948d987facb7f5",
+  "sun/RUN_MANIFEST.json": "ff22cc78d388af1ef3731475b963769453eecd26b1a9a1cb79509c0eb30efcdb",
+  "sun/STREAM_COMPLETE.json": "7096a59d293d51c29c254eba6fbf9376968459e9ccac4ad0cb855ecb8e4bb6ea",
+  "sun/domains/00_mosaic/COMPLETE.json": "37113bfcd78c7a15773591c78738e875845e16bc4c6b60737201fe1b05ec1c07",
+  "sun/domains/00_mosaic/metrics.json": "88557900ef0600ffaa87fd544d8fffbcaba75cd76788b03e2d3a7e9110d62e00",
+  "sun/domains/01_vertical_lines/COMPLETE.json": "8cff85077463193f969ec87269ae70152fd0b838ef68b64b3dfd570282073187",
+  "sun/domains/01_vertical_lines/metrics.json": "61ab5ce2805337760c8b5843736867c12d4022a1d665046ba4b26ec1fc800fe9",
+  "sun/domains/02_glitched/COMPLETE.json": "f3f8274d01c17a28eaa6176d79d00c82e1a24d137a2a65aa119d7661915a620d",
+  "sun/domains/02_glitched/metrics.json": "bf8ee5a4e8a9f764713979e6c6ccfeb97888993b5c40f8048a9e7066e7097e67",
+  "sun/domains/03_luminance/COMPLETE.json": "4117bba31974f9d83849c33c3d4793841673df3123e359705a518bfe89871e09",
+  "sun/domains/03_luminance/metrics.json": "4279ae7dcc7819a723e239a96588e7df13e26f60ef197d126b17f5c7732eb947",
+  "sun/domains/04_geometric_shapes/COMPLETE.json": "8656c324b8f309453651f197d9d9f7e5eff3735a7849a5679f8a092acfa37464",
+  "sun/domains/04_geometric_shapes/metrics.json": "bfccf58b8f2f6c65a62908c940319cd94780c0e3b3e0d3edb33e03f09a82bf44",
+  "sun/domains/05_sticker/COMPLETE.json": "efc4c84f11646271cd62258b7c0098d2c1372de864f367cc3cb772702c77458e",
+  "sun/domains/05_sticker/metrics.json": "5c57c180839ded136e6a5f9c7fdded2266e2c2586396febf293d3e1fce051f69"
+ }
+}
