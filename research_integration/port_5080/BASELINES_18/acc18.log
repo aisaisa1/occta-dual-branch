@@ -83,3 +83,12 @@ OK cotta/ssb-hard 2945s
 OK cotta/ninco_ood_classes 3066s
 STATUS {"cotta/places365": "OK", "cotta/textures": "OK", "cotta/inaturalist": "OK", "cotta/sun": "OK", "cotta/ssb-hard": "OK", "cotta/ninco_ood_classes": "OK"}
 2026-12-11 19:46:16	END	imagenet_c	cotta	rc=0
+2026-12-11 19:46:20	START	laion_c	source	other_compute_procs=0
+OK source/places365 112s
+OK source/textures 112s
+OK source/inaturalist 113s
+OK source/sun 115s
+OK source/ssb-hard 115s
+OK source/ninco_ood_classes 114s
+STATUS {"source/places365": "OK", "source/textures": "OK", "source/inaturalist": "OK", "source/sun": "OK", "source/ssb-hard": "OK", "source/ninco_ood_classes": "OK"}
+2026-12-11 19:57:41	END	laion_c	source	rc=0
