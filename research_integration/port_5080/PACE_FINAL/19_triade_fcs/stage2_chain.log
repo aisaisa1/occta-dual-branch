@@ -35,3 +35,6 @@
 2026-12-12 06:43:22 STAGE dino_sun -> DONE ()
 2026-12-12 06:43:22 commit 6f2c078 SM15 stage 2 (A15-L1): DINOv2-L lc intensity 1 sun
 2026-12-12 06:49:39 STAGE dino_ssb_hard -> DONE ()
+2026-12-12 06:49:39 commit bf85edb SM15 stage 2 (A15-L1): DINOv2-L lc intensity 1 ssb_hard
+2026-12-12 06:52:56 GPU 69.71, 4217 MiB, 100 %, 331.04 W
+2026-12-12 06:55:56 STAGE dino_ninco -> DONE ()
