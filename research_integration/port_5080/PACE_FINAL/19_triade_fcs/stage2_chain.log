@@ -9,3 +9,6 @@
 2026-12-12 05:47:08 STAGE smoke_dino_places365 -> DONE ()
 2026-12-12 05:47:08 commit b90efc0 SM15 stage 2 (A15-L1): smoke (P1 places365 + order gate, A0 parity, 1-batch arms, DINOv2) and COST_ESTIMATE
 2026-12-12 05:47:11 STAGE P1_places365 -> PASS (order gate)
+2026-12-12 05:47:11 commit e3d35fc SM15 stage 2 (A15-L1): P1 intensity-1 cache places365 (order gate PASS)
+2026-12-12 05:52:56 GPU 65.08, 7742 MiB, 100 %, 266.59 W
+2026-12-12 05:54:36 STAGE P1_textures -> PASS (order gate)
