@@ -23,3 +23,5 @@
 2026-12-12 06:17:03 commit afaac6c SM15 stage 2 (A15-L1): P1 intensity-1 cache ssb_hard (order gate PASS)
 2026-12-12 06:22:56 GPU 65.00, 8450 MiB, 86 %, 269.32 W
 2026-12-12 06:24:31 STAGE P1_ninco -> PASS (order gate)
+2026-12-12 06:24:31 commit 819bc3b SM15 stage 2 (A15-L1): P1 intensity-1 cache ninco (order gate PASS)
+2026-12-12 06:24:34 STAGE dino_places365 -> DONE ()

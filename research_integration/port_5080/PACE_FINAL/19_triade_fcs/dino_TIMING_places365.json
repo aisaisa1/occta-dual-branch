@@ -1,0 +1,50 @@
+{
+ "00_mosaic": {
+  "wall_s": 61.55958412599284,
+  "n": 9984,
+  "batch": 128,
+  "workers": 8,
+  "peak_reserved_gib": 3.2578125,
+  "device": "NVIDIA GeForce RTX 5080"
+ },
+ "01_vertical_lines": {
+  "wall_s": 61.207985276938416,
+  "n": 9984,
+  "batch": 128,
+  "workers": 8,
+  "peak_reserved_gib": 3.2578125,
+  "device": "NVIDIA GeForce RTX 5080"
+ },
+ "02_glitched": {
+  "wall_s": 61.14130671496969,
+  "n": 9984,
+  "batch": 128,
+  "workers": 8,
+  "peak_reserved_gib": 3.2578125,
+  "device": "NVIDIA GeForce RTX 5080"
+ },
+ "03_luminance": {
+  "wall_s": 61.04951813397929,
+  "n": 9984,
+  "batch": 128,
+  "workers": 8,
+  "peak_reserved_gib": 3.2578125,
+  "device": "NVIDIA GeForce RTX 5080"
+ },
+ "04_geometric_shapes": {
+  "wall_s": 61.16390531102661,
+  "n": 9984,
+  "batch": 128,
+  "workers": 8,
+  "peak_reserved_gib": 3.2578125,
+  "device": "NVIDIA GeForce RTX 5080"
+ },
+ "05_sticker": {
+  "wall_s": 61.256203238037415,
+  "n": 9984,
+  "batch": 128,
+  "workers": 8,
+  "peak_reserved_gib": 3.2578125,
+  "device": "NVIDIA GeForce RTX 5080"
+ }
+}
