@@ -1,0 +1,39 @@
+{
+ "places365": {
+  "domains": 6,
+  "samples": 59904,
+  "missing_on_3060": 0,
+  "sha256": "7f101ce6caa29e8f1f380376828820a4132e8081b0d2579c7f96794b5f2e7940"
+ },
+ "textures": {
+  "domains": 6,
+  "samples": 59904,
+  "missing_on_3060": 0,
+  "sha256": "c51c259f9ae7b7bbc3c7fdd1189796af31399ab881229efc8c9adbbb64979502"
+ },
+ "inaturalist": {
+  "domains": 6,
+  "samples": 59904,
+  "missing_on_3060": 0,
+  "sha256": "bc0d4440f840fbaba405d7c290f35ce4843c91b4873d7082e13f0103ad6f427b"
+ },
+ "sun": {
+  "domains": 6,
+  "samples": 59904,
+  "missing_on_3060": 0,
+  "sha256": "7632898f1a919525d423da24cd376d86aa45a998440b60f7a539396c81687722"
+ },
+ "ssb_hard": {
+  "domains": 6,
+  "samples": 59904,
+  "missing_on_3060": 0,
+  "sha256": "92e549f3e1b574fd8b805a7d5ae4ff4a1b8c404b2d84516fe4cedf5608309497"
+ },
+ "ninco": {
+  "domains": 6,
+  "samples": 59904,
+  "missing_on_3060": 0,
+  "sha256": "708d514d9e2390066b07a060353e9eca1c18f609f0a8758c8ee350068cc3d839"
+ },
+ "_derivation": "from laion_<stream>.npz (intensity 3, 3060 P1 order): intensity_level_3 -> intensity_level_1; OOD-L file suffix _<corr>_3.<ext> -> _<corr>_1.<ext>; labels and batch_idx copied; 3060 preds/scores dropped (int-3 only)"
+}
