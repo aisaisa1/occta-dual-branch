@@ -101,3 +101,12 @@ OK tent/ssb-hard 218s
 OK tent/ninco_ood_classes 218s
 STATUS {"tent/places365": "OK", "tent/textures": "OK", "tent/inaturalist": "OK", "tent/sun": "OK", "tent/ssb-hard": "OK", "tent/ninco_ood_classes": "OK"}
 2026-12-11 20:19:39	END	laion_c	tent	rc=0
+2026-12-11 20:19:43	START	laion_c	eata	other_compute_procs=0
+OK eata/places365 233s
+OK eata/textures 222s
+OK eata/inaturalist 225s
+OK eata/sun 218s
+OK eata/ssb-hard 223s
+OK eata/ninco_ood_classes 221s
+STATUS {"eata/places365": "OK", "eata/textures": "OK", "eata/inaturalist": "OK", "eata/sun": "OK", "eata/ssb-hard": "OK", "eata/ninco_ood_classes": "OK"}
+2026-12-11 20:42:05	END	laion_c	eata	rc=0
