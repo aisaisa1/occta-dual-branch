@@ -116,7 +116,8 @@ def native_rows():
                     gate = abs(acc / 100 - j["metrics"]["acc"]) <= 1e-6 and abs(ue / 100 - j["metrics"]["auc_energy"]) <= 1e-6
                     rows.append({**base, "corruption": c, "domain_pos": i, "n": int(len(y)), "ACC": acc, "AUROC_native": un,
                                  "AUROC_energy": ue, "H_native": 100 * hm(acc / 100, un / 100), "H_energy": 100 * hm(acc / 100, ue / 100),
-                                 "runtime_sec": rt, "VRAM": "", "status": "OK" if (gate and j["finite"] and j["order_verified"]) else "FLAG"})
+                                 "runtime_sec": rt, "VRAM": "", "gate_d_acc": abs(acc / 100 - j["metrics"]["acc"]),
+                                 "gate_d_auc_energy": abs(ue / 100 - j["metrics"]["auc_energy"]), "status": "OK" if (gate and j["finite"] and j["order_verified"]) else "FLAG"})
     return rows
 
 
@@ -387,6 +388,38 @@ def paired(rows_nat, orows, nat_n):
 
 
 # ---------------------------------------------------------------- figures
+def place_labels(fig, ax, pts):
+    """Greedy label placement: for each (x, y, text), pick the offset whose text box overlaps least with the boxes and
+    markers already placed (display coordinates). Presentation only; no data change."""
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    cand = [(5, 3), (-5, 3), (5, -10), (-5, -10), (6, 10), (-6, 10), (6, -17), (-6, -17), (10, 17), (-10, 17), (12, -24), (-12, -24)]
+    marks = [ax.transData.transform((x, y)) for x, y, _ in pts]
+    taken = [(mx - 7, my - 7, mx + 7, my + 7) for mx, my in marks]
+    axbb = ax.get_window_extent(rend)
+
+    def ov(b, c):
+        return max(0.0, min(b[2], c[2]) - max(b[0], c[0])) * max(0.0, min(b[3], c[3]) - max(b[1], c[1]))
+    for (x, y, t), (mx, my) in sorted(zip(pts, marks), key=lambda z: -z[1][1]):
+        best = None
+        for dx, dy in cand:
+            ha = "left" if dx >= 0 else "right"
+            a = ax.annotate(t, (x, y), fontsize=5.5, xytext=(dx, dy), textcoords="offset points", ha=ha, va="bottom",
+                            arrowprops=dict(arrowstyle="-", lw=0.3, color="#888888", shrinkA=0, shrinkB=2))
+            bb = a.get_window_extent(rend)
+            b = (bb.x0, bb.y0, bb.x1, bb.y1)
+            cost = sum(ov(b, c) for c in taken) + 1e3 * (b[0] < axbb.x0 or b[2] > axbb.x1 or b[3] > axbb.y1 or b[1] < axbb.y0)
+            if best is None or cost < best[0]:
+                if best is not None:
+                    best[1].remove()
+                best = (cost, a, b)
+            else:
+                a.remove()
+            if cost == 0:
+                break
+        taken.append(best[2])
+
+
 def figures(effrows, nat_n, ours1, tent):
     import matplotlib
     matplotlib.use("Agg")
@@ -397,8 +430,10 @@ def figures(effrows, nat_n, ours1, tent):
     for fig_id, xkey, xlabel in (("F1", "t", "Time per domain relative to Tent (domain 01, ×)"),
                                  ("F2", "mem", "Peak GPU memory, NVML (MB)")):
         for met, ml in (("acc", "ACC (%)"), ("auroc", "AUROC (%)"), ("h", "H-score (%)")):
-            fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8))
+            fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.1))
+            per_ax = []
             for ax, b in zip(axes, ("imagenet_c", "laion_c")):
+                pts = []
                 for r in effrows:
                     x = r["cells"].get(b)
                     a = ours1.get((r["key"], b)) if r["key"] in OURS else nat_n.get((r["key"], b))
@@ -407,15 +442,19 @@ def figures(effrows, nat_n, ours1, tent):
                     xv = x[xkey] / tent[b] if xkey == "t" else x["mem"]
                     col = "#c0392b" if not r["native"] else "#4a4a4a"
                     ax.scatter(xv, a[met], marker=shape[r["enc"]], s=28 if not r["native"] else 18, color=col, zorder=3)
-                    ax.annotate(r["name"].replace(" (frozen)", ""), (xv, a[met]), fontsize=5.5, xytext=(3, 2), textcoords="offset points")
+                    pts.append((xv, a[met], r["name"].replace(" (frozen)", "")))
                 ax.set_title(BN[b]); ax.set_xlabel(xlabel); ax.set_ylabel(ml)
                 if xkey == "t":
                     ax.set_xscale("log")
+                ax.margins(x=0.12, y=0.08)
                 ax.grid(alpha=0.3, lw=0.4)
-            axes[1].scatter([], [], marker="o", color="k", label="1 encoder"); axes[1].scatter([], [], marker="s", color="k", label="2 encoders")
-            axes[1].scatter([], [], marker="^", color="k", label="3 encoders (composed)")
-            axes[1].scatter([], [], marker="o", color="#c0392b", label="ours (P1)"); axes[1].legend(fontsize=6, frameon=False, loc="best")
-            fig.tight_layout()
+                per_ax.append((ax, pts))
+            h = [axes[1].scatter([], [], marker=m, color=c) for m, c in (("o", "k"), ("s", "k"), ("^", "k"), ("o", "#c0392b"))]
+            fig.legend(h, ["1 encoder", "2 encoders", "3 encoders (composed)", "ours (P1)"], loc="lower center", ncol=4,
+                       fontsize=6.5, frameon=False)
+            fig.tight_layout(rect=(0, 0.07, 1, 1))
+            for ax, pts in per_ax:
+                place_labels(fig, ax, pts)
             for ext in ("pdf", "png"):
                 p = OUT / f"fig18_{fig_id}_{met}.{ext}"; fig.savefig(p, dpi=300); made.append(p.name)
             plt.close(fig)
@@ -491,6 +530,14 @@ def main():
             tex += [f"% {BN[bench]} {score}"] + table_baselines(nat_n if score == "native" else nat_e, ours1, ours3, bench, score, tex=True) + [""]
     flags = [r["run_id"] + " " + r.get("corruption", "") for r in rows if r["status"] == "FLAG"]
     md += [f"Recompute gate (ACC, AUROC-energy vs native log, 1e-6): {'PASS' if not flags else 'FLAG ' + str(flags[:5])}.", ""]
+    if flags:
+        fm = {}
+        for r in rows:
+            if r["status"] == "FLAG":
+                k = (r["benchmark"], r["method"]); a, e = fm.get(k, (0.0, 0.0, 0))[:2]
+                fm[k] = (max(a, r["gate_d_acc"]), max(e, r["gate_d_auc_energy"]), fm.get(k, (0, 0, 0))[2] + 1)
+        md += ["Flagged domains (tolerance unchanged; table cells are the recomputed values, as for every method): " + "; ".join(
+            f"{b}/{m}: {n} domains, max |d ACC| {a:.1e}, max |d AUROC-energy| {e:.1e} (fraction)" for (b, m), (a, e, n) in sorted(fm.items())) + ".", ""]
     (OUT / "TABLE_BASELINES_5080.md").write_text("\n".join(md) + "\n")
     (OUT / "TABLE_BASELINES_5080.tex").write_text("\n".join(tex) + "\n")
     summ_cache = eff_summary()
