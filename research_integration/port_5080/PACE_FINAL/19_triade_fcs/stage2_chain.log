@@ -7,3 +7,5 @@
 2026-12-12 05:40:56 STAGE smoke_PO_LR_ALL -> PASS (1 batch, batch-0 bootstrap gate)
 2026-12-12 05:42:56 GPU 69.07, 4217 MiB, 84 %, 324.67 W
 2026-12-12 05:47:08 STAGE smoke_dino_places365 -> DONE ()
+2026-12-12 05:47:08 commit b90efc0 SM15 stage 2 (A15-L1): smoke (P1 places365 + order gate, A0 parity, 1-batch arms, DINOv2) and COST_ESTIMATE
+2026-12-12 05:47:11 STAGE P1_places365 -> PASS (order gate)
