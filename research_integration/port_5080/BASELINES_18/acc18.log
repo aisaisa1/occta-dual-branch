@@ -128,3 +128,12 @@ OK sar/ssb-hard 376s
 OK sar/ninco_ood_classes 377s
 STATUS {"sar/places365": "OK", "sar/textures": "OK", "sar/inaturalist": "OK", "sar/sun": "OK", "sar/ssb-hard": "OK", "sar/ninco_ood_classes": "OK"}
 2026-12-11 21:34:31	END	laion_c	sar	rc=0
+2026-12-11 21:34:35	START	laion_c	sarcome	other_compute_procs=0
+OK sarcome/places365 421s
+OK sarcome/textures 424s
+OK sarcome/inaturalist 421s
+OK sarcome/sun 423s
+OK sarcome/ssb-hard 421s
+OK sarcome/ninco_ood_classes 421s
+STATUS {"sarcome/places365": "OK", "sarcome/textures": "OK", "sarcome/inaturalist": "OK", "sarcome/sun": "OK", "sarcome/ssb-hard": "OK", "sarcome/ninco_ood_classes": "OK"}
+2026-12-11 22:16:47	END	laion_c	sarcome	rc=0
