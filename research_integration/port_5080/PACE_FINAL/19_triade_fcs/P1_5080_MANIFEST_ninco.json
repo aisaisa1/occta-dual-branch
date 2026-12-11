@@ -1,0 +1,95 @@
+{
+ "stream": "ninco",
+ "result": {
+  "status": "COMPLETE",
+  "stream": "ninco",
+  "arm": "P1",
+  "marker": {
+   "schema": "doco-table1-stream-complete-v1",
+   "protocol_version": "doco-table1-laion-p1-v1-i1",
+   "protocol_hash": "471112ac4e592c3eb14380df3b9c12c7d3d069d256bb5b193b4b87b2a1352406",
+   "arm": "P1",
+   "stream": "ninco",
+   "status": "COMPLETE",
+   "corruption_order": [
+    "mosaic",
+    "vertical_lines",
+    "glitched",
+    "luminance",
+    "geometric_shapes",
+    "sticker"
+   ],
+   "domains": [
+    {
+     "domain_index": 0,
+     "corruption": "mosaic",
+     "complete_marker_sha256": "54e9541bd1608262388f6215d27925fc13a38a6ea7d06df68f4c3887a067fcf5",
+     "sample_id_sha256": "7050fe8fb603bc007cb3f2d4f90f008811f1159d1e7d33587a111ffb6a0eea21"
+    },
+    {
+     "domain_index": 1,
+     "corruption": "vertical_lines",
+     "complete_marker_sha256": "5d5d5b80839879a4de9a22a72c240759e9d80c044bd90359dd05603a0a3ad85e",
+     "sample_id_sha256": "c9db163a43282c0242e8edf5dfbd26f48c2b792aad68f907897476c7ce6f44f1"
+    },
+    {
+     "domain_index": 2,
+     "corruption": "glitched",
+     "complete_marker_sha256": "f3a0daf38943aea0c5813aac80b4bf7fb90f21b54c9cdaba161084b8e8debd83",
+     "sample_id_sha256": "c72559f5306d748235743a80888a916b312dd726eeddac73f28705d6f203a5e8"
+    },
+    {
+     "domain_index": 3,
+     "corruption": "luminance",
+     "complete_marker_sha256": "997d2048981b7459dfcba3c5931192b0d2c7784431b926a80fddfa6f3b3874c3",
+     "sample_id_sha256": "71f1c2017b03257ebe8996acd4341e93fd3125e70367c5e869810547281826e5"
+    },
+    {
+     "domain_index": 4,
+     "corruption": "geometric_shapes",
+     "complete_marker_sha256": "7d724c9c52b6dd06f7bbaed1ad37db5c7b85b387240aaeee05d12f274874ff57",
+     "sample_id_sha256": "1409ccce5d30935f8406487f9edf053edd36170a1cb579f3668b1a87a12531c0"
+    },
+    {
+     "domain_index": 5,
+     "corruption": "sticker",
+     "complete_marker_sha256": "78053c66e713077f8a7ae56f8aeb97ffd3df18720659ba0aaf9f6350a9b3612a",
+     "sample_id_sha256": "46d97b4f7d71486ddac829f4387dd16ed68e71a47e7050aab26f2bc036934907"
+    }
+   ],
+   "initial_state_sha256": "4338f81144963bdc831f6ef2d4742f0fa40b5d3201bbb0938012be884fc2f6e6",
+   "stream_state_leak": false,
+   "reset_only_at_domain_zero": true
+  }
+ },
+ "runtime_s": 441.7893874569563,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "device": "NVIDIA GeForce RTX 5080",
+ "data_root": "/media/aisya/Data/Dual Branch/data",
+ "smoke_domains": null,
+ "amendment_A1_source_stats": {
+  "source_stats": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt",
+  "std_hash": "d02947c73d0f56d39ece1a636bbc0d07bb4de7c89e7ca698b6e5cb130605dc57",
+  "mean_hash": "3a9583545dd8b4263de5a92051fe2685b022157e960be25b3ae763bff19ee1ad"
+ },
+ "sha256": {
+  "ninco/ARM_PARITY.json": "1f7a1207fb91f0812a8f22d83b68873043b9d7a1ad918c1a43a934337d80ef46",
+  "ninco/INITIAL_STATE.json": "4338f81144963bdc831f6ef2d4742f0fa40b5d3201bbb0938012be884fc2f6e6",
+  "ninco/PROGRESS.json": "d6ca123f2c649f9a96e91ea7beadf3fe57a83bda5c788b73b7948d987facb7f5",
+  "ninco/RUN_MANIFEST.json": "a2c3a95f5e48c55ad200d491acb0f75f4836c4e2fbefea4ed92c961fb3667480",
+  "ninco/STREAM_COMPLETE.json": "4a9bdf88f3d2cb40a98e5bd1a003850e4b76f1214b807f7421374182ebe74b19",
+  "ninco/domains/00_mosaic/COMPLETE.json": "54e9541bd1608262388f6215d27925fc13a38a6ea7d06df68f4c3887a067fcf5",
+  "ninco/domains/00_mosaic/metrics.json": "e7f4f0637ef42508edce6b39d5d5f2754f2b75803f9ee4e7b1ded15612cf7d36",
+  "ninco/domains/01_vertical_lines/COMPLETE.json": "5d5d5b80839879a4de9a22a72c240759e9d80c044bd90359dd05603a0a3ad85e",
+  "ninco/domains/01_vertical_lines/metrics.json": "5a56d7cc276ba42c34030c343135578a69de1111c35c65d65fffc4b64b912daa",
+  "ninco/domains/02_glitched/COMPLETE.json": "f3a0daf38943aea0c5813aac80b4bf7fb90f21b54c9cdaba161084b8e8debd83",
+  "ninco/domains/02_glitched/metrics.json": "e3165ca182989a671f2eaeddb6ed2e7ddd6054bd6d6fd4dda10020a136696a10",
+  "ninco/domains/03_luminance/COMPLETE.json": "997d2048981b7459dfcba3c5931192b0d2c7784431b926a80fddfa6f3b3874c3",
+  "ninco/domains/03_luminance/metrics.json": "698fb5be384175a92f1e276bf619661f477c7d60c7ff7784ea1e51c38d025cb5",
+  "ninco/domains/04_geometric_shapes/COMPLETE.json": "7d724c9c52b6dd06f7bbaed1ad37db5c7b85b387240aaeee05d12f274874ff57",
+  "ninco/domains/04_geometric_shapes/metrics.json": "b04029e7bd7adeb303dffc65461a12c835c770175c7cd870bbbc945813a72f27",
+  "ninco/domains/05_sticker/COMPLETE.json": "78053c66e713077f8a7ae56f8aeb97ffd3df18720659ba0aaf9f6350a9b3612a",
+  "ninco/domains/05_sticker/metrics.json": "e92bcaaebb89c5186dcfbd50e4c2de771d7a2d4a6dd0cc8bbf5cf5fe93bb7764"
+ }
+}
