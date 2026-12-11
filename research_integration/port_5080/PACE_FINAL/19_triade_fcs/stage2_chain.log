@@ -27,3 +27,6 @@
 2026-12-12 06:24:34 STAGE dino_places365 -> DONE ()
 2026-12-12 06:24:34 commit 5a4a175 SM15 stage 2 (A15-L1): DINOv2-L lc intensity 1 places365
 2026-12-12 06:30:50 STAGE dino_textures -> DONE ()
+2026-12-12 06:30:50 commit 9f1e345 SM15 stage 2 (A15-L1): DINOv2-L lc intensity 1 textures
+2026-12-12 06:32:56 GPU 69.27, 4208 MiB, 100 %, 330.80 W
+2026-12-12 06:37:06 STAGE dino_inaturalist -> DONE ()
