@@ -146,3 +146,12 @@ OK dpcore/ssb-hard 503s
 OK dpcore/ninco_ood_classes 571s
 STATUS {"dpcore/places365": "OK", "dpcore/textures": "OK", "dpcore/inaturalist": "OK", "dpcore/sun": "OK", "dpcore/ssb-hard": "OK", "dpcore/ninco_ood_classes": "OK"}
 2026-12-11 23:17:13	END	laion_c	dpcore	rc=0
+2026-12-11 23:17:17	START	laion_c	stamp	other_compute_procs=0
+OK stamp/places365 2014s
+OK stamp/textures 2013s
+OK stamp/inaturalist 2024s
+OK stamp/sun 2015s
+OK stamp/ssb-hard 2019s
+OK stamp/ninco_ood_classes 2024s
+STATUS {"stamp/places365": "OK", "stamp/textures": "OK", "stamp/inaturalist": "OK", "stamp/sun": "OK", "stamp/ssb-hard": "OK", "stamp/ninco_ood_classes": "OK"}
+2026-12-12 02:39:05	END	laion_c	stamp	rc=0
