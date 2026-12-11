@@ -1,0 +1,58 @@
+{
+ "method": "eatacome",
+ "ood": "sun",
+ "benchmark": "laion_c",
+ "seed": 1,
+ "head_start": {
+  "model.head": "6ff52ad7a014dadd49afda0a58a404e66ae78ce528f2a21460393cb14de5dc6b"
+ },
+ "domains": [
+  {
+   "domain": "00_mosaic",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "b22827f5be57f0760d3670432694471221e8a36d30bf1ac642039b92f7d86346"
+  },
+  {
+   "domain": "01_vertical_lines",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "1eb03f9cecceca2216b990a63570ef65ec844d95db94491729a62963f806dc12"
+  },
+  {
+   "domain": "02_glitched",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "b9d9e14e360d2424abba25c8064f567aaf4206764a07255659e1d556035a7951"
+  },
+  {
+   "domain": "03_luminance",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "6c294b59c31190af2129db4998681344e498dc5479fdb661d505b779870c209a"
+  },
+  {
+   "domain": "04_geometric_shapes",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "7e54ed5e6fd783a31b2ac99f3141b87fc1c27f3f509eed2200108592dc83d977"
+  },
+  {
+   "domain": "05_sticker",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "08c468d378db56a64ce46f5c965c0b2fe2c3757db6e4630963abbf628f23eefd"
+  }
+ ],
+ "head_end": {
+  "model.head": "6ff52ad7a014dadd49afda0a58a404e66ae78ce528f2a21460393cb14de5dc6b"
+ },
+ "head_unchanged": true,
+ "complete": true
+}

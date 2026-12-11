@@ -110,3 +110,12 @@ OK eata/ssb-hard 223s
 OK eata/ninco_ood_classes 221s
 STATUS {"eata/places365": "OK", "eata/textures": "OK", "eata/inaturalist": "OK", "eata/sun": "OK", "eata/ssb-hard": "OK", "eata/ninco_ood_classes": "OK"}
 2026-12-11 20:42:05	END	laion_c	eata	rc=0
+2026-12-11 20:42:09	START	laion_c	eatacome	other_compute_procs=0
+OK eatacome/places365 149s
+OK eatacome/textures 140s
+OK eatacome/inaturalist 139s
+OK eatacome/sun 138s
+OK eatacome/ssb-hard 150s
+OK eatacome/ninco_ood_classes 140s
+STATUS {"eatacome/places365": "OK", "eatacome/textures": "OK", "eatacome/inaturalist": "OK", "eatacome/sun": "OK", "eatacome/ssb-hard": "OK", "eatacome/ninco_ood_classes": "OK"}
+2026-12-11 20:56:26	END	laion_c	eatacome	rc=0
