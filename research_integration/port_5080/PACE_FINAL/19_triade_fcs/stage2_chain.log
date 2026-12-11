@@ -30,3 +30,6 @@
 2026-12-12 06:30:50 commit 9f1e345 SM15 stage 2 (A15-L1): DINOv2-L lc intensity 1 textures
 2026-12-12 06:32:56 GPU 69.27, 4208 MiB, 100 %, 330.80 W
 2026-12-12 06:37:06 STAGE dino_inaturalist -> DONE ()
+2026-12-12 06:37:06 commit 75e9b4e SM15 stage 2 (A15-L1): DINOv2-L lc intensity 1 inaturalist
+2026-12-12 06:42:56 GPU 69.69, 4215 MiB, 100 %, 330.39 W
+2026-12-12 06:43:22 STAGE dino_sun -> DONE ()
