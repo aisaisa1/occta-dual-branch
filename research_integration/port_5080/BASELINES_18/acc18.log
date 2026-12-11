@@ -70,3 +70,16 @@ OK stamp/ssb-hard 5083s
 OK stamp/ninco_ood_classes 5030s
 STATUS {"stamp/places365": "OK", "stamp/textures": "OK", "stamp/inaturalist": "OK", "stamp/sun": "OK", "stamp/ssb-hard": "OK", "stamp/ninco_ood_classes": "OK"}
 2026-12-11 14:45:04	END	imagenet_c	stamp	rc=0
+2026-12-11 14:45:08	START	imagenet_c	cotta	other_compute_procs=0
+FAIL cotta/places365 rc=1 oom=True attempt=1
+FAIL cotta/places365 rc=1 oom=True attempt=2
+STATUS {"cotta/places365": "BLOCKED"}
+2026-12-11 14:45:15	PLAIN	imagenet_c	cotta	rc=0
+OK cotta/places365 3002s
+OK cotta/textures 2934s
+OK cotta/inaturalist 3126s
+OK cotta/sun 2988s
+OK cotta/ssb-hard 2945s
+OK cotta/ninco_ood_classes 3066s
+STATUS {"cotta/places365": "OK", "cotta/textures": "OK", "cotta/inaturalist": "OK", "cotta/sun": "OK", "cotta/ssb-hard": "OK", "cotta/ninco_ood_classes": "OK"}
+2026-12-11 19:46:16	END	imagenet_c	cotta	rc=0
