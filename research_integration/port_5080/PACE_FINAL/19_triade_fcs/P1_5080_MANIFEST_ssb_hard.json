@@ -1,0 +1,95 @@
+{
+ "stream": "ssb_hard",
+ "result": {
+  "status": "COMPLETE",
+  "stream": "ssb_hard",
+  "arm": "P1",
+  "marker": {
+   "schema": "doco-table1-stream-complete-v1",
+   "protocol_version": "doco-table1-laion-p1-v1-i1",
+   "protocol_hash": "471112ac4e592c3eb14380df3b9c12c7d3d069d256bb5b193b4b87b2a1352406",
+   "arm": "P1",
+   "stream": "ssb_hard",
+   "status": "COMPLETE",
+   "corruption_order": [
+    "mosaic",
+    "vertical_lines",
+    "glitched",
+    "luminance",
+    "geometric_shapes",
+    "sticker"
+   ],
+   "domains": [
+    {
+     "domain_index": 0,
+     "corruption": "mosaic",
+     "complete_marker_sha256": "3d0fe6913e1dcac001948e897ff3677240cd77818b53c298f53ccc1bbd88c969",
+     "sample_id_sha256": "f44d33e8dcafd23d575ea57fb24972922575293b4b8d2f9d2854429f8e197c73"
+    },
+    {
+     "domain_index": 1,
+     "corruption": "vertical_lines",
+     "complete_marker_sha256": "70ed7233feb8fdb30a7fb58bd117da437c14d2ea6e936fdc7526b9f8ec42172f",
+     "sample_id_sha256": "9e011a87cfdd7f5a2219b1b1acb4319290414302a9df94522cad7bcfe158b0ea"
+    },
+    {
+     "domain_index": 2,
+     "corruption": "glitched",
+     "complete_marker_sha256": "0f19cdb3925249bb7743882c5792e5891e14e4d697c1f0be82c37937f06e1d95",
+     "sample_id_sha256": "07c9ad32837ac16e348c89947ebe4606d74381818353ea21409904228a4271d1"
+    },
+    {
+     "domain_index": 3,
+     "corruption": "luminance",
+     "complete_marker_sha256": "5586f6a50cdfec0a2bf4256f025454e4de823a17327b8b12bb2cbac0d2181629",
+     "sample_id_sha256": "5dca15c0d503304e5ff7b99f99a11e087218fe27c1338f6406c81859567c05a2"
+    },
+    {
+     "domain_index": 4,
+     "corruption": "geometric_shapes",
+     "complete_marker_sha256": "c015a44fb49485a7134a3ea076aae0fabe9ebd6c61acbaa19d8b6d7cc5c53904",
+     "sample_id_sha256": "45a96c199c279b44e236792ca9d46c7ed00eaf8cf4d9e723e63ac142563028c5"
+    },
+    {
+     "domain_index": 5,
+     "corruption": "sticker",
+     "complete_marker_sha256": "c7a00d69cfd803b4860fa3b13d78360e19a98377157f34d90ea4c296345c55b2",
+     "sample_id_sha256": "1a605f6c746a73c829e1695641eed6e51720dad79a99adc6385406bbbbcdb11d"
+    }
+   ],
+   "initial_state_sha256": "5b87eaa82853c3b6e3ceb3d63b0da071fd3af0a8afeb3f138d2d1e9acb083e32",
+   "stream_state_leak": false,
+   "reset_only_at_domain_zero": true
+  }
+ },
+ "runtime_s": 459.40232483902946,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "device": "NVIDIA GeForce RTX 5080",
+ "data_root": "/media/aisya/Data/Dual Branch/data",
+ "smoke_domains": null,
+ "amendment_A1_source_stats": {
+  "source_stats": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt",
+  "std_hash": "d02947c73d0f56d39ece1a636bbc0d07bb4de7c89e7ca698b6e5cb130605dc57",
+  "mean_hash": "3a9583545dd8b4263de5a92051fe2685b022157e960be25b3ae763bff19ee1ad"
+ },
+ "sha256": {
+  "ssb_hard/ARM_PARITY.json": "1f7a1207fb91f0812a8f22d83b68873043b9d7a1ad918c1a43a934337d80ef46",
+  "ssb_hard/INITIAL_STATE.json": "5b87eaa82853c3b6e3ceb3d63b0da071fd3af0a8afeb3f138d2d1e9acb083e32",
+  "ssb_hard/PROGRESS.json": "d6ca123f2c649f9a96e91ea7beadf3fe57a83bda5c788b73b7948d987facb7f5",
+  "ssb_hard/RUN_MANIFEST.json": "6dc7b6dc21ebcedbc21ce8c06b1a40894e4e539b3de4393658e6b098c116823a",
+  "ssb_hard/STREAM_COMPLETE.json": "d0ab3b032bf6599175c19d0d1086cfad200203dbe029b91f2748fb30e1ae73a9",
+  "ssb_hard/domains/00_mosaic/COMPLETE.json": "3d0fe6913e1dcac001948e897ff3677240cd77818b53c298f53ccc1bbd88c969",
+  "ssb_hard/domains/00_mosaic/metrics.json": "ee41b457635249530f91a11a4dbbdc4796312c8fcec719663a3c1f828be54edf",
+  "ssb_hard/domains/01_vertical_lines/COMPLETE.json": "70ed7233feb8fdb30a7fb58bd117da437c14d2ea6e936fdc7526b9f8ec42172f",
+  "ssb_hard/domains/01_vertical_lines/metrics.json": "6b89e41ce92e44be937b3f0df7fe1292110e813b6fa2ba4a6719544fa619f765",
+  "ssb_hard/domains/02_glitched/COMPLETE.json": "0f19cdb3925249bb7743882c5792e5891e14e4d697c1f0be82c37937f06e1d95",
+  "ssb_hard/domains/02_glitched/metrics.json": "f5cfa7b0fb137e0ef066150c9a324fee5a83d52be7ff65b36e744f067f01b806",
+  "ssb_hard/domains/03_luminance/COMPLETE.json": "5586f6a50cdfec0a2bf4256f025454e4de823a17327b8b12bb2cbac0d2181629",
+  "ssb_hard/domains/03_luminance/metrics.json": "27216584532166bee66e2add57006a9bfa928b49448d3b4594f75f07287fa8c8",
+  "ssb_hard/domains/04_geometric_shapes/COMPLETE.json": "c015a44fb49485a7134a3ea076aae0fabe9ebd6c61acbaa19d8b6d7cc5c53904",
+  "ssb_hard/domains/04_geometric_shapes/metrics.json": "e680568ead1fab80f1bd284d8b8180694645278eaf6b85af5aedfbe2a8ddb830",
+  "ssb_hard/domains/05_sticker/COMPLETE.json": "c7a00d69cfd803b4860fa3b13d78360e19a98377157f34d90ea4c296345c55b2",
+  "ssb_hard/domains/05_sticker/metrics.json": "964d1506f81319ea4e82d4c3eca939a7a9fdaeb0e842f16b041d25d706a363a7"
+ }
+}

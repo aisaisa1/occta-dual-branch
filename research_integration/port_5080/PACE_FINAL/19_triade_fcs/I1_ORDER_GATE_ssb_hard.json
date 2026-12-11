@@ -1,0 +1,51 @@
+{
+ "stream": "ssb_hard",
+ "list": "laion1_ssb_hard.npz",
+ "list_sha256": "92e549f3e1b574fd8b805a7d5ae4ff4a1b8c404b2d84516fe4cedf5608309497",
+ "gate": "A15-L1 (i) order",
+ "pass": true,
+ "domains": {
+  "00_mosaic": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "01_vertical_lines": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "02_glitched": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "03_luminance": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "04_geometric_shapes": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "05_sticker": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  }
+ }
+}

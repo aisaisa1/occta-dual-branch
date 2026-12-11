@@ -17,3 +17,6 @@
 2026-12-12 06:01:54 commit 91b4440 SM15 stage 2 (A15-L1): P1 intensity-1 cache inaturalist (order gate PASS)
 2026-12-12 06:02:56 GPU 64.55, 6761 MiB, 96 %, 266.82 W
 2026-12-12 06:09:18 STAGE P1_sun -> PASS (order gate)
+2026-12-12 06:09:18 commit 559276a SM15 stage 2 (A15-L1): P1 intensity-1 cache sun (order gate PASS)
+2026-12-12 06:12:56 GPU 61.07, 8645 MiB, 98 %, 240.07 W
+2026-12-12 06:17:03 STAGE P1_ssb_hard -> PASS (order gate)
