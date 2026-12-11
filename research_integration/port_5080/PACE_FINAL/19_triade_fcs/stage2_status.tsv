@@ -1,0 +1,6 @@
+2026-12-12 05:40:14	smoke_P1_places365	PASS	order gate /home/aisya/DOCO_5080_rw/LAION1_P1/I1_ORDER_GATE_places365.json
+2026-12-12 05:40:25	smoke_A0_parity	PASS	3 batches, run_sm8 parity gate
+2026-12-12 05:40:33	smoke_PO_LR	PASS	1 batch, batch-0 bootstrap gate
+2026-12-12 05:40:42	smoke_PO_LR_MLL2	PASS	1 batch, batch-0 bootstrap gate
+2026-12-12 05:40:56	smoke_PO_LR_ALL	PASS	1 batch, batch-0 bootstrap gate
+2026-12-12 05:47:08	smoke_dino_places365	DONE	
