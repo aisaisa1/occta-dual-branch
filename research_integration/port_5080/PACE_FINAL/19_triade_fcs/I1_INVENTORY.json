@@ -1,0 +1,275 @@
+{
+ "data_root": "/media/aisya/Data/Dual Branch/data",
+ "prefix": "E:\\DOCO",
+ "expected_per_domain": 9984,
+ "expected_total": 359424,
+ "streams": {
+  "places365": {
+   "00_mosaic": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "01_vertical_lines": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "02_glitched": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "03_luminance": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "04_geometric_shapes": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "05_sticker": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   }
+  },
+  "textures": {
+   "00_mosaic": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "01_vertical_lines": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "02_glitched": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "03_luminance": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "04_geometric_shapes": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "05_sticker": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   }
+  },
+  "inaturalist": {
+   "00_mosaic": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "01_vertical_lines": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "02_glitched": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "03_luminance": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "04_geometric_shapes": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "05_sticker": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   }
+  },
+  "sun": {
+   "00_mosaic": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "01_vertical_lines": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "02_glitched": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "03_luminance": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "04_geometric_shapes": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "05_sticker": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   }
+  },
+  "ssb_hard": {
+   "00_mosaic": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "01_vertical_lines": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "02_glitched": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "03_luminance": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "04_geometric_shapes": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "05_sticker": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   }
+  },
+  "ninco": {
+   "00_mosaic": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "01_vertical_lines": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "02_glitched": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "03_luminance": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "04_geometric_shapes": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   },
+   "05_sticker": {
+    "n": 9984,
+    "exist": 9984,
+    "missing": 0,
+    "missing_by_dir": {},
+    "missing_examples": []
+   }
+  }
+ },
+ "total_exist": 359424,
+ "total_missing": 0,
+ "complete": true
+}
