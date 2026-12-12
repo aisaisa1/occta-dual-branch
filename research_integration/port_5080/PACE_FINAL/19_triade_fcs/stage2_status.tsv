@@ -25,3 +25,12 @@
 2026-12-12 08:33:09	run_places365_PO_LR_s3	DONE	seed3_laion1
 2026-12-12 08:45:24	run_places365_PO_LR_MLL2_s3	DONE	seed3_laion1
 2026-12-12 09:00:38	run_places365_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 09:17:04	run_textures_PO_LR_s1	DONE	L1_main
+2026-12-12 09:33:25	run_textures_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 09:52:56	run_textures_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 10:09:25	run_textures_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 10:24:09	run_textures_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 10:39:55	run_textures_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 10:53:35	run_textures_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 11:07:15	run_textures_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 11:23:55	run_textures_PO_LR_ALL_s3	DONE	seed3_laion1
