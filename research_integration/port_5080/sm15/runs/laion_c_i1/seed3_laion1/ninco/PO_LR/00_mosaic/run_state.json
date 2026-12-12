@@ -1,0 +1,46 @@
+{
+ "arm": "PO_LR",
+ "domain": "mosaic",
+ "index": 0,
+ "tag": "seed3_laion1",
+ "status": "COMPLETE",
+ "started": "2026-12-12T19:41:15",
+ "events": [
+  {
+   "image_root": {
+    "image_root": "/media/aisya/Data/Dual Branch/data",
+    "smoke_dir": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/places365_smoke",
+    "registered_images_present": 3584,
+    "sample_id_sha256": "7050fe8fb603bc007cb3f2d4f90f008811f1159d1e7d33587a111ffb6a0eea21",
+    "platform": "linux-5080"
+   }
+  },
+  {
+   "stream_start": true,
+   "stream": "ninco",
+   "build_s": 0.4634025919949636,
+   "config_identity_sha256": "f1c2c6a8a0712e6754242ee5569245079489a43b09812141bc9bb0e192baccb8",
+   "runtime_contract_equal_initial_state": true
+  },
+  {
+   "seed": 3,
+   "init_prompt_norm": 2.8338141441345215
+  }
+ ],
+ "own_sha": {
+  "run_sm8.py": "4cbee875b9a46091fed185462a6bd60c80d00468d24622e2e2a719f931e1a543",
+  "PROTOCOL.md": "58a9e001a5351ce9432cc62a89a3e52701c78f8ca426e1a4f52674533a3d2614",
+  "PROTOCOL_SM2.md": "d234e7d5cc7c23c6d7568a1590051b7a000c7ec5af230e645a7702decab795bf",
+  "PROTOCOL_SM4.md": "ea125a48374120d257ad6e80f39da15f42420fcb2fc115df31d5c283c8bfbe4b",
+  "PROTOCOL_SM5.md": "843d7a8d16c313ff13aed1a14cfec829068d39dc8fe99d6776e1a8c9295a8355",
+  "PROTOCOL_SM8.md": "09ba0fcb3dda294372a4410cd078bf860b478e56b827d23705d3d4375789439f",
+  "PROTOCOL_SM9.md": "8586c26de27eb1606d908c51e9ed6aac25068e201839d04e7baac17654163940"
+ },
+ "seed": 3,
+ "gates": {
+  "batches": 156,
+  "no_adapt_batches": 0
+ },
+ "finished": "2026-12-12T19:43:25",
+ "peak_reserved_gib": 5.935546875
+}

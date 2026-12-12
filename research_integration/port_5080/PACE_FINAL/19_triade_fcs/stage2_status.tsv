@@ -61,3 +61,12 @@
 2026-12-12 17:34:35	run_ssb_hard_PO_LR_s3	DONE	seed3_laion1
 2026-12-12 17:46:40	run_ssb_hard_PO_LR_MLL2_s3	DONE	seed3_laion1
 2026-12-12 18:01:26	run_ssb_hard_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 18:17:42	run_ninco_PO_LR_s1	DONE	L1_main
+2026-12-12 18:33:52	run_ninco_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 18:52:20	run_ninco_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 19:08:28	run_ninco_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 19:23:17	run_ninco_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 19:41:13	run_ninco_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 19:55:17	run_ninco_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 20:10:00	run_ninco_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 20:27:11	run_ninco_PO_LR_ALL_s3	DONE	seed3_laion1
