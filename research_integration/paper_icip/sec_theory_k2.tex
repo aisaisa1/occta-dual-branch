@@ -1,0 +1,55 @@
+% Proposisi identitas campuran K2 + Remark mekanisme + Remark kompleksitas.
+% Draft 2026-12-09 untuk bagian Metode/Analisis. Membutuhkan \newtheorem{proposition}{Proposisi} dan \newtheorem{remark}{Catatan}.
+% Angka 80,70 / 87,68 / 1,02x berasal dari sec_experiments_id.tex (5080). Tidak ada angka 3060 di file ini.
+
+\paragraph{Mengapa K2 bergantung pada sampel unknown.}
+Misalkan sebuah batch berisi proporsi $\pi\in[0,1]$ sampel known dan $1-\pi$ sampel unknown. Untuk satu dimensi fitur $j$,
+tulis rata-rata dan variansi populasi known sebagai $m_K, v_K$, populasi unknown sebagai $m_U, v_U$, dan
+$\Delta = m_K - m_U$. K2 tidak mengetahui label known/unknown, sehingga statistik yang diestimasi adalah statistik campuran
+$(m_P, s_P)$ dan transformasinya adalah $\tilde f = (f - m_P)/s_P \cdot \sigma_S + \mu_S$, dengan $(\mu_S,\sigma_S)$
+statistik sumber.
+
+\begin{proposition}[Identitas campuran]\label{prop:mixture}
+Untuk setiap dimensi $j$,
+\begin{align}
+m_P &= \pi\, m_K + (1-\pi)\, m_U, \qquad
+s_P^2 = \pi\, v_K + (1-\pi)\, v_U + \pi(1-\pi)\,\Delta^2, \label{eq:mix}\\
+\mathbb{E}[\tilde f \mid K] &= \mu_S + (1-\pi)\,\frac{\sigma_S}{s_P}\,\Delta, \qquad
+\mathbb{E}[\tilde f \mid U] = \mu_S - \pi\,\frac{\sigma_S}{s_P}\,\Delta. \label{eq:shift}
+\end{align}
+Jika rata-rata komponen stasioner, identitas pertama pada~\eqref{eq:mix} tetap berlaku untuk estimasi EMA K2 dengan $\pi$
+diganti rata-rata EMA dari $\pi_t$, karena EMA bersifat linear.
+\end{proposition}
+
+\begin{proof}
+\eqref{eq:mix} adalah hukum ekspektasi total dan hukum variansi total untuk campuran dua komponen. \eqref{eq:shift}
+diperoleh dengan menyubstitusi $m_P$ ke transformasi afin dan menghitung ekspektasi bersyarat:
+$m_K - m_P = (1-\pi)\Delta$ dan $m_U - m_P = -\pi\Delta$.
+\end{proof}
+
+\begin{remark}[Apa yang dijelaskan dan apa yang tidak]\label{rem:mixture}
+Menurut~\eqref{eq:shift}, K2 tidak memetakan sampel known ke statistik sumber. Rata-rata known justru digeser sejauh
+$(1-\pi)\sigma_S\Delta/s_P$ ke arah yang menjauhi unknown, dan suku lokasi $(1-\pi)\Delta$ ini turun secara monoton menuju
+nol ketika $\pi\to 1$. Ini sesuai dengan tiga pengamatan:
+(i) statistik dari known saja ($\pi=1$) menghilangkan pergeseran dan menurunkan AUROC menjadi 80,70;
+(ii) statistik dari unknown saja ($\pi=0$) memberikan pergeseran penuh dan AUROC tertinggi (87,68);
+(iii) manfaat K2 menyusut ketika proporsi unknown rendah.
+Proposisi ini tidak menjamin peningkatan AUROC, karena tiga hal. Pertama, faktor skala $\sigma_S/s_P$ tidak monoton terhadap
+$\pi$: suku $\pi(1-\pi)\Delta^2$ maksimum pada $\pi=1/2$. Kedua, skor energi adalah fungsi nonlinear dari seluruh dimensi
+setelah kepala klasifikasi. Ketiga, K2 memakai EMA dari simpangan baku, bukan dari variansi, sehingga identitas skala hanya
+berlaku secara aproksimatif. Proposisi ini menjelaskan arah mekanismenya. Besarnya efek tetap ditentukan secara empiris
+(Tabel~\ref{tab:population} dan~\ref{tab:ratio}).
+\end{remark}
+
+\begin{remark}[Kompleksitas K2]\label{rem:complexity}
+Untuk batch berukuran $B$, dimensi fitur $d$, dan $C$ kelas, K2 terdiri atas: pemulihan fitur dari logit
+$f=(L-b)W^{+}$, pembaruan EMA rata-rata dan simpangan baku, transformasi afin per dimensi, dan proyeksi kembali
+$\tilde f W^{\top} + b$. Biaya totalnya $2BCd + O(Bd)$ operasi perkalian-penjumlahan, tanpa propagasi balik dan tanpa
+forward tambahan pada backbone. Memori tambahannya adalah $W^{+}\in\mathbb{R}^{d\times C}$ dan $4d$ skalar keadaan.
+Untuk ViT-B/16 ($d=768$, $C=1000$, $B=64$), biaya ini sekitar $0{,}1$~GMAC per batch. Sebagai pembanding, forward
+ViT-B/16 membutuhkan sekitar $17{,}6$~GMAC per gambar, atau $1{,}1$~TMAC untuk batch yang sama, sehingga K2 menambah kurang
+dari $0{,}01\%$ biaya satu forward.
+Jika fitur sebelum kepala klasifikasi tersedia langsung, langkah pemulihan fitur tidak diperlukan dan biayanya turun menjadi $BCd + O(Bd)$.
+Hasil ini konsisten dengan waktu terukur pada Tabel~\ref{tab:efficiency}: F dan K2 bersama-sama hanya menambah
+$1{,}02\times$ terhadap DOCO.
+\end{remark}

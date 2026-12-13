@@ -777,3 +777,58 @@ gets 1/3 of the stat weight, as frozen (same averaging as ML). Screen waits for 
   dACC -2.66. sm12_unit_test re-run ALL PASS (env SM12_SRC_ML / SM12_CKPT for the 5080).
 - 2026-12-08 SM12 relabelled: amendment A11 / PART 11 (0e34510) -> A12 / PART 12; prompt renamed PART12_5080_SM12_MLLATE_PROMPT.md.
   Reason: A11 / PART 11 now names the online ratio-sensitivity plan (4c36a9b). Label only; SM12 content, gates and pre-registration order unchanged.
+
+## 2026-12-09 — SM13 / SM14 frozen (TRIADE enhancement at adaptation time), no number yet
+- SM13 (PROTOCOL_SM13_TRIADE_MLL2.md, fa7e507): PO_LR_MLL2 (SM12 PASS) as TRIADE's class branch; stage 1 CPU screen on the
+  5080 Places365 seed-1 logits, GO dH >= +0.30 with >= 10/15 wins; stage 2 GPU confirmation pre-authorised on GO.
+- SM14 (PROTOCOL_SM14_DACL.md): DINOv2-anchored complementarity loss for TRIADE's detection branch A:
+  L_A = L_DOCO + lambda * rho_B(r_A, r_V)^2, r = batch energy residual after regressing out the frozen DINOv2 energy;
+  whole batch, no score-selected subset (CCMA / UDIR / CALPOP lesson); targets the V-A redundancy (z-energy r 0.855, DET3).
+  lambda 1 / 10 (+ 0 as bitwise gate arm). Harness run_sm14.py from run_sm12.py (8 asserted replacements), sm14_dacl.py,
+  sm14_unit_test.py 16/16 PASS (CPU, 3060). GPU screen Places365 seed 1 only after SM13 stage 2; GO dH >= +0.30,
+  >= 10/15 wins, no domain < -1.00.
+
+## 2026-12-09 — DSA stage 0 (PILOT_DSA0.md, frozen 2d1f175): NO-GO; full-space recolouring found as a lead
+3060 IN-C logits, identification only; base T ACC 71.10 (= CK2 / DET3 base). Q0: neighbour directions are not
+low-dimensional (top-32 energy 0.118 vs dimension share 0.042). Q1: corruption damage share in S32 0.051-0.055 (~dimension
+share); variance in S32 INFLATES (ratio 0.96-1.37), more than outside S (0.97-1.13), and the in/out ratio tracks the ACC loss
+(Spearman +0.94 over 15 corruptions): the shrinkage hypothesis is wrong, blur = spread. Q2 on T: O-DSA32 +0.00 (48/90),
+O-DSA32 - O-RND32 0.00, MIX-DSA32 +0.00 -> (a) fail, (b) fail, (c) pass -> NO-GO; DSA closed. All 16/32/64, diagonal,
+random and W-PC subspace arms are within +-0.04. Descriptive arm O-FULL (full 768-d covariance recolouring of the class
+feature to the clean source, knowns-only whole-domain statistics, oracle population): TK +1.45 ACC (90/90), T +0.78 ACC
+(90/90), dH +0.48. The gain needs the whole space (cross-dimension covariance), not a head-derived subspace; whether it
+survives a label-free population and causal estimation is untested (not a pre-registered question here).
+
+## 2026-12-09 — DIAG_DRIFTSEP (spec PILOT_DRIFTSEP.md, frozen 3992450; descriptive, CPU, 3060, identification only)
+Seed 1 (90 units), cos of method feature to the clean-source feature of the same image: V 0.691 > K2(V) 0.687 > DOCO†
+0.680 > A 0.646 (CKA and clean-prediction agreement same order); ACC V 66.54, DOCO† 65.57, A 63.35. V dominates DOCO† on
+both axes (no stability-plasticity trade-off for the persistent step-matched update); A is worse on both, at every domain
+index (gap largest at domain 4 glass_blur, 0.086) but the gap does not grow along the stream (no accumulating drift).
+Q1: R_cls = tr(Sw)/tr(Sb) above the clean source (0.729) in 87-90/90 units for every method (1.15-1.20). Q2: R_cls vs ACC
+Spearman -0.92..-0.955; R_cls/R_clean vs ACC loss +0.954 -> replicates the DSA variance finding with a scale-free metric.
+Q3 AGAINST expectation: K2 lowers the feature-space known-unknown Fisher separation S_ku (K2(V)-V -0.0057, 0/270; K2(A)-A
+-0.0020, 1/270), and DOCO† has the highest S_ku but the lowest AUROC -> centroid separation in feature space does not
+explain energy AUROC; K2 and the ALL branch act through the head (energy / norm), in line with Remark rem:mixture caveats.
+S_ku is therefore not a paper metric. K2 leaves R_cls essentially unchanged (+0.004). Paper use: rerun on 5080 outputs;
+candidate figure = (a) stability vs plasticity, (c) R_cls vs ACC. Log logs/diag_driftsep.{md,json,png}.
+Draft paper text: paper_icip/sec_theory_k2.tex (Proposition mixture identity, verified numerically; Remarks mechanism and
+complexity 2BCd MAC, < 0.01% of a ViT-B forward).
+
+## 2026-12-09 — FCR stage 0b (spec PILOT_FCR0.md, frozen ea441b4; CPU, 3060, seed 1, 90 units) — NO-GO
+Base T ACC 71.16 / AUROC 86.90 / H 77.91. O-FULL (oracle known population, whole domain) dACC +0.76 (90/90), dH +0.46;
+MIX-FULL (all samples, whole domain, label-free but non-causal) dACC +0.82 (88/90), dH +0.51 -> the label-free population
+is NOT the problem. MIX-EMA (causal: batch-64 covariance, EMA 0.9, shrinkage 0.1; decision arm) dACC +0.10 (51/90),
+dH +0.05 -> fails (a) >= +0.40 / 60 and (b) >= +0.25 -> NO-GO; the causal 768x768 estimate is the bottleneck for ACC.
+Descriptive, not decided: MIX-EMA-VA (same causal estimator also on branch A, score from recoloured A) AUROC 86.90 -> 89.62
+(+2.72), H +1.29. Caveat: the target covariance came from the clean versions of the same test knowns (proxy); a real
+method must use source-train statistics. Next: stage 0c (detection side, train-image target, diagonal control), frozen
+before running. C3 (corruption-covariance consistency) not started.
+
+## 2026-12-09 — FCR stage 0c (spec PILOT_FCR0C.md, frozen 6d28f3a; CPU, 3060, seed 1, 90 units) — NO-GO (wins)
+Parity: base 71.16 / 86.90, A-VALCLEAN AUROC 89.62 = 0b MIX-EMA-VA (pass). Source-train target (30k ImageNet-train CLS):
+A-TRAIN dAUROC +2.18 (57/90, p 1.3e-6), dH +1.01; diagonal control A-DIAG-TRAIN -0.02 (full - diag +2.21) -> the gain is
+entirely off-diagonal (K2 already does the diagonal). Leak reference A-VALCLEAN +2.72 (63/90): leak accounts for ~0.5.
+Rule: (a) needs >= 60/90 -> fail at 57/90; (b) pass; (c) pass -> NO-GO (threshold not moved). Per stream A-TRAIN dAUROC:
+ssb_hard +8.32, ninco +3.62, textures +1.92, places +0.36, inaturalist -0.44, sun -0.69 -> large on near-OOD / weak-detection
+streams, slightly harmful on two far-OOD streams. Per the frozen spec the FCR line is closed; any near-OOD follow-up would be
+a new hypothesis formed after seeing these per-stream numbers and needs untouched data (seeds 2-3 + LAION-C) to be credible.

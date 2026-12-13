@@ -1,0 +1,69 @@
+{
+ "all_pass": true,
+ "tests": {
+  "U0_generator_matches_file": {
+   "pass": true,
+   "info": ""
+  },
+  "U1_k2_equals_reference": {
+   "pass": true,
+   "info": "max 2.84e-14"
+  },
+  "U2_affine_equals_k2_features": {
+   "pass": true,
+   "info": ""
+  },
+  "U2b_affine_none_before_first_block": {
+   "pass": true,
+   "info": ""
+  },
+  "U3_invariant_to_dino_component": {
+   "pass": true,
+   "info": "-0.142400 -0.142400"
+  },
+  "U3b_rho_one_for_proportional_residuals": {
+   "pass": true,
+   "info": "1.000000000000"
+  },
+  "U3c_grad_reaches_eA": {
+   "pass": true,
+   "info": ""
+  },
+  "U3d_constant_eV_skipped": {
+   "pass": true,
+   "info": ""
+  },
+  "U4_lambda0_identity": {
+   "pass": true,
+   "info": ""
+  },
+  "U4b_lambda10_adds_term": {
+   "pass": true,
+   "info": ""
+  },
+  "U5_energy_graph_equals_numpy": {
+   "pass": true,
+   "info": ""
+  },
+  "U5b_in_loop_adds_term": {
+   "pass": true,
+   "info": ""
+  },
+  "U5c_grad_reaches_features": {
+   "pass": true,
+   "info": ""
+  },
+  "U5d_rejects_partial_batch": {
+   "pass": true,
+   "info": ""
+  },
+  "U5e_no_state_no_term": {
+   "pass": true,
+   "info": ""
+  },
+  "U6_linux_allowlist": {
+   "pass": true,
+   "info": ""
+  }
+ }
+}
