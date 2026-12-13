@@ -35,3 +35,29 @@ amendment_A11_cost_2026_12_08: >-
   batches 1-155; also max_memory_reserved; mean ± std over 3 repeats. A4: memory_allocated after every batch, growth > 64
   MiB from batch 1 to batch 155 = accumulating, then one extra untimed run with torch.cuda.memory_snapshot(); nothing is
   fixed. Also explain the PACE ViT-only vs DOCO+P1 memory difference with tensors and code lines.
+amendment_A20: >-
+  PART 20 (prompt PART20_5080_MECHANISM_FAIRNESS_PROMPT.md, 2026-12-13): K2 mechanism, baseline fairness under P1,
+  added seeds and a held-out set. PACE, TRIADE, DOCO and every baseline are unchanged; all earlier numbers stand.
+  Pre-registration = 20_part20/PREREG_PART20.md (§2 and §4 of the prompt verbatim + frozen interpretations C.1-C.9),
+  committed before any X1-X17 number. Confirmatory family (Holm, alpha 0.05): X1-R1 IN-C, X1-R1 LAION, X3-R1 IN-C,
+  X3-R1 LAION, X7-R1, X15-R1 IN-C, X15-R1 LAION. New code only in new files (pace_final/part20_*.py); frozen harness and
+  hash-pinned files are not edited. Outputs: PACE_FINAL/20_part20 .. 30_k2_sensitivity. GPU: one job at a time.
+part20:
+  prompt: PART20_5080_MECHANISM_FAIRNESS_PROMPT.md
+  prereg: 20_part20/PREREG_PART20.md
+  outputs: {X0-X4: 20_part20/, X5: 21_baselines_p1/, X6: 22_ratio_seeds/, X7: 23_laion_i1_population/, X8: 24_fc_analysis/,
+            X9: 25_efficiency_rerun/, X12: 26_ostta_competitors/, X13: 27_baseline_dino/, X14: 28_k2_second_backbone/,
+            X15: 29_posthoc_controls/, X16: 30_k2_sensitivity/}
+  order_cpu: [X0, X15, X1, X2, X3, X4, X12_audit, X7, X8, X13, X14, X16, X10]
+  order_gpu: [X9, X5, X12, X6]
+  optional_needs_researcher: [X11, X17]
+amendment_A20_eff: >-
+  PART 20 X9, committed before any X9 measurement. Re-measure A3 (amendment_A11_cost_2026_12_08) for the 4 configs
+  DOCO+P1 (A0), PACE ViT-only (PO_LR + K2), DOCO+DINOv2, PACE full, with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  MKL_NUM_THREADS=1 exported for every config (the only change). Same protocol as A3: Textures domain 01 from the stored
+  domain-00 boundary, batch 0 warm-up not counted, 3 repeats, configs rotated by the first 3 rows of a 4x4 Latin square,
+  fresh process per run, GPU idle before each, empty_cache / reset_peak_memory_stats / synchronize before each config.
+  Because BASELINES_18/TABLE_EFFICIENCY_5080.md normalises time by Tent, Tent and the same 4 configs are also re-measured in
+  the PART 18 efficiency harness format (same workload, fresh process, NVML peak, 3 repeats Latin square) with the same
+  thread setting. Run only while no other heavy CPU job runs. Old tables are kept; COMPOSED TRIADE rows are never reported
+  as measurements. Outputs 25_efficiency_rerun/.
