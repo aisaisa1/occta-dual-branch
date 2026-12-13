@@ -1,0 +1,84 @@
+{
+ "T": 1.0,
+ "rules": {
+  "imagenet_c|all": {
+   "mean": 0.5698063482768968,
+   "ci_lo": 0.01475821071549035,
+   "ci_hi": 1.1349592752963105,
+   "p": 0.0356,
+   "wins": 9,
+   "n_units": 15,
+   "n_clusters": 5,
+   "best_other_counts": {
+    "S-BC": 15
+   },
+   "pass_ci": true
+  },
+  "imagenet_c|near": {
+   "mean": 1.3088571700475669,
+   "ci_lo": 1.0801219807817783,
+   "ci_hi": 1.5375923593133554,
+   "p": 0.0001,
+   "wins": 6,
+   "n_units": 6,
+   "n_clusters": 2,
+   "best_other_counts": {
+    "S-BC": 6
+   },
+   "pass_ci": true
+  },
+  "imagenet_c|far": {
+   "mean": 0.07710580042978342,
+   "ci_lo": -0.13942366547160626,
+   "ci_hi": 0.3888437490012488,
+   "p": 0.5866,
+   "wins": 3,
+   "n_units": 9,
+   "n_clusters": 3,
+   "best_other_counts": {
+    "S-BC": 9
+   },
+   "pass_ci": false
+  },
+  "laion_c|all": {
+   "mean": 0.0917514066547306,
+   "ci_lo": -0.3568709252229958,
+   "ci_hi": 0.4551992500679162,
+   "p": 0.6538,
+   "wins": 11,
+   "n_units": 18,
+   "n_clusters": 6,
+   "best_other_counts": {
+    "S-BC": 18
+   },
+   "pass_ci": false
+  },
+  "laion_c|near": {
+   "mean": 0.550835262702377,
+   "ci_lo": 0.44049802154958445,
+   "ci_hi": 0.6611725038551697,
+   "p": 0.0001,
+   "wins": 6,
+   "n_units": 6,
+   "n_clusters": 2,
+   "best_other_counts": {
+    "S-BC": 6
+   },
+   "pass_ci": true
+  },
+  "laion_c|far": {
+   "mean": -0.13779052136909264,
+   "ci_lo": -0.6574180547850924,
+   "ci_hi": 0.3034583454074937,
+   "p": 0.6094,
+   "wins": 5,
+   "n_units": 12,
+   "n_clusters": 4,
+   "best_other_counts": {
+    "S-BC": 12
+   },
+   "pass_ci": false
+  }
+ },
+ "commit": "b056308"
+}
