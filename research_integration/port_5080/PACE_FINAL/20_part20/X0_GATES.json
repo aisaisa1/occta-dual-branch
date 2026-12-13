@@ -1,0 +1,39 @@
+{
+ "G-parity-K2": {
+  "max_abs_dH": 0.0,
+  "n_cells": 756,
+  "expected": 756,
+  "pass": true
+ },
+ "G-parity-pop": {
+  "max_abs_per_domain_vs_posthoc": 0.0,
+  "n_domain_cells": 1512,
+  "expected": 1512,
+  "max_abs_vs_csv": 2.842170943040401e-14,
+  "n_csv_rows": 64,
+  "pass": true
+ },
+ "G-parity-mode": {
+  "max_abs_per_domain_vs_posthoc": 0.0,
+  "n_domain_cells": 756,
+  "expected": 756,
+  "max_abs_vs_csv": 4.263256414560601e-14,
+  "n_csv_rows": 32,
+  "pass": true
+ },
+ "G-int1": {
+  "got": {
+   "acc": 73.05652006172839,
+   "auroc": 86.75032031455694,
+   "h": 79.0181311080462
+  },
+  "ref_STAGE2": {
+   "acc": 73.06,
+   "auroc": 86.75,
+   "h": 79.02
+  },
+  "n_domain_rows": 108,
+  "pass": true
+ },
+ "commit": "3996b45"
+}
