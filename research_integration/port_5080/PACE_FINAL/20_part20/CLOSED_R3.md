@@ -4,6 +4,16 @@ Amandemen `amendment_A20_closed_resize`. Hanya transform target ViT yang berubah
 
 **G3 (sel IN-C, IN-L, dan DINOv2-L tidak berubah):** 18 sel, max |selisih| = 0.0000 -> PASS
 
+## Kalimat kutipan untuk naskah: protokol gambar
+
+> **ID:** Untuk ImageNet-A, -R, dan -Sketch, sisi terpendek setiap gambar diubah menjadi 256 piksel (rasio aspek dipertahankan, interpolasi bilinear), lalu dipotong di tengah menjadi 224×224; langkah resize ini tidak ada dalam kode resmi DOCO, yang langsung melakukan center crop 224×224 pada gambar beresolusi asli.
+
+> **EN:** For ImageNet-A, -R, and -Sketch, the shorter side of each image is resized to 256 pixels (aspect ratio preserved, bilinear interpolation) and the result is center-cropped to 224×224; this resize step is not part of the official DOCO code, which center-crops the original-resolution images to 224×224 directly.
+
+Rincian: ViT memakai `Resize(256)` + `CenterCrop(224)` + `ToTensor` + `Normalize(0.5, 0.5)` (P1); normalisasi P1 juga tidak ada dalam kode resmi. Kode resmi: `imagenet/octta_data_closed.py`
+(ketiga loader memanggil `octta_data._build_eval_transform` = `CenterCrop(224)` + `ToTensor`). DINOv2-L memakai transform resminya sendiri (Resize 256 bikubik,
+CenterCrop 224, normalisasi ImageNet). Makalah DOCO tidak dapat dipakai sebagai bukti bahwa mereka memakai resize: R1 hanya menunjukkan bahwa angka Source mereka konsisten dengan resize.
+
 ## Perubahan per sel: baru (lama)
 
 | Method | IN-C | IN-A | IN-R | IN-Sketch | IN-L | avg |
