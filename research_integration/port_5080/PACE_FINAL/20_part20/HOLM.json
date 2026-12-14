@@ -1,0 +1,51 @@
+{
+ "X1-R1 IN-C": {
+  "p": 0.0001,
+  "conditions_met": true,
+  "p_holm": 0.0007,
+  "holm_reject": true,
+  "pass": true
+ },
+ "X1-R1 LAION-C": {
+  "p": 0.0001,
+  "conditions_met": true,
+  "p_holm": 0.0007,
+  "holm_reject": true,
+  "pass": true
+ },
+ "X3-R1 LAION-C": {
+  "p": 0.0001,
+  "conditions_met": true,
+  "p_holm": 0.0007,
+  "holm_reject": true,
+  "pass": true
+ },
+ "X7-R1": {
+  "p": 0.0001,
+  "conditions_met": true,
+  "p_holm": 0.0007,
+  "holm_reject": true,
+  "pass": true
+ },
+ "X3-R1 IN-C": {
+  "p": 0.009,
+  "conditions_met": true,
+  "p_holm": 0.026999999999999996,
+  "holm_reject": true,
+  "pass": true
+ },
+ "X15-R1 IN-C": {
+  "p": 0.0356,
+  "conditions_met": true,
+  "p_holm": 0.0712,
+  "holm_reject": false,
+  "pass": false
+ },
+ "X15-R1 LAION-C": {
+  "p": 0.6538,
+  "conditions_met": false,
+  "p_holm": 0.6538,
+  "holm_reject": false,
+  "pass": false
+ }
+}

@@ -136,7 +136,7 @@ def main():
         res[f"X3-R2|{bn}"] = {"n_methods": len(sA), "n_beta_A_neg": int(sum(s < 0 for s in sA)), "n_beta_off_pos": int(sum(s > 0 for s in sO)),
                               "pass_exploratory": sum(s < 0 for s in sA) >= 2 and sum(s > 0 for s in sO) >= 2}
     res["plugin_missing"] = miss
-    (OUT / "X3_rules.json").write_text(json.dumps(res, indent=1))
+    (OUT / "X3_rules.json").write_text(json.dumps(res, indent=1, default=lambda o: o.item()))
     rows = []
     for k, v in res.items():
         if isinstance(v, dict) and "beta_A" in v:
@@ -158,7 +158,7 @@ def main():
           f"Plug-in yang hilang: {miss if miss else 'tidak ada'}"]
     (OUT / "X3_TABLE.md").write_text("\n".join(L) + "\n")
     figure(figdata)
-    print(json.dumps({k: v for k, v in res.items() if k.startswith("X3")}, indent=1))
+    print(json.dumps({k: v for k, v in res.items() if k.startswith("X3")}, indent=1, default=lambda o: o.item()))
 
 
 def figure(fd):

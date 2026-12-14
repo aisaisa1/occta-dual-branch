@@ -1,0 +1,209 @@
+{
+ "commit": "fd1eb7c",
+ "X3-R1|imagenet_c": {
+  "beta_A": {
+   "est": -0.23133150130868535,
+   "ci_lo": -0.3513930359744125,
+   "ci_hi": -0.05887117550588776,
+   "p": 0.009
+  },
+  "beta_off": {
+   "est": 0.4213203772592667,
+   "ci_lo": 0.23396398961615875,
+   "ci_hi": 0.6518079555941151,
+   "p": 0.0001
+  },
+  "n_domains": 225,
+  "n_stream_seed": 15,
+  "n_clusters": 5,
+  "mean_within_corr_A": -0.5097676627086178,
+  "mean_within_corr_off": 0.5741994182737897,
+  "n_stream_seed_corr_A_neg": 15,
+  "n_stream_seed_corr_off_pos": 15,
+  "pass": true,
+  "p_rule": 0.009
+ },
+ "desc|imagenet_c|6streams": {
+  "beta_A": {
+   "est": -0.24953332714059812,
+   "ci_lo": -0.35016222442786316,
+   "ci_hi": -0.09746005779031862,
+   "p": 0.0012
+  },
+  "beta_off": {
+   "est": 0.44014798199893945,
+   "ci_lo": 0.2718331446787277,
+   "ci_hi": 0.653333056441455,
+   "p": 0.0001
+  },
+  "n_domains": 270,
+  "n_stream_seed": 18,
+  "n_clusters": 6,
+  "mean_within_corr_A": -0.5426547497299077,
+  "mean_within_corr_off": 0.6063274644146327,
+  "n_stream_seed_corr_A_neg": 18,
+  "n_stream_seed_corr_off_pos": 18
+ },
+ "X3-R1|laion_c": {
+  "beta_A": {
+   "est": -0.21403797410455444,
+   "ci_lo": -0.43681871615759066,
+   "ci_hi": -0.09790759274572439,
+   "p": 0.0001
+  },
+  "beta_off": {
+   "est": 0.6963772398980449,
+   "ci_lo": 0.4723146202507346,
+   "ci_hi": 0.7989698239851355,
+   "p": 0.0001
+  },
+  "n_domains": 108,
+  "n_stream_seed": 18,
+  "n_clusters": 6,
+  "mean_within_corr_A": -0.7413356865056369,
+  "mean_within_corr_off": 0.8584470601707719,
+  "n_stream_seed_corr_A_neg": 17,
+  "n_stream_seed_corr_off_pos": 18,
+  "pass": true,
+  "p_rule": 0.0001
+ },
+ "plugin|ostta|imagenet_c": {
+  "beta_A": {
+   "est": 0.4865989950951308,
+   "ci_lo": 0.1431976254433387,
+   "ci_hi": 0.6790155447437787,
+   "p": 0.0094
+  },
+  "beta_off": {
+   "est": 0.3338158466139019,
+   "ci_lo": 0.02431267078746273,
+   "ci_hi": 0.4938785436036741,
+   "p": 0.0094
+  },
+  "n_domains": 225,
+  "n_stream_seed": 15,
+  "n_clusters": 5,
+  "mean_within_corr_A": 0.22904639184974357,
+  "mean_within_corr_off": -0.041615215735554725,
+  "n_stream_seed_corr_A_neg": 4,
+  "n_stream_seed_corr_off_pos": 7
+ },
+ "plugin|ostta|laion_c": {
+  "beta_A": {
+   "est": -0.06978284729473827,
+   "ci_lo": -0.7110247913258335,
+   "ci_hi": 0.5789991876599391,
+   "p": 0.82
+  },
+  "beta_off": {
+   "est": 0.5869970140766052,
+   "ci_lo": -0.06535319804573884,
+   "ci_hi": 1.2497616871627295,
+   "p": 0.0818
+  },
+  "n_domains": 36,
+  "n_stream_seed": 6,
+  "n_clusters": 6,
+  "mean_within_corr_A": -0.6235167518527386,
+  "mean_within_corr_off": 0.652825506517024,
+  "n_stream_seed_corr_A_neg": 6,
+  "n_stream_seed_corr_off_pos": 6
+ },
+ "plugin|eataunient|imagenet_c": {
+  "beta_A": {
+   "est": 0.42702845842751197,
+   "ci_lo": -0.061185733885237605,
+   "ci_hi": 0.7896044843513979,
+   "p": 0.068
+  },
+  "beta_off": {
+   "est": -0.21614910521993713,
+   "ci_lo": -0.7611693318858024,
+   "ci_hi": 0.1387891421621252,
+   "p": 0.4702
+  },
+  "n_domains": 225,
+  "n_stream_seed": 15,
+  "n_clusters": 5,
+  "mean_within_corr_A": 0.6171933038087148,
+  "mean_within_corr_off": -0.5918425446520003,
+  "n_stream_seed_corr_A_neg": 1,
+  "n_stream_seed_corr_off_pos": 0
+ },
+ "plugin|eataunient|laion_c": {
+  "beta_A": {
+   "est": 0.5838151276609171,
+   "ci_lo": -0.0721710184305201,
+   "ci_hi": 0.8911394055062384,
+   "p": 0.068
+  },
+  "beta_off": {
+   "est": 0.045414799039011945,
+   "ci_lo": -0.593949531141834,
+   "ci_hi": 0.36168269770461536,
+   "p": 0.8806
+  },
+  "n_domains": 36,
+  "n_stream_seed": 6,
+  "n_clusters": 6,
+  "mean_within_corr_A": 0.5617952391995685,
+  "mean_within_corr_off": -0.23765469075655524,
+  "n_stream_seed_corr_A_neg": 1,
+  "n_stream_seed_corr_off_pos": 2
+ },
+ "plugin|doco|imagenet_c": {
+  "beta_A": {
+   "est": -0.5477778859703625,
+   "ci_lo": -0.6971296355916479,
+   "ci_hi": -0.23825390840074032,
+   "p": 0.0002
+  },
+  "beta_off": {
+   "est": 0.07663716752583773,
+   "ci_lo": -0.1566423089425651,
+   "ci_hi": 0.47443861829320966,
+   "p": 0.5352
+  },
+  "n_domains": 225,
+  "n_stream_seed": 15,
+  "n_clusters": 5,
+  "mean_within_corr_A": -0.5835801899058135,
+  "mean_within_corr_off": 0.3325405496023961,
+  "n_stream_seed_corr_A_neg": 14,
+  "n_stream_seed_corr_off_pos": 12
+ },
+ "plugin|doco|laion_c": {
+  "beta_A": {
+   "est": -0.693426970638212,
+   "ci_lo": -1.5860932524265934,
+   "ci_hi": -0.10233291846531031,
+   "p": 0.0262
+  },
+  "beta_off": {
+   "est": 0.14840400662733014,
+   "ci_lo": -0.970181400396256,
+   "ci_hi": 0.8054925511620664,
+   "p": 0.6506
+  },
+  "n_domains": 36,
+  "n_stream_seed": 6,
+  "n_clusters": 6,
+  "mean_within_corr_A": -0.8310000589098845,
+  "mean_within_corr_off": 0.7912228361831136,
+  "n_stream_seed_corr_A_neg": 6,
+  "n_stream_seed_corr_off_pos": 6
+ },
+ "X3-R2|imagenet_c": {
+  "n_methods": 3,
+  "n_beta_A_neg": 1,
+  "n_beta_off_pos": 2,
+  "pass_exploratory": false
+ },
+ "X3-R2|laion_c": {
+  "n_methods": 3,
+  "n_beta_A_neg": 2,
+  "n_beta_off_pos": 3,
+  "pass_exploratory": true
+ },
+ "plugin_missing": []
+}

@@ -86,3 +86,9 @@ S-K2 − max(S-ET, S-RZ, S-BC) ΔAUROC: +0.55 [+0.44, +0.66], p 0.0001, menang 6
 
 S-K2 − max(S-ET, S-RZ, S-BC) ΔAUROC: -0.14 [-0.66, +0.30], p 0.6094, menang 5/12; arm terbaik lain per unit: {'S-BC': 12} (deskriptif)
 
+## Status X15-R1
+
+- **LAION-C: GAGAL** (CI memuat 0). **IN-C: GAGAL setelah Holm**: CI bawah > 0, tetapi p 0,0356 lebih besar daripada ambang
+  Holm paling longgar yang mungkin, 0,05/2 = 0,025 (p LAION-C 0,65 selalu berada di belakangnya dalam keluarga 7 uji).
+- Far-OOD: K2 tidak terpisahkan dari S-BC di kedua benchmark. Keunggulan near-OOD hanya deskriptif.
+- S-BC masuk tabel kontrol utama (`amendment_A20_x15_report`).

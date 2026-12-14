@@ -1,0 +1,20 @@
+{
+ "eataunient": {
+  "logits_max_abs": 0.0,
+  "labels_equal": true,
+  "metrics_max_abs": 0.0,
+  "pass": true
+ },
+ "ostta": {
+  "logits_max_abs": 0.0,
+  "labels_equal": true,
+  "metrics_max_abs": 0.0,
+  "pass": true
+ },
+ "dpcore": {
+  "logits_max_abs": 0.0,
+  "labels_equal": true,
+  "metrics_max_abs": 0.0,
+  "pass": true
+ }
+}

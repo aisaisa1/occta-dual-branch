@@ -27,9 +27,16 @@ Diperiksa dengan `git clone --depth 1` dan GitHub API, tanpa menjalankan kode ap
 - §5 butir 5 menyatakan LU-OSTTA tidak boleh dikorbankan; ini bukan pengorbanan karena waktu, melainkan kode yang tidak
   tersedia. Dicatat sebagai keterbatasan di `CLAIMS_LEDGER.md`.
 
-## Keputusan yang dibutuhkan dari peneliti
+## Keputusan peneliti (2026-12-13, `amendment_A20_x12`)
 
-1. Tunggu rilis kode resmi (cek ulang sebelum 20 Januari 2027), **atau**
-2. Izinkan implementasi ulang dari makalah sebagai baseline "re-implemented" (berlabel jelas, hiperparameter dari makalah,
-   ditulis di amandemen `A20-x` sebelum run), **atau**
-3. Hubungi penulis (email di README LU-OSTTA) untuk kode pra-rilis.
+- **LU-OSTTA:** email ke penulis dikirim 13 Des 2026; tunggu sampai 5 Jan 2027, repo dicek mingguan. Kode resmi rilis: port ke
+  ViT-B/16. Tidak rilis: implementasi ulang dari makalah, dengan amandemen semua keputusan port lebih dulu, lalu cek
+  reproduksi CIFAR-10-C + SVHN-C (target Acc 89,34 / AUROC 98,56; selisih AUROC > 3 poin = berhenti dan lapor). Label:
+  "LU-OSTTA (our reimpl., adapted to ViT-B/16)". GPU hanya setelah X5, X6, dan X1-X8 selesai.
+- **PAF-KIP:** dilepas, tidak dijalankan dan tidak diimplementasi ulang (kode belum dirilis).
+
+## Log cek repo LU-OSTTA
+
+| tanggal | HEAD | isi |
+|---|---|---|
+| 2026-12-13 | `7277164` | README saja |

@@ -61,3 +61,27 @@ amendment_A20_eff: >-
   the PART 18 efficiency harness format (same workload, fresh process, NVML peak, 3 repeats Latin square) with the same
   thread setting. Run only while no other heavy CPU job runs. Old tables are kept; COMPOSED TRIADE rows are never reported
   as measurements. Outputs 25_efficiency_rerun/.
+amendment_A20_x12: >-
+  PART 20 X12, researcher decision 2026-12-13, written before any LU-OSTTA number exists. PART 20 numbers already
+  read at this time: X0, X9, X15, X1 (outputs of later CPU stages and of X5 already existed on disk but had not been opened). LU-OSTTA: the researcher e-mailed the authors on 2026-12-13; wait until 2027-01-05 and check
+  github.com/takihasan/LU-OSTTA weekly (2026-12-13: HEAD 7277164, README only). If official code is released by then, it is
+  used and ported to ViT-B/16. If not, a re-implementation from the paper is allowed under these conditions.
+  (a) A further amendment (A20-x12b) is committed before anything is run and lists every port decision that is not in the
+  paper, at least: updated parameters (LayerNorm affine vs all weights), learning rate for ViT, initialisation of the source
+  prototypes M^s, the z^s used in Eq. 12-13, the estimate of (mu_c, sigma_c), gamma, tau, v, k-means k, lambda_OT / con / ent,
+  Sinkhorn eps, teacher EMA. Answers of the authors take precedence. (b) Reproduction check first in the paper setting:
+  WRN-40 AugMix (RobustBench), CIFAR-10-C + SVHN-C, ratio 1:1, Adam lr 1e-3, batch 200, continual without reset; target
+  Acc 89.34 / AUROC 98.56 (paper Table 1); the difference is reported; if |AUROC difference| > 3 points, stop and report to the
+  researcher before any ViT port. (c) Label in every table: "LU-OSTTA (our reimpl., adapted to ViT-B/16)".
+  GPU priority: only after X5, X6 and X1-X8 are complete; no pre-registered stage is moved. PAF-KIP: dropped, neither run nor
+  re-implemented; ledger entry "code not released".
+amendment_A20_x15_report: >-
+  PART 20 X15 reporting, researcher decision 2026-12-13, after the X15 numbers were seen; no rule, arm, number or test
+  changes. The negative result (K2 vs S-BC, far-OOD; X15-R1) is reported as is, S-BC is in the main control table (not the
+  appendix), and the near-OOD advantage stays labelled descriptive / exploratory.
+amendment_A20_infra: >-
+  PART 20 infrastructure, 2026-12-13. The host rebooted uncleanly at 15:13 and 17:36 (cause unknown). CPU stages from X2 on run
+  through pace_final/part20_ck.py (finished stream-seed units are stored and reused; stage code unchanged) with 4 workers x 1
+  BLAS thread; X5 resumes per stream, X6 per domain. An X5 stream cut by a crash restarts from its first domain because the
+  native methods do not save their state; the cut attempt is kept in failures/ and never used. X5 wall times are measured while CPU
+  stages run, so they are GPU-cost records and not efficiency measurements (those are X9 only).

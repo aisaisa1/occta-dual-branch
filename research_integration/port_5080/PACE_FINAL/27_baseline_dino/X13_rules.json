@@ -1,0 +1,154 @@
+{
+ "gate": {
+  "max_abs_dH_vs_M4": 0.0,
+  "n_domains": 378,
+  "pass": true
+ },
+ "missing": [
+  "ostta imagenet_c s2 places365 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s2 textures 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s2 inaturalist 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s2 sun 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s2 ssb_hard 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s2 ninco 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s3 places365 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s3 textures 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s3 inaturalist 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s3 sun 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s3 ssb_hard 00_gaussian_noise: sample set differs from seed 1",
+  "ostta imagenet_c s3 ninco 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s2 places365 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s2 textures 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s2 inaturalist 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s2 sun 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s2 ssb_hard 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s2 ninco 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s3 places365 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s3 textures 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s3 inaturalist 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s3 sun 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s3 ssb_hard 00_gaussian_noise: sample set differs from seed 1",
+  "eataunient imagenet_c s3 ninco 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s2 places365 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s2 textures 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s2 inaturalist 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s2 sun 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s2 ssb_hard 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s2 ninco 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s3 places365 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s3 textures 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s3 inaturalist 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s3 sun 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s3 ssb_hard 00_gaussian_noise: sample set differs from seed 1",
+  "doco imagenet_c s3 ninco 00_gaussian_noise: sample set differs from seed 1"
+ ],
+ "commit": "fd1eb7c",
+ "X13-R1|imagenet_c|ostta|native": {
+  "mean": 2.8009152234136394,
+  "ci_lo": 2.164845283549991,
+  "ci_hi": 3.3874744523554057,
+  "p": 0.0001,
+  "wins": 5,
+  "n_units": 5,
+  "n_clusters": 5
+ },
+ "X13-R1|imagenet_c|ostta|energy": {
+  "mean": 3.075125829102589,
+  "ci_lo": 1.8822968683082109,
+  "ci_hi": 4.164890831003058,
+  "p": 0.0001,
+  "wins": 5,
+  "n_units": 5,
+  "n_clusters": 5
+ },
+ "X13-R1|imagenet_c|eataunient|native": {
+  "mean": 0.9888839622557868,
+  "ci_lo": 0.8043030435536422,
+  "ci_hi": 1.192929288361654,
+  "p": 0.0001,
+  "wins": 5,
+  "n_units": 5,
+  "n_clusters": 5
+ },
+ "X13-R1|imagenet_c|eataunient|energy": {
+  "mean": 0.5315434899342903,
+  "ci_lo": 0.002178981340784958,
+  "ci_hi": 0.9111476607003339,
+  "p": 0.0368,
+  "wins": 4,
+  "n_units": 5,
+  "n_clusters": 5
+ },
+ "X13-R1|imagenet_c|doco|native": {
+  "mean": 0.2705013458271878,
+  "ci_lo": 0.2086670609463985,
+  "ci_hi": 0.326363663115842,
+  "p": 0.0001,
+  "wins": 5,
+  "n_units": 5,
+  "n_clusters": 5
+ },
+ "X13-R1|imagenet_c|doco|energy": {
+  "mean": 0.28249090860789466,
+  "ci_lo": 0.2058480234496159,
+  "ci_hi": 0.3484320794969932,
+  "p": 0.0001,
+  "wins": 5,
+  "n_units": 5,
+  "n_clusters": 5
+ },
+ "X13-R1|laion_c|ostta|native": {
+  "mean": 6.879888901013548,
+  "ci_lo": 6.238686765286948,
+  "ci_hi": 7.615676690804082,
+  "p": 0.0001,
+  "wins": 6,
+  "n_units": 6,
+  "n_clusters": 6
+ },
+ "X13-R1|laion_c|ostta|energy": {
+  "mean": 7.118331025094547,
+  "ci_lo": 6.1932900950243095,
+  "ci_hi": 7.986635275133444,
+  "p": 0.0001,
+  "wins": 6,
+  "n_units": 6,
+  "n_clusters": 6
+ },
+ "X13-R1|laion_c|eataunient|native": {
+  "mean": 0.6667626441175768,
+  "ci_lo": 0.3546065482675787,
+  "ci_hi": 1.0889908058796542,
+  "p": 0.0001,
+  "wins": 6,
+  "n_units": 6,
+  "n_clusters": 6
+ },
+ "X13-R1|laion_c|eataunient|energy": {
+  "mean": 0.43529547646825567,
+  "ci_lo": 0.10617102634798137,
+  "ci_hi": 0.9157557058047701,
+  "p": 0.0001,
+  "wins": 5,
+  "n_units": 6,
+  "n_clusters": 6
+ },
+ "X13-R1|laion_c|doco|native": {
+  "mean": 0.026270110968972915,
+  "ci_lo": -0.09160386189199225,
+  "ci_hi": 0.13071734301716256,
+  "p": 0.635,
+  "wins": 4,
+  "n_units": 6,
+  "n_clusters": 6
+ },
+ "X13-R1|laion_c|doco|energy": {
+  "mean": 0.032995120358169906,
+  "ci_lo": -0.07811480308822816,
+  "ci_hi": 0.13757857142215948,
+  "p": 0.5498,
+  "wins": 4,
+  "n_units": 6,
+  "n_clusters": 6
+ }
+}
