@@ -1,0 +1,73 @@
+2026-12-12 05:40:14	smoke_P1_places365	PASS	order gate /home/aisya/DOCO_5080_rw/LAION1_P1/I1_ORDER_GATE_places365.json
+2026-12-12 05:40:25	smoke_A0_parity	PASS	3 batches, run_sm8 parity gate
+2026-12-12 05:40:33	smoke_PO_LR	PASS	1 batch, batch-0 bootstrap gate
+2026-12-12 05:40:42	smoke_PO_LR_MLL2	PASS	1 batch, batch-0 bootstrap gate
+2026-12-12 05:40:56	smoke_PO_LR_ALL	PASS	1 batch, batch-0 bootstrap gate
+2026-12-12 05:47:08	smoke_dino_places365	DONE	
+2026-12-12 05:47:11	P1_places365	PASS	order gate
+2026-12-12 05:54:36	P1_textures	PASS	order gate
+2026-12-12 06:01:54	P1_inaturalist	PASS	order gate
+2026-12-12 06:09:18	P1_sun	PASS	order gate
+2026-12-12 06:17:03	P1_ssb_hard	PASS	order gate
+2026-12-12 06:24:31	P1_ninco	PASS	order gate
+2026-12-12 06:24:34	dino_places365	DONE	
+2026-12-12 06:30:50	dino_textures	DONE	
+2026-12-12 06:37:06	dino_inaturalist	DONE	
+2026-12-12 06:43:22	dino_sun	DONE	
+2026-12-12 06:49:39	dino_ssb_hard	DONE	
+2026-12-12 06:55:56	dino_ninco	DONE	
+2026-12-12 07:12:43	run_places365_PO_LR_s1	DONE	L1_main
+2026-12-12 07:25:39	run_places365_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 07:40:17	run_places365_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 07:52:09	run_places365_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 08:06:14	run_places365_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 08:21:36	run_places365_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 08:33:09	run_places365_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 08:45:24	run_places365_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 09:00:38	run_places365_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 09:17:04	run_textures_PO_LR_s1	DONE	L1_main
+2026-12-12 09:33:25	run_textures_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 09:52:56	run_textures_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 10:09:25	run_textures_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 10:24:09	run_textures_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 10:39:55	run_textures_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 10:53:35	run_textures_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 11:07:15	run_textures_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 11:23:55	run_textures_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 11:41:01	run_inaturalist_PO_LR_s1	DONE	L1_main
+2026-12-12 11:53:52	run_inaturalist_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 12:10:14	run_inaturalist_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 12:23:29	run_inaturalist_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 12:37:58	run_inaturalist_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 12:52:52	run_inaturalist_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 13:05:19	run_inaturalist_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 13:18:06	run_inaturalist_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 13:33:06	run_inaturalist_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 13:49:54	run_sun_PO_LR_s1	DONE	L1_main
+2026-12-12 14:06:07	run_sun_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 14:24:37	run_sun_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 14:40:18	run_sun_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 14:55:46	run_sun_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 15:12:05	run_sun_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 15:26:36	run_sun_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 15:40:01	run_sun_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 15:55:18	run_sun_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 16:11:33	run_ssb_hard_PO_LR_s1	DONE	L1_main
+2026-12-12 16:24:41	run_ssb_hard_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 16:39:33	run_ssb_hard_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 16:52:24	run_ssb_hard_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 17:06:43	run_ssb_hard_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 17:21:24	run_ssb_hard_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 17:34:35	run_ssb_hard_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 17:46:40	run_ssb_hard_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 18:01:26	run_ssb_hard_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 18:17:42	run_ninco_PO_LR_s1	DONE	L1_main
+2026-12-12 18:33:52	run_ninco_PO_LR_MLL2_s1	DONE	L1_main
+2026-12-12 18:52:20	run_ninco_PO_LR_ALL_s1	DONE	L1_main
+2026-12-12 19:08:28	run_ninco_PO_LR_s2	DONE	seed2_laion1
+2026-12-12 19:23:17	run_ninco_PO_LR_MLL2_s2	DONE	seed2_laion1
+2026-12-12 19:41:13	run_ninco_PO_LR_ALL_s2	DONE	seed2_laion1
+2026-12-12 19:55:17	run_ninco_PO_LR_s3	DONE	seed3_laion1
+2026-12-12 20:10:00	run_ninco_PO_LR_MLL2_s3	DONE	seed3_laion1
+2026-12-12 20:27:11	run_ninco_PO_LR_ALL_s3	DONE	seed3_laion1
+2026-12-12 20:41:18	stage2_verdict	CONFIRMED	STAGE2.md

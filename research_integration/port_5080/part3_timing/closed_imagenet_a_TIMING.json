@@ -1,0 +1,10 @@
+{
+ "00_imagenet_a": {
+  "wall_s": 31.324777985049877,
+  "n": 5000,
+  "batch": 128,
+  "workers": 8,
+  "peak_reserved_gib": 3.2578125,
+  "device": "NVIDIA GeForce RTX 5080"
+ }
+}

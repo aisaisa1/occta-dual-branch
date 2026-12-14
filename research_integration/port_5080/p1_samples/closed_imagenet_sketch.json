@@ -1,0 +1,18 @@
+{
+ "dataset": "imagenet_sketch",
+ "root": "/mnt/data_recovery/Dual Branch/data/ImageNet-Sketch/sketch",
+ "base_len": 50764,
+ "num_ex": 5000,
+ "drop_last": false,
+ "base_index_sha256": "27ba4c9c38a6834fbbec4eaa61fa05f71ae44ecdca5bd684141d4b9d2420f054",
+ "classes_in_list": 996,
+ "torch": "2.11.0+cu128",
+ "domains": {
+  "00_imagenet_sketch": {
+   "paths_sha256": "cd5f944a91828ea7c23b4759df1594b97267ec278d67a48216a0078c2619af16",
+   "n": 5000,
+   "batches": 79,
+   "last_batch": 8
+  }
+ }
+}

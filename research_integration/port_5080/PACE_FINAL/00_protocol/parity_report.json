@@ -1,0 +1,30 @@
+{
+ "existing": {
+  "P1_caches": "manifests COMPLETE; sha256 re-verified by run_sm_linux.linux_verify at every harness run",
+  "TABLES_PART2_vs_FK2D_part1": "Table 1 parity max |diff| 0.0000",
+  "LAION_vs_3060": "laion_parity_*.json (report-only, L5)",
+  "closed_part3": "Gates 1-4 PASS",
+  "tables_part4_gate5_dry_run": "RS10/PS65 vs TABLES_PART2: 60/60 cells, max |diff| 0.0000"
+ },
+ "E0_smoke": {
+  "definition": "E3 Gate 1 = RS10 places365 s1 domain 0, 156 batches bitwise vs P1 + boundary, E3 logging on",
+  "status": "RUNNING"
+ },
+ "E3_gate2": {
+  "status": "PENDING"
+ },
+ "E1_E2_cpu_parity": {
+  "status": "PASS",
+  "imagenet_c": {
+   "cells": 216,
+   "max_abs_diff": 0.0,
+   "pass": true
+  },
+  "laion_c": {
+   "cells": 216,
+   "max_abs_diff": 0.0,
+   "pass": true
+  },
+  "pass": true
+ }
+}

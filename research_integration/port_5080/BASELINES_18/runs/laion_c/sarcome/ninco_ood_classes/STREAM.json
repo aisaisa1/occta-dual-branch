@@ -1,0 +1,58 @@
+{
+ "method": "sarcome",
+ "ood": "ninco_ood_classes",
+ "benchmark": "laion_c",
+ "seed": 1,
+ "head_start": {
+  "model.head": "6ff52ad7a014dadd49afda0a58a404e66ae78ce528f2a21460393cb14de5dc6b"
+ },
+ "domains": [
+  {
+   "domain": "00_mosaic",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "ebfcc4d866a8e003d35d13a44269597a389f7eefb5c2f51124608f75e17c028a"
+  },
+  {
+   "domain": "01_vertical_lines",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "c7a01e25056ea533e3971f2a9099f22c3f9bc2ae5153bcccb49f187ee883e064"
+  },
+  {
+   "domain": "02_glitched",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "46a0087677aa52857ffb18dcf35941565e1ceab8e4b85e4e46348b3286507930"
+  },
+  {
+   "domain": "03_luminance",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "963a703f4812e7f990cc893d7ef851ae3258591504ea7aba2cf7bdfba7133126"
+  },
+  {
+   "domain": "04_geometric_shapes",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "54dde14348e4a23ecad5cf75b78134685b24ba76194a0e8f5debfdbfd485379f"
+  },
+  {
+   "domain": "05_sticker",
+   "n": 9984,
+   "finite": true,
+   "order_verified": true,
+   "sample_id_sha256": "86af1d4059099374be9841247e8ae80add5ca043c3ef4f1e48dd06c638aed4f7"
+  }
+ ],
+ "head_end": {
+  "model.head": "6ff52ad7a014dadd49afda0a58a404e66ae78ce528f2a21460393cb14de5dc6b"
+ },
+ "head_unchanged": true,
+ "complete": true
+}

@@ -1,0 +1,27 @@
+{
+ "commit": "fd1eb7c",
+ "gates_pass": {
+  "eataunient": true,
+  "dpcore": true,
+  "ostta": true
+ },
+ "gpu_hours": 6.959869611461957,
+ "X5-R1": {
+  "imagenet_c": {
+   "best_baseline": "eataunient N+P1+K2 native",
+   "best_h": 70.23294516363268,
+   "PACE_h": 77.68677019433186,
+   "FK2_h": 74.3836591998668,
+   "PACE_highest": true,
+   "FK2_highest": true
+  },
+  "laion_c": {
+   "best_baseline": "eataunient N+P1+K2 native",
+   "best_h": 29.411326600439086,
+   "PACE_h": 35.03473217542732,
+   "FK2_h": 33.36001296974834,
+   "PACE_highest": true,
+   "FK2_highest": true
+  }
+ }
+}

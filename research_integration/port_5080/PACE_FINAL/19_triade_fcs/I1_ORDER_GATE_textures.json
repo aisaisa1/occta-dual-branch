@@ -1,0 +1,51 @@
+{
+ "stream": "textures",
+ "list": "laion1_textures.npz",
+ "list_sha256": "c51c259f9ae7b7bbc3c7fdd1189796af31399ab881229efc8c9adbbb64979502",
+ "gate": "A15-L1 (i) order",
+ "pass": true,
+ "domains": {
+  "00_mosaic": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "01_vertical_lines": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "02_glitched": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "03_luminance": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "04_geometric_shapes": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "05_sticker": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  }
+ }
+}

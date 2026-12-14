@@ -1,0 +1,9 @@
+{
+ "src_sha256": "9dd99626469ece89085efcd4842833690ff82d6be54687063f38ffafc7c9983e",
+ "cost_ms_per_batch": {
+  "ms_per_batch_K2": 3.004530512175578,
+  "ms_per_batch_FC": 136.12710246327958,
+  "ms_per_batch_FCDIAG": 6.170549062254607
+ },
+ "commit": "fd1eb7c"
+}

@@ -1,0 +1,155 @@
+{
+ "dataset_summary": {
+  "imagenet_c": {
+   "domains": 90,
+   "n": [
+    9984
+   ],
+   "known": [
+    4992
+   ],
+   "unknown": [
+    4992
+   ],
+   "batches": [
+    156
+   ],
+   "dup": 0
+  },
+  "laion_c": {
+   "domains": 36,
+   "n": [
+    9984
+   ],
+   "known": [
+    4992
+   ],
+   "unknown": [
+    4992
+   ],
+   "batches": [
+    156
+   ],
+   "dup": 0
+  },
+  "closed_imagenet_c": {
+   "domains": 15,
+   "n": [
+    4992
+   ],
+   "known": [
+    4992
+   ],
+   "unknown": [
+    0
+   ],
+   "batches": [
+    78
+   ],
+   "dup": 0
+  },
+  "closed_imagenet_a": {
+   "domains": 1,
+   "n": [
+    5000
+   ],
+   "known": [
+    5000
+   ],
+   "unknown": [
+    0
+   ],
+   "batches": [
+    79
+   ],
+   "dup": 0
+  },
+  "closed_imagenet_r": {
+   "domains": 1,
+   "n": [
+    5000
+   ],
+   "known": [
+    5000
+   ],
+   "unknown": [
+    0
+   ],
+   "batches": [
+    79
+   ],
+   "dup": 0
+  },
+  "closed_imagenet_sketch": {
+   "domains": 1,
+   "n": [
+    5000
+   ],
+   "known": [
+    5000
+   ],
+   "unknown": [
+    0
+   ],
+   "batches": [
+    79
+   ],
+   "dup": 0
+  },
+  "closed_imagenet_l": {
+   "domains": 6,
+   "n": [
+    4992
+   ],
+   "known": [
+    4992
+   ],
+   "unknown": [
+    0
+   ],
+   "batches": [
+    78
+   ],
+   "dup": 0
+  }
+ },
+ "missing": [],
+ "known_ids_identical_across_streams": {
+  "imagenet_c": true,
+  "laion_c": true
+ },
+ "k2": {
+  "head": "strong_method/diag/head_vitb_augreg2_wb.npz",
+  "head_sha256": "78c67b876d7f7ff795862d278725f1e7a05d557882ba0e8c3d1f32b7defbb310",
+  "W_shape": [
+   1000,
+   768
+  ],
+  "W_rank": 768,
+  "W_cond": 34.141733253087004,
+  "recon_fp32_max_abs": 8.527924215684379e-07,
+  "fp16_storage_max_abs_logit_err": 0.0039052963256835938,
+  "fp16_feature_err_rel_fro": 0.0004732531661027607,
+  "k2_fp32_acc_auroc": [
+   61.87900641025641,
+   77.86476391071868
+  ],
+  "k2_fp16_acc_auroc": [
+   61.858974358974365,
+   77.86517321945882
+  ],
+  "k2_fp16_vs_fp32_pred_agree": 0.9995993589743589,
+  "domain": "imagenet_c places365 00_gaussian_noise, A0 seed 1 (P1 cache, fp32 logits)"
+ },
+ "metric_tests": {
+  "acc_known_only": true,
+  "auroc_perfect": true,
+  "auroc_reversed": true,
+  "auroc_ties_half": true,
+  "auroc_equals_mann_whitney": true,
+  "h_formula": true,
+  "h_per_domain_first_differs_from_pooled": true,
+  "h_per_domain_first_value": 0.411429,
+  "all_pass": true
+ }
+}

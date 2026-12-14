@@ -1,0 +1,34 @@
+{
+ "missing": [],
+ "G1_max_abs": 0.0,
+ "G3": true,
+ "IN_C": {
+  "n_units": 75,
+  "mean_dH": 0.2088435693842025,
+  "ci_lo": 0.14056628027876109,
+  "ci_hi": 0.2752032302256392,
+  "wins": 51,
+  "n_clusters": 15,
+  "mean_dACC": 0.3360933048433049,
+  "mean_dAUROC": 0.0,
+  "CONFIRMED_IN_C": true
+ },
+ "LAION_C": {
+  "n_units": 36,
+  "mean_dH": 1.543684306027215,
+  "stream_mean_dH": {
+   "places365": 0.8599489382107056,
+   "textures": 1.593470860154724,
+   "inaturalist": 2.9758230977740006,
+   "sun": 1.3696365271706732,
+   "ssb_hard": 0.7492656533137848,
+   "ninco": 1.7139607595394006
+  },
+  "wins": 34,
+  "mean_dACC": 1.5109360161443504,
+  "NO_HARM": true
+ },
+ "places365_dev_mean_dH_s123": 0.2976768722115821,
+ "claim": "TRIADE-MLL2 improves TRIADE",
+ "verdict": "CONFIRMED"
+}

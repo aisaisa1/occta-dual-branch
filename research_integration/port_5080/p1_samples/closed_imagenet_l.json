@@ -1,0 +1,48 @@
+{
+ "dataset": "imagenet_l",
+ "root": "ImageNet-LAION-5K/<c>/intensity_level_3",
+ "base_len": 5000,
+ "num_ex": 5000,
+ "drop_last": true,
+ "base_index_sha256": "682f9ab030035f2d647616cac1f26e83304af51333bc75659c11902f613adf36",
+ "classes_in_list": 997,
+ "torch": "2.11.0+cu128",
+ "domains": {
+  "00_mosaic": {
+   "paths_sha256": "c7522b408ef5fc5d87f5a601a2d97e487ceb2c3ec8fb78f0e6e7bed57ad32318",
+   "n": 4992,
+   "batches": 78,
+   "last_batch": 64
+  },
+  "01_vertical_lines": {
+   "paths_sha256": "ccebabb51eac762975d977e1f1fcd61063cf7bdcd6ef6dceaa494778090dae72",
+   "n": 4992,
+   "batches": 78,
+   "last_batch": 64
+  },
+  "02_glitched": {
+   "paths_sha256": "5cc3359b8604b1c672ee8e549d9676af5def978412d82a4e3feac825b7cf37cd",
+   "n": 4992,
+   "batches": 78,
+   "last_batch": 64
+  },
+  "03_luminance": {
+   "paths_sha256": "95efc201f9a9f4b3d133595bc1fc3f04349d99fc68a0e8207e1cb2d9532ed920",
+   "n": 4992,
+   "batches": 78,
+   "last_batch": 64
+  },
+  "04_geometric_shapes": {
+   "paths_sha256": "5c1505e976c4fbc4a84c0f7e35507947d1aaf0d6b0ae180b7146a4b3968d563a",
+   "n": 4992,
+   "batches": 78,
+   "last_batch": 64
+  },
+  "05_sticker": {
+   "paths_sha256": "265abd37e0dd5b2f416325100b1037e93b0a1b9ece40a8affe62acf1f6dbbddd",
+   "n": 4992,
+   "batches": 78,
+   "last_batch": 64
+  }
+ }
+}

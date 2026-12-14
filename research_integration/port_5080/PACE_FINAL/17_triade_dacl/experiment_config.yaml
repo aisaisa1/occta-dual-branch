@@ -1,0 +1,19 @@
+# SM14 / DACL on the RTX 5080. Amendment A14. Committed before any SM14 number (no GPU run of SM14 yet).
+amendment_A14:
+  protocol: research_integration/strong_method/PROTOCOL_SM14_DACL.md
+  protocol_commit: >-
+    4d4b073 on origin/main (frozen 2026-12-09). PROTOCOL_SM14_DACL.md, sm14_dacl.py, make_run_sm14.py, run_sm14.py and
+    sm14_unit_test.py taken unchanged with `git checkout origin/main -- <path>`.
+  run_sm_linux_allowlist: >-
+    port_5080/run_sm_linux.py was NOT replaced by the origin/main version, because that version also removes run_lrf and
+    run_e8 from the allowlist (both used on setup-5080: PART 4 A2, PACE E8). Instead only "run_sm14" was added to the
+    setup-5080 allowlist (protocol: "run_sm_linux.py allowlist + run_sm14"); test U6_linux_allowlist PASS.
+  order: >-
+    Researcher (2026-12-09): run SM14 AFTER SM13 stage 2 has finished; one GPU job at a time. SM13 stage 1 is currently
+    BLOCKED (G3 implementation defect) pending a researcher decision, so G0 and the screen are on hold. T0 and T1 are
+    CPU-only checks without study numbers and were run now.
+  screen: >-
+    If T0, T1, G0 pass: PO_LR_DACL1_ALL then PO_LR_DACL10_ALL, places365 seed 1, tag main, domains 0-14. E0, then
+    T-D(lambda) = TRIADE with PO_LR_ALL replaced by the arm; lambda with the highest mean H; GO iff dH >= +0.30, >= 10/15
+    domains won, no domain dH < -1.00. Report rho per domain and V-A energy correlation vs T. GO -> no confirmation
+    without researcher permission. Any gate failure -> BLOCKED.

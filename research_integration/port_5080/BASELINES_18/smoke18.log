@@ -1,0 +1,42 @@
+2026-12-10 14:25:52	source	gate_native	imagenet_c	rc=0	wall_s=21	other_procs_at_start=0	STATUS {"source/places365": "OK"}
+2026-12-10 14:26:13	source	gate_wrapped	imagenet_c	rc=0	wall_s=21	other_procs_at_start=0	STATUS {"source/places365": "OK"}
+2026-12-10 14:26:33	source	smoke_laion	laion_c	rc=0	wall_s=20	other_procs_at_start=0	STATUS {"source/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 14:27:13	tent	gate_native	imagenet_c	rc=0	wall_s=40	other_procs_at_start=0	STATUS {"tent/places365": "OK"}
+2026-12-10 14:27:53	tent	gate_wrapped	imagenet_c	rc=0	wall_s=40	other_procs_at_start=0	STATUS {"tent/places365": "OK"}
+2026-12-10 14:28:32	tent	smoke_laion	laion_c	rc=0	wall_s=39	other_procs_at_start=0	STATUS {"tent/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 14:29:50	eata	gate_native	imagenet_c	rc=0	wall_s=78	other_procs_at_start=0	STATUS {"eata/places365": "OK"}
+2026-12-10 14:31:01	eata	gate_wrapped	imagenet_c	rc=0	wall_s=71	other_procs_at_start=0	STATUS {"eata/places365": "OK"}
+2026-12-10 14:32:09	eata	smoke_laion	laion_c	rc=0	wall_s=68	other_procs_at_start=0	STATUS {"eata/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 14:32:57	eatacome	gate_native	imagenet_c	rc=0	wall_s=48	other_procs_at_start=0	STATUS {"eatacome/places365": "OK"}
+2026-12-10 14:33:47	eatacome	gate_wrapped	imagenet_c	rc=0	wall_s=50	other_procs_at_start=0	STATUS {"eatacome/places365": "OK"}
+2026-12-10 14:34:31	eatacome	smoke_laion	laion_c	rc=0	wall_s=44	other_procs_at_start=0	STATUS {"eatacome/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 14:35:43	sar	gate_native	imagenet_c	rc=0	wall_s=72	other_procs_at_start=0	STATUS {"sar/places365": "OK"}
+2026-12-10 14:36:56	sar	gate_wrapped	imagenet_c	rc=0	wall_s=73	other_procs_at_start=0	STATUS {"sar/places365": "OK"}
+2026-12-10 14:38:10	sar	smoke_laion	laion_c	rc=0	wall_s=74	other_procs_at_start=0	STATUS {"sar/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 14:39:23	sarcome	gate_native	imagenet_c	rc=0	wall_s=73	other_procs_at_start=0	STATUS {"sarcome/places365": "OK"}
+2026-12-10 14:40:37	sarcome	gate_wrapped	imagenet_c	rc=0	wall_s=74	other_procs_at_start=0	STATUS {"sarcome/places365": "OK"}
+2026-12-10 14:41:49	sarcome	smoke_laion	laion_c	rc=0	wall_s=72	other_procs_at_start=0	STATUS {"sarcome/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 14:43:42	dpcore	gate_native	imagenet_c	rc=0	wall_s=113	other_procs_at_start=0	STATUS {"dpcore/places365": "OK"}
+2026-12-10 14:45:38	dpcore	gate_wrapped	imagenet_c	rc=0	wall_s=116	other_procs_at_start=0	STATUS {"dpcore/places365": "OK"}
+2026-12-10 14:47:24	dpcore	smoke_laion	laion_c	rc=0	wall_s=106	other_procs_at_start=0	STATUS {"dpcore/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 14:53:02	stamp	gate_native	imagenet_c	rc=0	wall_s=338	other_procs_at_start=0	STATUS {"stamp/places365": "OK"}
+2026-12-10 14:58:41	stamp	gate_wrapped	imagenet_c	rc=0	wall_s=339	other_procs_at_start=0	STATUS {"stamp/places365": "OK"}
+2026-12-10 15:04:21	stamp	smoke_laion	laion_c	rc=0	wall_s=340	other_procs_at_start=0	STATUS {"stamp/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}
+2026-12-10 15:04:28	cotta	gate_native	imagenet_c	rc=3	wall_s=7	other_procs_at_start=0	STATUS {"cotta/places365": "BLOCKED"}
+2026-12-10 15:04:37	cotta	gate_wrapped	imagenet_c	rc=3	wall_s=9	other_procs_at_start=0	STATUS {"cotta/places365": "BLOCKED"}
+2026-12-10 15:04:44	cotta	smoke_laion	laion_c	rc=3	wall_s=7	other_procs_at_start=0	STATUS {"cotta/places365": "BLOCKED"}
+{"identical": false}
+GATE FAIL cotta
+SMOKE18 DONE 2026-12-10 15:04:44
+2026-12-10 15:08:40	cotta(GC)	gate_native	imagenet_c	rc=0	wall_s=135	other_procs_at_start=0	STATUS {"cotta/places365": "OK"}
+2026-12-10 15:10:44	cotta(GC)	gate_wrapped	imagenet_c	rc=0	wall_s=124	other_procs_at_start=0	STATUS {"cotta/places365": "OK"}
+2026-12-10 15:12:51	cotta(GC)	smoke_laion	laion_c	rc=0	wall_s=127	other_procs_at_start=0	STATUS {"cotta/places365": "OK"}
+{"identical": true, "order_verified": true, "order_rule": "seed_draw_then_randperm", "finite": true, "n": 9984}

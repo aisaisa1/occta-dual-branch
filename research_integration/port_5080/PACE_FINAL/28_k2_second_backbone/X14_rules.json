@@ -1,0 +1,36 @@
+{
+ "source": {
+  "device": "cuda",
+  "vit_head_equals_K2": true,
+  "dino_head_shape": [
+   1000,
+   5120
+  ],
+  "dino_head_rank": 1000,
+  "G_lin_source_rel_max": 6.426793572431699e-07,
+  "G_lin_frac_le_1e-4": 1.0,
+  "list_sha256": "8d9866f6f3f4d66ac320593a8cf6166df5b5b7041f43542fedbc6f6da5e43e4c"
+ },
+ "commit": "fd1eb7c",
+ "G_lin_target_reconstruction_rel_max": 3.637486510820475e-15,
+ "X14-R1|imagenet_c": {
+  "mean": 4.380650012241793,
+  "ci_lo": 3.355633918115126,
+  "ci_hi": 5.427765621575693,
+  "p": 0.0001,
+  "wins": 5,
+  "n_units": 5,
+  "n_clusters": 5,
+  "pass_exploratory": true
+ },
+ "X14-R1|laion_c": {
+  "mean": 7.043426043278935,
+  "ci_lo": 3.1554889309718965,
+  "ci_hi": 10.623184439298035,
+  "p": 0.0002,
+  "wins": 5,
+  "n_units": 6,
+  "n_clusters": 6,
+  "pass_exploratory": true
+ }
+}

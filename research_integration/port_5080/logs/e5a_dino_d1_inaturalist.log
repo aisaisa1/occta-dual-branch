@@ -1,0 +1,7 @@
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+d1/inaturalist 00_gaussian_noise done     2.4s

@@ -1,0 +1,170 @@
+2026-11-24 07:16:53 BUILD_P1_LAION places365
+{"stream": "places365", "verdict": "FAIL", "sanity": {"acc_mean_5080": 25.09014420211315, "acc_range": [20.861645299145298, 25.12526694436868], "auc_energy_mean_5080": 66.1715318360873, "auc_energy_range": [59.62859496133984, 66.12520861369644], "pass": false}, "max_abs_d_acc_pp": 3.405448794364929, "mean_abs_d_acc_pp": 1.07839231689771, "mean_abs_d_auc_energy_pp": 1.0794605102137755}
+2026-11-24 07:24:03 BLOCKED LAION P1 cross-machine parity places365 (exit 2)
+{"stream": "places365", "verdict": "FAIL", "sanity": {"acc_mean_5080": 25.09014420211315, "acc_range": [20.861645299145298, 25.12526694436868], "auc_energy_mean_5080": 66.1715318360873, "auc_energy_range": [59.62859496133984, 66.12520861369644], "pass": false}, "max_abs_d_acc_pp": 3.405448794364929, "mean_abs_d_acc_pp": 1.07839231689771, "mean_abs_d_auc_energy_pp": 1.0794605102137755}
+2026-11-24 07:49:32 SANITY FAIL places365 reported only (PROTOCOL_LAION amendment L5), continuing
+2026-11-24 07:49:41 LAION A0 harness parity smoke PASS
+2026-11-24 07:49:41 START laion places365 PO_LR s1
+2026-11-24 08:01:52 START laion places365 PO_LR_ALL s1
+2026-11-24 08:17:20 START laion places365 PO_LR s2
+2026-11-24 08:28:39 START laion places365 PO_LR_ALL s2
+2026-11-24 08:42:24 START laion places365 A0 s2
+2026-11-24 08:53:37 START laion places365 PO_LR s3
+2026-11-24 09:07:02 START laion places365 PO_LR_ALL s3
+2026-11-24 09:23:03 START laion places365 A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+cross-machine parity laion_c/places365/00_mosaic vs 3060: argmax agreement 1.0000, max |dlogit| 0.007
+laion_c/places365 00_mosaic done    63.2s
+laion_c/places365 01_vertical_lines done   124.1s
+laion_c/places365 02_glitched done   184.9s
+laion_c/places365 03_luminance done   245.8s
+laion_c/places365 04_geometric_shapes done   306.7s
+laion_c/places365 05_sticker done   367.6s
+2026-11-24 09:39:51 LAION STREAM DONE places365
+2026-11-24 09:39:51 BUILD_P1_LAION textures
+{"stream": "textures", "verdict": "FAIL", "sanity": {"acc_mean_5080": 22.759749181568623, "acc_range": [18.828392094017094, 22.731437121828396], "auc_energy_mean_5080": 63.59130203945972, "auc_energy_range": [55.821051904200566, 58.479447752087104], "pass": false}, "max_abs_d_acc_pp": 2.664262056350708, "mean_abs_d_acc_pp": 1.068376066784064, "mean_abs_d_auc_energy_pp": 6.770250135259147}
+2026-11-24 09:46:56 SANITY FAIL textures reported only (PROTOCOL_LAION amendment L5), continuing
+2026-11-24 09:46:56 START laion textures PO_LR s1
+2026-11-24 09:57:59 START laion textures PO_LR_ALL s1
+2026-11-24 10:11:39 START laion textures PO_LR s2
+2026-11-24 10:22:19 START laion textures PO_LR_ALL s2
+2026-11-24 10:43:00 START laion textures A0 s2
+2026-11-24 10:56:22 START laion textures PO_LR s3
+2026-11-24 11:07:43 START laion textures PO_LR_ALL s3
+2026-11-24 11:21:15 START laion textures A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+cross-machine parity laion_c/textures/00_mosaic vs 3060: argmax agreement 0.9961, max |dlogit| 0.007
+laion_c/textures 00_mosaic done    63.2s
+laion_c/textures 01_vertical_lines done   124.1s
+laion_c/textures 02_glitched done   185.1s
+laion_c/textures 03_luminance done   246.0s
+laion_c/textures 04_geometric_shapes done   306.9s
+laion_c/textures 05_sticker done   367.7s
+2026-11-24 11:38:54 LAION STREAM DONE textures
+2026-11-24 11:38:54 BUILD_P1_LAION inaturalist
+{"stream": "inaturalist", "verdict": "FAIL", "sanity": {"acc_mean_5080": 17.217548191547394, "acc_range": [15.52644230769231, 19.005475427350426], "auc_energy_mean_5080": 63.2296169062808, "auc_energy_range": [64.00653984409244, 66.71015761971292], "pass": false}, "max_abs_d_acc_pp": 2.423878014087677, "mean_abs_d_acc_pp": 1.2152781710028648, "mean_abs_d_auc_energy_pp": 2.147850957900166}
+2026-11-24 11:46:01 SANITY FAIL inaturalist reported only (PROTOCOL_LAION amendment L5), continuing
+2026-11-24 11:46:01 START laion inaturalist PO_LR s1
+2026-11-24 11:57:15 START laion inaturalist PO_LR_ALL s1
+2026-11-24 12:11:02 START laion inaturalist PO_LR s2
+2026-11-24 12:22:05 START laion inaturalist PO_LR_ALL s2
+2026-11-24 12:37:03 START laion inaturalist A0 s2
+2026-11-24 12:48:15 START laion inaturalist PO_LR s3
+2026-11-24 12:59:20 START laion inaturalist PO_LR_ALL s3
+2026-11-24 13:13:12 START laion inaturalist A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+cross-machine parity laion_c/inaturalist/00_mosaic vs 3060: argmax agreement 1.0000, max |dlogit| 0.011
+laion_c/inaturalist 00_mosaic done    63.4s
+laion_c/inaturalist 01_vertical_lines done   124.3s
+laion_c/inaturalist 02_glitched done   185.2s
+laion_c/inaturalist 03_luminance done   246.0s
+laion_c/inaturalist 04_geometric_shapes done   306.8s
+laion_c/inaturalist 05_sticker done   367.6s
+2026-11-24 13:30:29 LAION STREAM DONE inaturalist
+2026-11-24 13:30:29 BUILD_P1_LAION sun
+{"stream": "sun", "verdict": "PASS", "sanity": {"acc_mean_5080": 23.344017068545025, "acc_range": [22.010149572649578, 24.24385630587737], "auc_energy_mean_5080": 67.25851907924475, "auc_energy_range": [61.79903815656332, 67.92421415932158], "pass": true}, "max_abs_d_acc_pp": 1.4423072338104248, "mean_abs_d_acc_pp": 0.7011213650306066, "mean_abs_d_auc_energy_pp": 4.459480922681421}
+2026-11-24 13:37:33 START laion sun PO_LR s1
+2026-11-24 13:49:10 START laion sun PO_LR_ALL s1
+2026-11-24 14:02:57 START laion sun PO_LR s2
+2026-11-24 14:14:06 START laion sun PO_LR_ALL s2
+2026-11-24 14:27:38 START laion sun A0 s2
+2026-11-24 14:38:32 START laion sun PO_LR s3
+2026-11-24 14:49:27 START laion sun PO_LR_ALL s3
+2026-11-24 15:03:55 START laion sun A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+cross-machine parity laion_c/sun/00_mosaic vs 3060: argmax agreement 1.0000, max |dlogit| 0.032
+laion_c/sun 00_mosaic done    66.2s
+laion_c/sun 01_vertical_lines done   127.0s
+laion_c/sun 02_glitched done   187.9s
+laion_c/sun 03_luminance done   248.7s
+laion_c/sun 04_geometric_shapes done   309.7s
+laion_c/sun 05_sticker done   370.5s
+2026-11-24 15:21:02 LAION STREAM DONE sun
+2026-11-24 15:21:02 BUILD_P1_LAION ssb_hard
+{"stream": "ssb_hard", "verdict": "PASS", "sanity": {"acc_mean_5080": 25.35389916350444, "acc_range": [24.62433195610841, 27.746127136752136], "auc_energy_mean_5080": 53.559491928538655, "auc_energy_range": [51.165091416565645, 54.66731401652901], "pass": true}, "max_abs_d_acc_pp": 1.5024036169052124, "mean_abs_d_acc_pp": 0.7645561670263609, "mean_abs_d_auc_energy_pp": 1.4706697114956546}
+2026-11-24 15:28:11 START laion ssb_hard PO_LR s1
+2026-11-24 15:39:22 START laion ssb_hard PO_LR_ALL s1
+2026-11-24 15:52:59 START laion ssb_hard PO_LR s2
+2026-11-24 16:05:16 START laion ssb_hard PO_LR_ALL s2
+2026-11-24 16:24:58 START laion ssb_hard A0 s2
+2026-11-24 16:44:05 START laion ssb_hard PO_LR s3
+2026-11-24 17:04:16 START laion ssb_hard PO_LR_ALL s3
+2026-11-24 17:24:59 START laion ssb_hard A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+cross-machine parity laion_c/ssb_hard/00_mosaic vs 3060: argmax agreement 1.0000, max |dlogit| 0.005
+laion_c/ssb_hard 00_mosaic done    67.1s
+laion_c/ssb_hard 01_vertical_lines done   130.1s
+laion_c/ssb_hard 02_glitched done   193.3s
+laion_c/ssb_hard 03_luminance done   256.5s
+laion_c/ssb_hard 04_geometric_shapes done   317.3s
+laion_c/ssb_hard 05_sticker done   378.0s
+2026-11-24 17:51:05 LAION STREAM DONE ssb_hard
+2026-11-24 17:51:05 BUILD_P1_LAION ninco
+{"stream": "ninco", "verdict": "PASS", "sanity": {"acc_mean_5080": 21.28405434389909, "acc_range": [19.43936935563882, 22.875], "auc_energy_mean_5080": 55.985795889876805, "auc_energy_range": [55.27515710500048, 58.97953475025853], "pass": true}, "max_abs_d_acc_pp": 1.883012056350708, "mean_abs_d_acc_pp": 0.878071536620458, "mean_abs_d_auc_energy_pp": 0.5793410749934927}
+2026-11-24 17:58:23 START laion ninco PO_LR s1
+2026-11-24 18:16:49 START laion ninco PO_LR_ALL s1
+2026-11-24 18:38:41 START laion ninco PO_LR s2
+2026-11-24 18:53:01 START laion ninco PO_LR_ALL s2
+2026-11-24 19:10:15 START laion ninco A0 s2
+2026-11-24 19:22:58 START laion ninco PO_LR s3
+2026-11-24 19:34:59 START laion ninco PO_LR_ALL s3
+2026-11-24 19:50:39 START laion ninco A0 s3
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+cross-machine parity laion_c/ninco/00_mosaic vs 3060: argmax agreement 1.0000, max |dlogit| 0.005
+laion_c/ninco 00_mosaic done    64.0s
+laion_c/ninco 01_vertical_lines done   124.9s
+laion_c/ninco 02_glitched done   185.8s
+laion_c/ninco 03_luminance done   246.7s
+laion_c/ninco 04_geometric_shapes done   307.7s
+laion_c/ninco 05_sticker done   368.5s
+2026-11-24 20:10:09 LAION STREAM DONE ninco
+2026-11-24 20:10:09 LAION COMPLETE
+2026-11-24 20:10:09 START inc places365 PO_LR_ALL s1
+2026-11-24 20:10:09 START inc places365 PO_LR_ALL s2
+2026-11-24 20:43:00 START inc places365 PO_LR_ALL s3
+2026-11-24 21:15:38 START inc textures PO_LR_ALL s1
+2026-11-24 21:48:05 START inc textures PO_LR_ALL s2
+2026-11-24 22:21:18 START inc textures PO_LR_ALL s3
+2026-11-24 22:53:53 START inc inaturalist PO_LR_ALL s1
+2026-11-24 23:26:54 START inc inaturalist PO_LR_ALL s2
+2026-11-24 23:59:06 START inc inaturalist PO_LR_ALL s3
+2026-11-25 00:32:55 START inc sun PO_LR_ALL s1
+2026-11-25 01:06:30 START inc sun PO_LR_ALL s2
+2026-11-25 01:38:36 START inc sun PO_LR_ALL s3
+2026-11-25 02:10:32 START inc ssb_hard PO_LR_ALL s1
+2026-11-25 02:10:32 START inc ssb_hard PO_LR_ALL s2
+2026-11-25 02:44:00 START inc ssb_hard PO_LR_ALL s3
+2026-11-25 03:16:23 START inc ninco PO_LR_ALL s1
+2026-11-25 03:50:46 START inc ninco PO_LR_ALL s2
+2026-11-25 04:24:23 START inc ninco PO_LR_ALL s3
+2026-11-25 04:58:47 GPU COMPLETE

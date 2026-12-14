@@ -1,0 +1,17 @@
+{
+ "family_p": {
+  "H1a": 0.0001,
+  "H1c": 0.0001,
+  "H2a|IN-C": 0.0001,
+  "H2b|IN-C": 0.0001,
+  "H4a": 0.0001,
+  "H5a": 0.6712,
+  "H1b": 0.0001,
+  "H1d": 0.0001,
+  "H2a|LAION": 0.0001,
+  "H2b|LAION": 0.0001,
+  "H4b": 0.0001,
+  "H5b": 0.2354
+ },
+ "note": "H3 (E3) added after the E3 test; Holm over the full family"
+}

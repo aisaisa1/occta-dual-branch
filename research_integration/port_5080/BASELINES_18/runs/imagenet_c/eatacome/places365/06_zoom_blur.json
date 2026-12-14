@@ -1,0 +1,33 @@
+{
+ "domain": "06_zoom_blur",
+ "severity": 5,
+ "n": 9984,
+ "finite": true,
+ "order_verified": true,
+ "order_rule": "seed_draw_then_randperm",
+ "sample_id_sha256": "5ab4bfea4b17d0b937f46d4e99c9705a80b1ba2aa34a3d1c756ac505e087132f",
+ "first_path": "/media/aisya/Data/Dual Branch/data/ImageNet-C/zoom_blur/5/n02120079/ILSVRC2012_val_00037005.JPEG",
+ "metrics": {
+  "acc": 0.47275641560554504,
+  "auc_ent": 0.7151362653001213,
+  "fpr95_ent": 0.8461538461538461,
+  "oscr_at_fpr95_ent": 0.4719551282051282,
+  "auoscr_ent": 0.4007547292013389,
+  "auc_mls": 0.7033739760860969,
+  "fpr95_mls": 0.8559695512820513,
+  "oscr_at_fpr95_mls": 0.4719551282051282,
+  "auoscr_mls": 0.3990859132625029,
+  "auc_energy": 0.722445395806367,
+  "fpr95_energy": 0.8329326923076923,
+  "oscr_at_fpr95_energy": 0.4719551282051282,
+  "auoscr_energy": 0.39767239361825946,
+  "auc_msp": 0.6952482345149675,
+  "fpr95_msp": 0.858573717948718,
+  "oscr_at_fpr95_msp": 0.4719551282051282,
+  "auoscr_msp": 0.3971801196016175,
+  "h_score_ent": 0.5692185209779397,
+  "h_score_mls": 0.5654552626370102,
+  "h_score_energy": 0.5715197091086728,
+  "h_score_msp": 0.5628112238619367
+ }
+}

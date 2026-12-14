@@ -1,0 +1,95 @@
+{
+ "stream": "places365",
+ "result": {
+  "status": "COMPLETE",
+  "stream": "places365",
+  "arm": "P1",
+  "marker": {
+   "schema": "doco-table1-stream-complete-v1",
+   "protocol_version": "doco-table1-laion-p1-v1-i1",
+   "protocol_hash": "471112ac4e592c3eb14380df3b9c12c7d3d069d256bb5b193b4b87b2a1352406",
+   "arm": "P1",
+   "stream": "places365",
+   "status": "COMPLETE",
+   "corruption_order": [
+    "mosaic",
+    "vertical_lines",
+    "glitched",
+    "luminance",
+    "geometric_shapes",
+    "sticker"
+   ],
+   "domains": [
+    {
+     "domain_index": 0,
+     "corruption": "mosaic",
+     "complete_marker_sha256": "f083ec3b3defdcdf26584b307c4323396696180900ce423d996b4bf25f16d0c9",
+     "sample_id_sha256": "68bd018a78831711d18ed0b590cba40333d259bff640a79500adac3c2ded62af"
+    },
+    {
+     "domain_index": 1,
+     "corruption": "vertical_lines",
+     "complete_marker_sha256": "bbb09d64650c5e86ed22f7de4f681634d3124d391271c7a270b36ce06c15247e",
+     "sample_id_sha256": "fd927b5f1f7d7d43c30860e7e7afa2a90e5633d66f24c388383e2e2f2668eafa"
+    },
+    {
+     "domain_index": 2,
+     "corruption": "glitched",
+     "complete_marker_sha256": "d67c17df5421eb0d988750b82e93234dd33317245c4a6f1b8d786cdfee84d846",
+     "sample_id_sha256": "a5eedc26a86b7fb186753c9c18ffaf20c397fa41677321d2040513c529eaae03"
+    },
+    {
+     "domain_index": 3,
+     "corruption": "luminance",
+     "complete_marker_sha256": "487858cbfe6851761440e7c222111358d5fa881db131c9b2bf3451e796b720dc",
+     "sample_id_sha256": "5ff07c1a723d946e442035009b8d07eb6a0adc2f09e3539bcaa82f903f34d00c"
+    },
+    {
+     "domain_index": 4,
+     "corruption": "geometric_shapes",
+     "complete_marker_sha256": "c91217ac2bed3be5191995ee57a58bc1fe5894d0f75077665703986259ae9acd",
+     "sample_id_sha256": "e07a5ff9fc7c423a4d76fa6887e921e47b1ea5ebab5d3f0db36f0aef9609e521"
+    },
+    {
+     "domain_index": 5,
+     "corruption": "sticker",
+     "complete_marker_sha256": "212ccb879bbd940e224ff154a4da903893095738f89d3645a20d1903ce804be1",
+     "sample_id_sha256": "088da60f65ff578fd8adbc2ad3672b2baabed41033da7c4393475ee43bfe4b5b"
+    }
+   ],
+   "initial_state_sha256": "fa7a3acb2cfc4235d7a95c3d9bdfb57745aef9c5346ee9abc7380b625f9be97e",
+   "stream_state_leak": false,
+   "reset_only_at_domain_zero": true
+  }
+ },
+ "runtime_s": 436.2302194740623,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "device": "NVIDIA GeForce RTX 5080",
+ "data_root": "/media/aisya/Data/Dual Branch/data",
+ "smoke_domains": null,
+ "amendment_A1_source_stats": {
+  "source_stats": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt",
+  "std_hash": "d02947c73d0f56d39ece1a636bbc0d07bb4de7c89e7ca698b6e5cb130605dc57",
+  "mean_hash": "3a9583545dd8b4263de5a92051fe2685b022157e960be25b3ae763bff19ee1ad"
+ },
+ "sha256": {
+  "places365/ARM_PARITY.json": "1f7a1207fb91f0812a8f22d83b68873043b9d7a1ad918c1a43a934337d80ef46",
+  "places365/INITIAL_STATE.json": "fa7a3acb2cfc4235d7a95c3d9bdfb57745aef9c5346ee9abc7380b625f9be97e",
+  "places365/PROGRESS.json": "d6ca123f2c649f9a96e91ea7beadf3fe57a83bda5c788b73b7948d987facb7f5",
+  "places365/RUN_MANIFEST.json": "ad086fd6b5afc4f824b7ddd380e73ac0ef8f57b60a266893acbd48fde48b1b9e",
+  "places365/STREAM_COMPLETE.json": "004b3912c35ba1b6728309dd33cef4b96aa8d578ed4ce82b3de035f8b690e2d6",
+  "places365/domains/00_mosaic/COMPLETE.json": "f083ec3b3defdcdf26584b307c4323396696180900ce423d996b4bf25f16d0c9",
+  "places365/domains/00_mosaic/metrics.json": "0531ce2011a7a902f8dc539c2f7e91a36fb386c7de0062a309e214b8dcbe9cb1",
+  "places365/domains/01_vertical_lines/COMPLETE.json": "bbb09d64650c5e86ed22f7de4f681634d3124d391271c7a270b36ce06c15247e",
+  "places365/domains/01_vertical_lines/metrics.json": "646ccc30f2b04c4128bccb57994d4bee8bc961479431e7f2a715cc1855358d84",
+  "places365/domains/02_glitched/COMPLETE.json": "d67c17df5421eb0d988750b82e93234dd33317245c4a6f1b8d786cdfee84d846",
+  "places365/domains/02_glitched/metrics.json": "c471b4817627df02e12acb3fb4d556b0613944e735567557ff2b17bc002b280e",
+  "places365/domains/03_luminance/COMPLETE.json": "487858cbfe6851761440e7c222111358d5fa881db131c9b2bf3451e796b720dc",
+  "places365/domains/03_luminance/metrics.json": "150b14a7648e7b707e44599bcb05ef45ca355e50c88724387e34750554d9c16b",
+  "places365/domains/04_geometric_shapes/COMPLETE.json": "c91217ac2bed3be5191995ee57a58bc1fe5894d0f75077665703986259ae9acd",
+  "places365/domains/04_geometric_shapes/metrics.json": "cecbe7c6ab83a103c3248b3490832c06037f6b84201775fe653b846a48a83381",
+  "places365/domains/05_sticker/COMPLETE.json": "212ccb879bbd940e224ff154a4da903893095738f89d3645a20d1903ce804be1",
+  "places365/domains/05_sticker/metrics.json": "d6f36fba6904d7928b52813ec866e879c77b36c9145edd2c9ab2d062c0dc6d2b"
+ }
+}

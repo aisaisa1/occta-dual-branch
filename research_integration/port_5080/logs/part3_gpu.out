@@ -1,0 +1,219 @@
+2026-11-25 07:36:35 GPU start
+2026-11-25 07:36:35 BUILD P1 smoke imagenet_a (1 domain)
+2026-11-25 07:37:20 BUILD P1 imagenet_a
+GATE2 {"dataset": "imagenet_a", "domains": 1, "acc": [39.58], "smoke_logits_sha256_equal": true, "gate2": "PASS"}
+2026-11-25 07:38:04 BUILD P1 imagenet_r
+GATE2 {"dataset": "imagenet_r", "domains": 1, "acc": [34.78], "gate2": "PASS"}
+2026-11-25 07:38:46 BUILD P1 imagenet_sketch
+GATE2 {"dataset": "imagenet_sketch", "domains": 1, "acc": [27.5], "gate2": "PASS"}
+2026-11-25 07:39:35 BUILD P1 imagenet_l
+GATE2 {"dataset": "imagenet_l", "domains": 6, "acc": [27.74, 24.6, 30.93, 36.54, 6.53, 4.79], "gate2": "PASS"}
+2026-11-25 07:43:18 P1 caches COMPLETE (Gate 2 PASS)
+2026-11-25 07:43:29 SOURCE imagenet_a 39.9
+2026-11-25 07:43:41 SOURCE imagenet_r 33.96
+2026-11-25 07:43:53 SOURCE imagenet_sketch 26.28
+2026-11-25 07:44:49 SOURCE imagenet_l 6.55
+2026-11-25 07:44:49 START imagenet_a A0 s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/main/places365/A0/00_imagenet_a", "complete": false, "status": "PARTIAL_COMPLETE", "batches_run": 78, "native_batches": 79}
+2026-11-25 07:46:39 INCOMPLETE imagenet_a A0 s1 main 0: harness did not run all 79 native batches
+2026-11-25 07:46:39 moved /home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/main/places365/A0/00_imagenet_a -> /home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/_blocked_rw/
+2026-11-25 07:46:39 GATE3 FAIL imagenet_a: stop (amendment required before the next run)
+2026-11-25 10:28:56 GPU start
+GATE2 {"dataset": "imagenet_a", "domains": 1, "acc": [39.58], "smoke_logits_sha256_equal": true, "gate2": "PASS"}
+GATE2 {"dataset": "imagenet_r", "domains": 1, "acc": [34.78], "gate2": "PASS"}
+GATE2 {"dataset": "imagenet_sketch", "domains": 1, "acc": [27.5], "gate2": "PASS"}
+GATE2 {"dataset": "imagenet_l", "domains": 6, "acc": [27.74, 24.6, 30.93, 36.54, 6.53, 4.79], "gate2": "PASS"}
+2026-11-25 10:28:56 P1 caches COMPLETE (Gate 2 PASS)
+2026-11-25 10:28:56 SOURCE imagenet_a 39.9
+2026-11-25 10:28:56 SOURCE imagenet_r 33.96
+2026-11-25 10:28:56 SOURCE imagenet_sketch 26.28
+2026-11-25 10:28:56 SOURCE imagenet_l 6.55
+2026-11-25 10:28:56 START imagenet_a A0 s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/main/places365/A0/00_imagenet_a", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_a OK {"runtime_s": 169.8674220230314, "acc": 0.3958, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5284}
+2026-11-25 10:31:50 GATE3 PASS imagenet_a
+2026-11-25 10:31:50 START imagenet_r A0 s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_r/DOCO_SM/runs/main/places365/A0/00_imagenet_r", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_r OK {"runtime_s": 82.86875788797624, "acc": 0.3478, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6022}
+2026-11-25 10:33:16 GATE3 PASS imagenet_r
+2026-11-25 10:33:16 START imagenet_sketch A0 s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_sketch/DOCO_SM/runs/main/places365/A0/00_imagenet_sketch", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_sketch OK {"runtime_s": 93.91286763601238, "acc": 0.275, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6066}
+2026-11-25 10:34:53 GATE3 PASS imagenet_sketch
+2026-11-25 10:34:53 START imagenet_l A0 s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/main/places365/A0/00_mosaic", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 mosaic OK {"runtime_s": 93.42600079200929, "acc": 0.27744391025641024, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6049679487179487}
+2026-11-25 10:36:30 GATE3 PASS imagenet_l
+2026-11-25 10:36:30 START imagenet_a PO_LR s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/main/places365/PO_LR/00_imagenet_a", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_a OK {"runtime_s": 125.68902964901645, "acc": 0.3962, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.528}
+2026-11-25 10:38:39 START imagenet_a A0 s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/seed2/places365/A0/00_imagenet_a", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_a OK {"runtime_s": 123.88493377401028, "acc": 0.3986, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5352}
+2026-11-25 10:40:47 START imagenet_a PO_LR s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/seed2/places365/PO_LR/00_imagenet_a", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_a OK {"runtime_s": 114.69661428499967, "acc": 0.399, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5328}
+2026-11-25 10:42:45 START imagenet_a A0 s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/seed3/places365/A0/00_imagenet_a", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_a OK {"runtime_s": 122.82875047798734, "acc": 0.4064, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5338}
+2026-11-25 10:44:51 START imagenet_a PO_LR s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_a/DOCO_SM/runs/seed3/places365/PO_LR/00_imagenet_a", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_a OK {"runtime_s": 119.20027143397601, "acc": 0.4088, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5302}
+2026-11-25 10:46:53 ARMS COMPLETE imagenet_a
+2026-11-25 10:46:53 START imagenet_r PO_LR s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_r/DOCO_SM/runs/main/places365/PO_LR/00_imagenet_r", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_r OK {"runtime_s": 87.9132650810061, "acc": 0.3624, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5906}
+2026-11-25 10:48:24 START imagenet_r A0 s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_r/DOCO_SM/runs/seed2/places365/A0/00_imagenet_r", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_r OK {"runtime_s": 74.50273381598527, "acc": 0.356, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6016}
+2026-11-25 10:49:42 START imagenet_r PO_LR s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_r/DOCO_SM/runs/seed2/places365/PO_LR/00_imagenet_r", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_r OK {"runtime_s": 78.12783182301791, "acc": 0.3596, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5884}
+2026-11-25 10:51:04 START imagenet_r A0 s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_r/DOCO_SM/runs/seed3/places365/A0/00_imagenet_r", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_r OK {"runtime_s": 85.21854734205408, "acc": 0.3538, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.596}
+2026-11-25 10:52:32 START imagenet_r PO_LR s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_r/DOCO_SM/runs/seed3/places365/PO_LR/00_imagenet_r", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_r OK {"runtime_s": 71.82081630302127, "acc": 0.3602, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.581}
+2026-11-25 10:53:47 ARMS COMPLETE imagenet_r
+2026-11-25 10:53:47 START imagenet_sketch PO_LR s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_sketch/DOCO_SM/runs/main/places365/PO_LR/00_imagenet_sketch", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_sketch OK {"runtime_s": 98.07151186099509, "acc": 0.2864, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5908}
+2026-11-25 10:55:29 START imagenet_sketch A0 s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_sketch/DOCO_SM/runs/seed2/places365/A0/00_imagenet_sketch", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_sketch OK {"runtime_s": 96.4649981459952, "acc": 0.2746, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6042}
+2026-11-25 10:57:10 START imagenet_sketch PO_LR s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_sketch/DOCO_SM/runs/seed2/places365/PO_LR/00_imagenet_sketch", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_sketch OK {"runtime_s": 94.14439952396788, "acc": 0.2794, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5806}
+2026-11-25 10:58:49 START imagenet_sketch A0 s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_sketch/DOCO_SM/runs/seed3/places365/A0/00_imagenet_sketch", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM A0 imagenet_sketch OK {"runtime_s": 104.84426292299759, "acc": 0.2788, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5814}
+2026-11-25 11:00:38 START imagenet_sketch PO_LR s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_sketch/DOCO_SM/runs/seed3/places365/PO_LR/00_imagenet_sketch", "complete": true, "status": "COMPLETE", "batches_run": 79, "native_batches": 79}
+ARM PO_LR imagenet_sketch OK {"runtime_s": 125.11245732399402, "acc": 0.2886, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.557}
+2026-11-25 11:02:47 ARMS COMPLETE imagenet_sketch
+2026-11-25 11:02:47 START imagenet_l PO_LR s1 main 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/main/places365/PO_LR/00_mosaic", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR mosaic OK {"runtime_s": 74.53984311001841, "acc": 0.2982772435897436, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5863381410256411}
+2026-11-25 11:04:06 START imagenet_l PO_LR s1 main 1
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/main/places365/PO_LR/01_vertical_lines", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR vertical_lines OK {"runtime_s": 79.82245571201202, "acc": 0.2858573717948718, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6133814102564102}
+2026-11-25 11:05:30 START imagenet_l PO_LR s1 main 2
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/main/places365/PO_LR/02_glitched", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR glitched OK {"runtime_s": 55.03342142002657, "acc": 0.39823717948717946, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5532852564102564}
+2026-11-25 11:06:28 START imagenet_l PO_LR s1 main 3
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/main/places365/PO_LR/03_luminance", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR luminance OK {"runtime_s": 53.11188444797881, "acc": 0.4354967948717949, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5534855769230769}
+2026-11-25 11:07:25 START imagenet_l PO_LR s1 main 4
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/main/places365/PO_LR/04_geometric_shapes", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR geometric_shapes OK {"runtime_s": 69.9676341030281, "acc": 0.07071314102564102, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5739182692307693}
+2026-11-25 11:08:39 START imagenet_l PO_LR s1 main 5
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/main/places365/PO_LR/05_sticker", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR sticker OK {"runtime_s": 57.483879035979044, "acc": 0.04827724358974359, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5797275641025641}
+2026-11-25 11:09:39 START imagenet_l A0 s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/A0/00_mosaic", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 mosaic OK {"runtime_s": 59.7156609800295, "acc": 0.2558092948717949, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6153846153846154}
+2026-11-25 11:10:42 START imagenet_l A0 s2 seed2 1
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/A0/01_vertical_lines", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 vertical_lines OK {"runtime_s": 48.323512901959475, "acc": 0.30528846153846156, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6003605769230769}
+2026-11-25 11:11:34 START imagenet_l A0 s2 seed2 2
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/A0/02_glitched", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 glitched OK {"runtime_s": 50.28126955102198, "acc": 0.3886217948717949, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5729166666666666}
+2026-11-25 11:12:27 START imagenet_l A0 s2 seed2 3
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/A0/03_luminance", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 luminance OK {"runtime_s": 55.4434537619818, "acc": 0.42467948717948717, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5492788461538461}
+2026-11-25 11:13:25 START imagenet_l A0 s2 seed2 4
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/A0/04_geometric_shapes", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 geometric_shapes OK {"runtime_s": 50.813097602978814, "acc": 0.10737179487179487, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5915464743589743}
+2026-11-25 11:14:19 START imagenet_l A0 s2 seed2 5
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/A0/05_sticker", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 sticker OK {"runtime_s": 51.02208038995741, "acc": 0.052083333333333336, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5909455128205128}
+2026-11-25 11:15:13 START imagenet_l PO_LR s2 seed2 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/PO_LR/00_mosaic", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR mosaic OK {"runtime_s": 58.62761442299234, "acc": 0.2858573717948718, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5931490384615384}
+2026-11-25 11:16:17 START imagenet_l PO_LR s2 seed2 1
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/PO_LR/01_vertical_lines", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR vertical_lines OK {"runtime_s": 46.43430902203545, "acc": 0.30448717948717946, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.594551282051282}
+2026-11-25 11:17:08 START imagenet_l PO_LR s2 seed2 2
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/PO_LR/02_glitched", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR glitched OK {"runtime_s": 57.92727108701365, "acc": 0.405849358974359, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5440705128205128}
+2026-11-25 11:18:09 START imagenet_l PO_LR s2 seed2 3
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/PO_LR/03_luminance", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR luminance OK {"runtime_s": 63.21081724902615, "acc": 0.45332532051282054, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5370592948717948}
+2026-11-25 11:19:17 START imagenet_l PO_LR s2 seed2 4
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/PO_LR/04_geometric_shapes", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR geometric_shapes OK {"runtime_s": 64.28329471999314, "acc": 0.06991185897435898, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5975560897435898}
+2026-11-25 11:20:25 START imagenet_l PO_LR s2 seed2 5
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed2/places365/PO_LR/05_sticker", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR sticker OK {"runtime_s": 67.16387015697546, "acc": 0.047275641025641024, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6009615384615384}
+2026-11-25 11:21:37 START imagenet_l A0 s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/A0/00_mosaic", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 mosaic OK {"runtime_s": 65.04153822001535, "acc": 0.2724358974358974, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5999599358974359}
+2026-11-25 11:22:46 START imagenet_l A0 s3 seed3 1
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/A0/01_vertical_lines", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 vertical_lines OK {"runtime_s": 60.844487020978704, "acc": 0.2916666666666667, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6029647435897436}
+2026-11-25 11:23:50 START imagenet_l A0 s3 seed3 2
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/A0/02_glitched", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 glitched OK {"runtime_s": 60.96391283196863, "acc": 0.39042467948717946, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5564903846153846}
+2026-11-25 11:24:54 START imagenet_l A0 s3 seed3 3
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/A0/03_luminance", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 luminance OK {"runtime_s": 60.428515925013926, "acc": 0.4276842948717949, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5478766025641025}
+2026-11-25 11:25:57 START imagenet_l A0 s3 seed3 4
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/A0/04_geometric_shapes", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 geometric_shapes OK {"runtime_s": 55.62948282697471, "acc": 0.09495192307692307, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5819310897435898}
+2026-11-25 11:26:56 START imagenet_l A0 s3 seed3 5
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/A0/05_sticker", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM A0 sticker OK {"runtime_s": 49.925878841022495, "acc": 0.04827724358974359, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5899439102564102}
+2026-11-25 11:27:49 START imagenet_l PO_LR s3 seed3 0
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/PO_LR/00_mosaic", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR mosaic OK {"runtime_s": 61.13132571300957, "acc": 0.3060897435897436, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5875400641025641}
+2026-11-25 11:28:54 START imagenet_l PO_LR s3 seed3 1
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/PO_LR/01_vertical_lines", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR vertical_lines OK {"runtime_s": 53.57424174097832, "acc": 0.32572115384615385, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.610176282051282}
+2026-11-25 11:29:51 START imagenet_l PO_LR s3 seed3 2
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/PO_LR/02_glitched", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR glitched OK {"runtime_s": 56.44898646097863, "acc": 0.44150641025641024, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5498798076923077}
+2026-11-25 11:30:51 START imagenet_l PO_LR s3 seed3 3
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/PO_LR/03_luminance", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR luminance OK {"runtime_s": 66.14313014998334, "acc": 0.46534455128205127, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.5314503205128205}
+2026-11-25 11:32:00 START imagenet_l PO_LR s3 seed3 4
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/PO_LR/04_geometric_shapes", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR geometric_shapes OK {"runtime_s": 64.09963772201445, "acc": 0.08854166666666667, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.6157852564102564}
+2026-11-25 11:33:08 START imagenet_l PO_LR s3 seed3 5
+{"dir": "/home/aisya/DOCO_5080_rw/work_closed_p3/imagenet_l/DOCO_SM/runs/seed3/places365/PO_LR/05_sticker", "complete": true, "status": "COMPLETE", "batches_run": 78, "native_batches": 78}
+ARM PO_LR sticker OK {"runtime_s": 52.63386093400186, "acc": 0.04226762820512821, "auc": 0.0, "h": 0.0, "fa_u": NaN, "fr_s": 0.600761217948718}
+2026-11-25 11:34:04 ARMS COMPLETE imagenet_l
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+closed_p3/imagenet_a 00_imagenet_a done    31.3s
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+closed_p3/imagenet_r 00_imagenet_r done    31.2s
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+closed_p3/imagenet_sketch 00_imagenet_sketch done    31.8s
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/aisya/work/occta-dual-branch/reproduction_setup/.runtime/torch-cache/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+closed_p3/imagenet_l 00_mosaic done    31.0s
+closed_p3/imagenet_l 01_vertical_lines done    61.7s
+closed_p3/imagenet_l 02_glitched done    92.4s
+closed_p3/imagenet_l 03_luminance done   123.1s
+closed_p3/imagenet_l 04_geometric_shapes done   153.8s
+closed_p3/imagenet_l 05_sticker done   184.5s
+2026-11-25 11:38:57 GPU COMPLETE

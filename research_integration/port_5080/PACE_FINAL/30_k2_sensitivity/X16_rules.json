@@ -1,0 +1,13 @@
+{
+ "commit": "fd1eb7c",
+ "X16-R1": {
+  "imagenet_c|ViT-only|sub16": -0.08279707708974987,
+  "imagenet_c|ViT-only|src50_nested": -0.5172758626492111,
+  "imagenet_c|PACE|sub16": -0.025340184242353795,
+  "imagenet_c|PACE|src50_nested": -0.3566305647281638,
+  "laion_c|ViT-only|sub16": -0.011733260312711182,
+  "laion_c|ViT-only|src50_nested": -0.005218834380377007,
+  "laion_c|PACE|sub16": 0.17085992439687836,
+  "laion_c|PACE|src50_nested": -0.8979045812032336
+ }
+}

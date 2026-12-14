@@ -1,0 +1,18 @@
+# PART 10 (PART10_5080_K2_PLUGIN_PROMPT.md), RTX 5080. Committed before any PART 10 number or replay.
+amendment_A10: >-
+  PART 10, researcher decision 2026-12-02, before any number; K2 output plug-in on OSTTA / EATA-UniEnt / STAMP / DOCO
+  native; primary source moments = A0-matched; decision rule section 6 fixed now.
+execution_note_2026_12_08: >-
+  Run in the overnight queue of 2026-12-08 (researcher). PART 6 was never run on the 5080, so the section-1 inventory
+  finds every (method, tier, stream) cell missing and all are run on the GPU, order ostta -> eataunient -> stamp -> doco,
+  B1 (IN-C sev 5 seed 1) before B2 (LAION-C intensity 3 seed 1); B3 only if B1 + B2 <= 24 GPU h. Logit dump through the
+  new read-only wrapper k2_plugin/run_native_logits.py (same contract as PART 6: native loop line for line; gate = native
+  metrics with and without the wrapper identical on 1 domain). Resume granularity = stream (the native script runs a
+  stream in one process), not domain. STAMP: its output tensor is the mean of softmax probabilities over 16 views
+  (imagenet/method/stamp.py:186-217), not logits -> fails G-lin by the prompt's own rule, so the K2 plug-in is BLOCKED
+  for STAMP and its GPU runs are not needed for the decision (not run).
+decision_section_6: >-
+  Claim G SUPPORTED iff, among methods passing G-head and G-lin (>= 3 needed, else UNDETERMINED): (a) IN-C B1 energy
+  columns M+K2 - M dH > 0 with CI95 lower bound > 0 for all-but-one valid methods; (b) LAION-C B2 energy columns mean
+  dH > 0 for all-but-one valid methods; (c) no valid method loses > 0.5 H on either benchmark with its native score.
+  Otherwise NOT SUPPORTED. Thresholds never moved.

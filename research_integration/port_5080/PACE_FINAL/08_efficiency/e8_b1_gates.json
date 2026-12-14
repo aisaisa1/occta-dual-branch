@@ -1,0 +1,65 @@
+{
+ "pass": true,
+ "gates": {
+  "places365": {
+   "PO_LR_B1E": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   },
+   "PO_LR_B1O_ALL": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   }
+  },
+  "textures": {
+   "PO_LR_B1E": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   },
+   "PO_LR_B1O_ALL": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   }
+  },
+  "inaturalist": {
+   "PO_LR_B1E": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   },
+   "PO_LR_B1O_ALL": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   }
+  },
+  "sun": {
+   "PO_LR_B1E": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   },
+   "PO_LR_B1O_ALL": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   }
+  },
+  "ssb_hard": {
+   "PO_LR_B1E": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   },
+   "PO_LR_B1O_ALL": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   }
+  },
+  "ninco": {
+   "PO_LR_B1E": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   },
+   "PO_LR_B1O_ALL": {
+    "batch0_equal_P1": true,
+    "complete_domains": 15
+   }
+  }
+ }
+}

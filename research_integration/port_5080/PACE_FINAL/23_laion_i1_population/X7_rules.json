@@ -1,0 +1,35 @@
+{
+ "X7-R1": {
+  "mean": 0.4752920071544982,
+  "ci_lo": 0.341909800881254,
+  "ci_hi": 0.627018910772509,
+  "p": 0.0001,
+  "wins": 18,
+  "n_units": 18,
+  "n_clusters": 6,
+  "wins_stream_domain": 36,
+  "n_stream_domain": 36,
+  "pass_conditions": true
+ },
+ "P1_minus_P2_acc_auroc": {
+  "acc": {
+   "mean": 0.028007775403603812,
+   "ci_lo": 0.008161206077870829,
+   "ci_hi": 0.0454430792972368,
+   "p": 0.003,
+   "wins": 14,
+   "n_units": 18,
+   "n_clusters": 6
+  },
+  "auroc": {
+   "mean": 1.1325381487041157,
+   "ci_lo": 0.7893357054097565,
+   "ci_hi": 1.5060177718347418,
+   "p": 0.0001,
+   "wins": 18,
+   "n_units": 18,
+   "n_clusters": 6
+  }
+ },
+ "commit": "fd1eb7c"
+}

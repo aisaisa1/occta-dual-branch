@@ -1,0 +1,51 @@
+{
+ "stream": "places365",
+ "list": "laion1_places365.npz",
+ "list_sha256": "7f101ce6caa29e8f1f380376828820a4132e8081b0d2579c7f96794b5f2e7940",
+ "gate": "A15-L1 (i) order",
+ "pass": true,
+ "domains": {
+  "00_mosaic": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "01_vertical_lines": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "02_glitched": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "03_luminance": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "04_geometric_shapes": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "05_sticker": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  }
+ }
+}

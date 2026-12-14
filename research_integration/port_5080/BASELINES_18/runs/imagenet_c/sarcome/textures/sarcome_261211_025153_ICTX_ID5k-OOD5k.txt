@@ -1,0 +1,249 @@
+[26/12/11 02:51:53] [conf.py:  387]: PyTorch Version: torch=2.11.0+cu128, cuda=12.8, cudnn=91900
+[26/12/11 02:51:53] [conf.py:  389]: BN:
+  EPS: 1e-05
+  MOM: 0.1
+CKPT_DIR: ./ckpt
+CORRUPTION:
+  DATASET: imagenet
+  ID_BENCHMARK: imagenet_c
+  NUM_EX: 5000
+  NUM_OOD_SAMPLES: 5000
+  OOD_DATASET: textures
+  SEVERITY: [5]
+  TYPE: ['gaussian_noise', 'shot_noise', 'impulse_noise', 'defocus_blur', 'glass_blur', 'motion_blur', 'zoom_blur', 'snow', 'frost', 'fog', 'brightness', 'contrast', 'elastic_transform', 'pixelate', 'jpeg_compression']
+CUDNN:
+  BENCHMARK: False
+DATA_DIR: /media/aisya/Data/Dual Branch/data
+DESC: 
+FISHER_SIZE: 2000
+LOG_DEST: sarcome_261211_025153_ICTX_ID5k-OOD5k.txt
+LOG_TIME: 261211_025153
+MODEL:
+  ADAPTATION: sarcome
+  ARCH: Standard_VITB
+  EPISODIC: False
+  THIRD_MODEL_ADAPTATION: sar
+OPTIM:
+  BETA: 0.9
+  DAMPENING: 0.0
+  DIST_THRESHOLD: 30.0
+  DOCO_BETA: 0.5
+  DOCO_EMA_ALPHA: 0.999
+  DOCO_GMM_POOL_SIZE: 512
+  DOCO_PROMPT_NUM: 8
+  DPCORE_EMA_ALPHA: 0.999
+  DPCORE_PROMPT_NUM: 8
+  DPCORE_TEMP_TAU: 3.0
+  DPCORE_THR_RHO: 0.8
+  EATA_UNIENT_ALPHA: [1.0, 0.2]
+  EATA_UNIENT_CRITERION: ent_unf
+  EATA_UNIENT_D_MARGIN: 0.05
+  EATA_UNIENT_E_MARGIN: 2.763102111592855
+  EATA_UNIENT_FISHER_ALPHA: 2000.0
+  LR: 0.01
+  LR_SCRATCH_AGGRESSIVE: 0.2
+  LR_SCRATCH_NORMAL: 0.1
+  METHOD: AdamW
+  MOMENTUM: 0.9
+  MT: 0.999
+  MT_ViDA: 0.999
+  NESTEROV: True
+  STEPS: 50
+  VARIANCE_THRESHOLD: 0.1
+  ViDALR: 5e-08
+  WD: 0.01
+RNG_SEED: 1
+SAVE_DIR: /home/aisya/DOCO_5080_rw/BASELINES_18/runs/imagenet_c/sarcome/s1/textures
+SRC_NUM_SAMPLES: 300
+STAMP:
+  ALPHA: 0.8
+  NUM_AUG: 15
+TEST:
+  BATCH_SIZE: 64
+  ckpt: /mnt/d/stamp_lib/ckpt/vida_vit_cifar_ckpt/imagent_vit_vida.pt
+  vida_rank1: 1
+  vida_rank2: 128
+num_classes: 1000
+[26/12/11 02:51:53] [_builder.py:  196]: Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg2_in21k_ft_in1k)
+[26/12/11 02:51:53] [_hub.py:  184]: [timm/vit_base_patch16_224.augreg2_in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+[26/12/11 02:51:53] [octta_methods.py:   52]: test-time adaptation: SAR_COME
+[26/12/11 02:51:53] [octta_methods.py:  170]: Current learning rate for SARCOME: 0.001
+[26/12/11 02:51:53] [octta_methods.py:  175]: Preset margin for this SAR_COME run: 2.763102111592855
+[26/12/11 02:51:53] [run_native_logits.py:  126]: Evaluation ID dataset variant: imagenet_c
+[26/12/11 02:51:53] [run_native_logits.py:  132]: --> Starting evaluation for gaussian_noise with severity 5
+[26/12/11 02:51:53] [octta_main.py:   36]: resetting model
+[26/12/11 02:51:53] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/gaussian_noise/5
+[26/12/11 02:51:54] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/gaussian_noise/5/images
+[26/12/11 02:51:54] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/gaussian_noise/5/images using 'textures' (folder) strategy.
+[26/12/11 02:53:04] [octta_metrics.py:  253]: [gaussian_noise5]: ACC=61.42%
+[26/12/11 02:53:04] [octta_metrics.py:  254]:   [Entropy]: AUC=74.93%, FPR@95=70.57%, OSCR@FPR95=61.38%, AUOSCR=51.41%, H-Score=67.50%
+[26/12/11 02:53:04] [octta_metrics.py:  261]:   [MLS]:     AUC=73.72%, FPR@95=73.44%, OSCR@FPR95=61.38%, AUOSCR=50.97%, H-Score=67.01%
+[26/12/11 02:53:04] [octta_metrics.py:  268]:   [Energy]:  AUC=72.38%, FPR@95=68.47%, OSCR@FPR95=61.38%, AUOSCR=48.06%, H-Score=66.45%
+[26/12/11 02:53:04] [octta_metrics.py:  275]:   [MSP]:     AUC=73.25%, FPR@95=74.72%, OSCR@FPR95=61.38%, AUOSCR=51.41%, H-Score=66.81%
+[26/12/11 02:53:04] [run_native_logits.py:  132]: --> Starting evaluation for shot_noise with severity 5
+[26/12/11 02:53:04] [octta_main.py:   31]: not resetting model
+[26/12/11 02:53:04] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/shot_noise/5
+[26/12/11 02:53:05] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/shot_noise/5/images
+[26/12/11 02:53:05] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/shot_noise/5/images using 'textures' (folder) strategy.
+[26/12/11 02:54:14] [octta_metrics.py:  253]: [shot_noise5]: ACC=65.08%
+[26/12/11 02:54:14] [octta_metrics.py:  254]:   [Entropy]: AUC=78.31%, FPR@95=62.44%, OSCR@FPR95=65.08%, AUOSCR=55.60%, H-Score=71.09%
+[26/12/11 02:54:14] [octta_metrics.py:  261]:   [MLS]:     AUC=76.85%, FPR@95=65.22%, OSCR@FPR95=65.08%, AUOSCR=55.11%, H-Score=70.48%
+[26/12/11 02:54:14] [octta_metrics.py:  268]:   [Energy]:  AUC=78.54%, FPR@95=58.69%, OSCR@FPR95=65.08%, AUOSCR=54.58%, H-Score=71.18%
+[26/12/11 02:54:14] [octta_metrics.py:  275]:   [MSP]:     AUC=75.65%, FPR@95=67.79%, OSCR@FPR95=65.08%, AUOSCR=54.84%, H-Score=69.97%
+[26/12/11 02:54:14] [run_native_logits.py:  132]: --> Starting evaluation for impulse_noise with severity 5
+[26/12/11 02:54:14] [octta_main.py:   31]: not resetting model
+[26/12/11 02:54:14] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/impulse_noise/5
+[26/12/11 02:54:14] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/impulse_noise/5/images
+[26/12/11 02:54:14] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/impulse_noise/5/images using 'textures' (folder) strategy.
+[26/12/11 02:55:23] [octta_metrics.py:  253]: [impulse_noise5]: ACC=64.10%
+[26/12/11 02:55:23] [octta_metrics.py:  254]:   [Entropy]: AUC=77.63%, FPR@95=64.40%, OSCR@FPR95=64.08%, AUOSCR=54.70%, H-Score=70.22%
+[26/12/11 02:55:23] [octta_metrics.py:  261]:   [MLS]:     AUC=75.90%, FPR@95=68.03%, OSCR@FPR95=64.08%, AUOSCR=54.16%, H-Score=69.51%
+[26/12/11 02:55:23] [octta_metrics.py:  268]:   [Energy]:  AUC=79.21%, FPR@95=59.11%, OSCR@FPR95=64.08%, AUOSCR=54.51%, H-Score=70.86%
+[26/12/11 02:55:23] [octta_metrics.py:  275]:   [MSP]:     AUC=74.10%, FPR@95=70.63%, OSCR@FPR95=64.08%, AUOSCR=53.52%, H-Score=68.74%
+[26/12/11 02:55:23] [run_native_logits.py:  132]: --> Starting evaluation for defocus_blur with severity 5
+[26/12/11 02:55:23] [octta_main.py:   31]: not resetting model
+[26/12/11 02:55:23] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/defocus_blur/5
+[26/12/11 02:55:23] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/defocus_blur/5/images
+[26/12/11 02:55:23] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/defocus_blur/5/images using 'textures' (folder) strategy.
+[26/12/11 02:56:33] [octta_metrics.py:  253]: [defocus_blur5]: ACC=44.75%
+[26/12/11 02:56:33] [octta_metrics.py:  254]:   [Entropy]: AUC=68.40%, FPR@95=81.17%, OSCR@FPR95=44.75%, AUOSCR=36.38%, H-Score=54.10%
+[26/12/11 02:56:33] [octta_metrics.py:  261]:   [MLS]:     AUC=66.63%, FPR@95=83.55%, OSCR@FPR95=44.71%, AUOSCR=36.12%, H-Score=53.54%
+[26/12/11 02:56:33] [octta_metrics.py:  268]:   [Energy]:  AUC=68.14%, FPR@95=79.01%, OSCR@FPR95=44.73%, AUOSCR=34.80%, H-Score=54.02%
+[26/12/11 02:56:33] [octta_metrics.py:  275]:   [MSP]:     AUC=65.60%, FPR@95=84.23%, OSCR@FPR95=44.71%, AUOSCR=36.09%, H-Score=53.21%
+[26/12/11 02:56:33] [run_native_logits.py:  132]: --> Starting evaluation for glass_blur with severity 5
+[26/12/11 02:56:33] [octta_main.py:   31]: not resetting model
+[26/12/11 02:56:33] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/glass_blur/5
+[26/12/11 02:56:33] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/glass_blur/5/images
+[26/12/11 02:56:33] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/glass_blur/5/images using 'textures' (folder) strategy.
+[26/12/11 02:57:41] [octta_metrics.py:  253]: [glass_blur5]: ACC=43.25%
+[26/12/11 02:57:41] [octta_metrics.py:  254]:   [Entropy]: AUC=70.45%, FPR@95=78.77%, OSCR@FPR95=43.23%, AUOSCR=36.00%, H-Score=53.60%
+[26/12/11 02:57:41] [octta_metrics.py:  261]:   [MLS]:     AUC=68.22%, FPR@95=81.93%, OSCR@FPR95=43.19%, AUOSCR=35.59%, H-Score=52.94%
+[26/12/11 02:57:41] [octta_metrics.py:  268]:   [Energy]:  AUC=72.76%, FPR@95=76.04%, OSCR@FPR95=43.23%, AUOSCR=35.74%, H-Score=54.25%
+[26/12/11 02:57:41] [octta_metrics.py:  275]:   [MSP]:     AUC=66.57%, FPR@95=82.95%, OSCR@FPR95=43.19%, AUOSCR=35.21%, H-Score=52.43%
+[26/12/11 02:57:41] [run_native_logits.py:  132]: --> Starting evaluation for motion_blur with severity 5
+[26/12/11 02:57:41] [octta_main.py:   31]: not resetting model
+[26/12/11 02:57:41] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/motion_blur/5
+[26/12/11 02:57:42] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/motion_blur/5/images
+[26/12/11 02:57:42] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/motion_blur/5/images using 'textures' (folder) strategy.
+[26/12/11 02:58:51] [octta_metrics.py:  253]: [motion_blur5]: ACC=51.90%
+[26/12/11 02:58:51] [octta_metrics.py:  254]:   [Entropy]: AUC=77.53%, FPR@95=64.22%, OSCR@FPR95=51.90%, AUOSCR=45.00%, H-Score=62.18%
+[26/12/11 02:58:51] [octta_metrics.py:  261]:   [MLS]:     AUC=74.98%, FPR@95=70.59%, OSCR@FPR95=51.90%, AUOSCR=44.53%, H-Score=61.34%
+[26/12/11 02:58:51] [octta_metrics.py:  268]:   [Energy]:  AUC=79.94%, FPR@95=60.62%, OSCR@FPR95=51.90%, AUOSCR=44.96%, H-Score=62.94%
+[26/12/11 02:58:51] [octta_metrics.py:  275]:   [MSP]:     AUC=73.13%, FPR@95=72.28%, OSCR@FPR95=51.90%, AUOSCR=44.00%, H-Score=60.72%
+[26/12/11 02:58:51] [run_native_logits.py:  132]: --> Starting evaluation for zoom_blur with severity 5
+[26/12/11 02:58:51] [octta_main.py:   31]: not resetting model
+[26/12/11 02:58:51] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/zoom_blur/5
+[26/12/11 02:58:51] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/zoom_blur/5/images
+[26/12/11 02:58:51] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/zoom_blur/5/images using 'textures' (folder) strategy.
+[26/12/11 03:00:00] [octta_metrics.py:  253]: [zoom_blur5]: ACC=38.86%
+[26/12/11 03:00:00] [octta_metrics.py:  254]:   [Entropy]: AUC=66.55%, FPR@95=81.63%, OSCR@FPR95=38.82%, AUOSCR=30.70%, H-Score=49.07%
+[26/12/11 03:00:00] [octta_metrics.py:  261]:   [MLS]:     AUC=63.37%, FPR@95=86.80%, OSCR@FPR95=38.78%, AUOSCR=30.14%, H-Score=48.18%
+[26/12/11 03:00:00] [octta_metrics.py:  268]:   [Energy]:  AUC=70.64%, FPR@95=74.30%, OSCR@FPR95=38.82%, AUOSCR=30.72%, H-Score=50.14%
+[26/12/11 03:00:00] [octta_metrics.py:  275]:   [MSP]:     AUC=61.33%, FPR@95=88.72%, OSCR@FPR95=38.76%, AUOSCR=29.74%, H-Score=47.58%
+[26/12/11 03:00:00] [run_native_logits.py:  132]: --> Starting evaluation for snow with severity 5
+[26/12/11 03:00:00] [octta_main.py:   31]: not resetting model
+[26/12/11 03:00:00] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/snow/5
+[26/12/11 03:00:00] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/snow/5/images
+[26/12/11 03:00:00] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/snow/5/images using 'textures' (folder) strategy.
+[26/12/11 03:01:10] [octta_metrics.py:  253]: [snow5]: ACC=54.71%
+[26/12/11 03:01:10] [octta_metrics.py:  254]:   [Entropy]: AUC=76.31%, FPR@95=68.77%, OSCR@FPR95=54.71%, AUOSCR=46.92%, H-Score=63.73%
+[26/12/11 03:01:10] [octta_metrics.py:  261]:   [MLS]:     AUC=73.93%, FPR@95=73.02%, OSCR@FPR95=54.71%, AUOSCR=46.24%, H-Score=62.88%
+[26/12/11 03:01:10] [octta_metrics.py:  268]:   [Energy]:  AUC=79.23%, FPR@95=63.66%, OSCR@FPR95=54.71%, AUOSCR=47.62%, H-Score=64.72%
+[26/12/11 03:01:10] [octta_metrics.py:  275]:   [MSP]:     AUC=71.43%, FPR@95=74.82%, OSCR@FPR95=54.71%, AUOSCR=45.24%, H-Score=61.96%
+[26/12/11 03:01:10] [run_native_logits.py:  132]: --> Starting evaluation for frost with severity 5
+[26/12/11 03:01:10] [octta_main.py:   31]: not resetting model
+[26/12/11 03:01:10] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/frost/5
+[26/12/11 03:01:10] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/frost/5/images
+[26/12/11 03:01:10] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/frost/5/images using 'textures' (folder) strategy.
+[26/12/11 03:02:19] [octta_metrics.py:  253]: [frost5]: ACC=57.53%
+[26/12/11 03:02:19] [octta_metrics.py:  254]:   [Entropy]: AUC=77.63%, FPR@95=69.13%, OSCR@FPR95=57.49%, AUOSCR=50.25%, H-Score=66.09%
+[26/12/11 03:02:19] [octta_metrics.py:  261]:   [MLS]:     AUC=75.58%, FPR@95=73.30%, OSCR@FPR95=57.51%, AUOSCR=49.73%, H-Score=65.33%
+[26/12/11 03:02:19] [octta_metrics.py:  268]:   [Energy]:  AUC=79.70%, FPR@95=64.96%, OSCR@FPR95=57.51%, AUOSCR=50.41%, H-Score=66.83%
+[26/12/11 03:02:19] [octta_metrics.py:  275]:   [MSP]:     AUC=73.75%, FPR@95=75.00%, OSCR@FPR95=57.51%, AUOSCR=49.11%, H-Score=64.64%
+[26/12/11 03:02:19] [run_native_logits.py:  132]: --> Starting evaluation for fog with severity 5
+[26/12/11 03:02:19] [octta_main.py:   31]: not resetting model
+[26/12/11 03:02:19] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/fog/5
+[26/12/11 03:02:19] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/fog/5/images
+[26/12/11 03:02:19] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/fog/5/images using 'textures' (folder) strategy.
+[26/12/11 03:03:29] [octta_metrics.py:  253]: [fog5]: ACC=56.37%
+[26/12/11 03:03:29] [octta_metrics.py:  254]:   [Entropy]: AUC=76.16%, FPR@95=72.34%, OSCR@FPR95=56.35%, AUOSCR=48.73%, H-Score=64.79%
+[26/12/11 03:03:29] [octta_metrics.py:  261]:   [MLS]:     AUC=74.33%, FPR@95=74.96%, OSCR@FPR95=56.37%, AUOSCR=48.33%, H-Score=64.12%
+[26/12/11 03:03:29] [octta_metrics.py:  268]:   [Energy]:  AUC=77.85%, FPR@95=70.61%, OSCR@FPR95=56.35%, AUOSCR=49.06%, H-Score=65.39%
+[26/12/11 03:03:29] [octta_metrics.py:  275]:   [MSP]:     AUC=72.97%, FPR@95=76.30%, OSCR@FPR95=56.37%, AUOSCR=47.79%, H-Score=63.60%
+[26/12/11 03:03:29] [run_native_logits.py:  132]: --> Starting evaluation for brightness with severity 5
+[26/12/11 03:03:29] [octta_main.py:   31]: not resetting model
+[26/12/11 03:03:29] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/brightness/5
+[26/12/11 03:03:29] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/brightness/5/images
+[26/12/11 03:03:29] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/brightness/5/images using 'textures' (folder) strategy.
+[26/12/11 03:04:38] [octta_metrics.py:  253]: [brightness5]: ACC=77.28%
+[26/12/11 03:04:38] [octta_metrics.py:  254]:   [Entropy]: AUC=84.94%, FPR@95=48.26%, OSCR@FPR95=77.28%, AUOSCR=68.57%, H-Score=80.93%
+[26/12/11 03:04:38] [octta_metrics.py:  261]:   [MLS]:     AUC=83.62%, FPR@95=52.08%, OSCR@FPR95=77.28%, AUOSCR=68.07%, H-Score=80.33%
+[26/12/11 03:04:38] [octta_metrics.py:  268]:   [Energy]:  AUC=86.23%, FPR@95=44.23%, OSCR@FPR95=77.28%, AUOSCR=68.70%, H-Score=81.51%
+[26/12/11 03:04:38] [octta_metrics.py:  275]:   [MSP]:     AUC=81.43%, FPR@95=57.13%, OSCR@FPR95=77.28%, AUOSCR=67.03%, H-Score=79.30%
+[26/12/11 03:04:38] [run_native_logits.py:  132]: --> Starting evaluation for contrast with severity 5
+[26/12/11 03:04:38] [octta_main.py:   31]: not resetting model
+[26/12/11 03:04:38] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/contrast/5
+[26/12/11 03:04:39] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/contrast/5/images
+[26/12/11 03:04:39] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/contrast/5/images using 'textures' (folder) strategy.
+[26/12/11 03:05:47] [octta_metrics.py:  253]: [contrast5]: ACC=32.95%
+[26/12/11 03:05:47] [octta_metrics.py:  254]:   [Entropy]: AUC=69.03%, FPR@95=81.17%, OSCR@FPR95=32.95%, AUOSCR=28.07%, H-Score=44.61%
+[26/12/11 03:05:47] [octta_metrics.py:  261]:   [MLS]:     AUC=68.45%, FPR@95=81.83%, OSCR@FPR95=32.95%, AUOSCR=28.17%, H-Score=44.49%
+[26/12/11 03:05:47] [octta_metrics.py:  268]:   [Energy]:  AUC=69.76%, FPR@95=81.09%, OSCR@FPR95=32.95%, AUOSCR=28.04%, H-Score=44.76%
+[26/12/11 03:05:47] [octta_metrics.py:  275]:   [MSP]:     AUC=68.23%, FPR@95=82.01%, OSCR@FPR95=32.95%, AUOSCR=28.12%, H-Score=44.44%
+[26/12/11 03:05:47] [run_native_logits.py:  132]: --> Starting evaluation for elastic_transform with severity 5
+[26/12/11 03:05:47] [octta_main.py:   31]: not resetting model
+[26/12/11 03:05:47] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/elastic_transform/5
+[26/12/11 03:05:48] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/elastic_transform/5/images
+[26/12/11 03:05:48] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/elastic_transform/5/images using 'textures' (folder) strategy.
+[26/12/11 03:06:57] [octta_metrics.py:  253]: [elastic_transform5]: ACC=37.00%
+[26/12/11 03:06:57] [octta_metrics.py:  254]:   [Entropy]: AUC=55.23%, FPR@95=87.26%, OSCR@FPR95=36.90%, AUOSCR=24.39%, H-Score=44.31%
+[26/12/11 03:06:57] [octta_metrics.py:  261]:   [MLS]:     AUC=54.23%, FPR@95=88.90%, OSCR@FPR95=36.94%, AUOSCR=24.05%, H-Score=43.99%
+[26/12/11 03:06:57] [octta_metrics.py:  268]:   [Energy]:  AUC=59.70%, FPR@95=85.54%, OSCR@FPR95=36.96%, AUOSCR=26.13%, H-Score=45.68%
+[26/12/11 03:06:57] [octta_metrics.py:  275]:   [MSP]:     AUC=51.79%, FPR@95=89.58%, OSCR@FPR95=36.94%, AUOSCR=22.79%, H-Score=43.16%
+[26/12/11 03:06:57] [run_native_logits.py:  132]: --> Starting evaluation for pixelate with severity 5
+[26/12/11 03:06:57] [octta_main.py:   31]: not resetting model
+[26/12/11 03:06:57] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/pixelate/5
+[26/12/11 03:06:57] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/pixelate/5/images
+[26/12/11 03:06:57] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/pixelate/5/images using 'textures' (folder) strategy.
+[26/12/11 03:08:06] [octta_metrics.py:  253]: [pixelate5]: ACC=65.32%
+[26/12/11 03:08:06] [octta_metrics.py:  254]:   [Entropy]: AUC=74.93%, FPR@95=67.49%, OSCR@FPR95=65.32%, AUOSCR=54.08%, H-Score=69.80%
+[26/12/11 03:08:06] [octta_metrics.py:  261]:   [MLS]:     AUC=72.59%, FPR@95=74.26%, OSCR@FPR95=65.32%, AUOSCR=53.36%, H-Score=68.77%
+[26/12/11 03:08:06] [octta_metrics.py:  268]:   [Energy]:  AUC=78.97%, FPR@95=61.30%, OSCR@FPR95=65.32%, AUOSCR=55.51%, H-Score=71.50%
+[26/12/11 03:08:06] [octta_metrics.py:  275]:   [MSP]:     AUC=69.42%, FPR@95=76.98%, OSCR@FPR95=65.32%, AUOSCR=51.81%, H-Score=67.31%
+[26/12/11 03:08:06] [run_native_logits.py:  132]: --> Starting evaluation for jpeg_compression with severity 5
+[26/12/11 03:08:06] [octta_main.py:   31]: not resetting model
+[26/12/11 03:08:06] [octta_data.py:  170]: [imagenet_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-C/jpeg_compression/5
+[26/12/11 03:08:06] [octta_data.py:  202]: [imagenet_c] Total OOD samples found: 5640 at /media/aisya/Data/Dual Branch/data/Textures-C/jpeg_compression/5/images
+[26/12/11 03:08:06] [octta_data.py:  210]: [imagenet_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/Textures-C/jpeg_compression/5/images using 'textures' (folder) strategy.
+[26/12/11 03:09:15] [octta_metrics.py:  253]: [jpeg_compression5]: ACC=68.39%
+[26/12/11 03:09:15] [octta_metrics.py:  254]:   [Entropy]: AUC=73.82%, FPR@95=67.31%, OSCR@FPR95=68.39%, AUOSCR=55.12%, H-Score=71.00%
+[26/12/11 03:09:15] [octta_metrics.py:  261]:   [MLS]:     AUC=72.04%, FPR@95=72.84%, OSCR@FPR95=68.37%, AUOSCR=54.58%, H-Score=70.17%
+[26/12/11 03:09:15] [octta_metrics.py:  268]:   [Energy]:  AUC=77.92%, FPR@95=61.20%, OSCR@FPR95=68.39%, AUOSCR=56.83%, H-Score=72.85%
+[26/12/11 03:09:15] [octta_metrics.py:  275]:   [MSP]:     AUC=68.68%, FPR@95=76.64%, OSCR@FPR95=68.37%, AUOSCR=52.79%, H-Score=68.53%
+[26/12/11 03:09:16] [octta_metrics.py:  285]: ======== Overall Mean Results ========
+[26/12/11 03:09:16] [octta_metrics.py:  286]: Mean Accuracy:            54.60%
+[26/12/11 03:09:16] [octta_metrics.py:  288]: --- Using Entropy Score ---
+[26/12/11 03:09:16] [octta_metrics.py:  289]:   Mean AUC_Ent:           73.46%
+[26/12/11 03:09:16] [octta_metrics.py:  290]:   Mean FPR@95_Ent:        70.99%
+[26/12/11 03:09:16] [octta_metrics.py:  291]:   Mean OSCR@FPR95_Ent:    54.58%
+[26/12/11 03:09:16] [octta_metrics.py:  292]:   Mean AUOSCR_Ent:        45.73%
+[26/12/11 03:09:16] [octta_metrics.py:  293]:   Mean H-Score_Ent:       62.20%
+[26/12/11 03:09:16] [octta_metrics.py:  295]: --- Using MLS ---
+[26/12/11 03:09:16] [octta_metrics.py:  296]:   Mean AUC_MLS:           71.63%
+[26/12/11 03:09:16] [octta_metrics.py:  297]:   Mean FPR@95_MLS:        74.72%
+[26/12/11 03:09:16] [octta_metrics.py:  298]:   Mean OSCR@FPR95_MLS:    54.57%
+[26/12/11 03:09:16] [octta_metrics.py:  299]:   Mean AUOSCR_MLS:        45.28%
+[26/12/11 03:09:16] [octta_metrics.py:  300]:   Mean H-Score_MLS:       61.54%
+[26/12/11 03:09:16] [octta_metrics.py:  302]: --- Using Energy Score ---
+[26/12/11 03:09:16] [octta_metrics.py:  303]:   Mean AUC_Energy:        75.40%
+[26/12/11 03:09:16] [octta_metrics.py:  304]:   Mean FPR@95_Energy:     67.26%
+[26/12/11 03:09:16] [octta_metrics.py:  305]:   Mean OSCR@FPR95_Energy: 54.58%
+[26/12/11 03:09:16] [octta_metrics.py:  306]:   Mean AUOSCR_Energy:     45.71%
+[26/12/11 03:09:16] [octta_metrics.py:  307]:   Mean H-Score_Energy:    62.87%
+[26/12/11 03:09:16] [octta_metrics.py:  309]: --- Using MSP ---
+[26/12/11 03:09:16] [octta_metrics.py:  310]:   Mean AUC_MSP:           69.82%
+[26/12/11 03:09:16] [octta_metrics.py:  311]:   Mean FPR@95_MSP:        76.65%
+[26/12/11 03:09:16] [octta_metrics.py:  312]:   Mean OSCR@FPR95_MSP:    54.57%
+[26/12/11 03:09:16] [octta_metrics.py:  313]:   Mean AUOSCR_MSP:        44.63%
+[26/12/11 03:09:16] [octta_metrics.py:  314]:   Mean H-Score_MSP:       60.83%
+[26/12/11 03:09:16] [octta_metrics.py:  315]: ======================================

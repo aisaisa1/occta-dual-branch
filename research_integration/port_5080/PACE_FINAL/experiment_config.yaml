@@ -1,0 +1,102 @@
+# PACE_FINAL amendments not tied to one experiment folder.
+# A7: 00_protocol/frozen_config.yaml; A8: 05_unknown_ratio/full_pace/experiment_config.yaml;
+# A9 / A10: prompts only (2b93d96, b1a29e5), never committed as amendments; A12: ../sm12/experiment_config.yaml.
+amendment_A11: >-
+  PART 11, researcher decision 2026-12-08; A = PREREG_ONLINE.md verbatim; B exploratory seed 1; C sensitivity on
+  LAION-C, defaults never changed; decision table §E and PREREG §6b fixed now.
+  A11 di-commit setelah A12 (SM12, b8108c7); penomoran amandemen tidak mencerminkan urutan waktu; urutan sah = urutan
+  commit.
+part11:
+  prompt: research_integration/port_5080/PART11_5080_ONLINE_RATIO_SENS_PROMPT.md
+  prereg: 13_online/PREREG_ONLINE.md   # byte-identical copy of ../AUDIT_ICIP/PREREG_ONLINE.md
+  outputs: {A: 13_online/, B: 14_ratio_full/, C: 15_sensitivity/}
+  note_folders: "09_sensitivity (existing) is unrelated to PART 11 C."
+  order: [A, B, C]
+  C_precondition: "run C only if both ON-R and ON-N pass in A (§E)"
+  data: "5080 only; no 3060 file, number or figure"
+amendment_A11_closure_2026_12_08: >-
+  Researcher decision 2026-12-08, after the PART 11 A results (0aff074). (1) The ON-R FAIL stands literally; no threshold is
+  changed. Sources of the failure: (a) DINOv2 numerical difference between batch 64 (online) and batch 128 (cache),
+  max 2.1e-5 in fp32; (b) the stored PO_LR trajectory (Textures seed 1) is not bitwise reproducible from domain 10 on,
+  because of one K-Means admission flip (domain 10, batch 2). Evidence that the replay is correct: domains 0-9 metric
+  differences 0.0000 pp (ON-R); 15-domain stream-mean H replay 78.099 vs ON-R 78.091 vs ON-N 78.089 (<= 0.01 pp).
+  Conclusion allowed in the paper: the replay matches the online evaluation within 0.01 H-score points on the tested
+  stream (Textures, seed 1, stream mean; per-domain |dH| up to 0.11 pp). (2) No trajectory rerun; the <= 0.02 pp effect is
+  accepted. (3) A3, A4, B and C are not run; PART 11 is closed.
+amendment_A11_cost_2026_12_08: >-
+  Researcher decision 2026-12-08, after the PART 11 closure: run only A3 (online cost) and A4 (accumulated tensors), outside
+  the §E decision table. Online in one process, ViT and DINOv2 both on the GPU, no DINOv2 cache. 4 configs: DOCO+P1 (A0),
+  PACE ViT-only (PO_LR + K2), DOCO+DINOv2 (A0 + DINOv2 + LOGP/RunningZ), PACE full (PO_LR + K2 + DINOv2 + fusion). One
+  ImageNet-C domain: Textures domain 01 (shot_noise), from the domain-00 boundary of its own trajectory (PO_LR: stored
+  main run; A0: a fresh A0 seed-1 domain-00 run, bitwise gated against the P1 cache, because the P1 boundary carries a
+  different protocol tag). Batch 0 = warm-up, not counted; 3 repeats; configs rotated by the first 3 rows of a 4x4 Latin
+  square; fresh process per run; GPU idle before each run. Before each config: torch.cuda.empty_cache(),
+  torch.cuda.reset_peak_memory_stats(), torch.cuda.synchronize(). Primary memory metric: max_memory_allocated over
+  batches 1-155; also max_memory_reserved; mean ± std over 3 repeats. A4: memory_allocated after every batch, growth > 64
+  MiB from batch 1 to batch 155 = accumulating, then one extra untimed run with torch.cuda.memory_snapshot(); nothing is
+  fixed. Also explain the PACE ViT-only vs DOCO+P1 memory difference with tensors and code lines.
+amendment_A20: >-
+  PART 20 (prompt PART20_5080_MECHANISM_FAIRNESS_PROMPT.md, 2026-12-13): K2 mechanism, baseline fairness under P1,
+  added seeds and a held-out set. PACE, TRIADE, DOCO and every baseline are unchanged; all earlier numbers stand.
+  Pre-registration = 20_part20/PREREG_PART20.md (§2 and §4 of the prompt verbatim + frozen interpretations C.1-C.9),
+  committed before any X1-X17 number. Confirmatory family (Holm, alpha 0.05): X1-R1 IN-C, X1-R1 LAION, X3-R1 IN-C,
+  X3-R1 LAION, X7-R1, X15-R1 IN-C, X15-R1 LAION. New code only in new files (pace_final/part20_*.py); frozen harness and
+  hash-pinned files are not edited. Outputs: PACE_FINAL/20_part20 .. 30_k2_sensitivity. GPU: one job at a time.
+part20:
+  prompt: PART20_5080_MECHANISM_FAIRNESS_PROMPT.md
+  prereg: 20_part20/PREREG_PART20.md
+  outputs: {X0-X4: 20_part20/, X5: 21_baselines_p1/, X6: 22_ratio_seeds/, X7: 23_laion_i1_population/, X8: 24_fc_analysis/,
+            X9: 25_efficiency_rerun/, X12: 26_ostta_competitors/, X13: 27_baseline_dino/, X14: 28_k2_second_backbone/,
+            X15: 29_posthoc_controls/, X16: 30_k2_sensitivity/}
+  order_cpu: [X0, X15, X1, X2, X3, X4, X12_audit, X7, X8, X13, X14, X16, X10]
+  order_gpu: [X9, X5, X12, X6]
+  optional_needs_researcher: [X11, X17]
+amendment_A20_eff: >-
+  PART 20 X9, committed before any X9 measurement. Re-measure A3 (amendment_A11_cost_2026_12_08) for the 4 configs
+  DOCO+P1 (A0), PACE ViT-only (PO_LR + K2), DOCO+DINOv2, PACE full, with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  MKL_NUM_THREADS=1 exported for every config (the only change). Same protocol as A3: Textures domain 01 from the stored
+  domain-00 boundary, batch 0 warm-up not counted, 3 repeats, configs rotated by the first 3 rows of a 4x4 Latin square,
+  fresh process per run, GPU idle before each, empty_cache / reset_peak_memory_stats / synchronize before each config.
+  Because BASELINES_18/TABLE_EFFICIENCY_5080.md normalises time by Tent, Tent and the same 4 configs are also re-measured in
+  the PART 18 efficiency harness format (same workload, fresh process, NVML peak, 3 repeats Latin square) with the same
+  thread setting. Run only while no other heavy CPU job runs. Old tables are kept; COMPOSED TRIADE rows are never reported
+  as measurements. Outputs 25_efficiency_rerun/.
+amendment_A20_x12: >-
+  PART 20 X12, researcher decision 2026-12-13, written before any LU-OSTTA number exists. PART 20 numbers already
+  read at this time: X0, X9, X15, X1 (outputs of later CPU stages and of X5 already existed on disk but had not been opened). LU-OSTTA: the researcher e-mailed the authors on 2026-12-13; wait until 2027-01-05 and check
+  github.com/takihasan/LU-OSTTA weekly (2026-12-13: HEAD 7277164, README only). If official code is released by then, it is
+  used and ported to ViT-B/16. If not, a re-implementation from the paper is allowed under these conditions.
+  (a) A further amendment (A20-x12b) is committed before anything is run and lists every port decision that is not in the
+  paper, at least: updated parameters (LayerNorm affine vs all weights), learning rate for ViT, initialisation of the source
+  prototypes M^s, the z^s used in Eq. 12-13, the estimate of (mu_c, sigma_c), gamma, tau, v, k-means k, lambda_OT / con / ent,
+  Sinkhorn eps, teacher EMA. Answers of the authors take precedence. (b) Reproduction check first in the paper setting:
+  WRN-40 AugMix (RobustBench), CIFAR-10-C + SVHN-C, ratio 1:1, Adam lr 1e-3, batch 200, continual without reset; target
+  Acc 89.34 / AUROC 98.56 (paper Table 1); the difference is reported; if |AUROC difference| > 3 points, stop and report to the
+  researcher before any ViT port. (c) Label in every table: "LU-OSTTA (our reimpl., adapted to ViT-B/16)".
+  GPU priority: only after X5, X6 and X1-X8 are complete; no pre-registered stage is moved. PAF-KIP: dropped, neither run nor
+  re-implemented; ledger entry "code not released".
+amendment_A20_x15_report: >-
+  PART 20 X15 reporting, researcher decision 2026-12-13, after the X15 numbers were seen; no rule, arm, number or test
+  changes. The negative result (K2 vs S-BC, far-OOD; X15-R1) is reported as is, S-BC is in the main control table (not the
+  appendix), and the near-OOD advantage stays labelled descriptive / exploratory.
+amendment_A20_infra: >-
+  PART 20 infrastructure, 2026-12-13. The host rebooted uncleanly at 15:13 and 17:36 (cause unknown). CPU stages from X2 on run
+  through pace_final/part20_ck.py (finished stream-seed units are stored and reused; stage code unchanged) with 4 workers x 1
+  BLAS thread; X5 resumes per stream, X6 per domain. An X5 stream cut by a crash restarts from its first domain because the
+  native methods do not save their state; the cut attempt is kept in failures/ and never used. X5 wall times are measured while CPU
+  stages run, so they are GPU-cost records and not efficiency measurements (those are X9 only).
+amendment_A20_closed_resize: >-
+  PART 20 closed-set R3, 2026-12-14, approved by the researcher after R1 and committed before any R3 run. Numbers already seen: the
+  whole Part 3 closed-set table (CenterCrop only) and R1 (Source, both geometries), so this is a protocol correction made after
+  results, not a blind choice. Reason: the released code crops 224 from images that are not 224 px in IN-A / IN-R / IN-Sketch, and R1
+  showed that Source matches the DOCO paper on these sets only with Resize 256 (within 1.2 points without normalisation).
+  Change: the ViT target transform of IN-A / IN-R / IN-Sketch becomes Resize(256, bilinear) + CenterCrop(224) + ToTensor + P1, for
+  every system alike. Unchanged: sample lists, order, batch 64 with the last batch of 8, checkpoint, source statistics and
+  prototypes, DOCO, PO_LR, K2, fusion, seeds 1-3, hyperparameters, and the DINOv2-L logits (its own official transform already has
+  Resize 256). IN-C and IN-L are not rerun: their images are stored at 224. Nothing is selected on R3.
+  Runs: Source (seed-free), DOCO+P1 (A0) and F (PO_LR), 3 sets x seeds 1-3. Gates: G0 the wrapper with the old crop gives the Part 3
+  IN-A cache bitwise; G1 Source equals R1 Resize+P1 within 0.05; G2 harness A0 seed 1 equals the new cache bitwise on 79 batches;
+  G3 IN-C, IN-L and DINOv2-L cells equal the old table exactly. A failed gate stops R3.
+  Reporting, fixed now and whatever the outcome: the R3 table becomes the closed-set table for the manuscript; the old table is kept
+  and cited as the released-code geometry. Both are shown in CLOSED_R3.md. Descriptive, no new confirmatory test, outside the Holm family.
+  Code: pace_final/part20_closed_r3.py, part20_r3_chain.sh, part20_r3_table.py. GPU: X6 is paused at a domain boundary while R3 runs.

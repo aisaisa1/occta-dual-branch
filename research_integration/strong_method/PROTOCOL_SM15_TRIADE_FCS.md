@@ -109,3 +109,34 @@ TRIADE-FCS becomes the TRIADE system. The paper reports it with the source-budge
 ## Code
 
 `strong_method/sm15_fcs_analyze.py`. Modes: `selftest3060`, `stage1`, `stage2`. Output `port_5080/PACE_FINAL/19_triade_fcs/`.
+
+## Amendment A15-L1 (2026-12-12, 5080; written before any intensity-1 number)
+
+Seen before this amendment: stage 1 results (STAGE1.md, PASS) and the intensity-1 file inventory (I1_INVENTORY.json,
+359,424 / 359,424 present). No intensity-1 image has been run through any model.
+
+How intensity 1 is switched (in memory, new files only; no hash-pinned or frozen file is edited):
+- `laion_c/patch_i1.py` imports the unchanged `laion_c/patch.py`, then rebinds `SEVERITY` 3 -> 1, `PROTOCOL_VERSION` ->
+  `doco-table1-laion-p1-v1-i1` and `FROZEN_CONFIG["severity"]` -> 1 in preprocessing_table1.{protocol,preflight,runtime}.
+- `laion_c/sm_patch_i1.py` does the same after the unchanged `laion_c/sm_patch.py` (archived runtime, G.DOMAINS, L1-L3).
+- `port_5080/build_p1_laion1.py` = build_p1_laion.py with patch_i1 and the lists `p1_samples/laion1_<stream>.npz`
+  (build_p1.py imported unchanged). `port_5080/run_sm_laion1_linux.py` = run_sm_laion_linux.py with sm_patch_i1 and a
+  check that SEVERITY == 1 and the i1 protocol string are active. `port_5080/run_stream_laion1.sh` = run_stream_laion.sh with
+  the intensity-1 roots. The OOM retry and copy steps follow `sm13_sm14_chain.sh` in `port_5080/sm15_stage2_chain.sh`.
+- Roots: `VRDD_LAION_P1_ROOT = $VRDD_5080_ROOT/LAION1_P1/P1`, `VRDD_LAION_WORK_ROOT = $VRDD_5080_ROOT/work_laion1`.
+  Tags `L1_main`, `seed2_laion1`, `seed3_laion1`. `work_laion1/DOCO_SM/src_stats_ml.pt` is a byte copy of the intensity-3
+  file (sha256 2fb04f78..., identical for IN-C and LAION int 3); it holds ImageNet source statistics, not target data.
+- Harness arms PO_LR and PO_LR_ALL with `VRDD_HARNESS=run_sm8`, PO_LR_MLL2 with `VRDD_HARNESS=run_sm12`, seeds 1-3.
+- DINOv2-L lc: `dino_list_infer --list p1_samples/laion1_<stream>.npz --name laion_c_i1/<stream>`, no `--ref`.
+
+Replacement of the 3060 metric/hash gate (`laion_ref/P1` has no intensity-1 counterpart):
+- (i) order gate: each list's sha256 equals `laion1_LISTS.json`; build_p1's reference check is fed a list-derived
+  reference (sample_id_sha256 of the list itself, marked as such), and after the build every domain's cached `samples.npz`
+  has paths, labels and batch_idx identical to the list (`LAION1_P1/I1_ORDER_GATE_<stream>.json`). Failure = BLOCKED.
+- (ii) the unchanged harness gate of run_sm8 / run_sm12: A0 seed 1 reproduces the cache logits and routing mask bitwise in
+  a 3-batch smoke (tag `i1smoke`), and every arm's batch-0 bootstrap matches the cache.
+- The harness refuses a smoke-built P1 manifest, so the smoke P1 build is the full Places365 intensity-1 cache (6 domains,
+  the same build stage 3c needs); harness and DINOv2 smokes use Places365 domain 0 only.
+
+Everything else is identical to PROTOCOL_LAION and to the intensity-3 runs: checkpoint, P1 preprocessing, transported source
+statistics (A1), DOCO hyper-parameters, batch 64, drop_last, decision rules D1-D3 and the analysis code.

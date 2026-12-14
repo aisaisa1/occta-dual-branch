@@ -1,0 +1,171 @@
+2026-12-10 21:45:11	START	imagenet_c	source	other_compute_procs=0
+OK source/places365 295s
+OK source/textures 293s
+OK source/inaturalist 292s
+OK source/sun 271s
+OK source/ssb-hard 291s
+OK source/ninco_ood_classes 276s
+STATUS {"source/places365": "OK", "source/textures": "OK", "source/inaturalist": "OK", "source/sun": "OK", "source/ssb-hard": "OK", "source/ninco_ood_classes": "OK"}
+2026-12-10 22:13:48	END	imagenet_c	source	rc=0
+2026-12-10 22:13:52	START	imagenet_c	tent	other_compute_procs=0
+OK tent/places365 539s
+OK tent/textures 542s
+OK tent/inaturalist 539s
+OK tent/sun 541s
+OK tent/ssb-hard 561s
+OK tent/ninco_ood_classes 541s
+STATUS {"tent/places365": "OK", "tent/textures": "OK", "tent/inaturalist": "OK", "tent/sun": "OK", "tent/ssb-hard": "OK", "tent/ninco_ood_classes": "OK"}
+2026-12-10 23:08:15	END	imagenet_c	tent	rc=0
+2026-12-10 23:08:19	START	imagenet_c	eata	other_compute_procs=0
+OK eata/places365 578s
+OK eata/textures 583s
+OK eata/inaturalist 514s
+OK eata/sun 585s
+OK eata/ssb-hard 539s
+OK eata/ninco_ood_classes 522s
+STATUS {"eata/places365": "OK", "eata/textures": "OK", "eata/inaturalist": "OK", "eata/sun": "OK", "eata/ssb-hard": "OK", "eata/ninco_ood_classes": "OK"}
+2026-12-11 00:03:40	END	imagenet_c	eata	rc=0
+2026-12-11 00:03:44	START	imagenet_c	eatacome	other_compute_procs=0
+OK eatacome/places365 504s
+OK eatacome/textures 497s
+OK eatacome/inaturalist 515s
+OK eatacome/sun 403s
+OK eatacome/ssb-hard 547s
+OK eatacome/ninco_ood_classes 491s
+STATUS {"eatacome/places365": "OK", "eatacome/textures": "OK", "eatacome/inaturalist": "OK", "eatacome/sun": "OK", "eatacome/ssb-hard": "OK", "eatacome/ninco_ood_classes": "OK"}
+2026-12-11 00:53:01	END	imagenet_c	eatacome	rc=0
+2026-12-11 00:53:04	START	imagenet_c	sar	other_compute_procs=0
+OK sar/places365 1009s
+OK sar/textures 1002s
+OK sar/inaturalist 982s
+OK sar/sun 1023s
+OK sar/ssb-hard 1030s
+OK sar/ninco_ood_classes 1033s
+STATUS {"sar/places365": "OK", "sar/textures": "OK", "sar/inaturalist": "OK", "sar/sun": "OK", "sar/ssb-hard": "OK", "sar/ninco_ood_classes": "OK"}
+2026-12-11 02:34:23	END	imagenet_c	sar	rc=0
+2026-12-11 02:34:28	START	imagenet_c	sarcome	other_compute_procs=0
+OK sarcome/places365 1044s
+OK sarcome/textures 1045s
+OK sarcome/inaturalist 1042s
+OK sarcome/sun 1045s
+OK sarcome/ssb-hard 1059s
+OK sarcome/ninco_ood_classes 1044s
+STATUS {"sarcome/places365": "OK", "sarcome/textures": "OK", "sarcome/inaturalist": "OK", "sarcome/sun": "OK", "sarcome/ssb-hard": "OK", "sarcome/ninco_ood_classes": "OK"}
+2026-12-11 04:19:06	END	imagenet_c	sarcome	rc=0
+2026-12-11 04:19:09	START	imagenet_c	dpcore	other_compute_procs=0
+OK dpcore/places365 1209s
+OK dpcore/textures 1249s
+OK dpcore/inaturalist 1209s
+OK dpcore/sun 1203s
+OK dpcore/ssb-hard 1236s
+OK dpcore/ninco_ood_classes 1193s
+STATUS {"dpcore/places365": "OK", "dpcore/textures": "OK", "dpcore/inaturalist": "OK", "dpcore/sun": "OK", "dpcore/ssb-hard": "OK", "dpcore/ninco_ood_classes": "OK"}
+2026-12-11 06:20:48	END	imagenet_c	dpcore	rc=0
+2026-12-11 06:20:53	START	imagenet_c	stamp	other_compute_procs=0
+OK stamp/places365 5035s
+OK stamp/textures 5027s
+OK stamp/inaturalist 5026s
+OK stamp/sun 5049s
+OK stamp/ssb-hard 5083s
+OK stamp/ninco_ood_classes 5030s
+STATUS {"stamp/places365": "OK", "stamp/textures": "OK", "stamp/inaturalist": "OK", "stamp/sun": "OK", "stamp/ssb-hard": "OK", "stamp/ninco_ood_classes": "OK"}
+2026-12-11 14:45:04	END	imagenet_c	stamp	rc=0
+2026-12-11 14:45:08	START	imagenet_c	cotta	other_compute_procs=0
+FAIL cotta/places365 rc=1 oom=True attempt=1
+FAIL cotta/places365 rc=1 oom=True attempt=2
+STATUS {"cotta/places365": "BLOCKED"}
+2026-12-11 14:45:15	PLAIN	imagenet_c	cotta	rc=0
+OK cotta/places365 3002s
+OK cotta/textures 2934s
+OK cotta/inaturalist 3126s
+OK cotta/sun 2988s
+OK cotta/ssb-hard 2945s
+OK cotta/ninco_ood_classes 3066s
+STATUS {"cotta/places365": "OK", "cotta/textures": "OK", "cotta/inaturalist": "OK", "cotta/sun": "OK", "cotta/ssb-hard": "OK", "cotta/ninco_ood_classes": "OK"}
+2026-12-11 19:46:16	END	imagenet_c	cotta	rc=0
+2026-12-11 19:46:20	START	laion_c	source	other_compute_procs=0
+OK source/places365 112s
+OK source/textures 112s
+OK source/inaturalist 113s
+OK source/sun 115s
+OK source/ssb-hard 115s
+OK source/ninco_ood_classes 114s
+STATUS {"source/places365": "OK", "source/textures": "OK", "source/inaturalist": "OK", "source/sun": "OK", "source/ssb-hard": "OK", "source/ninco_ood_classes": "OK"}
+2026-12-11 19:57:41	END	laion_c	source	rc=0
+2026-12-11 19:57:45	START	laion_c	tent	other_compute_procs=0
+OK tent/places365 219s
+OK tent/textures 221s
+OK tent/inaturalist 219s
+OK tent/sun 219s
+OK tent/ssb-hard 218s
+OK tent/ninco_ood_classes 218s
+STATUS {"tent/places365": "OK", "tent/textures": "OK", "tent/inaturalist": "OK", "tent/sun": "OK", "tent/ssb-hard": "OK", "tent/ninco_ood_classes": "OK"}
+2026-12-11 20:19:39	END	laion_c	tent	rc=0
+2026-12-11 20:19:43	START	laion_c	eata	other_compute_procs=0
+OK eata/places365 233s
+OK eata/textures 222s
+OK eata/inaturalist 225s
+OK eata/sun 218s
+OK eata/ssb-hard 223s
+OK eata/ninco_ood_classes 221s
+STATUS {"eata/places365": "OK", "eata/textures": "OK", "eata/inaturalist": "OK", "eata/sun": "OK", "eata/ssb-hard": "OK", "eata/ninco_ood_classes": "OK"}
+2026-12-11 20:42:05	END	laion_c	eata	rc=0
+2026-12-11 20:42:09	START	laion_c	eatacome	other_compute_procs=0
+OK eatacome/places365 149s
+OK eatacome/textures 140s
+OK eatacome/inaturalist 139s
+OK eatacome/sun 138s
+OK eatacome/ssb-hard 150s
+OK eatacome/ninco_ood_classes 140s
+STATUS {"eatacome/places365": "OK", "eatacome/textures": "OK", "eatacome/inaturalist": "OK", "eatacome/sun": "OK", "eatacome/ssb-hard": "OK", "eatacome/ninco_ood_classes": "OK"}
+2026-12-11 20:56:26	END	laion_c	eatacome	rc=0
+2026-12-11 20:56:30	START	laion_c	sar	other_compute_procs=0
+OK sar/places365 352s
+OK sar/textures 407s
+OK sar/inaturalist 399s
+OK sar/sun 371s
+OK sar/ssb-hard 376s
+OK sar/ninco_ood_classes 377s
+STATUS {"sar/places365": "OK", "sar/textures": "OK", "sar/inaturalist": "OK", "sar/sun": "OK", "sar/ssb-hard": "OK", "sar/ninco_ood_classes": "OK"}
+2026-12-11 21:34:31	END	laion_c	sar	rc=0
+2026-12-11 21:34:35	START	laion_c	sarcome	other_compute_procs=0
+OK sarcome/places365 421s
+OK sarcome/textures 424s
+OK sarcome/inaturalist 421s
+OK sarcome/sun 423s
+OK sarcome/ssb-hard 421s
+OK sarcome/ninco_ood_classes 421s
+STATUS {"sarcome/places365": "OK", "sarcome/textures": "OK", "sarcome/inaturalist": "OK", "sarcome/sun": "OK", "sarcome/ssb-hard": "OK", "sarcome/ninco_ood_classes": "OK"}
+2026-12-11 22:16:47	END	laion_c	sarcome	rc=0
+2026-12-11 22:16:50	START	laion_c	dpcore	other_compute_procs=0
+OK dpcore/places365 857s
+OK dpcore/textures 640s
+OK dpcore/inaturalist 504s
+OK dpcore/sun 546s
+OK dpcore/ssb-hard 503s
+OK dpcore/ninco_ood_classes 571s
+STATUS {"dpcore/places365": "OK", "dpcore/textures": "OK", "dpcore/inaturalist": "OK", "dpcore/sun": "OK", "dpcore/ssb-hard": "OK", "dpcore/ninco_ood_classes": "OK"}
+2026-12-11 23:17:13	END	laion_c	dpcore	rc=0
+2026-12-11 23:17:17	START	laion_c	stamp	other_compute_procs=0
+OK stamp/places365 2014s
+OK stamp/textures 2013s
+OK stamp/inaturalist 2024s
+OK stamp/sun 2015s
+OK stamp/ssb-hard 2019s
+OK stamp/ninco_ood_classes 2024s
+STATUS {"stamp/places365": "OK", "stamp/textures": "OK", "stamp/inaturalist": "OK", "stamp/sun": "OK", "stamp/ssb-hard": "OK", "stamp/ninco_ood_classes": "OK"}
+2026-12-12 02:39:05	END	laion_c	stamp	rc=0
+2026-12-12 02:39:09	START	laion_c	cotta	other_compute_procs=0
+FAIL cotta/places365 rc=1 oom=True attempt=1
+FAIL cotta/places365 rc=1 oom=True attempt=2
+STATUS {"cotta/places365": "BLOCKED"}
+2026-12-12 02:39:16	PLAIN	laion_c	cotta	rc=0
+OK cotta/places365 1456s
+OK cotta/textures 940s
+OK cotta/inaturalist 959s
+OK cotta/sun 1310s
+OK cotta/ssb-hard 1872s
+OK cotta/ninco_ood_classes 1567s
+STATUS {"cotta/places365": "OK", "cotta/textures": "OK", "cotta/inaturalist": "OK", "cotta/sun": "OK", "cotta/ssb-hard": "OK", "cotta/ninco_ood_classes": "OK"}
+2026-12-12 04:54:18	END	laion_c	cotta	rc=0
+2026-12-12 04:54:22	ACC18 DONE

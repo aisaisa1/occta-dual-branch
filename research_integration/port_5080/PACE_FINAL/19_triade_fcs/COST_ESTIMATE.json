@@ -1,0 +1,26 @@
+{
+ "basis": "seconds per domain: harness arms = mean measured LAION-C int-3 runtime_s of the same arm on this 5080 (same pipeline, same 9,984 images per domain); P1 build and DINOv2 = measured on intensity-1 Places365 (smoke)",
+ "s_per_domain": {
+  "P1_build": 73.0,
+  "DINOv2": 61.22975046682404,
+  "PO_LR": 131.47945516537737,
+  "PO_LR_MLL2": 163.27478704339805,
+  "PO_LR_ALL": 162.49347043129785
+ },
+ "units": {
+  "harness_stream_domain_seed": 108,
+  "P1_domains": 36,
+  "DINOv2_domains": 36
+ },
+ "smoke_wall_s": {
+  "A0_3b": 11,
+  "PO_LR_1b": 8,
+  "PO_LR_MLL2_1b": 9,
+  "PO_LR_ALL_1b": 15,
+  "dino_places365_6dom": 371
+ },
+ "total_gpu_hours": 15.059728883870438,
+ "already_done_hours_places365_p1_dino": 0.22371625077804008,
+ "limit_hours": 30,
+ "within_limit": true
+}

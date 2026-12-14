@@ -1,0 +1,78 @@
+{
+ "stream": "places365",
+ "dataset": "imagenet_sketch",
+ "closed_set": true,
+ "lists": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/p1_samples/closed_imagenet_sketch.npz",
+ "lists_sha256": "f3bf2b58e5b4950e90172b92e830e95d8edce2f4633fe19d395d26ec904c98b9",
+ "patch": {
+  "dataset": "imagenet_sketch",
+  "n": 5000,
+  "batches": 79,
+  "batch_sizes_tail": [
+   64,
+   8
+  ],
+  "drop_last": false,
+  "patched": [
+   "EXPECTED_*",
+   "run_official_domain(156x64 -> native 79 batches, sizes 64..8)",
+   "validate_domain_complete(156->79)",
+   "runtime_config_identity(drop_last False)",
+   "_official_metric_parity(ACC only)",
+   "load_native_config(NUM_OOD=0)",
+   "CORRUPTIONS->domains"
+  ],
+  "src_sha256": {
+   "run": "1b9e65349c62769dc256e777be3c3b77ef0dc61def0cc245984b2ea8b0fd7484",
+   "val": "34a31d607954507fe95725acdeec775e71dc2559adadf2c2075ba02d3bb19fb8",
+   "id": "1e3b515d0a5807ec932e3c7194e5241b44e31718560cc991e6acb3356ce31aa1"
+  }
+ },
+ "result": {
+  "status": "COMPLETE",
+  "stream": "places365",
+  "arm": "P1",
+  "marker": {
+   "schema": "doco-table1-stream-complete-v1",
+   "protocol_version": "doco-table1-a0-p1-v1",
+   "protocol_hash": "48f942448ccc286f79741dba880c8e045922628091889be199bac36c346c2be4",
+   "arm": "P1",
+   "stream": "places365",
+   "status": "COMPLETE",
+   "corruption_order": [
+    "imagenet_sketch"
+   ],
+   "domains": [
+    {
+     "domain_index": 0,
+     "corruption": "imagenet_sketch",
+     "complete_marker_sha256": "295851b075e6c587d0e64fc8e9c433f865f4618cfdc7a70b2a724c03d57610d0",
+     "sample_id_sha256": "cd5f944a91828ea7c23b4759df1594b97267ec278d67a48216a0078c2619af16"
+    }
+   ],
+   "initial_state_sha256": "09cbf498672a4605776e2c90b0476e69fcc6d2569e30339fcab32068d6bd990f",
+   "stream_state_leak": false,
+   "reset_only_at_domain_zero": true
+  }
+ },
+ "runtime_s": 47.23610696004471,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "device": "NVIDIA GeForce RTX 5080",
+ "data_root": "/mnt/data_recovery/Dual Branch/data",
+ "smoke_domains": null,
+ "amendment_A1_source_stats": {
+  "source_stats": "/home/aisya/work/occta-dual-branch/research_integration/port_5080/source_stats_3060.pt",
+  "std_hash": "d02947c73d0f56d39ece1a636bbc0d07bb4de7c89e7ca698b6e5cb130605dc57",
+  "mean_hash": "3a9583545dd8b4263de5a92051fe2685b022157e960be25b3ae763bff19ee1ad"
+ },
+ "sha256": {
+  "places365/ARM_PARITY.json": "1f7a1207fb91f0812a8f22d83b68873043b9d7a1ad918c1a43a934337d80ef46",
+  "places365/INITIAL_STATE.json": "09cbf498672a4605776e2c90b0476e69fcc6d2569e30339fcab32068d6bd990f",
+  "places365/PROGRESS.json": "82fe9beeb611ef9f91414e1e60034b793f830be2e51ed62cf6b85b10205108ab",
+  "places365/RUN_MANIFEST.json": "496ed918f2b369e409d6eaea5e6db930cc5165a28d95afa5d95d6e25f4b8df77",
+  "places365/STREAM_COMPLETE.json": "2f1fa7fccb0b21f6ffa335ff9fa3d1c56dacbeeeb2d975c9804cbbb0e9744684",
+  "places365/domains/00_imagenet_sketch/COMPLETE.json": "295851b075e6c587d0e64fc8e9c433f865f4618cfdc7a70b2a724c03d57610d0",
+  "places365/domains/00_imagenet_sketch/metrics.json": "a53ccc2323012b3096a4699894c9cf8578f6496a9fe3588ab765c390ebd9ccb7"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "E0.1_K2_position": "PASS",
+ "E0.2_statistics": "PASS",
+ "E0.3_dino": "PASS",
+ "E0.4_doco": "PASS",
+ "E0.5_continual_leakage": "PASS",
+ "E0.6_data": "PASS (150 domain lists, 0 duplicates, 0 missing)",
+ "E0.6_hardware_smoke": "RUNNING (E3 Gate 1)",
+ "E0.7_metrics": "PASS",
+ "hard_fail": false,
+ "blocked": [],
+ "notes": [
+  "M0 open-set Source-only needs a new inference pass (tier 1)",
+  "GPU shared with another user's job (accuracy only)"
+ ]
+}

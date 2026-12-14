@@ -1,0 +1,508 @@
+{
+ "laion": {
+  "places365": {
+   "images_checked": 59904,
+   "images_missing": 0,
+   "first_missing": [],
+   "p1_manifest": null,
+   "runs_complete": {
+    "A0_s2": 0,
+    "A0_s3": 0,
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "PO_LR_ALL_s1": 0,
+    "PO_LR_ALL_s2": 0,
+    "PO_LR_ALL_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "textures": {
+   "images_checked": 59904,
+   "images_missing": 0,
+   "first_missing": [],
+   "p1_manifest": null,
+   "runs_complete": {
+    "A0_s2": 0,
+    "A0_s3": 0,
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "PO_LR_ALL_s1": 0,
+    "PO_LR_ALL_s2": 0,
+    "PO_LR_ALL_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "inaturalist": {
+   "images_checked": 59904,
+   "images_missing": 0,
+   "first_missing": [],
+   "p1_manifest": null,
+   "runs_complete": {
+    "A0_s2": 0,
+    "A0_s3": 0,
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "PO_LR_ALL_s1": 0,
+    "PO_LR_ALL_s2": 0,
+    "PO_LR_ALL_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "sun": {
+   "images_checked": 59904,
+   "images_missing": 0,
+   "first_missing": [],
+   "p1_manifest": null,
+   "runs_complete": {
+    "A0_s2": 0,
+    "A0_s3": 0,
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "PO_LR_ALL_s1": 0,
+    "PO_LR_ALL_s2": 0,
+    "PO_LR_ALL_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "ssb_hard": {
+   "images_checked": 59904,
+   "images_missing": 0,
+   "first_missing": [],
+   "p1_manifest": null,
+   "runs_complete": {
+    "A0_s2": 0,
+    "A0_s3": 0,
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "PO_LR_ALL_s1": 0,
+    "PO_LR_ALL_s2": 0,
+    "PO_LR_ALL_s3": 0
+   },
+   "dino_domains": 0
+  },
+  "ninco": {
+   "images_checked": 59904,
+   "images_missing": 0,
+   "first_missing": [],
+   "p1_manifest": null,
+   "runs_complete": {
+    "A0_s2": 0,
+    "A0_s3": 0,
+    "PO_LR_s1": 0,
+    "PO_LR_s2": 0,
+    "PO_LR_s3": 0,
+    "PO_LR_ALL_s1": 0,
+    "PO_LR_ALL_s2": 0,
+    "PO_LR_ALL_s3": 0
+   },
+   "dino_domains": 0
+  }
+ },
+ "inc_po_lr_all": {
+  "places365": {
+   "s1": 15,
+   "s2": 0,
+   "s3": 0
+  },
+  "textures": {
+   "s1": 0,
+   "s2": 0,
+   "s3": 0
+  },
+  "inaturalist": {
+   "s1": 0,
+   "s2": 0,
+   "s3": 0
+  },
+  "sun": {
+   "s1": 0,
+   "s2": 0,
+   "s3": 0
+  },
+  "ssb_hard": {
+   "s1": 15,
+   "s2": 0,
+   "s3": 0
+  },
+  "ninco": {
+   "s1": 0,
+   "s2": 0,
+   "s3": 0
+  }
+ },
+ "roots": {
+  "laion_p1": "/home/aisya/DOCO_5080_rw/LAION_P1/P1",
+  "laion_work": "/home/aisya/DOCO_5080_rw/work_laion",
+  "dino": "/home/aisya/DOCO_5080_rw/DB0/dinov2_l14_lc"
+ },
+ "free_gib": 308.4,
+ "dino_dir_is_symlink": false,
+ "dino_dir_on_ssd": false,
+ "todo": {
+  "build_p1_laion": [
+   "places365",
+   "textures",
+   "inaturalist",
+   "sun",
+   "ssb_hard",
+   "ninco"
+  ],
+  "laion_runs": [
+   [
+    "places365",
+    "A0_s2",
+    6
+   ],
+   [
+    "places365",
+    "A0_s3",
+    6
+   ],
+   [
+    "places365",
+    "PO_LR_s1",
+    6
+   ],
+   [
+    "places365",
+    "PO_LR_s2",
+    6
+   ],
+   [
+    "places365",
+    "PO_LR_s3",
+    6
+   ],
+   [
+    "places365",
+    "PO_LR_ALL_s1",
+    6
+   ],
+   [
+    "places365",
+    "PO_LR_ALL_s2",
+    6
+   ],
+   [
+    "places365",
+    "PO_LR_ALL_s3",
+    6
+   ],
+   [
+    "textures",
+    "A0_s2",
+    6
+   ],
+   [
+    "textures",
+    "A0_s3",
+    6
+   ],
+   [
+    "textures",
+    "PO_LR_s1",
+    6
+   ],
+   [
+    "textures",
+    "PO_LR_s2",
+    6
+   ],
+   [
+    "textures",
+    "PO_LR_s3",
+    6
+   ],
+   [
+    "textures",
+    "PO_LR_ALL_s1",
+    6
+   ],
+   [
+    "textures",
+    "PO_LR_ALL_s2",
+    6
+   ],
+   [
+    "textures",
+    "PO_LR_ALL_s3",
+    6
+   ],
+   [
+    "inaturalist",
+    "A0_s2",
+    6
+   ],
+   [
+    "inaturalist",
+    "A0_s3",
+    6
+   ],
+   [
+    "inaturalist",
+    "PO_LR_s1",
+    6
+   ],
+   [
+    "inaturalist",
+    "PO_LR_s2",
+    6
+   ],
+   [
+    "inaturalist",
+    "PO_LR_s3",
+    6
+   ],
+   [
+    "inaturalist",
+    "PO_LR_ALL_s1",
+    6
+   ],
+   [
+    "inaturalist",
+    "PO_LR_ALL_s2",
+    6
+   ],
+   [
+    "inaturalist",
+    "PO_LR_ALL_s3",
+    6
+   ],
+   [
+    "sun",
+    "A0_s2",
+    6
+   ],
+   [
+    "sun",
+    "A0_s3",
+    6
+   ],
+   [
+    "sun",
+    "PO_LR_s1",
+    6
+   ],
+   [
+    "sun",
+    "PO_LR_s2",
+    6
+   ],
+   [
+    "sun",
+    "PO_LR_s3",
+    6
+   ],
+   [
+    "sun",
+    "PO_LR_ALL_s1",
+    6
+   ],
+   [
+    "sun",
+    "PO_LR_ALL_s2",
+    6
+   ],
+   [
+    "sun",
+    "PO_LR_ALL_s3",
+    6
+   ],
+   [
+    "ssb_hard",
+    "A0_s2",
+    6
+   ],
+   [
+    "ssb_hard",
+    "A0_s3",
+    6
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_s1",
+    6
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_s2",
+    6
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_s3",
+    6
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_ALL_s1",
+    6
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_ALL_s2",
+    6
+   ],
+   [
+    "ssb_hard",
+    "PO_LR_ALL_s3",
+    6
+   ],
+   [
+    "ninco",
+    "A0_s2",
+    6
+   ],
+   [
+    "ninco",
+    "A0_s3",
+    6
+   ],
+   [
+    "ninco",
+    "PO_LR_s1",
+    6
+   ],
+   [
+    "ninco",
+    "PO_LR_s2",
+    6
+   ],
+   [
+    "ninco",
+    "PO_LR_s3",
+    6
+   ],
+   [
+    "ninco",
+    "PO_LR_ALL_s1",
+    6
+   ],
+   [
+    "ninco",
+    "PO_LR_ALL_s2",
+    6
+   ],
+   [
+    "ninco",
+    "PO_LR_ALL_s3",
+    6
+   ]
+  ],
+  "laion_dino": [
+   [
+    "places365",
+    6
+   ],
+   [
+    "textures",
+    6
+   ],
+   [
+    "inaturalist",
+    6
+   ],
+   [
+    "sun",
+    6
+   ],
+   [
+    "ssb_hard",
+    6
+   ],
+   [
+    "ninco",
+    6
+   ]
+  ],
+  "inc_all_runs": [
+   [
+    "places365",
+    "s2",
+    15
+   ],
+   [
+    "places365",
+    "s3",
+    15
+   ],
+   [
+    "textures",
+    "s1",
+    15
+   ],
+   [
+    "textures",
+    "s2",
+    15
+   ],
+   [
+    "textures",
+    "s3",
+    15
+   ],
+   [
+    "inaturalist",
+    "s1",
+    15
+   ],
+   [
+    "inaturalist",
+    "s2",
+    15
+   ],
+   [
+    "inaturalist",
+    "s3",
+    15
+   ],
+   [
+    "sun",
+    "s1",
+    15
+   ],
+   [
+    "sun",
+    "s2",
+    15
+   ],
+   [
+    "sun",
+    "s3",
+    15
+   ],
+   [
+    "ssb_hard",
+    "s2",
+    15
+   ],
+   [
+    "ssb_hard",
+    "s3",
+    15
+   ],
+   [
+    "ninco",
+    "s1",
+    15
+   ],
+   [
+    "ninco",
+    "s2",
+    15
+   ],
+   [
+    "ninco",
+    "s3",
+    15
+   ]
+  ]
+ },
+ "gpu_hours_estimate": 19.6,
+ "need_free_gib": 27.4
+}

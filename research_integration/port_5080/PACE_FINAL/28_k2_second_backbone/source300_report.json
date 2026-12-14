@@ -1,0 +1,12 @@
+{
+ "device": "cuda",
+ "vit_head_equals_K2": true,
+ "dino_head_shape": [
+  1000,
+  5120
+ ],
+ "dino_head_rank": 1000,
+ "G_lin_source_rel_max": 6.426793572431699e-07,
+ "G_lin_frac_le_1e-4": 1.0,
+ "list_sha256": "8d9866f6f3f4d66ac320593a8cf6166df5b5b7041f43542fedbc6f6da5e43e4c"
+}

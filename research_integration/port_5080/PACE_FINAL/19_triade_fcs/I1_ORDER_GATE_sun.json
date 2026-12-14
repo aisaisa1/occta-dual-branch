@@ -1,0 +1,51 @@
+{
+ "stream": "sun",
+ "list": "laion1_sun.npz",
+ "list_sha256": "7632898f1a919525d423da24cd376d86aa45a998440b60f7a539396c81687722",
+ "gate": "A15-L1 (i) order",
+ "pass": true,
+ "domains": {
+  "00_mosaic": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "01_vertical_lines": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "02_glitched": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "03_luminance": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "04_geometric_shapes": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  },
+  "05_sticker": {
+   "present": true,
+   "n": 9984,
+   "paths_identical": true,
+   "labels_identical": true,
+   "batch_idx_identical": true
+  }
+ }
+}

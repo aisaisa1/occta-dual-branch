@@ -1,0 +1,21 @@
+# PART 8 (PART8_5080_E5A_FULL_PACE_PROMPT.md), RTX 5080. Written and committed before any PART 8 number or DINO run.
+amendment_A8: "PART 8, researcher decision 2026-11-29, before any number; S1/S2 = A101/A111 on the E5A lists; exploratory seed 1"
+label: "exploratory, seed 1; CI95 = cluster bootstrap over the 6 OOD streams (B 10000); no p-value claim, no Holm family"
+configs:
+  S1: {cell: "A101 F+DINOv2", vit: "PO_LR outputs.npz", k2: "off", cls: "(logsm V + logsm D)/2", det: "Z(lse V) + Z(lse D)"}
+  S2: {cell: "A111 PACE", vit: "same PO_LR outputs.npz", k2: "posthoc.K2G default (all target, rho 0.9, eps 1e-6), stream-continual", cls: "(logsm K2(V) + logsm D)/2", det: "Z(lse K2(V)) + Z(lse D)"}
+  Z: "dual_backbone.final_system.RunningZ (EMA 0.99, past batches), state per stream, separate per config and branch"
+ratios:
+  r010: "native, lists/r010 (4952 known + 552 unknown, 86 batches), ViT = 05_unknown_ratio/work_r010"
+  r025: "native, lists/r025 (4992 + 1664, 104), ViT = work_r025"
+  r050: "native, main runs seed 1 (p1_samples), DINO = existing DB0 files"
+  r075_r090: "PART 7 (amendment A7) outputs; PENDING: PART 7 has not been run on this machine"
+  r000: "closed-set Part 1 IN-C: S1/S2 ACC only if closed DINO logits and PO_LR closed runs share the list, else 'not available'"
+dino:
+  model: "dinov2_vitl14_lc, local hub cache only (shared_trunk.prompt_dino.load_dinov2_lc_local), Resize 256 bicubic, CenterCrop 224, ImageNet mean/std, fp16 logits"
+  sha256: {dinov2_vitl14_pretrain.pth: "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428", dinov2_vitl14_linear4_head.pth: "73c5311cbe56f606deb4601363a6b96c7d5411f8b212d8ac562c5b17a92ee94f"}
+  reuse: "gather by sample path from $DB0_OUT/dinov2_l14_lc/<stream>/<NN_domain>.npz (r 0.50 lists); labels must match"
+  missing: "paths absent from the r 0.50 file (drop_last remainders, 11 per domain) inferred with dino_list_infer.py into a NEW root 05_unknown_ratio/dino_e5/ (DB0_OUT overridden); no existing DINO file overwritten"
+  gate_D1: "per stream, domain 00 of r010: re-infer 256 reused samples, argmax agreement >= 0.999, max |logit diff| logged"
+gates: ["S0: S2 with K2 = identity reproduces S1 bitwise on one domain; one function, K2 flag only difference", "S1-parity: r 0.50 S1/S2 seed-1 means == E2 A101/A111 seed 1 exactly", "S2-parity: recomputed ViT-only rows == e5a_summary.csv bitwise"]
+cost: "not re-timed: B0 idle-GPU PO_LR + DINO s/domain x N_r / 9984 (scaled from B0) + measured K2 CPU time; VRAM from B0"

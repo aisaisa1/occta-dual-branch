@@ -1,0 +1,969 @@
+{
+ "definition": "native octta_data mixture, NUM_ID 5000, NUM_OOD int(r 5000/(1-r)), RNG_SEED 1, batch 64, drop_last",
+ "ratios": {
+  "r010": {
+   "r": 0.1,
+   "num_ood": 555,
+   "n_total": 5555,
+   "n_kept": 5504,
+   "batches": 86,
+   "known_kept": 4952,
+   "unknown_kept": 552,
+   "actual_unknown_fraction": 0.1002906976744186
+  },
+  "r025": {
+   "r": 0.25,
+   "num_ood": 1666,
+   "n_total": 6666,
+   "n_kept": 6656,
+   "batches": 104,
+   "known_kept": 4992,
+   "unknown_kept": 1664,
+   "actual_unknown_fraction": 0.25
+  }
+ },
+ "streams": {
+  "places365": {
+   "blocked": null,
+   "domains": {
+    "00_gaussian_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36564,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "01_shot_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "02_impulse_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "03_defocus_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "04_glass_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "05_motion_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "06_zoom_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "07_snow": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "08_frost": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "09_fog": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "10_brightness": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "11_contrast": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "12_elastic_transform": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "13_pixelate": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "14_jpeg_compression": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 36500,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    }
+   },
+   "r010_sha256": "6bb148dc9a017b4e921216d5b7bec0405276bf7aff98c5bcc8ac56485a8fff85",
+   "r025_sha256": "adba3d3db25f2c50d9b553e62d3bdff05b46ff45f8731a8044b27d53947a6ce6"
+  },
+  "textures": {
+   "blocked": null,
+   "domains": {
+    "00_gaussian_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "01_shot_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "02_impulse_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "03_defocus_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "04_glass_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "05_motion_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "06_zoom_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "07_snow": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "08_frost": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "09_fog": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "10_brightness": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "11_contrast": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "12_elastic_transform": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "13_pixelate": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "14_jpeg_compression": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5640,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    }
+   },
+   "r010_sha256": "6e9f0e81483c39e472a47641b16fc5d3a7695252b3d424fd14dc3b888fb218ee",
+   "r025_sha256": "22cd9d4de4d167f58cb1b619c7e0a48e0d1b7331952870afb8a3f88b28bb269d"
+  },
+  "inaturalist": {
+   "blocked": null,
+   "domains": {
+    "00_gaussian_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "01_shot_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "02_impulse_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "03_defocus_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "04_glass_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "05_motion_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "06_zoom_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "07_snow": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "08_frost": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "09_fog": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "10_brightness": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "11_contrast": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "12_elastic_transform": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "13_pixelate": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "14_jpeg_compression": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    }
+   },
+   "r010_sha256": "a60255d5142926836e83683dd05e4d4889f33d175d1d50275a7a7d61dcfbfa86",
+   "r025_sha256": "3a6ff35830d70294b860ec151a8d67061c89bf816dbdb242e4fb666683639667"
+  },
+  "sun": {
+   "blocked": null,
+   "domains": {
+    "00_gaussian_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "01_shot_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "02_impulse_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "03_defocus_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "04_glass_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "05_motion_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "06_zoom_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "07_snow": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "08_frost": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "09_fog": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "10_brightness": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "11_contrast": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "12_elastic_transform": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "13_pixelate": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "14_jpeg_compression": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 10000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    }
+   },
+   "r010_sha256": "4186be35b2706aa1acae44d23ee94a99ad96682b54db4b8ce212672cfe428f0b",
+   "r025_sha256": "9865bfaf6486a99e885c3c73ffdeac351ecbc43e61b2d6119d75dcdf0adfe6ed"
+  },
+  "ssb_hard": {
+   "blocked": null,
+   "domains": {
+    "00_gaussian_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "01_shot_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "02_impulse_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "03_defocus_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "04_glass_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "05_motion_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "06_zoom_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "07_snow": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "08_frost": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "09_fog": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "10_brightness": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "11_contrast": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "12_elastic_transform": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "13_pixelate": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "14_jpeg_compression": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 49000,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    }
+   },
+   "r010_sha256": "63a68a7f3ba53b93a7ddb693ad0707abe9f19ba811caf8b9c606ae788e1dcf15",
+   "r025_sha256": "92207a9f7c5b8430647c63051f5325949522c26982e885f7cd568065306d5f6c"
+  },
+  "ninco": {
+   "blocked": null,
+   "domains": {
+    "00_gaussian_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "01_shot_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "02_impulse_noise": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "03_defocus_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "04_glass_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "05_motion_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "06_zoom_blur": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "07_snow": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "08_frost": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "09_fog": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "10_brightness": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "11_contrast": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "12_elastic_transform": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "13_pixelate": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    },
+    "14_jpeg_compression": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "n_ood_folder": 5878,
+     "r010_filled_from_listing": 3,
+     "r010_G4": true,
+     "r025_filled_from_listing": 3,
+     "r025_G4": true
+    }
+   },
+   "r010_sha256": "dd36bedafc8005837e557f4bb03cdeacd63aac74183f3d426647fa8f5e4bde99",
+   "r025_sha256": "1a118d50d92182e66fd6921cb6a56fa1d1f4edae14f979135db8648897aeeb13"
+  }
+ }
+}

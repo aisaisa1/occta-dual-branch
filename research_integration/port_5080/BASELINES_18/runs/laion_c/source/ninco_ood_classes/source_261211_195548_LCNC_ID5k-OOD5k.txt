@@ -1,0 +1,157 @@
+[26/12/11 19:55:48] [conf.py:  387]: PyTorch Version: torch=2.11.0+cu128, cuda=12.8, cudnn=91900
+[26/12/11 19:55:48] [conf.py:  389]: BN:
+  EPS: 1e-05
+  MOM: 0.1
+CKPT_DIR: ./ckpt
+CORRUPTION:
+  DATASET: imagenet
+  ID_BENCHMARK: laion_c
+  NUM_EX: 5000
+  NUM_OOD_SAMPLES: 5000
+  OOD_DATASET: ninco_ood_classes
+  SEVERITY: [3]
+  TYPE: ['mosaic', 'vertical_lines', 'glitched', 'luminance', 'geometric_shapes', 'sticker']
+CUDNN:
+  BENCHMARK: False
+DATA_DIR: /media/aisya/Data/Dual Branch/data
+DESC: 
+FISHER_SIZE: 2000
+LOG_DEST: source_261211_195548_LCNC_ID5k-OOD5k.txt
+LOG_TIME: 261211_195548
+MODEL:
+  ADAPTATION: source
+  ARCH: Standard_VITB
+  EPISODIC: False
+  THIRD_MODEL_ADAPTATION: sar
+OPTIM:
+  BETA: 0.9
+  DAMPENING: 0.0
+  DIST_THRESHOLD: 30.0
+  DOCO_BETA: 0.5
+  DOCO_EMA_ALPHA: 0.999
+  DOCO_GMM_POOL_SIZE: 512
+  DOCO_PROMPT_NUM: 8
+  DPCORE_EMA_ALPHA: 0.999
+  DPCORE_PROMPT_NUM: 8
+  DPCORE_TEMP_TAU: 3.0
+  DPCORE_THR_RHO: 0.8
+  EATA_UNIENT_ALPHA: [1.0, 0.2]
+  EATA_UNIENT_CRITERION: ent_unf
+  EATA_UNIENT_D_MARGIN: 0.05
+  EATA_UNIENT_E_MARGIN: 2.763102111592855
+  EATA_UNIENT_FISHER_ALPHA: 2000.0
+  LR: 0.001
+  LR_SCRATCH_AGGRESSIVE: 0.2
+  LR_SCRATCH_NORMAL: 0.1
+  METHOD: Adam
+  MOMENTUM: 0.9
+  MT: 0.999
+  MT_ViDA: 0.999
+  NESTEROV: True
+  STEPS: 1
+  VARIANCE_THRESHOLD: 0.1
+  ViDALR: 5e-08
+  WD: 0.0
+RNG_SEED: 1
+SAVE_DIR: /home/aisya/DOCO_5080_rw/BASELINES_18/runs/laion_c/source/s1/ninco_ood_classes
+SRC_NUM_SAMPLES: 300
+STAMP:
+  ALPHA: 0.8
+  NUM_AUG: 15
+TEST:
+  BATCH_SIZE: 64
+  ckpt: /mnt/d/stamp_lib/ckpt/vida_vit_cifar_ckpt/imagent_vit_vida.pt
+  vida_rank1: 1
+  vida_rank2: 128
+num_classes: 1000
+[26/12/11 19:55:49] [_builder.py:  196]: Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg2_in21k_ft_in1k)
+[26/12/11 19:55:49] [_hub.py:  184]: [timm/vit_base_patch16_224.augreg2_in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+[26/12/11 19:55:49] [octta_methods.py:   32]: test-time adaptation: NONE
+[26/12/11 19:55:49] [run_native_logits.py:  126]: Evaluation ID dataset variant: laion_c
+[26/12/11 19:55:49] [run_native_logits.py:  132]: --> Starting evaluation for mosaic with severity 3
+[26/12/11 19:55:49] [octta_main.py:   38]: model has no reset(); skip reset
+[26/12/11 19:55:49] [octta_data.py:  170]: [laion_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-LAION-5K/mosaic/intensity_level_3
+[26/12/11 19:55:49] [octta_data.py:  202]: [laion_c] Total OOD samples found: 5399 at /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/mosaic/intensity_level_3
+[26/12/11 19:55:49] [octta_data.py:  210]: [laion_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/mosaic/intensity_level_3 using 'ninco_ood_classes' (folder) strategy.
+[26/12/11 19:56:08] [octta_metrics.py:  253]: [mosaic3]: ACC=2.68%
+[26/12/11 19:56:08] [octta_metrics.py:  254]:   [Entropy]: AUC=57.15%, FPR@95=90.65%, OSCR@FPR95=2.66%, AUOSCR=1.55%, H-Score=5.13%
+[26/12/11 19:56:08] [octta_metrics.py:  261]:   [MLS]:     AUC=56.96%, FPR@95=90.67%, OSCR@FPR95=2.66%, AUOSCR=1.52%, H-Score=5.13%
+[26/12/11 19:56:08] [octta_metrics.py:  268]:   [Energy]:  AUC=56.43%, FPR@95=91.39%, OSCR@FPR95=2.66%, AUOSCR=1.68%, H-Score=5.12%
+[26/12/11 19:56:08] [octta_metrics.py:  275]:   [MSP]:     AUC=56.93%, FPR@95=91.21%, OSCR@FPR95=2.66%, AUOSCR=1.41%, H-Score=5.13%
+[26/12/11 19:56:09] [run_native_logits.py:  132]: --> Starting evaluation for vertical_lines with severity 3
+[26/12/11 19:56:09] [octta_main.py:   31]: not resetting model
+[26/12/11 19:56:09] [octta_data.py:  170]: [laion_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-LAION-5K/vertical_lines/intensity_level_3
+[26/12/11 19:56:09] [octta_data.py:  202]: [laion_c] Total OOD samples found: 5399 at /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/vertical_lines/intensity_level_3
+[26/12/11 19:56:09] [octta_data.py:  210]: [laion_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/vertical_lines/intensity_level_3 using 'ninco_ood_classes' (folder) strategy.
+[26/12/11 19:56:27] [octta_metrics.py:  253]: [vertical_lines3]: ACC=6.09%
+[26/12/11 19:56:27] [octta_metrics.py:  254]:   [Entropy]: AUC=50.76%, FPR@95=93.35%, OSCR@FPR95=6.03%, AUOSCR=4.25%, H-Score=10.87%
+[26/12/11 19:56:27] [octta_metrics.py:  261]:   [MLS]:     AUC=50.50%, FPR@95=94.23%, OSCR@FPR95=5.99%, AUOSCR=4.15%, H-Score=10.87%
+[26/12/11 19:56:27] [octta_metrics.py:  268]:   [Energy]:  AUC=51.60%, FPR@95=93.21%, OSCR@FPR95=6.05%, AUOSCR=4.06%, H-Score=10.89%
+[26/12/11 19:56:27] [octta_metrics.py:  275]:   [MSP]:     AUC=49.95%, FPR@95=94.91%, OSCR@FPR95=5.95%, AUOSCR=4.14%, H-Score=10.86%
+[26/12/11 19:56:28] [run_native_logits.py:  132]: --> Starting evaluation for glitched with severity 3
+[26/12/11 19:56:28] [octta_main.py:   31]: not resetting model
+[26/12/11 19:56:28] [octta_data.py:  170]: [laion_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-LAION-5K/glitched/intensity_level_3
+[26/12/11 19:56:28] [octta_data.py:  202]: [laion_c] Total OOD samples found: 5399 at /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/glitched/intensity_level_3
+[26/12/11 19:56:28] [octta_data.py:  210]: [laion_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/glitched/intensity_level_3 using 'ninco_ood_classes' (folder) strategy.
+[26/12/11 19:56:46] [octta_metrics.py:  253]: [glitched3]: ACC=15.99%
+[26/12/11 19:56:46] [octta_metrics.py:  254]:   [Entropy]: AUC=59.51%, FPR@95=88.70%, OSCR@FPR95=15.99%, AUOSCR=12.88%, H-Score=25.20%
+[26/12/11 19:56:46] [octta_metrics.py:  261]:   [MLS]:     AUC=58.59%, FPR@95=89.60%, OSCR@FPR95=15.99%, AUOSCR=12.90%, H-Score=25.12%
+[26/12/11 19:56:46] [octta_metrics.py:  268]:   [Energy]:  AUC=61.99%, FPR@95=88.64%, OSCR@FPR95=15.99%, AUOSCR=12.62%, H-Score=25.42%
+[26/12/11 19:56:46] [octta_metrics.py:  275]:   [MSP]:     AUC=56.95%, FPR@95=90.06%, OSCR@FPR95=15.99%, AUOSCR=12.82%, H-Score=24.96%
+[26/12/11 19:56:46] [run_native_logits.py:  132]: --> Starting evaluation for luminance with severity 3
+[26/12/11 19:56:46] [octta_main.py:   31]: not resetting model
+[26/12/11 19:56:46] [octta_data.py:  170]: [laion_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-LAION-5K/luminance/intensity_level_3
+[26/12/11 19:56:46] [octta_data.py:  202]: [laion_c] Total OOD samples found: 5399 at /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/luminance/intensity_level_3
+[26/12/11 19:56:46] [octta_data.py:  210]: [laion_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/luminance/intensity_level_3 using 'ninco_ood_classes' (folder) strategy.
+[26/12/11 19:57:04] [octta_metrics.py:  253]: [luminance3]: ACC=14.64%
+[26/12/11 19:57:04] [octta_metrics.py:  254]:   [Entropy]: AUC=51.34%, FPR@95=93.37%, OSCR@FPR95=14.60%, AUOSCR=11.45%, H-Score=22.79%
+[26/12/11 19:57:04] [octta_metrics.py:  261]:   [MLS]:     AUC=50.93%, FPR@95=96.03%, OSCR@FPR95=14.60%, AUOSCR=11.77%, H-Score=22.75%
+[26/12/11 19:57:04] [octta_metrics.py:  268]:   [Energy]:  AUC=50.82%, FPR@95=93.65%, OSCR@FPR95=14.60%, AUOSCR=11.00%, H-Score=22.74%
+[26/12/11 19:57:04] [octta_metrics.py:  275]:   [MSP]:     AUC=50.99%, FPR@95=96.23%, OSCR@FPR95=14.60%, AUOSCR=11.89%, H-Score=22.75%
+[26/12/11 19:57:04] [run_native_logits.py:  132]: --> Starting evaluation for geometric_shapes with severity 3
+[26/12/11 19:57:04] [octta_main.py:   31]: not resetting model
+[26/12/11 19:57:04] [octta_data.py:  170]: [laion_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-LAION-5K/geometric_shapes/intensity_level_3
+[26/12/11 19:57:05] [octta_data.py:  202]: [laion_c] Total OOD samples found: 5399 at /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/geometric_shapes/intensity_level_3
+[26/12/11 19:57:05] [octta_data.py:  210]: [laion_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/geometric_shapes/intensity_level_3 using 'ninco_ood_classes' (folder) strategy.
+[26/12/11 19:57:22] [octta_metrics.py:  253]: [geometric_shapes3]: ACC=0.92%
+[26/12/11 19:57:22] [octta_metrics.py:  254]:   [Entropy]: AUC=53.00%, FPR@95=94.95%, OSCR@FPR95=0.88%, AUOSCR=0.59%, H-Score=1.81%
+[26/12/11 19:57:22] [octta_metrics.py:  261]:   [MLS]:     AUC=52.84%, FPR@95=95.07%, OSCR@FPR95=0.90%, AUOSCR=0.60%, H-Score=1.81%
+[26/12/11 19:57:22] [octta_metrics.py:  268]:   [Energy]:  AUC=52.99%, FPR@95=95.29%, OSCR@FPR95=0.88%, AUOSCR=0.62%, H-Score=1.81%
+[26/12/11 19:57:22] [octta_metrics.py:  275]:   [MSP]:     AUC=52.66%, FPR@95=94.95%, OSCR@FPR95=0.90%, AUOSCR=0.59%, H-Score=1.81%
+[26/12/11 19:57:22] [run_native_logits.py:  132]: --> Starting evaluation for sticker with severity 3
+[26/12/11 19:57:22] [octta_main.py:   31]: not resetting model
+[26/12/11 19:57:22] [octta_data.py:  170]: [laion_c] Loaded 5000 ID samples from /media/aisya/Data/Dual Branch/data/ImageNet-LAION-5K/sticker/intensity_level_3
+[26/12/11 19:57:23] [octta_data.py:  202]: [laion_c] Total OOD samples found: 5399 at /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/sticker/intensity_level_3
+[26/12/11 19:57:23] [octta_data.py:  210]: [laion_c] Loaded 5000 OOD samples from /media/aisya/Data/Dual Branch/data/NINCO_OOD_classes-L-6k/sticker/intensity_level_3 using 'ninco_ood_classes' (folder) strategy.
+[26/12/11 19:57:40] [octta_metrics.py:  253]: [sticker3]: ACC=0.26%
+[26/12/11 19:57:40] [octta_metrics.py:  254]:   [Entropy]: AUC=50.55%, FPR@95=95.13%, OSCR@FPR95=0.26%, AUOSCR=0.12%, H-Score=0.52%
+[26/12/11 19:57:40] [octta_metrics.py:  261]:   [MLS]:     AUC=50.46%, FPR@95=95.29%, OSCR@FPR95=0.26%, AUOSCR=0.11%, H-Score=0.52%
+[26/12/11 19:57:40] [octta_metrics.py:  268]:   [Energy]:  AUC=50.49%, FPR@95=95.29%, OSCR@FPR95=0.26%, AUOSCR=0.14%, H-Score=0.52%
+[26/12/11 19:57:40] [octta_metrics.py:  275]:   [MSP]:     AUC=50.46%, FPR@95=95.07%, OSCR@FPR95=0.24%, AUOSCR=0.10%, H-Score=0.52%
+[26/12/11 19:57:41] [octta_metrics.py:  285]: ======== Overall Mean Results ========
+[26/12/11 19:57:41] [octta_metrics.py:  286]: Mean Accuracy:            6.76%
+[26/12/11 19:57:41] [octta_metrics.py:  288]: --- Using Entropy Score ---
+[26/12/11 19:57:41] [octta_metrics.py:  289]:   Mean AUC_Ent:           53.72%
+[26/12/11 19:57:41] [octta_metrics.py:  290]:   Mean FPR@95_Ent:        92.69%
+[26/12/11 19:57:41] [octta_metrics.py:  291]:   Mean OSCR@FPR95_Ent:    6.74%
+[26/12/11 19:57:41] [octta_metrics.py:  292]:   Mean AUOSCR_Ent:        5.14%
+[26/12/11 19:57:41] [octta_metrics.py:  293]:   Mean H-Score_Ent:       11.05%
+[26/12/11 19:57:41] [octta_metrics.py:  295]: --- Using MLS ---
+[26/12/11 19:57:41] [octta_metrics.py:  296]:   Mean AUC_MLS:           53.38%
+[26/12/11 19:57:41] [octta_metrics.py:  297]:   Mean FPR@95_MLS:        93.48%
+[26/12/11 19:57:41] [octta_metrics.py:  298]:   Mean OSCR@FPR95_MLS:    6.73%
+[26/12/11 19:57:41] [octta_metrics.py:  299]:   Mean AUOSCR_MLS:        5.17%
+[26/12/11 19:57:41] [octta_metrics.py:  300]:   Mean H-Score_MLS:       11.03%
+[26/12/11 19:57:41] [octta_metrics.py:  302]: --- Using Energy Score ---
+[26/12/11 19:57:41] [octta_metrics.py:  303]:   Mean AUC_Energy:        54.05%
+[26/12/11 19:57:41] [octta_metrics.py:  304]:   Mean FPR@95_Energy:     92.91%
+[26/12/11 19:57:41] [octta_metrics.py:  305]:   Mean OSCR@FPR95_Energy: 6.74%
+[26/12/11 19:57:41] [octta_metrics.py:  306]:   Mean AUOSCR_Energy:     5.02%
+[26/12/11 19:57:41] [octta_metrics.py:  307]:   Mean H-Score_Energy:    11.08%
+[26/12/11 19:57:41] [octta_metrics.py:  309]: --- Using MSP ---
+[26/12/11 19:57:41] [octta_metrics.py:  310]:   Mean AUC_MSP:           52.99%
+[26/12/11 19:57:41] [octta_metrics.py:  311]:   Mean FPR@95_MSP:        93.74%
+[26/12/11 19:57:41] [octta_metrics.py:  312]:   Mean OSCR@FPR95_MSP:    6.72%
+[26/12/11 19:57:41] [octta_metrics.py:  313]:   Mean AUOSCR_MSP:        5.16%
+[26/12/11 19:57:41] [octta_metrics.py:  314]:   Mean H-Score_MSP:       11.00%
+[26/12/11 19:57:41] [octta_metrics.py:  315]: ======================================

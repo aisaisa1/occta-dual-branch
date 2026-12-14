@@ -1,0 +1,208 @@
+{
+ "note": "deterministic job list; REUSE = verified existing runs (implementation_audit.md); a run = arm x stream (x seed) trajectory over 15 IN-C / 6 LAION domains",
+ "nodes": [
+  {
+   "id": "E0",
+   "kind": "cpu",
+   "deps": [],
+   "status": "DONE"
+  },
+  {
+   "id": "E1_E2_parity",
+   "kind": "cpu",
+   "deps": [
+    "E0"
+   ],
+   "gate": "reproduce TABLES_PART2_5080 max|diff| 0.0000"
+  },
+  {
+   "id": "E1",
+   "kind": "cpu+reuse",
+   "deps": [
+    "E1_E2_parity",
+    "M0_source"
+   ],
+   "reuse": "A0, PO_LR, PO_LR_ALL, DINO: IN-C 6x3, LAION 6x3"
+  },
+  {
+   "id": "E2",
+   "kind": "cpu",
+   "deps": [
+    "E1_E2_parity"
+   ]
+  },
+  {
+   "id": "E4",
+   "kind": "cpu",
+   "deps": [
+    "E1_E2_parity"
+   ],
+   "inputs": "PO_LR logits + used mask"
+  },
+  {
+   "id": "E6",
+   "kind": "cpu",
+   "deps": [
+    "E1",
+    "E4"
+   ]
+  },
+  {
+   "id": "E7",
+   "kind": "cpu",
+   "deps": [
+    "E1"
+   ]
+  },
+  {
+   "id": "E9_rho_alpha_eps",
+   "kind": "cpu",
+   "deps": [
+    "E1_E2_parity"
+   ]
+  },
+  {
+   "id": "E11",
+   "kind": "cpu",
+   "deps": [
+    "E1_E2_parity"
+   ]
+  },
+  {
+   "id": "E12",
+   "kind": "cpu",
+   "deps": [
+    "E1_E2_parity"
+   ]
+  },
+  {
+   "id": "E8_B0",
+   "kind": "cpu",
+   "deps": [
+    "E1"
+   ],
+   "inputs": "Part 2 idle-GPU timings"
+  },
+  {
+   "id": "E3_gates",
+   "kind": "gpu tier1",
+   "deps": [
+    "E0"
+   ],
+   "domain_runs": 2
+  },
+  {
+   "id": "E3_dev",
+   "kind": "gpu tier1",
+   "deps": [
+    "E3_gates"
+   ],
+   "arm_streams": 10,
+   "domain_runs": 150
+  },
+  {
+   "id": "E3_select",
+   "kind": "cpu",
+   "deps": [
+    "E3_dev"
+   ],
+   "output": "LRF_SELECT.json, committed before E3_test"
+  },
+  {
+   "id": "E3_test",
+   "kind": "gpu tier1",
+   "deps": [
+    "E3_select"
+   ],
+   "arm_streams_max": 30,
+   "domain_runs_max": 450,
+   "note": "0 when s* hits RS10/PS65"
+  },
+  {
+   "id": "E9_gamma_dev",
+   "kind": "cpu",
+   "deps": [
+    "E3_dev"
+   ]
+  },
+  {
+   "id": "M0_source",
+   "kind": "gpu tier1 inference",
+   "deps": [
+    "E0"
+   ],
+   "domain_runs": 126
+  },
+  {
+   "id": "E8_B1_B2",
+   "kind": "gpu tier1",
+   "deps": [
+    "E8_B0"
+   ],
+   "trajectory_streams": 24,
+   "note": "6 IN-C streams x 2 variants x 2 trajectories, seed 1"
+  },
+  {
+   "id": "E5A",
+   "kind": "gpu tier2 exploratory",
+   "deps": [
+    "E3_test"
+   ],
+   "ratios": [
+    0.1,
+    0.25
+   ],
+   "arm_streams": {
+    "A0 (P1 build)": 12,
+    "PO_LR": 12
+   }
+  },
+  {
+   "id": "E10_S1",
+   "kind": "gpu tier2 exploratory",
+   "deps": [
+    "E5A"
+   ],
+   "arm_streams": {
+    "A0 (P1 build, reversed)": 6,
+    "PO_LR": 6
+   }
+  },
+  {
+   "id": "paper",
+   "kind": "cpu",
+   "deps": [
+    "E1",
+    "E2",
+    "E3_test",
+    "E4",
+    "E6",
+    "E7",
+    "E8_B1_B2",
+    "E9_gamma_dev",
+    "E11",
+    "E12",
+    "E5A",
+    "E10_S1"
+   ]
+  }
+ ],
+ "dedup_counts": {
+  "tier1_gpu_trajectory_streams_max": 64,
+  "tier1_gate_domain_runs": 2,
+  "tier1_inference_domains": 126,
+  "tier2_gpu_trajectory_streams": 36,
+  "tier3": 0,
+  "reused": {
+   "imagenet_c": "A0/PO_LR/PO_LR_ALL x 6 x 3 = 54",
+   "laion_c": 54,
+   "dino_domains": 126
+  }
+ },
+ "disk_estimate_gb": {
+  "tier1": 22,
+  "tier2": 17,
+  "free_gb": 316.4,
+  "rule": "stop at a tier if free < 1.5 x need"
+ }
+}

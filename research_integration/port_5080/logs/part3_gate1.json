@@ -1,0 +1,104 @@
+{
+ "torch": "2.11.0+cu128",
+ "gate1_pass": true,
+ "result": {
+  "imagenet_a": {
+   "00_imagenet_a": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 5000,
+    "batches": 79,
+    "last_batch": 8,
+    "drop_last": false,
+    "counts_ok": true
+   }
+  },
+  "imagenet_r": {
+   "00_imagenet_r": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 5000,
+    "batches": 79,
+    "last_batch": 8,
+    "drop_last": false,
+    "counts_ok": true
+   }
+  },
+  "imagenet_sketch": {
+   "00_imagenet_sketch": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 5000,
+    "batches": 79,
+    "last_batch": 8,
+    "drop_last": false,
+    "counts_ok": true
+   }
+  },
+  "imagenet_l": {
+   "00_mosaic": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 4992,
+    "batches": 78,
+    "last_batch": 64,
+    "drop_last": true,
+    "counts_ok": true
+   },
+   "01_vertical_lines": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 4992,
+    "batches": 78,
+    "last_batch": 64,
+    "drop_last": true,
+    "counts_ok": true
+   },
+   "02_glitched": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 4992,
+    "batches": 78,
+    "last_batch": 64,
+    "drop_last": true,
+    "counts_ok": true
+   },
+   "03_luminance": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 4992,
+    "batches": 78,
+    "last_batch": 64,
+    "drop_last": true,
+    "counts_ok": true
+   },
+   "04_geometric_shapes": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 4992,
+    "batches": 78,
+    "last_batch": 64,
+    "drop_last": true,
+    "counts_ok": true
+   },
+   "05_sticker": {
+    "native_order_equal": true,
+    "paths_equal": true,
+    "labels_equal": true,
+    "n": 4992,
+    "batches": 78,
+    "last_batch": 64,
+    "drop_last": true,
+    "counts_ok": true
+   }
+  }
+ }
+}

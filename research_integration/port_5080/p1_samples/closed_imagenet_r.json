@@ -1,0 +1,18 @@
+{
+ "dataset": "imagenet_r",
+ "root": "/mnt/data_recovery/Dual Branch/data/ImageNet-R/imagenet-r",
+ "base_len": 30000,
+ "num_ex": 5000,
+ "drop_last": false,
+ "base_index_sha256": "0d046a95436b28241eab605ef6a9c7af7845fd0cb25c2c18d3aaa6eeee048b65",
+ "classes_in_list": 200,
+ "torch": "2.11.0+cu128",
+ "domains": {
+  "00_imagenet_r": {
+   "paths_sha256": "0fefd2cd346cd4a5163dffd691251fa93b48eb77da9fa80188a9c21c9be24e71",
+   "n": 5000,
+   "batches": 79,
+   "last_batch": 8
+  }
+ }
+}
