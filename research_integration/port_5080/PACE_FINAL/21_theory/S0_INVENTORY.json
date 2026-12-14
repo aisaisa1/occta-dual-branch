@@ -1,0 +1,290 @@
+{
+ "prereg_commit": "a9b1f7a",
+ "main": {
+  "imagenet_c|places365|1": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278864851
+  },
+  "imagenet_c|places365|2": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278863097
+  },
+  "imagenet_c|places365|3": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278833150
+  },
+  "imagenet_c|textures|1": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278639216
+  },
+  "imagenet_c|textures|2": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278604065
+  },
+  "imagenet_c|textures|3": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278633086
+  },
+  "imagenet_c|inaturalist|1": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278664853
+  },
+  "imagenet_c|inaturalist|2": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278742989
+  },
+  "imagenet_c|inaturalist|3": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278635056
+  },
+  "imagenet_c|sun|1": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278746315
+  },
+  "imagenet_c|sun|2": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278752922
+  },
+  "imagenet_c|sun|3": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278718182
+  },
+  "imagenet_c|ssb_hard|1": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278872307
+  },
+  "imagenet_c|ssb_hard|2": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278865832
+  },
+  "imagenet_c|ssb_hard|3": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278852769
+  },
+  "imagenet_c|ninco|1": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278833424
+  },
+  "imagenet_c|ninco|2": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278818715
+  },
+  "imagenet_c|ninco|3": {
+   "domains": 15,
+   "expected": 15,
+   "bytes": 278822716
+  },
+  "laion_c|places365|1": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111428581
+  },
+  "laion_c|places365|2": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111442071
+  },
+  "laion_c|places365|3": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111391002
+  },
+  "laion_c|textures|1": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111448798
+  },
+  "laion_c|textures|2": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111396677
+  },
+  "laion_c|textures|3": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111413076
+  },
+  "laion_c|inaturalist|1": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111432840
+  },
+  "laion_c|inaturalist|2": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111404057
+  },
+  "laion_c|inaturalist|3": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111378785
+  },
+  "laion_c|sun|1": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111396715
+  },
+  "laion_c|sun|2": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111419741
+  },
+  "laion_c|sun|3": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111403385
+  },
+  "laion_c|ssb_hard|1": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111438428
+  },
+  "laion_c|ssb_hard|2": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111439122
+  },
+  "laion_c|ssb_hard|3": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111439266
+  },
+  "laion_c|ninco|1": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111437893
+  },
+  "laion_c|ninco|2": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111391022
+  },
+  "laion_c|ninco|3": {
+   "domains": 6,
+   "expected": 6,
+   "bytes": 111401866
+  }
+ },
+ "e5a_seed1": {
+  "0.1|places365": 15,
+  "0.1|textures": 15,
+  "0.1|inaturalist": 15,
+  "0.1|sun": 15,
+  "0.1|ssb_hard": 15,
+  "0.1|ninco": 15,
+  "0.25|places365": 15,
+  "0.25|textures": 15,
+  "0.25|inaturalist": 15,
+  "0.25|sun": 15,
+  "0.25|ssb_hard": 15,
+  "0.25|ninco": 15,
+  "0.5|places365": 15,
+  "0.5|textures": 15,
+  "0.5|inaturalist": 15,
+  "0.5|sun": 15,
+  "0.5|ssb_hard": 15,
+  "0.5|ninco": 15,
+  "0.75|places365": 15,
+  "0.75|textures": 15,
+  "0.75|inaturalist": 15,
+  "0.75|sun": 15,
+  "0.75|ssb_hard": 15,
+  "0.75|ninco": 15,
+  "0.9|places365": 15,
+  "0.9|textures": 15,
+  "0.9|inaturalist": 15,
+  "0.9|sun": 15,
+  "0.9|ssb_hard": 15,
+  "0.9|ninco": 15
+ },
+ "closed": {
+  "ImageNet-C|1": "15/15",
+  "ImageNet-C|2": "15/15",
+  "ImageNet-C|3": "15/15",
+  "ImageNet-L|1": "6/6",
+  "ImageNet-L|2": "6/6",
+  "ImageNet-L|3": "6/6",
+  "ImageNet-A|1": "1/1",
+  "ImageNet-A|2": "1/1",
+  "ImageNet-A|3": "1/1",
+  "ImageNet-R|1": "1/1",
+  "ImageNet-R|2": "1/1",
+  "ImageNet-R|3": "1/1",
+  "ImageNet-Sketch|1": "1/1",
+  "ImageNet-Sketch|2": "1/1",
+  "ImageNet-Sketch|3": "1/1"
+ },
+ "missing": [],
+ "batch_index": "not stored; batch t = rows 64t..64t+63 of outputs.npz (stream order), the same convention as posthoc.K2G",
+ "arrays": "outputs.npz: logits (float16), labels (-1 = unknown), used (PO_LR routing mask, DOCO admission)",
+ "gates": {
+  "G-lin": {
+   "definition": "PREREG C.1 (float16 floor removed, raw <= 1.1e-4)",
+   "max_excess": 6.659820598508349e-06,
+   "max_raw": 0.00010137050913669743,
+   "domains_raw_above_1e-4": 225,
+   "domains": 378,
+   "max_abs_dS": 0.0012898408414390161,
+   "min_argmax_agreement": 0.9985977564102564,
+   "pass": true
+  },
+  "G-parity": {
+   "reference": "01_main/main_results_per_domain.csv arm M2 (F+K2)",
+   "domains": 378,
+   "max_abs_diff": {
+    "acc": 0.0,
+    "auroc": 2.842170943040401e-14,
+    "h": 2.842170943040401e-14
+   },
+   "pass": true
+  },
+  "G-pop": {
+   "per_domain_vs_posthoc_json": {
+    "P1": 2.842170943040401e-14,
+    "P2": 2.842170943040401e-14,
+    "P6": 2.842170943040401e-14,
+    "P7": 2.842170943040401e-14
+   },
+   "stream_means_vs_population_ablation_csv": {
+    "P1": 4.263256414560601e-14,
+    "P2": 1.4210854715202004e-14,
+    "P6": 1.4210854715202004e-14,
+    "P7": 1.4210854715202004e-14
+   },
+   "pass": true
+  },
+  "G-C1": {
+   "reference": "E11 C1 (mean-only, EMA, all samples)",
+   "max_abs_diff": 2.842170943040401e-14,
+   "pass": true
+  },
+  "G-math": {
+   "unit": [
+    "imagenet_c",
+    "places365",
+    1
+   ],
+   "lemma1_mean": 2.220446049250313e-16,
+   "lemma1_var": 7.216449660063518e-15,
+   "prop1a_rel": 1.0810294826746309e-10,
+   "pass": true
+  }
+ }
+}
