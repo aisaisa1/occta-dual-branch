@@ -52,3 +52,13 @@ Dasar: Source lokal sekitar 9 s per 5.000 gambar; domain closed DOCO sekitar 1 m
 | R3 | hanya kalau R1 menjelaskan gap: DOCO+P1, F, dan logit DINOv2 pada transform baru, 3 dataset × 3 seed | ~0,5–1 jam |
 
 R1 cukup untuk menguji hipotesis geometri. R3 akan mengubah protokol closed-set, jadi butuh amandemen dan keputusan peneliti.
+
+## 5. R1: aturan yang ditulis sebelum run (14 Des 2026, diizinkan peneliti)
+
+Diagnostik, tanpa adaptasi, tanpa pemilihan parameter. Source ViT-B/16 (checkpoint yang dipin), daftar sampel seed 1 Bagian 3
+(5.000 gambar per set, batch 64), IN-A / IN-R / IN-Sketch × {CenterCrop 224; Resize 256 bilinear + CenterCrop 224} × {tanpa norm; Normalize(0,5, 0,5)}.
+- Gate: sel CenterCrop + norm P1 mereproduksi 39,90 / 33,96 / 26,28 (|Δ| ≤ 0,05).
+- **Hipotesis geometri didukung** kalau Resize, pada salah satu pilihan normalisasi yang sama untuk ketiga set, membuat Source lokal berjarak ≤ 3 poin dari
+  makalah (28,1 / 43,6 / 46,6) di **ketiga** set. **Didukung sebagian** kalau Resize memperkecil |jarak| di ketiga set tetapi tidak semuanya ≤ 3 poin.
+  Selain itu: tidak didukung.
+- Hasil R1 tidak mengubah tabel mana pun. Perubahan protokol closed-set (R3) butuh amandemen dan keputusan peneliti.
