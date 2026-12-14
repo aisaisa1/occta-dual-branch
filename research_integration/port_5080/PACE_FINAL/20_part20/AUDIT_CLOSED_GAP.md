@@ -62,3 +62,21 @@ Diagnostik, tanpa adaptasi, tanpa pemilihan parameter. Source ViT-B/16 (checkpoi
   makalah (28,1 / 43,6 / 46,6) di **ketiga** set. **Didukung sebagian** kalau Resize memperkecil |jarak| di ketiga set tetapi tidak semuanya ≤ 3 poin.
   Selain itu: tidak didukung.
 - Hasil R1 tidak mengubah tabel mana pun. Perubahan protokol closed-set (R3) butuh amandemen dan keputusan peneliti.
+
+## 6. Hasil R1: hipotesis geometri **didukung**
+
+Gate PASS (selisih 0,00 di ketiga set). Waktu 102 s. Sumber: `closed_r1.json`, kode commit `09b8135`.
+
+| Source, ACC (%) | IN-A | IN-R | IN-Sketch |
+|---|---|---|---|
+| Makalah | 28,1 | 43,6 | 46,6 |
+| CenterCrop, tanpa norm (kode rilis) | 37,96 | 34,34 | 26,40 |
+| CenterCrop, P1 (protokol lokal) | 39,90 | 33,96 | 26,28 |
+| **Resize 256 + CenterCrop, tanpa norm** | **28,64** | **42,48** | **45,98** |
+| Resize 256 + CenterCrop, P1 | 31,08 | 42,04 | 45,58 |
+
+- Dengan Resize, Source lokal berjarak ≤ 1,2 poin dari makalah tanpa norm, dan ≤ 3,0 poin dengan P1. Angka makalah konsisten dengan
+  Resize 256 + CenterCrop tanpa normalisasi, sedangkan kode rilis hanya melakukan CenterCrop.
+- Normalisasi P1 hanya menggeser 0,1–2,4 poin di ketiga set ini; bukan penyebab utama.
+- Rata-rata 5 set Source lokal dengan Resize + P1 menjadi 36,1 (IN-C 55,16 dan IN-L 6,55 tetap), makalah 36,9.
+- Belum terjelaskan: IN-L (Source 6,55 vs 16,2). R1 hanya menguji Source; angka DOCO dan PACE dengan Resize belum diukur (R3).

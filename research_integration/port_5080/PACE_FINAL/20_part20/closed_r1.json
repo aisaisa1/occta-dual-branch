@@ -1,0 +1,47 @@
+{
+ "commit": "09b8135",
+ "seconds": 101.7570013999939,
+ "acc": {
+  "imagenet_a|crop|none": 37.96,
+  "imagenet_a|crop|P1": 39.900000000000006,
+  "imagenet_a|resize|none": 28.64,
+  "imagenet_a|resize|P1": 31.080000000000002,
+  "imagenet_r|crop|none": 34.339999999999996,
+  "imagenet_r|crop|P1": 33.96,
+  "imagenet_r|resize|none": 42.480000000000004,
+  "imagenet_r|resize|P1": 42.04,
+  "imagenet_sketch|crop|none": 26.400000000000002,
+  "imagenet_sketch|crop|P1": 26.279999999999998,
+  "imagenet_sketch|resize|none": 45.98,
+  "imagenet_sketch|resize|P1": 45.58
+ },
+ "gate_abs_diff": {
+  "imagenet_a": 7.105427357601002e-15,
+  "imagenet_r": 0.0,
+  "imagenet_sketch": 3.552713678800501e-15
+ },
+ "gate_pass": true,
+ "diff_to_paper": {
+  "crop|none": {
+   "imagenet_a": 9.86,
+   "imagenet_r": -9.260000000000005,
+   "imagenet_sketch": -20.2
+  },
+  "crop|P1": {
+   "imagenet_a": 11.800000000000004,
+   "imagenet_r": -9.64,
+   "imagenet_sketch": -20.320000000000004
+  },
+  "resize|none": {
+   "imagenet_a": 0.5399999999999991,
+   "imagenet_r": -1.1199999999999974,
+   "imagenet_sketch": -0.6200000000000045
+  },
+  "resize|P1": {
+   "imagenet_a": 2.9800000000000004,
+   "imagenet_r": -1.5600000000000023,
+   "imagenet_sketch": -1.0200000000000031
+  }
+ },
+ "verdict": "supported"
+}
