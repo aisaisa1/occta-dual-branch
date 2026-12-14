@@ -192,7 +192,7 @@ def ckpt(stage, u, fn):
             return json.loads(str(z["rows"])), {k: z[k] for k in z.files if k != "rows"}
     t = time.time(); rows, arr = fn(u)
     p.parent.mkdir(parents=True, exist_ok=True); q = p.with_suffix(".tmp.npz")
-    np.savez_compressed(q, rows=json.dumps(rows, default=float), **arr); os.replace(q, p)
+    np.savez_compressed(q, rows=json.dumps(rows, default=jd), **arr); os.replace(q, p)
     print(f"{time.strftime('%F %T')} {stage} {' '.join(map(str, u))} {time.time() - t:.0f}s load {os.getloadavg()[0]:.1f}", flush=True)
     return rows, arr
 
@@ -254,9 +254,13 @@ def sel(rows, streams, **kw):
     return [r for r in rows if r["stream"] in streams and all(r[k] == v for k, v in kw.items())]
 
 
+def jd(v):
+    return bool(v) if isinstance(v, np.bool_) else float(v)
+
+
 def dump(name, obj):
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(obj, indent=1, default=float) + "\n")
+    (OUT / name).write_text(json.dumps(obj, indent=1, default=jd) + "\n")
 
 
 def rd(p):
@@ -995,7 +999,7 @@ def main():
         OUT = Path(a.out); ROOT = OUT / "local"; CK = ROOT / "ckpt"
     OUT.mkdir(parents=True, exist_ok=True); t, l0 = time.time(), os.getloadavg()[0]; c = os.times()
     r = {"s0": s0, "c1": c1, "c2": c2, "c3": c3, "c7": c7, "c4": c4, "c5": c5, "c6": c6, "c8": c8, "c9": c9}[a.stage](units); e = os.times()
-    print(json.dumps(r, indent=1, default=float))
+    print(json.dumps(r, indent=1, default=jd))
     with open(OUT / "RUNLOG.tsv", "a") as f:
         f.write("\t".join(map(str, (time.strftime("%F %T"), a.stage, f"units={len(units)}", X.git_head(), f"wall_s={time.time() - t:.0f}", f"cpu_s={e.user + e.system - c.user - c.system:.0f}", f"load_before={l0:.1f}",
                                     f"load_after={os.getloadavg()[0]:.1f}"))) + "\n")
