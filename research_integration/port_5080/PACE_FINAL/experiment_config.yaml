@@ -85,3 +85,18 @@ amendment_A20_infra: >-
   BLAS thread; X5 resumes per stream, X6 per domain. An X5 stream cut by a crash restarts from its first domain because the
   native methods do not save their state; the cut attempt is kept in failures/ and never used. X5 wall times are measured while CPU
   stages run, so they are GPU-cost records and not efficiency measurements (those are X9 only).
+amendment_A20_closed_resize: >-
+  PART 20 closed-set R3, 2026-12-14, approved by the researcher after R1 and committed before any R3 run. Numbers already seen: the
+  whole Part 3 closed-set table (CenterCrop only) and R1 (Source, both geometries), so this is a protocol correction made after
+  results, not a blind choice. Reason: the released code crops 224 from images that are not 224 px in IN-A / IN-R / IN-Sketch, and R1
+  showed that Source matches the DOCO paper on these sets only with Resize 256 (within 1.2 points without normalisation).
+  Change: the ViT target transform of IN-A / IN-R / IN-Sketch becomes Resize(256, bilinear) + CenterCrop(224) + ToTensor + P1, for
+  every system alike. Unchanged: sample lists, order, batch 64 with the last batch of 8, checkpoint, source statistics and
+  prototypes, DOCO, PO_LR, K2, fusion, seeds 1-3, hyperparameters, and the DINOv2-L logits (its own official transform already has
+  Resize 256). IN-C and IN-L are not rerun: their images are stored at 224. Nothing is selected on R3.
+  Runs: Source (seed-free), DOCO+P1 (A0) and F (PO_LR), 3 sets x seeds 1-3. Gates: G0 the wrapper with the old crop gives the Part 3
+  IN-A cache bitwise; G1 Source equals R1 Resize+P1 within 0.05; G2 harness A0 seed 1 equals the new cache bitwise on 79 batches;
+  G3 IN-C, IN-L and DINOv2-L cells equal the old table exactly. A failed gate stops R3.
+  Reporting, fixed now and whatever the outcome: the R3 table becomes the closed-set table for the manuscript; the old table is kept
+  and cited as the released-code geometry. Both are shown in CLOSED_R3.md. Descriptive, no new confirmatory test, outside the Holm family.
+  Code: pace_final/part20_closed_r3.py, part20_r3_chain.sh, part20_r3_table.py. GPU: X6 is paused at a domain boundary while R3 runs.

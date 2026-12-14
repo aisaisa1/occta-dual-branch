@@ -80,3 +80,8 @@ Gate PASS (selisih 0,00 di ketiga set). Waktu 102 s. Sumber: `closed_r1.json`, k
 - Normalisasi P1 hanya menggeser 0,1–2,4 poin di ketiga set ini; bukan penyebab utama.
 - Rata-rata 5 set Source lokal dengan Resize + P1 menjadi 36,1 (IN-C 55,16 dan IN-L 6,55 tetap), makalah 36,9.
 - Belum terjelaskan: IN-L (Source 6,55 vs 16,2). R1 hanya menguji Source; angka DOCO dan PACE dengan Resize belum diukur (R3).
+
+## 7. R3 disetujui peneliti (14 Des 2026)
+
+Protokol, gate, dan aturan pelaporan ditulis sebelum run: `experiment_config.yaml`, `amendment_A20_closed_resize`. Logit DINOv2 tidak
+diulang karena transform resminya sudah memakai Resize 256 (§4 memperkirakan perlu diulang; itu keliru).
