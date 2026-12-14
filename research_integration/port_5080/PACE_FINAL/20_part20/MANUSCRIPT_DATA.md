@@ -122,7 +122,23 @@ Sumber: `25_efficiency_rerun/cost_online_blas1_summary.csv`; s/domain LAION-C da
 | DOCO+DINOv2 | 156.8 ± 1.5 | 125.4 ± 0.2 | 12.64 | 4.84 | 5.57 |
 | PACE penuh | 156.3 ± 1.1 | 126.4 ± 0.1 | 12.74 | 4.84 | 5.92 |
 
-## (d) Closed-set, ACC (%), rata-rata ± std 3 seed
+## (d) Closed-set, ACC (%), rata-rata ± std 3 seed — **pakai tabel ini** (R3, Resize 256 + CenterCrop di IN-A/R/Sketch)
+
+Sumber: `closed_r3.json` → `table3_per_seed`; penjelasan `CLOSED_R3.md`; amandemen `amendment_A20_closed_resize`.
+
+| sistem | IN-C | IN-A | IN-R | IN-Sketch | IN-L | **rata-rata 5** | rata-rata per seed (1, 2, 3) |
+|---|---|---|---|---|---|---|---|
+| DOCO+P1 | 65.00 ± 0.18 | 30.85 ± 0.03 | 44.13 ± 0.77 | 48.75 ± 0.29 | 24.28 ± 2.10 | 42.60 ± 0.63 | 41.88, 43.06, 42.86 |
+| PACE ViT-only (F+K2) | 65.73 ± 0.27 | 30.76 ± 0.35 | 45.91 ± 0.22 | 49.73 ± 0.44 | 26.69 ± 1.20 | 43.76 ± 0.32 | 43.49, 43.69, 44.12 |
+| DINOv2-only (beku) | 62.23 ± 0.00 | 52.20 ± 0.00 | 57.02 ± 0.00 | 59.24 ± 0.00 | 18.70 ± 0.00 | 49.88 ± 0.00 | 49.88, 49.88, 49.88 |
+| DOCO+DINOv2 | 70.22 ± 0.11 | 47.44 ± 0.07 | 54.70 ± 0.30 | 58.89 ± 0.36 | 26.92 ± 0.98 | 51.63 ± 0.24 | 51.39, 51.86, 51.66 |
+| PACE penuh | 70.33 ± 0.18 | 47.91 ± 0.16 | 57.09 ± 0.17 | 59.45 ± 0.07 | 28.28 ± 0.70 | 52.61 ± 0.14 | 52.47, 52.62, 52.76 |
+
+PACE penuh tertinggi di IN-C, IN-R, IN-Sketch, IN-L, dan rata-rata. Di IN-A, DINOv2-only lebih tinggi (52.20 vs 47.91). Di IN-R dan IN-Sketch selisih PACE atas DINOv2-only
+kecil (+0.07 dan +0.21; 3 seed, 1 domain, tanpa CI), jadi tulis "setara", bukan "lebih baik". DOCO+P1 (42.60) kini dekat dengan makalah DOCO (43.1), tetapi makalah
+tidak memakai P1 dan IN-L Source masih berbeda, jadi beri catatan kalau keduanya satu kolom.
+
+### (d-lama) Geometri kode rilis (CenterCrop 224 tanpa Resize), disimpan untuk perbandingan
 
 Sumber: `../TABLES_PART3_5080.json` → `table3_per_seed` (tabel: `../TABLES_PART3_5080.md`; protokol: `../PROTOCOL_CLOSED.md`, `../PART3_5080_PROMPT.md`).
 

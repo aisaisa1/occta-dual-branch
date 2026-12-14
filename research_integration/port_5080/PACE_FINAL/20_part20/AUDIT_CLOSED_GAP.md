@@ -85,3 +85,24 @@ Gate PASS (selisih 0,00 di ketiga set). Waktu 102 s. Sumber: `closed_r1.json`, k
 
 Protokol, gate, dan aturan pelaporan ditulis sebelum run: `experiment_config.yaml`, `amendment_A20_closed_resize`. Logit DINOv2 tidak
 diulang karena transform resminya sudah memakai Resize 256 (§4 memperkirakan perlu diulang; itu keliru).
+
+## 8. Hasil R3 (14 Des 2026)
+
+Gate G0-G3 PASS. 18/18 run (DOCO+P1 dan F, 3 set × 3 seed) COMPLETE, 0 gagal; GPU 41 menit (09:22-10:03, termasuk gate dan jeda). Tabel lengkap: `CLOSED_R3.md`.
+
+| ACC (%), 3 seed | IN-C | IN-A | IN-R | IN-Sketch | IN-L | rata-rata |
+|---|---|---|---|---|---|---|
+| DOCO, makalah | 60,6 | 31,7 | 47,4 | 49,5 | 26,3 | 43,1 |
+| DOCO+P1, Resize (R3) | 65,00 | 30,85 | 44,13 | 48,75 | 24,28 | **42,60** |
+| DOCO+P1, lama | 65,00 | 40,03 | 35,24 | 27,60 | 24,28 | 38,43 |
+| DINOv2-L beku | 62,23 | 52,20 | 57,02 | 59,24 | 18,70 | 49,88 |
+| DOCO+DINOv2, Resize | 70,22 | 47,44 | 54,70 | 58,89 | 26,92 | 51,63 |
+| PACE, Resize | 70,33 | 47,91 | 57,09 | 59,45 | 28,28 | **52,61** (lama 52,69) |
+
+- Gap rata-rata DOCO ke makalah turun dari −4,67 ke −0,50. Rata-rata yang dekat ini menutupi selisih berlawanan tanda: IN-C +4,40, IN-R −3,27, IN-L −2,02.
+- Selisih PACE − DOCO+P1 rata-rata turun dari +14,26 ke +10,01, karena baseline naik dan PACE hampir tetap.
+- PACE − DOCO+DINOv2: +0,98 (per seed +1,09 / +0,76 / +1,09), lebih tinggi di kelima kolom. Sebelumnya +1,18.
+- **Negatif:** di IN-A, PACE tetap di bawah DINOv2-L (−4,29) dan lebih rendah dari angka lamanya; F dan F+K2 sedikit di bawah DOCO+P1 (−0,19 dan −0,09).
+  Di IN-R dan IN-Sketch, PACE setara DINOv2-L (+0,07 dan +0,21; seed IN-R −0,12 / +0,14 / +0,20), bukan unggul jelas.
+- Teks naskah yang terdampak: `paper_icip/tab_main_combined.tex` (kolom closed), `paper_icip/sec_experiments_id.tex` (paragraf closed-set; kalimat "DINOv2-L
+  melampaui PACE di ketiga benchmark" kini hanya benar untuk IN-A), `paper_tables/TABLES_PACE_5080_paper.tex` (tab:closed). Belum diubah.
