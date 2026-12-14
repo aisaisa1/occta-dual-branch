@@ -14,7 +14,7 @@ O=research_integration/port_5080/PACE_FINAL/21_theory; L=$O/logs; mkdir -p $L
 log() { echo "$(date '+%F %T') $*" >> $L/chain.txt; }
 gate() {  # section 1: load and timing check before every stage
   while :; do
-    l=$(cut -d' ' -f1 /proc/loadavg); n=$(nproc)
+    l=$(cut -d' ' -f1 /proc/loadavg); n=$(nproc --all)  # plain nproc obeys OMP_NUM_THREADS
     if ps -eo args | grep -E '[p]ython.*(efficien|timing|bench)' > /dev/null; then log "WAIT timing job"; sleep 600; continue; fi
     awk -v l=$l -v n=$n 'BEGIN{exit !(l > n - 2)}' && { log "WAIT load $l nproc $n"; sleep 600; continue; }
     break
