@@ -183,3 +183,7 @@ dilaporkan terpisah. CO(0) tanpa EMA; raw = logit asli.
 # D. Amandemen
 
 (A21-0: lihat C.1.)
+
+**A21-1 (14 Des 2026, sebelum angka C1-C9 mana pun).** §4 R3 tidak menyebut grup. Karena R6 menaruh R3 near di uji tanda dan §3 melarang bootstrap stream untuk near,
+R3 (masuk Holm) dihitung pada **far-OOD**, sama seperti R1-R2. Nilai semua stream konfirmatori ditulis di sebelahnya, dan bila kesimpulannya berbeda hal itu ditulis di SUMMARY.
+Angka yang sudah terlihat: hanya yang tercantum di bagian B.
