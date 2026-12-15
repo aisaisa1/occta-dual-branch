@@ -1,0 +1,757 @@
+benchmark,stream,group,seed,domain_index,domain,logits,H_known_median,pmax_known_median,H_unknown_median,pmax_unknown_median
+imagenet_c,places365,far,1,0,gaussian_noise,raw F,0.368039107,0.575833288,0.578005031,0.301870505
+imagenet_c,places365,far,1,0,gaussian_noise,CO w0 (ORACLE),0.419356629,0.534428879,0.567686115,0.303905242
+imagenet_c,places365,far,1,1,shot_noise,raw F,0.335014418,0.635890119,0.587757512,0.302658648
+imagenet_c,places365,far,1,1,shot_noise,CO w0 (ORACLE),0.382405985,0.590817234,0.579394798,0.311707944
+imagenet_c,places365,far,1,2,impulse_noise,raw F,0.327269108,0.643470359,0.582030863,0.3075909
+imagenet_c,places365,far,1,2,impulse_noise,CO w0 (ORACLE),0.372165614,0.598968008,0.570788287,0.315297403
+imagenet_c,places365,far,1,3,defocus_blur,raw F,0.388181908,0.549525247,0.708031712,0.208844308
+imagenet_c,places365,far,1,3,defocus_blur,CO w0 (ORACLE),0.434107322,0.509610691,0.701595296,0.212675337
+imagenet_c,places365,far,1,4,glass_blur,raw F,0.392524429,0.543882039,0.636025642,0.266038022
+imagenet_c,places365,far,1,4,glass_blur,CO w0 (ORACLE),0.441006543,0.502637277,0.629677249,0.270957814
+imagenet_c,places365,far,1,5,motion_blur,raw F,0.345395533,0.612890644,0.621780155,0.282343738
+imagenet_c,places365,far,1,5,motion_blur,CO w0 (ORACLE),0.395411827,0.56745644,0.611887268,0.286048532
+imagenet_c,places365,far,1,6,zoom_blur,raw F,0.356094176,0.59656418,0.604386985,0.295097959
+imagenet_c,places365,far,1,6,zoom_blur,CO w0 (ORACLE),0.404477417,0.549879601,0.594776231,0.301561246
+imagenet_c,places365,far,1,7,snow,raw F,0.279996665,0.72744637,0.554877411,0.331509184
+imagenet_c,places365,far,1,7,snow,CO w0 (ORACLE),0.325235119,0.683706421,0.546427269,0.335210979
+imagenet_c,places365,far,1,8,frost,raw F,0.276189708,0.730346402,0.561370644,0.330598493
+imagenet_c,places365,far,1,8,frost,CO w0 (ORACLE),0.322548776,0.688190792,0.552192679,0.337974866
+imagenet_c,places365,far,1,9,fog,raw F,0.253998607,0.764451001,0.507330303,0.376506659
+imagenet_c,places365,far,1,9,fog,CO w0 (ORACLE),0.298807201,0.722554272,0.498260014,0.383709432
+imagenet_c,places365,far,1,10,brightness,raw F,0.200004847,0.836059474,0.454672528,0.438339333
+imagenet_c,places365,far,1,10,brightness,CO w0 (ORACLE),0.247458185,0.793775459,0.44696745,0.440962746
+imagenet_c,places365,far,1,11,contrast,raw F,0.294975756,0.691929851,0.537638759,0.34255651
+imagenet_c,places365,far,1,11,contrast,CO w0 (ORACLE),0.340437029,0.649321542,0.52426953,0.349353815
+imagenet_c,places365,far,1,12,elastic_transform,raw F,0.34223691,0.624879029,0.567257812,0.332668231
+imagenet_c,places365,far,1,12,elastic_transform,CO w0 (ORACLE),0.392815273,0.578776629,0.567320339,0.333489672
+imagenet_c,places365,far,1,13,pixelate,raw F,0.252051419,0.762147128,0.502794782,0.385687829
+imagenet_c,places365,far,1,13,pixelate,CO w0 (ORACLE),0.300950615,0.718433475,0.492603153,0.393157419
+imagenet_c,places365,far,1,14,jpeg_compression,raw F,0.255277116,0.757927443,0.512425531,0.379450833
+imagenet_c,places365,far,1,14,jpeg_compression,CO w0 (ORACLE),0.300154356,0.717483791,0.50415532,0.386042615
+imagenet_c,places365,far,2,0,gaussian_noise,raw F,0.352677997,0.598603631,0.567690318,0.307957658
+imagenet_c,places365,far,2,0,gaussian_noise,CO w0 (ORACLE),0.403615479,0.556776888,0.558309094,0.315115157
+imagenet_c,places365,far,2,1,shot_noise,raw F,0.333878038,0.632988319,0.597796977,0.295621516
+imagenet_c,places365,far,2,1,shot_noise,CO w0 (ORACLE),0.382869965,0.589510179,0.587954406,0.302035752
+imagenet_c,places365,far,2,2,impulse_noise,raw F,0.32824634,0.634828821,0.593498729,0.293513377
+imagenet_c,places365,far,2,2,impulse_noise,CO w0 (ORACLE),0.377134536,0.592987244,0.584244934,0.298115037
+imagenet_c,places365,far,2,3,defocus_blur,raw F,0.381939057,0.55231819,0.675014147,0.225025768
+imagenet_c,places365,far,2,3,defocus_blur,CO w0 (ORACLE),0.429184834,0.511751379,0.671598753,0.232020847
+imagenet_c,places365,far,2,4,glass_blur,raw F,0.404866563,0.530625235,0.643683186,0.26349484
+imagenet_c,places365,far,2,4,glass_blur,CO w0 (ORACLE),0.456044985,0.488162505,0.63405239,0.272961112
+imagenet_c,places365,far,2,5,motion_blur,raw F,0.356192732,0.597131041,0.600205928,0.295441749
+imagenet_c,places365,far,2,5,motion_blur,CO w0 (ORACLE),0.401096565,0.556054694,0.594006275,0.29954398
+imagenet_c,places365,far,2,6,zoom_blur,raw F,0.356250686,0.600079587,0.577688969,0.318205448
+imagenet_c,places365,far,2,6,zoom_blur,CO w0 (ORACLE),0.405581154,0.558849678,0.568101747,0.325296364
+imagenet_c,places365,far,2,7,snow,raw F,0.279907572,0.723488616,0.551879483,0.344504892
+imagenet_c,places365,far,2,7,snow,CO w0 (ORACLE),0.329163683,0.680149861,0.543326059,0.348869284
+imagenet_c,places365,far,2,8,frost,raw F,0.278933422,0.73305839,0.538542084,0.356124631
+imagenet_c,places365,far,2,8,frost,CO w0 (ORACLE),0.327036557,0.687139611,0.527014638,0.361354174
+imagenet_c,places365,far,2,9,fog,raw F,0.258982231,0.756204717,0.501541103,0.383990026
+imagenet_c,places365,far,2,9,fog,CO w0 (ORACLE),0.306077029,0.710832943,0.490166926,0.389483427
+imagenet_c,places365,far,2,10,brightness,raw F,0.20244544,0.83441262,0.446481853,0.440151866
+imagenet_c,places365,far,2,10,brightness,CO w0 (ORACLE),0.251690668,0.790524128,0.441487223,0.446140576
+imagenet_c,places365,far,2,11,contrast,raw F,0.287686576,0.70640551,0.54027605,0.3520764
+imagenet_c,places365,far,2,11,contrast,CO w0 (ORACLE),0.337092765,0.666351445,0.530036507,0.357975844
+imagenet_c,places365,far,2,12,elastic_transform,raw F,0.308964202,0.679015152,0.593998893,0.3039425
+imagenet_c,places365,far,2,12,elastic_transform,CO w0 (ORACLE),0.358232039,0.63324757,0.585153917,0.308372709
+imagenet_c,places365,far,2,13,pixelate,raw F,0.258250255,0.760426589,0.539343828,0.35922609
+imagenet_c,places365,far,2,13,pixelate,CO w0 (ORACLE),0.304093585,0.710931506,0.529845305,0.365939678
+imagenet_c,places365,far,2,14,jpeg_compression,raw F,0.258987747,0.7489511,0.541803557,0.351447447
+imagenet_c,places365,far,2,14,jpeg_compression,CO w0 (ORACLE),0.307513401,0.70929586,0.533976341,0.35717344
+imagenet_c,places365,far,3,0,gaussian_noise,raw F,0.368792971,0.577443469,0.561337072,0.311144416
+imagenet_c,places365,far,3,0,gaussian_noise,CO w0 (ORACLE),0.416482687,0.538463028,0.554312219,0.317283255
+imagenet_c,places365,far,3,1,shot_noise,raw F,0.329288822,0.632683387,0.571783641,0.321642254
+imagenet_c,places365,far,3,1,shot_noise,CO w0 (ORACLE),0.374590303,0.592672833,0.561104117,0.326156752
+imagenet_c,places365,far,3,2,impulse_noise,raw F,0.332040058,0.637222547,0.573952798,0.315570363
+imagenet_c,places365,far,3,2,impulse_noise,CO w0 (ORACLE),0.37664362,0.590146327,0.564967125,0.322429226
+imagenet_c,places365,far,3,3,defocus_blur,raw F,0.391140923,0.548107353,0.707023127,0.207102277
+imagenet_c,places365,far,3,3,defocus_blur,CO w0 (ORACLE),0.438919709,0.509309288,0.702261982,0.211189207
+imagenet_c,places365,far,3,4,glass_blur,raw F,0.388757711,0.557014782,0.635845813,0.263476948
+imagenet_c,places365,far,3,4,glass_blur,CO w0 (ORACLE),0.435425855,0.512839193,0.626511263,0.270455643
+imagenet_c,places365,far,3,5,motion_blur,raw F,0.366765023,0.590153008,0.639404588,0.260099348
+imagenet_c,places365,far,3,5,motion_blur,CO w0 (ORACLE),0.411796774,0.547650274,0.635136057,0.262093102
+imagenet_c,places365,far,3,6,zoom_blur,raw F,0.357470683,0.590617288,0.610725823,0.287068585
+imagenet_c,places365,far,3,6,zoom_blur,CO w0 (ORACLE),0.40664352,0.550125075,0.601179498,0.293249668
+imagenet_c,places365,far,3,7,snow,raw F,0.285554506,0.717086448,0.578412394,0.314009096
+imagenet_c,places365,far,3,7,snow,CO w0 (ORACLE),0.332753561,0.668004316,0.570379904,0.319864171
+imagenet_c,places365,far,3,8,frost,raw F,0.283163996,0.723326984,0.5449276,0.347123747
+imagenet_c,places365,far,3,8,frost,CO w0 (ORACLE),0.328320268,0.675772486,0.536089037,0.353011663
+imagenet_c,places365,far,3,9,fog,raw F,0.258685413,0.754957836,0.509807038,0.373206129
+imagenet_c,places365,far,3,9,fog,CO w0 (ORACLE),0.306794419,0.710157742,0.499837384,0.382798179
+imagenet_c,places365,far,3,10,brightness,raw F,0.201701462,0.833775154,0.45274184,0.439558468
+imagenet_c,places365,far,3,10,brightness,CO w0 (ORACLE),0.249879161,0.789462805,0.446205898,0.440326499
+imagenet_c,places365,far,3,11,contrast,raw F,0.297771515,0.691130639,0.542571452,0.346930712
+imagenet_c,places365,far,3,11,contrast,CO w0 (ORACLE),0.348295605,0.643538737,0.530834585,0.357123374
+imagenet_c,places365,far,3,12,elastic_transform,raw F,0.317334178,0.657246969,0.607879054,0.295556387
+imagenet_c,places365,far,3,12,elastic_transform,CO w0 (ORACLE),0.368824477,0.613603164,0.600261079,0.299762081
+imagenet_c,places365,far,3,13,pixelate,raw F,0.261648986,0.751098961,0.550604759,0.344275605
+imagenet_c,places365,far,3,13,pixelate,CO w0 (ORACLE),0.308803279,0.70734519,0.544524133,0.347298764
+imagenet_c,places365,far,3,14,jpeg_compression,raw F,0.260172914,0.750351332,0.532553831,0.360932673
+imagenet_c,places365,far,3,14,jpeg_compression,CO w0 (ORACLE),0.306194348,0.70677883,0.522427137,0.37053534
+imagenet_c,textures,far,1,0,gaussian_noise,raw F,0.364508061,0.575400239,0.628186767,0.258676513
+imagenet_c,textures,far,1,0,gaussian_noise,CO w0 (ORACLE),0.414162773,0.535821736,0.620828142,0.263608844
+imagenet_c,textures,far,1,1,shot_noise,raw F,0.322906826,0.645873411,0.682085217,0.226278533
+imagenet_c,textures,far,1,1,shot_noise,CO w0 (ORACLE),0.370358492,0.601127455,0.673197337,0.233655502
+imagenet_c,textures,far,1,2,impulse_noise,raw F,0.31882991,0.65043177,0.740668585,0.180787142
+imagenet_c,textures,far,1,2,impulse_noise,CO w0 (ORACLE),0.36889338,0.607048983,0.728771519,0.18778783
+imagenet_c,textures,far,1,3,defocus_blur,raw F,0.396826472,0.540644339,0.728636093,0.191065706
+imagenet_c,textures,far,1,3,defocus_blur,CO w0 (ORACLE),0.446817101,0.495252563,0.717980699,0.197314945
+imagenet_c,textures,far,1,4,glass_blur,raw F,0.427517352,0.498803429,0.718208824,0.199436645
+imagenet_c,textures,far,1,4,glass_blur,CO w0 (ORACLE),0.481435737,0.456067361,0.706006901,0.209210737
+imagenet_c,textures,far,1,5,motion_blur,raw F,0.356197166,0.605878118,0.699741312,0.221008756
+imagenet_c,textures,far,1,5,motion_blur,CO w0 (ORACLE),0.406912231,0.561655592,0.685278588,0.229687332
+imagenet_c,textures,far,1,6,zoom_blur,raw F,0.359601815,0.592420506,0.695605685,0.236051995
+imagenet_c,textures,far,1,6,zoom_blur,CO w0 (ORACLE),0.409781335,0.553835098,0.68640952,0.241481157
+imagenet_c,textures,far,1,7,snow,raw F,0.289155357,0.710457019,0.676918863,0.23238132
+imagenet_c,textures,far,1,7,snow,CO w0 (ORACLE),0.336703096,0.668050973,0.667941878,0.238351418
+imagenet_c,textures,far,1,8,frost,raw F,0.278094197,0.7270128,0.668416719,0.248364509
+imagenet_c,textures,far,1,8,frost,CO w0 (ORACLE),0.325150765,0.683185902,0.662414825,0.25560961
+imagenet_c,textures,far,1,9,fog,raw F,0.248015668,0.769374949,0.621185433,0.285572547
+imagenet_c,textures,far,1,9,fog,CO w0 (ORACLE),0.296022721,0.726601924,0.609795524,0.295325472
+imagenet_c,textures,far,1,10,brightness,raw F,0.203425427,0.831677833,0.524771542,0.370775266
+imagenet_c,textures,far,1,10,brightness,CO w0 (ORACLE),0.251525415,0.790626901,0.517383196,0.381804193
+imagenet_c,textures,far,1,11,contrast,raw F,0.289818804,0.704971873,0.642235699,0.265907791
+imagenet_c,textures,far,1,11,contrast,CO w0 (ORACLE),0.3375179,0.663684326,0.635773356,0.268488008
+imagenet_c,textures,far,1,12,elastic_transform,raw F,0.338670987,0.629984352,0.656625913,0.261031165
+imagenet_c,textures,far,1,12,elastic_transform,CO w0 (ORACLE),0.390785203,0.582503942,0.651875724,0.264317644
+imagenet_c,textures,far,1,13,pixelate,raw F,0.259983808,0.750828719,0.607692501,0.292442235
+imagenet_c,textures,far,1,13,pixelate,CO w0 (ORACLE),0.30917409,0.707678262,0.599368506,0.300984748
+imagenet_c,textures,far,1,14,jpeg_compression,raw F,0.263335061,0.746123121,0.587542921,0.31088532
+imagenet_c,textures,far,1,14,jpeg_compression,CO w0 (ORACLE),0.310794289,0.704908457,0.575878591,0.320371903
+imagenet_c,textures,far,2,0,gaussian_noise,raw F,0.348487343,0.604698948,0.586955534,0.302668227
+imagenet_c,textures,far,2,0,gaussian_noise,CO w0 (ORACLE),0.39690254,0.560501925,0.575354463,0.311400978
+imagenet_c,textures,far,2,1,shot_noise,raw F,0.326608126,0.648191042,0.637255907,0.262390853
+imagenet_c,textures,far,2,1,shot_noise,CO w0 (ORACLE),0.374579167,0.605858621,0.62673008,0.268768255
+imagenet_c,textures,far,2,2,impulse_noise,raw F,0.323520695,0.647828831,0.650996614,0.249928178
+imagenet_c,textures,far,2,2,impulse_noise,CO w0 (ORACLE),0.372487608,0.607078864,0.641370141,0.259226917
+imagenet_c,textures,far,2,3,defocus_blur,raw F,0.401497507,0.533797269,0.752556836,0.173280125
+imagenet_c,textures,far,2,3,defocus_blur,CO w0 (ORACLE),0.44991848,0.494946689,0.744440179,0.177072052
+imagenet_c,textures,far,2,4,glass_blur,raw F,0.43360564,0.504819291,0.715601726,0.207047222
+imagenet_c,textures,far,2,4,glass_blur,CO w0 (ORACLE),0.484531226,0.463716582,0.702448242,0.212911722
+imagenet_c,textures,far,2,5,motion_blur,raw F,0.364580365,0.591843604,0.719905944,0.207358637
+imagenet_c,textures,far,2,5,motion_blur,CO w0 (ORACLE),0.414607457,0.545702479,0.706628687,0.214513972
+imagenet_c,textures,far,2,6,zoom_blur,raw F,0.360554812,0.591121792,0.728389352,0.202615951
+imagenet_c,textures,far,2,6,zoom_blur,CO w0 (ORACLE),0.40854981,0.550616684,0.716846634,0.212273257
+imagenet_c,textures,far,2,7,snow,raw F,0.288480325,0.713185122,0.713726057,0.205448287
+imagenet_c,textures,far,2,7,snow,CO w0 (ORACLE),0.335097221,0.667374627,0.709960253,0.209039608
+imagenet_c,textures,far,2,8,frost,raw F,0.285504501,0.718736862,0.664465543,0.245446673
+imagenet_c,textures,far,2,8,frost,CO w0 (ORACLE),0.333869718,0.674199896,0.657560065,0.251105785
+imagenet_c,textures,far,2,9,fog,raw F,0.260108087,0.759520309,0.670198401,0.239431653
+imagenet_c,textures,far,2,9,fog,CO w0 (ORACLE),0.306577108,0.713835533,0.66300169,0.245725479
+imagenet_c,textures,far,2,10,brightness,raw F,0.203806812,0.832029112,0.557814688,0.343557459
+imagenet_c,textures,far,2,10,brightness,CO w0 (ORACLE),0.250818476,0.789238475,0.54939646,0.346630016
+imagenet_c,textures,far,2,11,contrast,raw F,0.293025306,0.703290859,0.653571944,0.255724148
+imagenet_c,textures,far,2,11,contrast,CO w0 (ORACLE),0.340589408,0.657624348,0.641246718,0.265163092
+imagenet_c,textures,far,2,12,elastic_transform,raw F,0.317298482,0.66278884,0.66049958,0.25747753
+imagenet_c,textures,far,2,12,elastic_transform,CO w0 (ORACLE),0.370178863,0.61737297,0.653923436,0.262798654
+imagenet_c,textures,far,2,13,pixelate,raw F,0.263777061,0.751525772,0.620406967,0.290231502
+imagenet_c,textures,far,2,13,pixelate,CO w0 (ORACLE),0.313081428,0.705854209,0.604610721,0.30034189
+imagenet_c,textures,far,2,14,jpeg_compression,raw F,0.269628872,0.736834174,0.612194071,0.296537846
+imagenet_c,textures,far,2,14,jpeg_compression,CO w0 (ORACLE),0.31729893,0.695827923,0.602408976,0.303523595
+imagenet_c,textures,far,3,0,gaussian_noise,raw F,0.361141673,0.581156452,0.677798631,0.218771848
+imagenet_c,textures,far,3,0,gaussian_noise,CO w0 (ORACLE),0.409319854,0.536373203,0.671284156,0.222019259
+imagenet_c,textures,far,3,1,shot_noise,raw F,0.332381198,0.631166622,0.759262243,0.164512304
+imagenet_c,textures,far,3,1,shot_noise,CO w0 (ORACLE),0.379058204,0.590591668,0.753521841,0.168821967
+imagenet_c,textures,far,3,2,impulse_noise,raw F,0.334375073,0.634262948,0.786102245,0.151991649
+imagenet_c,textures,far,3,2,impulse_noise,CO w0 (ORACLE),0.381287293,0.587910148,0.775320979,0.159652178
+imagenet_c,textures,far,3,3,defocus_blur,raw F,0.393901177,0.547611165,0.718891351,0.192612765
+imagenet_c,textures,far,3,3,defocus_blur,CO w0 (ORACLE),0.444968319,0.501533844,0.706707775,0.199501306
+imagenet_c,textures,far,3,4,glass_blur,raw F,0.427665641,0.505928151,0.689819805,0.223408635
+imagenet_c,textures,far,3,4,glass_blur,CO w0 (ORACLE),0.478211873,0.463520684,0.679374315,0.231163392
+imagenet_c,textures,far,3,5,motion_blur,raw F,0.348088401,0.616279182,0.669094257,0.246304717
+imagenet_c,textures,far,3,5,motion_blur,CO w0 (ORACLE),0.397510921,0.571791236,0.655482027,0.253713766
+imagenet_c,textures,far,3,6,zoom_blur,raw F,0.357099866,0.591157891,0.694690716,0.23734917
+imagenet_c,textures,far,3,6,zoom_blur,CO w0 (ORACLE),0.410250302,0.552197312,0.686943177,0.240944892
+imagenet_c,textures,far,3,7,snow,raw F,0.29317958,0.705380587,0.682435099,0.224905681
+imagenet_c,textures,far,3,7,snow,CO w0 (ORACLE),0.33979438,0.658799616,0.678666623,0.228641527
+imagenet_c,textures,far,3,8,frost,raw F,0.296701798,0.704825513,0.639845104,0.263217595
+imagenet_c,textures,far,3,8,frost,CO w0 (ORACLE),0.344524902,0.658302484,0.635968006,0.268998806
+imagenet_c,textures,far,3,9,fog,raw F,0.261057878,0.758392312,0.638586619,0.264307756
+imagenet_c,textures,far,3,9,fog,CO w0 (ORACLE),0.307674859,0.714797405,0.624725056,0.272825583
+imagenet_c,textures,far,3,10,brightness,raw F,0.208023439,0.827930606,0.559248624,0.343004603
+imagenet_c,textures,far,3,10,brightness,CO w0 (ORACLE),0.255538784,0.785432523,0.551362623,0.347901608
+imagenet_c,textures,far,3,11,contrast,raw F,0.293540006,0.6949436,0.6266165,0.268562424
+imagenet_c,textures,far,3,11,contrast,CO w0 (ORACLE),0.338983743,0.648798134,0.616588519,0.278267696
+imagenet_c,textures,far,3,12,elastic_transform,raw F,0.321748726,0.655660879,0.670185745,0.248272105
+imagenet_c,textures,far,3,12,elastic_transform,CO w0 (ORACLE),0.373199013,0.605485584,0.668480063,0.250340784
+imagenet_c,textures,far,3,13,pixelate,raw F,0.262991127,0.746252164,0.592361536,0.301763833
+imagenet_c,textures,far,3,13,pixelate,CO w0 (ORACLE),0.314376101,0.702914259,0.582996163,0.307914634
+imagenet_c,textures,far,3,14,jpeg_compression,raw F,0.266246348,0.739190426,0.60508629,0.300363534
+imagenet_c,textures,far,3,14,jpeg_compression,CO w0 (ORACLE),0.313062742,0.699597182,0.594203826,0.309798779
+imagenet_c,inaturalist,far,1,0,gaussian_noise,raw F,0.378304946,0.567930787,0.854687731,0.0832748035
+imagenet_c,inaturalist,far,1,0,gaussian_noise,CO w0 (ORACLE),0.423029524,0.529661323,0.845191283,0.0886598979
+imagenet_c,inaturalist,far,1,1,shot_noise,raw F,0.330297715,0.640271789,0.945861814,0.0343321226
+imagenet_c,inaturalist,far,1,1,shot_noise,CO w0 (ORACLE),0.376581336,0.599917088,0.940175358,0.0367022894
+imagenet_c,inaturalist,far,1,2,impulse_noise,raw F,0.32868529,0.641284968,0.946731913,0.032781542
+imagenet_c,inaturalist,far,1,2,impulse_noise,CO w0 (ORACLE),0.37587458,0.599524146,0.941206115,0.0351388734
+imagenet_c,inaturalist,far,1,3,defocus_blur,raw F,0.410448051,0.528787205,0.983856095,0.007260737
+imagenet_c,inaturalist,far,1,3,defocus_blur,CO w0 (ORACLE),0.455498028,0.486291081,0.980966366,0.00776003739
+imagenet_c,inaturalist,far,1,4,glass_blur,raw F,0.422392582,0.509027748,0.975017892,0.0112733661
+imagenet_c,inaturalist,far,1,4,glass_blur,CO w0 (ORACLE),0.472070648,0.469357994,0.970580126,0.0122315329
+imagenet_c,inaturalist,far,1,5,motion_blur,raw F,0.370793914,0.583769862,0.975731729,0.011772184
+imagenet_c,inaturalist,far,1,5,motion_blur,CO w0 (ORACLE),0.418963451,0.538137121,0.971859131,0.012371317
+imagenet_c,inaturalist,far,1,6,zoom_blur,raw F,0.360413652,0.590947375,0.980340573,0.0113839454
+imagenet_c,inaturalist,far,1,6,zoom_blur,CO w0 (ORACLE),0.411442311,0.548925948,0.976685173,0.0121167
+imagenet_c,inaturalist,far,1,7,snow,raw F,0.289746142,0.7114773,0.962566696,0.022083901
+imagenet_c,inaturalist,far,1,7,snow,CO w0 (ORACLE),0.335069029,0.667137892,0.957965854,0.0239540467
+imagenet_c,inaturalist,far,1,8,frost,raw F,0.287410707,0.714176674,0.932915162,0.0441075114
+imagenet_c,inaturalist,far,1,8,frost,CO w0 (ORACLE),0.335368588,0.672371472,0.926002282,0.0482460145
+imagenet_c,inaturalist,far,1,9,fog,raw F,0.254122248,0.766216077,0.935709116,0.0403726105
+imagenet_c,inaturalist,far,1,9,fog,CO w0 (ORACLE),0.299076062,0.723841033,0.930278278,0.042775826
+imagenet_c,inaturalist,far,1,10,brightness,raw F,0.206527463,0.83041801,0.9397614,0.0356315574
+imagenet_c,inaturalist,far,1,10,brightness,CO w0 (ORACLE),0.254058678,0.788303466,0.93538247,0.0377873462
+imagenet_c,inaturalist,far,1,11,contrast,raw F,0.297795669,0.695109388,0.915558179,0.0533521014
+imagenet_c,inaturalist,far,1,11,contrast,CO w0 (ORACLE),0.342385978,0.652368039,0.908401653,0.0565114655
+imagenet_c,inaturalist,far,1,12,elastic_transform,raw F,0.332110663,0.643258813,0.969643725,0.0179874178
+imagenet_c,inaturalist,far,1,12,elastic_transform,CO w0 (ORACLE),0.385152501,0.600048393,0.964980239,0.019373766
+imagenet_c,inaturalist,far,1,13,pixelate,raw F,0.271423524,0.744170087,0.958790259,0.0237873238
+imagenet_c,inaturalist,far,1,13,pixelate,CO w0 (ORACLE),0.320331381,0.700142425,0.954231741,0.0255220182
+imagenet_c,inaturalist,far,1,14,jpeg_compression,raw F,0.271027298,0.745293761,0.949386499,0.0289978996
+imagenet_c,inaturalist,far,1,14,jpeg_compression,CO w0 (ORACLE),0.318475162,0.699718705,0.94463031,0.0314154145
+imagenet_c,inaturalist,far,2,0,gaussian_noise,raw F,0.368486617,0.574819244,0.768431956,0.144884485
+imagenet_c,inaturalist,far,2,0,gaussian_noise,CO w0 (ORACLE),0.421207707,0.533506473,0.756881234,0.149907424
+imagenet_c,inaturalist,far,2,1,shot_noise,raw F,0.339998298,0.627737895,0.902987802,0.0653375843
+imagenet_c,inaturalist,far,2,1,shot_noise,CO w0 (ORACLE),0.385868453,0.584266741,0.892805549,0.0690129902
+imagenet_c,inaturalist,far,2,2,impulse_noise,raw F,0.329637199,0.638077924,0.942411281,0.0368597768
+imagenet_c,inaturalist,far,2,2,impulse_noise,CO w0 (ORACLE),0.378231405,0.591051856,0.93580712,0.0400384008
+imagenet_c,inaturalist,far,2,3,defocus_blur,raw F,0.398646913,0.537542737,0.985443827,0.00703497354
+imagenet_c,inaturalist,far,2,3,defocus_blur,CO w0 (ORACLE),0.445041508,0.501240052,0.982415954,0.00755058597
+imagenet_c,inaturalist,far,2,4,glass_blur,raw F,0.399594939,0.546278891,0.979708509,0.0101001219
+imagenet_c,inaturalist,far,2,4,glass_blur,CO w0 (ORACLE),0.446578436,0.50085775,0.976278734,0.0109574984
+imagenet_c,inaturalist,far,2,5,motion_blur,raw F,0.359969612,0.601380427,0.977826179,0.0107262914
+imagenet_c,inaturalist,far,2,5,motion_blur,CO w0 (ORACLE),0.408569421,0.559272238,0.974340962,0.0115234076
+imagenet_c,inaturalist,far,2,6,zoom_blur,raw F,0.351218328,0.606474373,0.981758274,0.0097857648
+imagenet_c,inaturalist,far,2,6,zoom_blur,CO w0 (ORACLE),0.400546499,0.565426601,0.978171341,0.0106065445
+imagenet_c,inaturalist,far,2,7,snow,raw F,0.28558635,0.716412914,0.969723801,0.0175214257
+imagenet_c,inaturalist,far,2,7,snow,CO w0 (ORACLE),0.333515758,0.675153255,0.965604727,0.0188329225
+imagenet_c,inaturalist,far,2,8,frost,raw F,0.280839796,0.723033238,0.95162309,0.0313021143
+imagenet_c,inaturalist,far,2,8,frost,CO w0 (ORACLE),0.328314163,0.679150709,0.946426252,0.0338502529
+imagenet_c,inaturalist,far,2,9,fog,raw F,0.252008081,0.774649868,0.891760828,0.0714069894
+imagenet_c,inaturalist,far,2,9,fog,CO w0 (ORACLE),0.29809883,0.731328815,0.884522661,0.0755950783
+imagenet_c,inaturalist,far,2,10,brightness,raw F,0.210402099,0.826940264,0.925506199,0.0459330474
+imagenet_c,inaturalist,far,2,10,brightness,CO w0 (ORACLE),0.257927581,0.783380778,0.919236934,0.04888779
+imagenet_c,inaturalist,far,2,11,contrast,raw F,0.303268586,0.676701081,0.940357708,0.0370267611
+imagenet_c,inaturalist,far,2,11,contrast,CO w0 (ORACLE),0.35243321,0.631626994,0.935684159,0.0387027356
+imagenet_c,inaturalist,far,2,12,elastic_transform,raw F,0.325523428,0.650830116,0.971760784,0.0168847875
+imagenet_c,inaturalist,far,2,12,elastic_transform,CO w0 (ORACLE),0.378002268,0.604130518,0.967133974,0.0179899189
+imagenet_c,inaturalist,far,2,13,pixelate,raw F,0.264173141,0.750412219,0.967299044,0.0178431015
+imagenet_c,inaturalist,far,2,13,pixelate,CO w0 (ORACLE),0.31115683,0.70779602,0.963453827,0.0187960212
+imagenet_c,inaturalist,far,2,14,jpeg_compression,raw F,0.271106282,0.74157054,0.972722344,0.014983544
+imagenet_c,inaturalist,far,2,14,jpeg_compression,CO w0 (ORACLE),0.319561862,0.695518735,0.969634157,0.0160348349
+imagenet_c,inaturalist,far,3,0,gaussian_noise,raw F,0.379785342,0.564934271,0.76906625,0.131018425
+imagenet_c,inaturalist,far,3,0,gaussian_noise,CO w0 (ORACLE),0.430425349,0.524402673,0.757967179,0.136522264
+imagenet_c,inaturalist,far,3,1,shot_noise,raw F,0.33917421,0.623269197,0.942707481,0.0342884328
+imagenet_c,inaturalist,far,3,1,shot_noise,CO w0 (ORACLE),0.388335842,0.577573597,0.935962073,0.0372433021
+imagenet_c,inaturalist,far,3,2,impulse_noise,raw F,0.340743502,0.623704447,0.949792625,0.0306732402
+imagenet_c,inaturalist,far,3,2,impulse_noise,CO w0 (ORACLE),0.387707274,0.579486763,0.94403421,0.0329420397
+imagenet_c,inaturalist,far,3,3,defocus_blur,raw F,0.414638564,0.515481381,0.980042335,0.00991900842
+imagenet_c,inaturalist,far,3,3,defocus_blur,CO w0 (ORACLE),0.465016265,0.475184371,0.976869842,0.0105612204
+imagenet_c,inaturalist,far,3,4,glass_blur,raw F,0.428456867,0.502244157,0.977372925,0.0103811631
+imagenet_c,inaturalist,far,3,4,glass_blur,CO w0 (ORACLE),0.477012515,0.458323783,0.973437259,0.0111730022
+imagenet_c,inaturalist,far,3,5,motion_blur,raw F,0.365795574,0.593611608,0.969485346,0.01457356
+imagenet_c,inaturalist,far,3,5,motion_blur,CO w0 (ORACLE),0.413645034,0.547683216,0.96559234,0.0158846455
+imagenet_c,inaturalist,far,3,6,zoom_blur,raw F,0.356178578,0.594558617,0.98140691,0.00968069711
+imagenet_c,inaturalist,far,3,6,zoom_blur,CO w0 (ORACLE),0.4068924,0.555288584,0.978429109,0.0102769621
+imagenet_c,inaturalist,far,3,7,snow,raw F,0.292061875,0.709279934,0.955365043,0.0252730443
+imagenet_c,inaturalist,far,3,7,snow,CO w0 (ORACLE),0.340900254,0.663403992,0.950749254,0.0273887688
+imagenet_c,inaturalist,far,3,8,frost,raw F,0.293230736,0.709262714,0.911610303,0.0579780813
+imagenet_c,inaturalist,far,3,8,frost,CO w0 (ORACLE),0.34312659,0.662254208,0.904682774,0.0619681185
+imagenet_c,inaturalist,far,3,9,fog,raw F,0.260768621,0.759212945,0.901424395,0.0624614895
+imagenet_c,inaturalist,far,3,9,fog,CO w0 (ORACLE),0.308539212,0.716808758,0.895476094,0.0661124209
+imagenet_c,inaturalist,far,3,10,brightness,raw F,0.210584501,0.826740503,0.918675439,0.0464499425
+imagenet_c,inaturalist,far,3,10,brightness,CO w0 (ORACLE),0.260025258,0.782810934,0.913706492,0.0483204766
+imagenet_c,inaturalist,far,3,11,contrast,raw F,0.307856028,0.683544835,0.920877114,0.0464110932
+imagenet_c,inaturalist,far,3,11,contrast,CO w0 (ORACLE),0.357423755,0.637932697,0.916305859,0.0481109468
+imagenet_c,inaturalist,far,3,12,elastic_transform,raw F,0.329987627,0.64572191,0.955695242,0.0273430477
+imagenet_c,inaturalist,far,3,12,elastic_transform,CO w0 (ORACLE),0.382983736,0.600580696,0.95021637,0.0297532527
+imagenet_c,inaturalist,far,3,13,pixelate,raw F,0.272171794,0.745259163,0.948100252,0.028497122
+imagenet_c,inaturalist,far,3,13,pixelate,CO w0 (ORACLE),0.320265198,0.700619063,0.943376156,0.031026298
+imagenet_c,inaturalist,far,3,14,jpeg_compression,raw F,0.272746638,0.741630314,0.943732818,0.0322968523
+imagenet_c,inaturalist,far,3,14,jpeg_compression,CO w0 (ORACLE),0.322086026,0.696044458,0.938814213,0.0343699806
+imagenet_c,sun,far,1,0,gaussian_noise,raw F,0.360889223,0.58295996,0.673038188,0.222603933
+imagenet_c,sun,far,1,0,gaussian_noise,CO w0 (ORACLE),0.406780182,0.541702592,0.647404147,0.245533556
+imagenet_c,sun,far,1,1,shot_noise,raw F,0.316070707,0.656266061,0.738725946,0.176875937
+imagenet_c,sun,far,1,1,shot_noise,CO w0 (ORACLE),0.363116059,0.61721865,0.709849766,0.197186187
+imagenet_c,sun,far,1,2,impulse_noise,raw F,0.312591,0.652106165,0.762678394,0.164190843
+imagenet_c,sun,far,1,2,impulse_noise,CO w0 (ORACLE),0.358804568,0.610032624,0.732823443,0.183679465
+imagenet_c,sun,far,1,3,defocus_blur,raw F,0.38565421,0.542034206,0.956190285,0.0297820142
+imagenet_c,sun,far,1,3,defocus_blur,CO w0 (ORACLE),0.434355057,0.506070237,0.947446362,0.0345181422
+imagenet_c,sun,far,1,4,glass_blur,raw F,0.399558248,0.530384094,0.913147865,0.0610308643
+imagenet_c,sun,far,1,4,glass_blur,CO w0 (ORACLE),0.449153962,0.488840101,0.896569769,0.0708723712
+imagenet_c,sun,far,1,5,motion_blur,raw F,0.336509497,0.628773024,0.874258676,0.0857072948
+imagenet_c,sun,far,1,5,motion_blur,CO w0 (ORACLE),0.38343928,0.586028616,0.850505398,0.0991547369
+imagenet_c,sun,far,1,6,zoom_blur,raw F,0.338199608,0.620726039,0.872569978,0.0910439869
+imagenet_c,sun,far,1,6,zoom_blur,CO w0 (ORACLE),0.387697357,0.572590859,0.853005294,0.102536644
+imagenet_c,sun,far,1,7,snow,raw F,0.269166021,0.731381424,0.795873112,0.145441299
+imagenet_c,sun,far,1,7,snow,CO w0 (ORACLE),0.31684681,0.687030677,0.76948642,0.159076918
+imagenet_c,sun,far,1,8,frost,raw F,0.267793962,0.738907379,0.722463101,0.201120172
+imagenet_c,sun,far,1,8,frost,CO w0 (ORACLE),0.313788408,0.697372582,0.694578377,0.22235963
+imagenet_c,sun,far,1,9,fog,raw F,0.247355242,0.769319427,0.660637895,0.247449443
+imagenet_c,sun,far,1,9,fog,CO w0 (ORACLE),0.292384955,0.728583432,0.625124355,0.270759027
+imagenet_c,sun,far,1,10,brightness,raw F,0.195060191,0.838287925,0.693296843,0.236032009
+imagenet_c,sun,far,1,10,brightness,CO w0 (ORACLE),0.242439138,0.797180007,0.653673846,0.264193476
+imagenet_c,sun,far,1,11,contrast,raw F,0.290049027,0.698803413,0.664946724,0.233602142
+imagenet_c,sun,far,1,11,contrast,CO w0 (ORACLE),0.333839958,0.652750864,0.630621523,0.257114233
+imagenet_c,sun,far,1,12,elastic_transform,raw F,0.319702066,0.652070989,0.693631447,0.222063026
+imagenet_c,sun,far,1,12,elastic_transform,CO w0 (ORACLE),0.371603335,0.603298897,0.661033268,0.244646171
+imagenet_c,sun,far,1,13,pixelate,raw F,0.25097168,0.753730148,0.767932682,0.173192476
+imagenet_c,sun,far,1,13,pixelate,CO w0 (ORACLE),0.298083369,0.7128036,0.733877868,0.19018039
+imagenet_c,sun,far,1,14,jpeg_compression,raw F,0.259447686,0.743536546,0.766146465,0.166808869
+imagenet_c,sun,far,1,14,jpeg_compression,CO w0 (ORACLE),0.30548296,0.702865161,0.734513363,0.187354796
+imagenet_c,sun,far,2,0,gaussian_noise,raw F,0.344595596,0.597447116,0.694534275,0.208562257
+imagenet_c,sun,far,2,0,gaussian_noise,CO w0 (ORACLE),0.393382961,0.556938054,0.667714825,0.224773794
+imagenet_c,sun,far,2,1,shot_noise,raw F,0.320080047,0.648474249,0.790846209,0.14021935
+imagenet_c,sun,far,2,1,shot_noise,CO w0 (ORACLE),0.365524597,0.605872719,0.764423112,0.155070338
+imagenet_c,sun,far,2,2,impulse_noise,raw F,0.320428222,0.650679104,0.805222854,0.130110379
+imagenet_c,sun,far,2,2,impulse_noise,CO w0 (ORACLE),0.367540262,0.608840085,0.782461093,0.141739601
+imagenet_c,sun,far,2,3,defocus_blur,raw F,0.364814589,0.569730339,0.912063393,0.0619099077
+imagenet_c,sun,far,2,3,defocus_blur,CO w0 (ORACLE),0.41319208,0.527767108,0.897338423,0.0718386126
+imagenet_c,sun,far,2,4,glass_blur,raw F,0.390778362,0.539993957,0.846481039,0.1036021
+imagenet_c,sun,far,2,4,glass_blur,CO w0 (ORACLE),0.441580681,0.499016639,0.818029524,0.121969108
+imagenet_c,sun,far,2,5,motion_blur,raw F,0.331993162,0.623778715,0.828089132,0.116374005
+imagenet_c,sun,far,2,5,motion_blur,CO w0 (ORACLE),0.382278871,0.581730767,0.798614247,0.136616553
+imagenet_c,sun,far,2,6,zoom_blur,raw F,0.34554311,0.600227216,0.856558787,0.105125387
+imagenet_c,sun,far,2,6,zoom_blur,CO w0 (ORACLE),0.393717644,0.557742726,0.830363204,0.120265597
+imagenet_c,sun,far,2,7,snow,raw F,0.279613885,0.713786233,0.813472212,0.12591808
+imagenet_c,sun,far,2,7,snow,CO w0 (ORACLE),0.324264074,0.672263693,0.790595679,0.139687802
+imagenet_c,sun,far,2,8,frost,raw F,0.272462115,0.725806381,0.70896034,0.209457122
+imagenet_c,sun,far,2,8,frost,CO w0 (ORACLE),0.322075351,0.683625905,0.671093517,0.232862762
+imagenet_c,sun,far,2,9,fog,raw F,0.257517457,0.756742796,0.632085703,0.264014932
+imagenet_c,sun,far,2,9,fog,CO w0 (ORACLE),0.304835596,0.715079078,0.602981281,0.286335266
+imagenet_c,sun,far,2,10,brightness,raw F,0.187908434,0.842531624,0.665824773,0.255600661
+imagenet_c,sun,far,2,10,brightness,CO w0 (ORACLE),0.233578849,0.803489319,0.622180017,0.288609887
+imagenet_c,sun,far,2,11,contrast,raw F,0.297106955,0.679847424,0.718519937,0.192428977
+imagenet_c,sun,far,2,11,contrast,CO w0 (ORACLE),0.342723524,0.634880906,0.679822051,0.214902502
+imagenet_c,sun,far,2,12,elastic_transform,raw F,0.336213993,0.6307882,0.723590522,0.198933701
+imagenet_c,sun,far,2,12,elastic_transform,CO w0 (ORACLE),0.387538639,0.583997775,0.689521918,0.224416265
+imagenet_c,sun,far,2,13,pixelate,raw F,0.250543798,0.755877387,0.790531385,0.149818228
+imagenet_c,sun,far,2,13,pixelate,CO w0 (ORACLE),0.296149478,0.71472977,0.758137871,0.170825226
+imagenet_c,sun,far,2,14,jpeg_compression,raw F,0.250475783,0.75884317,0.785130001,0.155436327
+imagenet_c,sun,far,2,14,jpeg_compression,CO w0 (ORACLE),0.295397719,0.713971899,0.754172729,0.175078754
+imagenet_c,sun,far,3,0,gaussian_noise,raw F,0.361425519,0.581719646,0.641917349,0.245936086
+imagenet_c,sun,far,3,0,gaussian_noise,CO w0 (ORACLE),0.404679523,0.541365792,0.615202912,0.262024947
+imagenet_c,sun,far,3,1,shot_noise,raw F,0.321861889,0.652607602,0.710439086,0.199983586
+imagenet_c,sun,far,3,1,shot_noise,CO w0 (ORACLE),0.366487713,0.604908134,0.6862776,0.220204824
+imagenet_c,sun,far,3,2,impulse_noise,raw F,0.323237283,0.651283854,0.744626916,0.179371275
+imagenet_c,sun,far,3,2,impulse_noise,CO w0 (ORACLE),0.369590913,0.607119939,0.715778559,0.195514281
+imagenet_c,sun,far,3,3,defocus_blur,raw F,0.387745965,0.546739594,0.949681664,0.0332811419
+imagenet_c,sun,far,3,3,defocus_blur,CO w0 (ORACLE),0.436546882,0.505823652,0.942004486,0.0365518344
+imagenet_c,sun,far,3,4,glass_blur,raw F,0.401857058,0.525966766,0.887404901,0.0759473723
+imagenet_c,sun,far,3,4,glass_blur,CO w0 (ORACLE),0.451554624,0.482393829,0.866651873,0.0862717515
+imagenet_c,sun,far,3,5,motion_blur,raw F,0.331211866,0.638948043,0.844422935,0.107366285
+imagenet_c,sun,far,3,5,motion_blur,CO w0 (ORACLE),0.376577002,0.593857697,0.818035578,0.125835365
+imagenet_c,sun,far,3,6,zoom_blur,raw F,0.335560151,0.627700588,0.826090529,0.124283115
+imagenet_c,sun,far,3,6,zoom_blur,CO w0 (ORACLE),0.382885089,0.583462177,0.801745714,0.141690827
+imagenet_c,sun,far,3,7,snow,raw F,0.270623507,0.734022726,0.747391578,0.176841661
+imagenet_c,sun,far,3,7,snow,CO w0 (ORACLE),0.317965402,0.692306032,0.720606942,0.194647642
+imagenet_c,sun,far,3,8,frost,raw F,0.273698981,0.735011629,0.728527598,0.193815815
+imagenet_c,sun,far,3,8,frost,CO w0 (ORACLE),0.31929904,0.690595776,0.699184915,0.217224603
+imagenet_c,sun,far,3,9,fog,raw F,0.252144704,0.768282297,0.694473749,0.219695267
+imagenet_c,sun,far,3,9,fog,CO w0 (ORACLE),0.300205292,0.725940976,0.666585259,0.235515016
+imagenet_c,sun,far,3,10,brightness,raw F,0.197207339,0.837764021,0.686327467,0.235992594
+imagenet_c,sun,far,3,10,brightness,CO w0 (ORACLE),0.24495756,0.794691092,0.647621315,0.264731589
+imagenet_c,sun,far,3,11,contrast,raw F,0.290490914,0.694659122,0.716982034,0.199948889
+imagenet_c,sun,far,3,11,contrast,CO w0 (ORACLE),0.338300362,0.65579363,0.686086998,0.219493669
+imagenet_c,sun,far,3,12,elastic_transform,raw F,0.324930811,0.638429608,0.762226938,0.168597915
+imagenet_c,sun,far,3,12,elastic_transform,CO w0 (ORACLE),0.377623843,0.588073208,0.731864717,0.189623675
+imagenet_c,sun,far,3,13,pixelate,raw F,0.251405604,0.754708804,0.790061194,0.150487098
+imagenet_c,sun,far,3,13,pixelate,CO w0 (ORACLE),0.296499813,0.715587388,0.757330832,0.17156585
+imagenet_c,sun,far,3,14,jpeg_compression,raw F,0.249715071,0.761209313,0.803419714,0.140599328
+imagenet_c,sun,far,3,14,jpeg_compression,CO w0 (ORACLE),0.297531824,0.719239412,0.771448039,0.160497819
+imagenet_c,ssb_hard,near,1,0,gaussian_noise,raw F,0.356558998,0.586417325,0.458213685,0.435092719
+imagenet_c,ssb_hard,near,1,0,gaussian_noise,CO w0 (ORACLE),0.406574869,0.546790918,0.451866428,0.439959733
+imagenet_c,ssb_hard,near,1,1,shot_noise,raw F,0.325453138,0.644081046,0.437303804,0.47119864
+imagenet_c,ssb_hard,near,1,1,shot_noise,CO w0 (ORACLE),0.374193951,0.596543947,0.430335333,0.477240334
+imagenet_c,ssb_hard,near,1,2,impulse_noise,raw F,0.322396954,0.641935294,0.434467233,0.467930332
+imagenet_c,ssb_hard,near,1,2,impulse_noise,CO w0 (ORACLE),0.371881421,0.600884283,0.428096242,0.475325321
+imagenet_c,ssb_hard,near,1,3,defocus_blur,raw F,0.399726304,0.545947282,0.507314203,0.391465406
+imagenet_c,ssb_hard,near,1,3,defocus_blur,CO w0 (ORACLE),0.44959533,0.500349666,0.500833811,0.397078913
+imagenet_c,ssb_hard,near,1,4,glass_blur,raw F,0.39211417,0.551533414,0.496781169,0.40223827
+imagenet_c,ssb_hard,near,1,4,glass_blur,CO w0 (ORACLE),0.440691361,0.506044489,0.488089025,0.406730958
+imagenet_c,ssb_hard,near,1,5,motion_blur,raw F,0.341948139,0.62074409,0.471041182,0.433027981
+imagenet_c,ssb_hard,near,1,5,motion_blur,CO w0 (ORACLE),0.393899689,0.57527057,0.462000785,0.438410865
+imagenet_c,ssb_hard,near,1,6,zoom_blur,raw F,0.345190293,0.615626444,0.463020159,0.448253487
+imagenet_c,ssb_hard,near,1,6,zoom_blur,CO w0 (ORACLE),0.394523071,0.573085436,0.454461707,0.455780686
+imagenet_c,ssb_hard,near,1,7,snow,raw F,0.271387039,0.734533286,0.404091876,0.51113361
+imagenet_c,ssb_hard,near,1,7,snow,CO w0 (ORACLE),0.32047769,0.689511417,0.395577813,0.51470658
+imagenet_c,ssb_hard,near,1,8,frost,raw F,0.271644124,0.739379606,0.406715869,0.510742706
+imagenet_c,ssb_hard,near,1,8,frost,CO w0 (ORACLE),0.317607804,0.695544476,0.397607473,0.516474121
+imagenet_c,ssb_hard,near,1,9,fog,raw F,0.230296848,0.793209558,0.383313677,0.531796248
+imagenet_c,ssb_hard,near,1,9,fog,CO w0 (ORACLE),0.277774509,0.751821448,0.375926067,0.537695764
+imagenet_c,ssb_hard,near,1,10,brightness,raw F,0.192326256,0.843494163,0.342333757,0.588410943
+imagenet_c,ssb_hard,near,1,10,brightness,CO w0 (ORACLE),0.238203505,0.801353844,0.334062213,0.594636947
+imagenet_c,ssb_hard,near,1,11,contrast,raw F,0.27971304,0.721224343,0.426678803,0.473274953
+imagenet_c,ssb_hard,near,1,11,contrast,CO w0 (ORACLE),0.325486723,0.675535122,0.418662706,0.48072579
+imagenet_c,ssb_hard,near,1,12,elastic_transform,raw F,0.323412266,0.652807264,0.429159188,0.486662214
+imagenet_c,ssb_hard,near,1,12,elastic_transform,CO w0 (ORACLE),0.373428226,0.605327881,0.423957947,0.489904259
+imagenet_c,ssb_hard,near,1,13,pixelate,raw F,0.257295122,0.758908937,0.396058202,0.522924077
+imagenet_c,ssb_hard,near,1,13,pixelate,CO w0 (ORACLE),0.304125454,0.712155696,0.387656197,0.526843627
+imagenet_c,ssb_hard,near,1,14,jpeg_compression,raw F,0.250402739,0.763035974,0.37561915,0.541034203
+imagenet_c,ssb_hard,near,1,14,jpeg_compression,CO w0 (ORACLE),0.293926077,0.721144045,0.363882122,0.550615117
+imagenet_c,ssb_hard,near,2,0,gaussian_noise,raw F,0.336556129,0.614703268,0.43891141,0.456905229
+imagenet_c,ssb_hard,near,2,0,gaussian_noise,CO w0 (ORACLE),0.385245693,0.576760757,0.433193704,0.460120225
+imagenet_c,ssb_hard,near,2,1,shot_noise,raw F,0.314855558,0.656673425,0.425569862,0.477244294
+imagenet_c,ssb_hard,near,2,1,shot_noise,CO w0 (ORACLE),0.361602834,0.615388022,0.4168623,0.487514467
+imagenet_c,ssb_hard,near,2,2,impulse_noise,raw F,0.314616559,0.659769024,0.427305837,0.473899081
+imagenet_c,ssb_hard,near,2,2,impulse_noise,CO w0 (ORACLE),0.358952494,0.616335535,0.418791388,0.483972963
+imagenet_c,ssb_hard,near,2,3,defocus_blur,raw F,0.374969593,0.564156813,0.47994866,0.419454738
+imagenet_c,ssb_hard,near,2,3,defocus_blur,CO w0 (ORACLE),0.424951862,0.519553524,0.46719576,0.427131835
+imagenet_c,ssb_hard,near,2,4,glass_blur,raw F,0.400634678,0.535733053,0.500329746,0.400399074
+imagenet_c,ssb_hard,near,2,4,glass_blur,CO w0 (ORACLE),0.449562368,0.498570505,0.492936419,0.403881333
+imagenet_c,ssb_hard,near,2,5,motion_blur,raw F,0.342617659,0.620733553,0.458823251,0.445079752
+imagenet_c,ssb_hard,near,2,5,motion_blur,CO w0 (ORACLE),0.391924565,0.570672022,0.450553797,0.454198917
+imagenet_c,ssb_hard,near,2,6,zoom_blur,raw F,0.340550617,0.615617496,0.454180419,0.458723187
+imagenet_c,ssb_hard,near,2,6,zoom_blur,CO w0 (ORACLE),0.3885881,0.570396291,0.443010261,0.467794451
+imagenet_c,ssb_hard,near,2,7,snow,raw F,0.266032836,0.744259407,0.393065351,0.517573764
+imagenet_c,ssb_hard,near,2,7,snow,CO w0 (ORACLE),0.312266822,0.701046617,0.381580785,0.521361421
+imagenet_c,ssb_hard,near,2,8,frost,raw F,0.265655421,0.742754555,0.410712806,0.49586572
+imagenet_c,ssb_hard,near,2,8,frost,CO w0 (ORACLE),0.31301629,0.697434931,0.399685063,0.503261542
+imagenet_c,ssb_hard,near,2,9,fog,raw F,0.252695771,0.761992003,0.400645768,0.515022927
+imagenet_c,ssb_hard,near,2,9,fog,CO w0 (ORACLE),0.299608847,0.718151396,0.393566624,0.518509548
+imagenet_c,ssb_hard,near,2,10,brightness,raw F,0.188457413,0.845805261,0.332271502,0.606189667
+imagenet_c,ssb_hard,near,2,10,brightness,CO w0 (ORACLE),0.234650529,0.805430579,0.324578782,0.613428341
+imagenet_c,ssb_hard,near,2,11,contrast,raw F,0.290043581,0.70285825,0.443026601,0.454604751
+imagenet_c,ssb_hard,near,2,11,contrast,CO w0 (ORACLE),0.334733571,0.659853049,0.432522652,0.466161711
+imagenet_c,ssb_hard,near,2,12,elastic_transform,raw F,0.319009658,0.658150901,0.43053834,0.48113354
+imagenet_c,ssb_hard,near,2,12,elastic_transform,CO w0 (ORACLE),0.371853968,0.615131885,0.422175883,0.484408419
+imagenet_c,ssb_hard,near,2,13,pixelate,raw F,0.255489207,0.754548632,0.389899609,0.522403712
+imagenet_c,ssb_hard,near,2,13,pixelate,CO w0 (ORACLE),0.304642152,0.711731107,0.38448387,0.532326132
+imagenet_c,ssb_hard,near,2,14,jpeg_compression,raw F,0.248643963,0.763691743,0.376148712,0.546444204
+imagenet_c,ssb_hard,near,2,14,jpeg_compression,CO w0 (ORACLE),0.295124287,0.717682273,0.365560423,0.553762053
+imagenet_c,ssb_hard,near,3,0,gaussian_noise,raw F,0.344545425,0.610144297,0.441199456,0.449622411
+imagenet_c,ssb_hard,near,3,0,gaussian_noise,CO w0 (ORACLE),0.390814999,0.569785758,0.431019071,0.457401585
+imagenet_c,ssb_hard,near,3,1,shot_noise,raw F,0.31704092,0.656105921,0.428467964,0.472082089
+imagenet_c,ssb_hard,near,3,1,shot_noise,CO w0 (ORACLE),0.35935997,0.613394865,0.418797111,0.475432085
+imagenet_c,ssb_hard,near,3,2,impulse_noise,raw F,0.32183471,0.6465469,0.436539018,0.46891129
+imagenet_c,ssb_hard,near,3,2,impulse_noise,CO w0 (ORACLE),0.370297391,0.602386768,0.429239821,0.474937053
+imagenet_c,ssb_hard,near,3,3,defocus_blur,raw F,0.39978488,0.545386023,0.513752933,0.387261391
+imagenet_c,ssb_hard,near,3,3,defocus_blur,CO w0 (ORACLE),0.450302476,0.495880085,0.504887269,0.392138294
+imagenet_c,ssb_hard,near,3,4,glass_blur,raw F,0.409897832,0.521780751,0.522706949,0.374958657
+imagenet_c,ssb_hard,near,3,4,glass_blur,CO w0 (ORACLE),0.462189301,0.477291309,0.511875693,0.382120036
+imagenet_c,ssb_hard,near,3,5,motion_blur,raw F,0.347300409,0.615986088,0.470428431,0.430931202
+imagenet_c,ssb_hard,near,3,5,motion_blur,CO w0 (ORACLE),0.392711131,0.569293037,0.459738247,0.43281845
+imagenet_c,ssb_hard,near,3,6,zoom_blur,raw F,0.348501667,0.602818922,0.456658576,0.457703413
+imagenet_c,ssb_hard,near,3,6,zoom_blur,CO w0 (ORACLE),0.393102578,0.56164366,0.445979128,0.462020885
+imagenet_c,ssb_hard,near,3,7,snow,raw F,0.276965506,0.731201608,0.404078656,0.507364439
+imagenet_c,ssb_hard,near,3,7,snow,CO w0 (ORACLE),0.326668394,0.684918783,0.392638942,0.513010721
+imagenet_c,ssb_hard,near,3,8,frost,raw F,0.278630033,0.728246971,0.420446207,0.49143643
+imagenet_c,ssb_hard,near,3,8,frost,CO w0 (ORACLE),0.325895727,0.681936943,0.410647421,0.501203939
+imagenet_c,ssb_hard,near,3,9,fog,raw F,0.24745769,0.772428796,0.400528243,0.516857938
+imagenet_c,ssb_hard,near,3,9,fog,CO w0 (ORACLE),0.294885504,0.728212676,0.390608236,0.522929642
+imagenet_c,ssb_hard,near,3,10,brightness,raw F,0.19017117,0.845031359,0.340529335,0.595920678
+imagenet_c,ssb_hard,near,3,10,brightness,CO w0 (ORACLE),0.237605538,0.803512243,0.332349591,0.600205491
+imagenet_c,ssb_hard,near,3,11,contrast,raw F,0.285768482,0.707427838,0.430974685,0.477183263
+imagenet_c,ssb_hard,near,3,11,contrast,CO w0 (ORACLE),0.332200951,0.666760326,0.423380927,0.478348094
+imagenet_c,ssb_hard,near,3,12,elastic_transform,raw F,0.322841037,0.658901792,0.434230953,0.480142779
+imagenet_c,ssb_hard,near,3,12,elastic_transform,CO w0 (ORACLE),0.374640272,0.608820321,0.426909573,0.48281863
+imagenet_c,ssb_hard,near,3,13,pixelate,raw F,0.24896975,0.767069132,0.390597963,0.534956199
+imagenet_c,ssb_hard,near,3,13,pixelate,CO w0 (ORACLE),0.298368011,0.722496241,0.380938201,0.544997416
+imagenet_c,ssb_hard,near,3,14,jpeg_compression,raw F,0.250725466,0.758817974,0.378240614,0.540633268
+imagenet_c,ssb_hard,near,3,14,jpeg_compression,CO w0 (ORACLE),0.29721677,0.71608457,0.368722288,0.550211875
+imagenet_c,ninco,near,1,0,gaussian_noise,raw F,0.368263701,0.573397379,0.572853471,0.296098323
+imagenet_c,ninco,near,1,0,gaussian_noise,CO w0 (ORACLE),0.417666385,0.528940145,0.56961837,0.297984923
+imagenet_c,ninco,near,1,1,shot_noise,raw F,0.324942153,0.650738521,0.572764395,0.303441887
+imagenet_c,ninco,near,1,1,shot_noise,CO w0 (ORACLE),0.373266613,0.611087264,0.568148389,0.305559548
+imagenet_c,ninco,near,1,2,impulse_noise,raw F,0.323224516,0.652984395,0.573566953,0.306579611
+imagenet_c,ninco,near,1,2,impulse_noise,CO w0 (ORACLE),0.37414221,0.607567936,0.570089115,0.309394696
+imagenet_c,ninco,near,1,3,defocus_blur,raw F,0.405731344,0.528975915,0.677036485,0.220962033
+imagenet_c,ninco,near,1,3,defocus_blur,CO w0 (ORACLE),0.45747694,0.490753633,0.67646606,0.2166633
+imagenet_c,ninco,near,1,4,glass_blur,raw F,0.396978012,0.546064086,0.644084396,0.242400376
+imagenet_c,ninco,near,1,4,glass_blur,CO w0 (ORACLE),0.448322648,0.500771384,0.645464238,0.242109261
+imagenet_c,ninco,near,1,5,motion_blur,raw F,0.349762544,0.605470715,0.613860626,0.271300215
+imagenet_c,ninco,near,1,5,motion_blur,CO w0 (ORACLE),0.401838176,0.560062758,0.614446946,0.275442397
+imagenet_c,ninco,near,1,6,zoom_blur,raw F,0.357142079,0.596347366,0.618409808,0.27758808
+imagenet_c,ninco,near,1,6,zoom_blur,CO w0 (ORACLE),0.40980014,0.55605295,0.618162954,0.2753392
+imagenet_c,ninco,near,1,7,snow,raw F,0.276933015,0.734531311,0.553342145,0.31490475
+imagenet_c,ninco,near,1,7,snow,CO w0 (ORACLE),0.325862338,0.686278419,0.552396501,0.314739554
+imagenet_c,ninco,near,1,8,frost,raw F,0.277978089,0.734171232,0.560571544,0.317884153
+imagenet_c,ninco,near,1,8,frost,CO w0 (ORACLE),0.327243983,0.68691431,0.555603674,0.321973265
+imagenet_c,ninco,near,1,9,fog,raw F,0.243197787,0.782166323,0.529558153,0.349655146
+imagenet_c,ninco,near,1,9,fog,CO w0 (ORACLE),0.290938687,0.738445355,0.525802079,0.350878595
+imagenet_c,ninco,near,1,10,brightness,raw F,0.20662166,0.828090676,0.473050834,0.415897922
+imagenet_c,ninco,near,1,10,brightness,CO w0 (ORACLE),0.256635977,0.785242064,0.467869267,0.417958393
+imagenet_c,ninco,near,1,11,contrast,raw F,0.290283015,0.701086653,0.571868234,0.302199837
+imagenet_c,ninco,near,1,11,contrast,CO w0 (ORACLE),0.337064977,0.661236268,0.572434977,0.302552219
+imagenet_c,ninco,near,1,12,elastic_transform,raw F,0.328096098,0.65348982,0.552586956,0.329814331
+imagenet_c,ninco,near,1,12,elastic_transform,CO w0 (ORACLE),0.379978119,0.607027658,0.556781908,0.328969603
+imagenet_c,ninco,near,1,13,pixelate,raw F,0.260332586,0.755016528,0.529937709,0.349428728
+imagenet_c,ninco,near,1,13,pixelate,CO w0 (ORACLE),0.310206424,0.710298187,0.523734576,0.352147437
+imagenet_c,ninco,near,1,14,jpeg_compression,raw F,0.264792421,0.74859841,0.548262715,0.327246305
+imagenet_c,ninco,near,1,14,jpeg_compression,CO w0 (ORACLE),0.312835512,0.706840396,0.546713359,0.332655005
+imagenet_c,ninco,near,2,0,gaussian_noise,raw F,0.349530727,0.610529721,0.551131119,0.323053674
+imagenet_c,ninco,near,2,0,gaussian_noise,CO w0 (ORACLE),0.39784611,0.567336797,0.550706211,0.328419611
+imagenet_c,ninco,near,2,1,shot_noise,raw F,0.32653189,0.655928556,0.550292887,0.330895177
+imagenet_c,ninco,near,2,1,shot_noise,CO w0 (ORACLE),0.375058469,0.611246208,0.547719623,0.329457907
+imagenet_c,ninco,near,2,2,impulse_noise,raw F,0.324914714,0.654220098,0.554628402,0.328155861
+imagenet_c,ninco,near,2,2,impulse_noise,CO w0 (ORACLE),0.373823464,0.60634212,0.549381809,0.328736724
+imagenet_c,ninco,near,2,3,defocus_blur,raw F,0.396477281,0.552525246,0.603440731,0.286605319
+imagenet_c,ninco,near,2,3,defocus_blur,CO w0 (ORACLE),0.441150857,0.512272396,0.601431729,0.287047173
+imagenet_c,ninco,near,2,4,glass_blur,raw F,0.393096393,0.563781369,0.59979629,0.297052329
+imagenet_c,ninco,near,2,4,glass_blur,CO w0 (ORACLE),0.443819808,0.517506471,0.598093169,0.300370957
+imagenet_c,ninco,near,2,5,motion_blur,raw F,0.365358489,0.601370806,0.605823397,0.289457885
+imagenet_c,ninco,near,2,5,motion_blur,CO w0 (ORACLE),0.412241324,0.558135494,0.599021472,0.292714522
+imagenet_c,ninco,near,2,6,zoom_blur,raw F,0.357171154,0.609561124,0.590159701,0.305812815
+imagenet_c,ninco,near,2,6,zoom_blur,CO w0 (ORACLE),0.405207905,0.567262594,0.588828814,0.307281698
+imagenet_c,ninco,near,2,7,snow,raw F,0.286314531,0.725326469,0.565032645,0.310807755
+imagenet_c,ninco,near,2,7,snow,CO w0 (ORACLE),0.335650094,0.681134829,0.560937025,0.313222172
+imagenet_c,ninco,near,2,8,frost,raw F,0.282253345,0.733424125,0.557887929,0.323094619
+imagenet_c,ninco,near,2,8,frost,CO w0 (ORACLE),0.331657164,0.687578006,0.555948119,0.324847888
+imagenet_c,ninco,near,2,9,fog,raw F,0.246798304,0.780025784,0.542149047,0.347926382
+imagenet_c,ninco,near,2,9,fog,CO w0 (ORACLE),0.295639227,0.736471725,0.538954245,0.347193009
+imagenet_c,ninco,near,2,10,brightness,raw F,0.203737388,0.833013988,0.478401165,0.406587507
+imagenet_c,ninco,near,2,10,brightness,CO w0 (ORACLE),0.251244746,0.790523979,0.472877521,0.410969674
+imagenet_c,ninco,near,2,11,contrast,raw F,0.298910014,0.699463269,0.577462866,0.304634834
+imagenet_c,ninco,near,2,11,contrast,CO w0 (ORACLE),0.349469303,0.650522428,0.575637355,0.307112306
+imagenet_c,ninco,near,2,12,elastic_transform,raw F,0.328498441,0.657584365,0.560803611,0.332600925
+imagenet_c,ninco,near,2,12,elastic_transform,CO w0 (ORACLE),0.381374596,0.610327989,0.563440468,0.330350864
+imagenet_c,ninco,near,2,13,pixelate,raw F,0.262519557,0.754253767,0.532742111,0.349020912
+imagenet_c,ninco,near,2,13,pixelate,CO w0 (ORACLE),0.311007341,0.70735369,0.528118499,0.35493551
+imagenet_c,ninco,near,2,14,jpeg_compression,raw F,0.269928296,0.743778932,0.547796116,0.337516129
+imagenet_c,ninco,near,2,14,jpeg_compression,CO w0 (ORACLE),0.317845504,0.699015137,0.544470378,0.339620109
+imagenet_c,ninco,near,3,0,gaussian_noise,raw F,0.348767264,0.609468046,0.541816356,0.327560661
+imagenet_c,ninco,near,3,0,gaussian_noise,CO w0 (ORACLE),0.396447983,0.571826721,0.540055178,0.330409601
+imagenet_c,ninco,near,3,1,shot_noise,raw F,0.325155416,0.652841359,0.537983473,0.331135701
+imagenet_c,ninco,near,3,1,shot_noise,CO w0 (ORACLE),0.376807482,0.60646192,0.537882909,0.332770718
+imagenet_c,ninco,near,3,2,impulse_noise,raw F,0.326917371,0.652882537,0.541876912,0.332008536
+imagenet_c,ninco,near,3,2,impulse_noise,CO w0 (ORACLE),0.373300286,0.608542515,0.540121953,0.339724243
+imagenet_c,ninco,near,3,3,defocus_blur,raw F,0.397616576,0.550213637,0.627036096,0.265183078
+imagenet_c,ninco,near,3,3,defocus_blur,CO w0 (ORACLE),0.448722396,0.504753657,0.6241067,0.262155591
+imagenet_c,ninco,near,3,4,glass_blur,raw F,0.391044906,0.554252137,0.609372354,0.281410129
+imagenet_c,ninco,near,3,4,glass_blur,CO w0 (ORACLE),0.440264852,0.513939012,0.607742614,0.286582508
+imagenet_c,ninco,near,3,5,motion_blur,raw F,0.350499931,0.617530324,0.591376979,0.293175336
+imagenet_c,ninco,near,3,5,motion_blur,CO w0 (ORACLE),0.402235872,0.571865676,0.588298963,0.295748849
+imagenet_c,ninco,near,3,6,zoom_blur,raw F,0.352305442,0.609158342,0.589485759,0.300962506
+imagenet_c,ninco,near,3,6,zoom_blur,CO w0 (ORACLE),0.401755632,0.570452749,0.585771409,0.301204292
+imagenet_c,ninco,near,3,7,snow,raw F,0.288717864,0.719680312,0.556845963,0.313488579
+imagenet_c,ninco,near,3,7,snow,CO w0 (ORACLE),0.336658861,0.673643337,0.553351162,0.3130403
+imagenet_c,ninco,near,3,8,frost,raw F,0.277867295,0.731746406,0.549903592,0.327571179
+imagenet_c,ninco,near,3,8,frost,CO w0 (ORACLE),0.327788162,0.687672482,0.54636271,0.330220823
+imagenet_c,ninco,near,3,9,fog,raw F,0.243401456,0.785038801,0.522508616,0.360944615
+imagenet_c,ninco,near,3,9,fog,CO w0 (ORACLE),0.293263601,0.741052113,0.521234495,0.362287123
+imagenet_c,ninco,near,3,10,brightness,raw F,0.20860924,0.828841296,0.471808241,0.409958203
+imagenet_c,ninco,near,3,10,brightness,CO w0 (ORACLE),0.256415453,0.786078292,0.466079744,0.414986727
+imagenet_c,ninco,near,3,11,contrast,raw F,0.29786084,0.690299962,0.571526026,0.302861217
+imagenet_c,ninco,near,3,11,contrast,CO w0 (ORACLE),0.344937847,0.648026963,0.570245196,0.305938066
+imagenet_c,ninco,near,3,12,elastic_transform,raw F,0.331788163,0.649169126,0.555037518,0.330871303
+imagenet_c,ninco,near,3,12,elastic_transform,CO w0 (ORACLE),0.387323364,0.598230971,0.553221131,0.329457444
+imagenet_c,ninco,near,3,13,pixelate,raw F,0.261178127,0.75719608,0.529216102,0.35685526
+imagenet_c,ninco,near,3,13,pixelate,CO w0 (ORACLE),0.309225592,0.706777297,0.524799538,0.356716217
+imagenet_c,ninco,near,3,14,jpeg_compression,raw F,0.265781482,0.750433359,0.547155999,0.335247233
+imagenet_c,ninco,near,3,14,jpeg_compression,CO w0 (ORACLE),0.313373703,0.708440761,0.546192989,0.337880132
+laion_c,places365,far,1,0,mosaic,raw F,0.637760485,0.271930703,0.719069012,0.198492767
+laion_c,places365,far,1,0,mosaic,CO w0 (ORACLE),0.682729509,0.239791795,0.716228689,0.20382682
+laion_c,places365,far,1,1,vertical_lines,raw F,0.589572119,0.319096859,0.695245151,0.215715964
+laion_c,places365,far,1,1,vertical_lines,CO w0 (ORACLE),0.636838009,0.283793243,0.694714549,0.217677592
+laion_c,places365,far,1,2,glitched,raw F,0.51555256,0.399144773,0.630923605,0.278880134
+laion_c,places365,far,1,2,glitched,CO w0 (ORACLE),0.564902941,0.360642419,0.628777965,0.283050034
+laion_c,places365,far,1,3,luminance,raw F,0.481781245,0.436628847,0.628713867,0.270071894
+laion_c,places365,far,1,3,luminance,CO w0 (ORACLE),0.525833144,0.4008811,0.61820544,0.280136093
+laion_c,places365,far,1,4,geometric_shapes,raw F,0.714148634,0.197288248,0.740446396,0.181571867
+laion_c,places365,far,1,4,geometric_shapes,CO w0 (ORACLE),0.758767519,0.164016196,0.747122679,0.174272908
+laion_c,places365,far,1,5,sticker,raw F,0.76409651,0.174990343,0.770085863,0.16431119
+laion_c,places365,far,1,5,sticker,CO w0 (ORACLE),0.796190107,0.147755057,0.772167449,0.16182212
+laion_c,places365,far,2,0,mosaic,raw F,0.626949103,0.275252037,0.72792463,0.191025283
+laion_c,places365,far,2,0,mosaic,CO w0 (ORACLE),0.67665531,0.242769767,0.728851983,0.189358378
+laion_c,places365,far,2,1,vertical_lines,raw F,0.572079148,0.345262859,0.700627996,0.217034739
+laion_c,places365,far,2,1,vertical_lines,CO w0 (ORACLE),0.619382967,0.307964469,0.698932283,0.21841679
+laion_c,places365,far,2,2,glitched,raw F,0.47862646,0.430465286,0.621753009,0.282219791
+laion_c,places365,far,2,2,glitched,CO w0 (ORACLE),0.529912376,0.3921273,0.61190095,0.288871481
+laion_c,places365,far,2,3,luminance,raw F,0.463322819,0.453444608,0.630581803,0.277138826
+laion_c,places365,far,2,3,luminance,CO w0 (ORACLE),0.509500354,0.41390371,0.617483612,0.283403559
+laion_c,places365,far,2,4,geometric_shapes,raw F,0.743382301,0.174656355,0.788039118,0.137473288
+laion_c,places365,far,2,4,geometric_shapes,CO w0 (ORACLE),0.785210867,0.144727247,0.79698725,0.133041853
+laion_c,places365,far,2,5,sticker,raw F,0.79223765,0.143296505,0.810539837,0.126063959
+laion_c,places365,far,2,5,sticker,CO w0 (ORACLE),0.820894277,0.121835945,0.814846013,0.122220776
+laion_c,places365,far,3,0,mosaic,raw F,0.667241374,0.253700216,0.747428724,0.177848064
+laion_c,places365,far,3,0,mosaic,CO w0 (ORACLE),0.708861986,0.222623822,0.749193518,0.177735321
+laion_c,places365,far,3,1,vertical_lines,raw F,0.597426644,0.320353706,0.700510096,0.218592707
+laion_c,places365,far,3,1,vertical_lines,CO w0 (ORACLE),0.642025662,0.285312805,0.701081289,0.220210844
+laion_c,places365,far,3,2,glitched,raw F,0.501565159,0.419533133,0.63104567,0.277216408
+laion_c,places365,far,3,2,glitched,CO w0 (ORACLE),0.551359939,0.378931944,0.622955458,0.279286548
+laion_c,places365,far,3,3,luminance,raw F,0.465207787,0.454336478,0.616071669,0.28672284
+laion_c,places365,far,3,3,luminance,CO w0 (ORACLE),0.511963053,0.413584619,0.605431449,0.295114314
+laion_c,places365,far,3,4,geometric_shapes,raw F,0.96340051,0.0171659914,0.964716566,0.0140602337
+laion_c,places365,far,3,4,geometric_shapes,CO w0 (ORACLE),0.969316396,0.0140469724,0.970474989,0.0128444708
+laion_c,places365,far,3,5,sticker,raw F,0.830537352,0.115618864,0.835988699,0.114299742
+laion_c,places365,far,3,5,sticker,CO w0 (ORACLE),0.853466646,0.0986807287,0.839485855,0.109075203
+laion_c,textures,far,1,0,mosaic,raw F,0.638915362,0.2603785,0.765245387,0.167045952
+laion_c,textures,far,1,0,mosaic,CO w0 (ORACLE),0.692827555,0.222605395,0.763180385,0.16684091
+laion_c,textures,far,1,1,vertical_lines,raw F,0.591446642,0.313432935,0.691733478,0.245442819
+laion_c,textures,far,1,1,vertical_lines,CO w0 (ORACLE),0.646765133,0.271517645,0.6777447,0.256591531
+laion_c,textures,far,1,2,glitched,raw F,0.505209739,0.405168241,0.682367982,0.245041863
+laion_c,textures,far,1,2,glitched,CO w0 (ORACLE),0.558963332,0.36322833,0.667568594,0.253303065
+laion_c,textures,far,1,3,luminance,raw F,0.475973182,0.443476072,0.658620234,0.261178867
+laion_c,textures,far,1,3,luminance,CO w0 (ORACLE),0.522529054,0.407152589,0.643768088,0.275235976
+laion_c,textures,far,1,4,geometric_shapes,raw F,0.715210361,0.197209462,0.703640053,0.22111522
+laion_c,textures,far,1,4,geometric_shapes,CO w0 (ORACLE),0.757944764,0.16848903,0.701545138,0.218880323
+laion_c,textures,far,1,5,sticker,raw F,0.77097917,0.161639538,0.745343197,0.194205641
+laion_c,textures,far,1,5,sticker,CO w0 (ORACLE),0.801387031,0.138861693,0.742482462,0.196702867
+laion_c,textures,far,2,0,mosaic,raw F,0.713550172,0.20392889,0.791504829,0.142554576
+laion_c,textures,far,2,0,mosaic,CO w0 (ORACLE),0.761994874,0.16941191,0.796901046,0.139654418
+laion_c,textures,far,2,1,vertical_lines,raw F,0.614966086,0.301647253,0.707326394,0.237749757
+laion_c,textures,far,2,1,vertical_lines,CO w0 (ORACLE),0.666860786,0.261468832,0.696019653,0.242604403
+laion_c,textures,far,2,2,glitched,raw F,0.509334499,0.401865269,0.735317311,0.195943787
+laion_c,textures,far,2,2,glitched,CO w0 (ORACLE),0.560399082,0.3622409,0.720884046,0.208083172
+laion_c,textures,far,2,3,luminance,raw F,0.487332243,0.427796598,0.668805806,0.257952854
+laion_c,textures,far,2,3,luminance,CO w0 (ORACLE),0.538993656,0.39096062,0.651956257,0.271359047
+laion_c,textures,far,2,4,geometric_shapes,raw F,0.707850109,0.201133566,0.709989365,0.216586217
+laion_c,textures,far,2,4,geometric_shapes,CO w0 (ORACLE),0.754896447,0.16739241,0.714761965,0.211353114
+laion_c,textures,far,2,5,sticker,raw F,0.768576932,0.161555031,0.743263268,0.199895585
+laion_c,textures,far,2,5,sticker,CO w0 (ORACLE),0.799655239,0.141333569,0.74543082,0.197181214
+laion_c,textures,far,3,0,mosaic,raw F,0.67441697,0.245119973,0.732083143,0.203845535
+laion_c,textures,far,3,0,mosaic,CO w0 (ORACLE),0.721106765,0.207224557,0.731274964,0.203095593
+laion_c,textures,far,3,1,vertical_lines,raw F,0.572971429,0.333042452,0.684206191,0.246698542
+laion_c,textures,far,3,1,vertical_lines,CO w0 (ORACLE),0.627285623,0.289404612,0.677276381,0.254978291
+laion_c,textures,far,3,2,glitched,raw F,0.494093309,0.422172991,0.685957319,0.240032945
+laion_c,textures,far,3,2,glitched,CO w0 (ORACLE),0.549328771,0.381215869,0.675091311,0.248819541
+laion_c,textures,far,3,3,luminance,raw F,0.46388459,0.45920705,0.645745104,0.274163698
+laion_c,textures,far,3,3,luminance,CO w0 (ORACLE),0.512276184,0.418282931,0.630122085,0.285253286
+laion_c,textures,far,3,4,geometric_shapes,raw F,0.718058185,0.187755241,0.712795523,0.209517487
+laion_c,textures,far,3,4,geometric_shapes,CO w0 (ORACLE),0.760266696,0.156956508,0.710721512,0.206618978
+laion_c,textures,far,3,5,sticker,raw F,0.753258988,0.175124365,0.697582253,0.239056005
+laion_c,textures,far,3,5,sticker,CO w0 (ORACLE),0.786342138,0.14985405,0.694536455,0.239200337
+laion_c,inaturalist,far,1,0,mosaic,raw F,0.684304892,0.231203339,0.796126658,0.142427768
+laion_c,inaturalist,far,1,0,mosaic,CO w0 (ORACLE),0.728079891,0.195098355,0.7869633,0.145932538
+laion_c,inaturalist,far,1,1,vertical_lines,raw F,0.607891313,0.300235536,0.7876588,0.152849914
+laion_c,inaturalist,far,1,1,vertical_lines,CO w0 (ORACLE),0.664985813,0.257624521,0.778111048,0.1600934
+laion_c,inaturalist,far,1,2,glitched,raw F,0.508292204,0.408745759,0.756613136,0.173544203
+laion_c,inaturalist,far,1,2,glitched,CO w0 (ORACLE),0.558306075,0.366073558,0.749638286,0.1752312
+laion_c,inaturalist,far,1,3,luminance,raw F,0.491762109,0.425374906,0.70142506,0.21920185
+laion_c,inaturalist,far,1,3,luminance,CO w0 (ORACLE),0.538820473,0.388147683,0.670189695,0.244128559
+laion_c,inaturalist,far,1,4,geometric_shapes,raw F,0.843513227,0.0889750246,0.906377778,0.052250585
+laion_c,inaturalist,far,1,4,geometric_shapes,CO w0 (ORACLE),0.867920949,0.0752438718,0.909082739,0.0509259444
+laion_c,inaturalist,far,1,5,sticker,raw F,0.777776492,0.156281626,0.796512384,0.144101389
+laion_c,inaturalist,far,1,5,sticker,CO w0 (ORACLE),0.806179701,0.135304732,0.792172563,0.147136753
+laion_c,inaturalist,far,2,0,mosaic,raw F,0.731857693,0.192500874,0.798609903,0.144953876
+laion_c,inaturalist,far,2,0,mosaic,CO w0 (ORACLE),0.774229824,0.159585698,0.790125579,0.148944779
+laion_c,inaturalist,far,2,1,vertical_lines,raw F,0.645336571,0.273316803,0.820526169,0.127154979
+laion_c,inaturalist,far,2,1,vertical_lines,CO w0 (ORACLE),0.699612504,0.230797663,0.81510614,0.128157935
+laion_c,inaturalist,far,2,2,glitched,raw F,0.53902288,0.369756615,0.766139675,0.161432796
+laion_c,inaturalist,far,2,2,glitched,CO w0 (ORACLE),0.587665759,0.328390211,0.759403892,0.164749954
+laion_c,inaturalist,far,2,3,luminance,raw F,0.507162089,0.407140848,0.719620023,0.213758208
+laion_c,inaturalist,far,2,3,luminance,CO w0 (ORACLE),0.555565025,0.370227587,0.694695735,0.229756208
+laion_c,inaturalist,far,2,4,geometric_shapes,raw F,0.748889716,0.172114996,0.769361127,0.161301874
+laion_c,inaturalist,far,2,4,geometric_shapes,CO w0 (ORACLE),0.786768983,0.145804911,0.77146105,0.159843343
+laion_c,inaturalist,far,2,5,sticker,raw F,0.772592431,0.165114517,0.798197412,0.151105271
+laion_c,inaturalist,far,2,5,sticker,CO w0 (ORACLE),0.803165664,0.142064465,0.796693323,0.151980814
+laion_c,inaturalist,far,3,0,mosaic,raw F,0.733192372,0.194541627,0.798241702,0.141933416
+laion_c,inaturalist,far,3,0,mosaic,CO w0 (ORACLE),0.77756693,0.162801264,0.788302994,0.146930826
+laion_c,inaturalist,far,3,1,vertical_lines,raw F,0.68177886,0.244941193,0.75551423,0.186242856
+laion_c,inaturalist,far,3,1,vertical_lines,CO w0 (ORACLE),0.731653435,0.206860017,0.734432694,0.2016386
+laion_c,inaturalist,far,3,2,glitched,raw F,0.574255878,0.341955239,0.7303322,0.187644653
+laion_c,inaturalist,far,3,2,glitched,CO w0 (ORACLE),0.626127413,0.304899936,0.718208956,0.195035343
+laion_c,inaturalist,far,3,3,luminance,raw F,0.509040363,0.418429145,0.69166093,0.233399428
+laion_c,inaturalist,far,3,3,luminance,CO w0 (ORACLE),0.558577485,0.371169936,0.660269128,0.254372224
+laion_c,inaturalist,far,3,4,geometric_shapes,raw F,0.736125339,0.188840255,0.743588356,0.179709253
+laion_c,inaturalist,far,3,4,geometric_shapes,CO w0 (ORACLE),0.772006085,0.161033285,0.742625112,0.179802548
+laion_c,inaturalist,far,3,5,sticker,raw F,0.781086402,0.157072209,0.76411883,0.169701733
+laion_c,inaturalist,far,3,5,sticker,CO w0 (ORACLE),0.809597352,0.136851708,0.761584273,0.172265097
+laion_c,sun,far,1,0,mosaic,raw F,0.644867448,0.264166658,0.721076246,0.203804587
+laion_c,sun,far,1,0,mosaic,CO w0 (ORACLE),0.68912023,0.233193932,0.686958191,0.229785422
+laion_c,sun,far,1,1,vertical_lines,raw F,0.581474067,0.333441566,0.679400405,0.245080632
+laion_c,sun,far,1,1,vertical_lines,CO w0 (ORACLE),0.629261224,0.294161027,0.637010045,0.279486237
+laion_c,sun,far,1,2,glitched,raw F,0.473558112,0.434256586,0.657191424,0.255942655
+laion_c,sun,far,1,2,glitched,CO w0 (ORACLE),0.52541549,0.391217972,0.621766082,0.27855933
+laion_c,sun,far,1,3,luminance,raw F,0.463969927,0.450451196,0.643008408,0.268697933
+laion_c,sun,far,1,3,luminance,CO w0 (ORACLE),0.511511261,0.410763121,0.59858595,0.298880996
+laion_c,sun,far,1,4,geometric_shapes,raw F,0.701815291,0.207330751,0.708991247,0.215598717
+laion_c,sun,far,1,4,geometric_shapes,CO w0 (ORACLE),0.739517443,0.179657481,0.692715714,0.223653753
+laion_c,sun,far,1,5,sticker,raw F,0.755801003,0.173133093,0.760726261,0.180502168
+laion_c,sun,far,1,5,sticker,CO w0 (ORACLE),0.786165342,0.152840402,0.746900621,0.186986155
+laion_c,sun,far,2,0,mosaic,raw F,0.616302693,0.286301374,0.764386144,0.163214863
+laion_c,sun,far,2,0,mosaic,CO w0 (ORACLE),0.666931302,0.245047303,0.751524943,0.170815988
+laion_c,sun,far,2,1,vertical_lines,raw F,0.563681233,0.338034601,0.754814278,0.174684182
+laion_c,sun,far,2,1,vertical_lines,CO w0 (ORACLE),0.607986799,0.305165335,0.728227232,0.194833714
+laion_c,sun,far,2,2,glitched,raw F,0.47191294,0.432465463,0.721294078,0.200950437
+laion_c,sun,far,2,2,glitched,CO w0 (ORACLE),0.521990094,0.39836046,0.694966584,0.22117722
+laion_c,sun,far,2,3,luminance,raw F,0.465098607,0.445550455,0.67529107,0.240206515
+laion_c,sun,far,2,3,luminance,CO w0 (ORACLE),0.509720281,0.412152896,0.630175701,0.273468297
+laion_c,sun,far,2,4,geometric_shapes,raw F,0.726416943,0.196965864,0.745935444,0.187966958
+laion_c,sun,far,2,4,geometric_shapes,CO w0 (ORACLE),0.764057599,0.168695282,0.728788098,0.197095156
+laion_c,sun,far,2,5,sticker,raw F,0.764231918,0.174605298,0.786209962,0.160843994
+laion_c,sun,far,2,5,sticker,CO w0 (ORACLE),0.794406616,0.152348356,0.779700172,0.162097547
+laion_c,sun,far,3,0,mosaic,raw F,0.623488334,0.275448302,0.75596564,0.174569405
+laion_c,sun,far,3,0,mosaic,CO w0 (ORACLE),0.67430311,0.240054034,0.74272067,0.180397461
+laion_c,sun,far,3,1,vertical_lines,raw F,0.558094689,0.349284949,0.721719693,0.198396988
+laion_c,sun,far,3,1,vertical_lines,CO w0 (ORACLE),0.608490094,0.30882459,0.698682938,0.217866598
+laion_c,sun,far,3,2,glitched,raw F,0.487889405,0.422765911,0.696777671,0.216305991
+laion_c,sun,far,3,2,glitched,CO w0 (ORACLE),0.537592019,0.383471647,0.67069246,0.232790018
+laion_c,sun,far,3,3,luminance,raw F,0.477510555,0.43369083,0.637624568,0.279226574
+laion_c,sun,far,3,3,luminance,CO w0 (ORACLE),0.522168753,0.396905767,0.585097548,0.318260941
+laion_c,sun,far,3,4,geometric_shapes,raw F,0.707148271,0.200309537,0.720244743,0.201555201
+laion_c,sun,far,3,4,geometric_shapes,CO w0 (ORACLE),0.747800644,0.171245862,0.704526472,0.208864184
+laion_c,sun,far,3,5,sticker,raw F,0.751135418,0.179192402,0.770337741,0.167588244
+laion_c,sun,far,3,5,sticker,CO w0 (ORACLE),0.786790125,0.154775945,0.76510353,0.170750984
+laion_c,ssb_hard,near,1,0,mosaic,raw F,0.649106242,0.261655332,0.654236213,0.257768884
+laion_c,ssb_hard,near,1,0,mosaic,CO w0 (ORACLE),0.69669288,0.226206443,0.662779135,0.250390209
+laion_c,ssb_hard,near,1,1,vertical_lines,raw F,0.581627477,0.32990563,0.592189692,0.322072764
+laion_c,ssb_hard,near,1,1,vertical_lines,CO w0 (ORACLE),0.633283433,0.291462313,0.595334472,0.317679992
+laion_c,ssb_hard,near,1,2,glitched,raw F,0.50344639,0.410939741,0.541108288,0.36073017
+laion_c,ssb_hard,near,1,2,glitched,CO w0 (ORACLE),0.551747296,0.373170452,0.538927311,0.361154373
+laion_c,ssb_hard,near,1,3,luminance,raw F,0.467069492,0.457717516,0.520011069,0.377848084
+laion_c,ssb_hard,near,1,3,luminance,CO w0 (ORACLE),0.511583124,0.418091896,0.515371986,0.384910103
+laion_c,ssb_hard,near,1,4,geometric_shapes,raw F,0.748540794,0.17332444,0.751869965,0.170929179
+laion_c,ssb_hard,near,1,4,geometric_shapes,CO w0 (ORACLE),0.784949392,0.150655052,0.758060774,0.165379048
+laion_c,ssb_hard,near,1,5,sticker,raw F,0.780815775,0.156159189,0.785140577,0.150241403
+laion_c,ssb_hard,near,1,5,sticker,CO w0 (ORACLE),0.810724353,0.135435942,0.788262196,0.146879742
+laion_c,ssb_hard,near,2,0,mosaic,raw F,0.61758429,0.289954523,0.615391933,0.290784293
+laion_c,ssb_hard,near,2,0,mosaic,CO w0 (ORACLE),0.659120898,0.257703047,0.617071018,0.291529547
+laion_c,ssb_hard,near,2,1,vertical_lines,raw F,0.563626566,0.342484306,0.587883074,0.313422799
+laion_c,ssb_hard,near,2,1,vertical_lines,CO w0 (ORACLE),0.610547296,0.306693769,0.587916826,0.313043217
+laion_c,ssb_hard,near,2,2,glitched,raw F,0.497535068,0.412436062,0.539425103,0.359632162
+laion_c,ssb_hard,near,2,2,glitched,CO w0 (ORACLE),0.543891846,0.379073328,0.53624885,0.360992953
+laion_c,ssb_hard,near,2,3,luminance,raw F,0.460879077,0.454084434,0.529460281,0.373159187
+laion_c,ssb_hard,near,2,3,luminance,CO w0 (ORACLE),0.506542975,0.416897861,0.526987445,0.376765135
+laion_c,ssb_hard,near,2,4,geometric_shapes,raw F,0.74156903,0.178842747,0.730801449,0.180946601
+laion_c,ssb_hard,near,2,4,geometric_shapes,CO w0 (ORACLE),0.777355541,0.153229913,0.737898097,0.175879385
+laion_c,ssb_hard,near,2,5,sticker,raw F,0.781421221,0.163360072,0.777055162,0.158244794
+laion_c,ssb_hard,near,2,5,sticker,CO w0 (ORACLE),0.809330888,0.139339627,0.780867631,0.15512586
+laion_c,ssb_hard,near,3,0,mosaic,raw F,0.60623049,0.292327915,0.607388405,0.293790556
+laion_c,ssb_hard,near,3,0,mosaic,CO w0 (ORACLE),0.648548803,0.264697177,0.610812374,0.291038093
+laion_c,ssb_hard,near,3,1,vertical_lines,raw F,0.57386632,0.340921893,0.583912732,0.320075446
+laion_c,ssb_hard,near,3,1,vertical_lines,CO w0 (ORACLE),0.619950652,0.301706931,0.583998996,0.319276438
+laion_c,ssb_hard,near,3,2,glitched,raw F,0.480973842,0.438501622,0.5320934,0.368929334
+laion_c,ssb_hard,near,3,2,glitched,CO w0 (ORACLE),0.527550863,0.398779912,0.530927472,0.366870702
+laion_c,ssb_hard,near,3,3,luminance,raw F,0.456259052,0.460455934,0.520271919,0.380857404
+laion_c,ssb_hard,near,3,3,luminance,CO w0 (ORACLE),0.505473695,0.420445957,0.515841112,0.385744113
+laion_c,ssb_hard,near,3,4,geometric_shapes,raw F,0.708377733,0.203789945,0.70175975,0.206255275
+laion_c,ssb_hard,near,3,4,geometric_shapes,CO w0 (ORACLE),0.746435289,0.176221416,0.706481473,0.199258048
+laion_c,ssb_hard,near,3,5,sticker,raw F,0.750041189,0.179837129,0.745609657,0.177770229
+laion_c,ssb_hard,near,3,5,sticker,CO w0 (ORACLE),0.780542929,0.159842071,0.749517535,0.175145034
+laion_c,ninco,near,1,0,mosaic,raw F,0.72114832,0.204815911,0.744778611,0.18510578
+laion_c,ninco,near,1,0,mosaic,CO w0 (ORACLE),0.766115203,0.170914665,0.752357845,0.176543189
+laion_c,ninco,near,1,1,vertical_lines,raw F,0.629973762,0.291316826,0.673268444,0.246247907
+laion_c,ninco,near,1,1,vertical_lines,CO w0 (ORACLE),0.678686313,0.252392835,0.677189667,0.240799312
+laion_c,ninco,near,1,2,glitched,raw F,0.517731224,0.397276771,0.623058547,0.271030686
+laion_c,ninco,near,1,2,glitched,CO w0 (ORACLE),0.567194515,0.356318638,0.625818495,0.272045633
+laion_c,ninco,near,1,3,luminance,raw F,0.470268959,0.453592372,0.585917994,0.30447974
+laion_c,ninco,near,1,3,luminance,CO w0 (ORACLE),0.516811163,0.413726507,0.582785548,0.310024146
+laion_c,ninco,near,1,4,geometric_shapes,raw F,0.854445186,0.0888958668,0.885332056,0.0691679641
+laion_c,ninco,near,1,4,geometric_shapes,CO w0 (ORACLE),0.88347223,0.0713152318,0.895782231,0.061965805
+laion_c,ninco,near,1,5,sticker,raw F,0.796361894,0.147431441,0.804108289,0.142165601
+laion_c,ninco,near,1,5,sticker,CO w0 (ORACLE),0.82039428,0.128428931,0.807085157,0.138214949
+laion_c,ninco,near,2,0,mosaic,raw F,0.702254561,0.219432277,0.726866573,0.196909869
+laion_c,ninco,near,2,0,mosaic,CO w0 (ORACLE),0.748035717,0.184312736,0.734878565,0.192891191
+laion_c,ninco,near,2,1,vertical_lines,raw F,0.630088197,0.289642659,0.681773778,0.239168247
+laion_c,ninco,near,2,1,vertical_lines,CO w0 (ORACLE),0.678174199,0.252297346,0.689738329,0.232595107
+laion_c,ninco,near,2,2,glitched,raw F,0.516207646,0.415126018,0.620908986,0.280261362
+laion_c,ninco,near,2,2,glitched,CO w0 (ORACLE),0.562562193,0.370424047,0.620080233,0.277142885
+laion_c,ninco,near,2,3,luminance,raw F,0.465874908,0.461027008,0.592722266,0.308874071
+laion_c,ninco,near,2,3,luminance,CO w0 (ORACLE),0.515502967,0.416848916,0.586766625,0.309214757
+laion_c,ninco,near,2,4,geometric_shapes,raw F,0.729868896,0.193501023,0.735613022,0.184715171
+laion_c,ninco,near,2,4,geometric_shapes,CO w0 (ORACLE),0.764163029,0.165018148,0.744965369,0.17605296
+laion_c,ninco,near,2,5,sticker,raw F,0.783785078,0.158516718,0.785440094,0.157218989
+laion_c,ninco,near,2,5,sticker,CO w0 (ORACLE),0.811817021,0.137288593,0.789378769,0.154514735
+laion_c,ninco,near,3,0,mosaic,raw F,0.693562867,0.233155638,0.729411547,0.199070923
+laion_c,ninco,near,3,0,mosaic,CO w0 (ORACLE),0.740342368,0.197753937,0.736794129,0.191229734
+laion_c,ninco,near,3,1,vertical_lines,raw F,0.61312587,0.304085666,0.667712691,0.250333851
+laion_c,ninco,near,3,1,vertical_lines,CO w0 (ORACLE),0.665243551,0.266087057,0.669832287,0.248586804
+laion_c,ninco,near,3,2,glitched,raw F,0.506459941,0.413615826,0.622057998,0.273020397
+laion_c,ninco,near,3,2,glitched,CO w0 (ORACLE),0.558411874,0.374162117,0.624015895,0.273107523
+laion_c,ninco,near,3,3,luminance,raw F,0.485048924,0.438566238,0.598136573,0.30024999
+laion_c,ninco,near,3,3,luminance,CO w0 (ORACLE),0.530347615,0.400203975,0.594225532,0.303262714
+laion_c,ninco,near,3,4,geometric_shapes,raw F,0.711243269,0.208904381,0.726260901,0.193327866
+laion_c,ninco,near,3,4,geometric_shapes,CO w0 (ORACLE),0.754737481,0.176536346,0.735100549,0.186743266
+laion_c,ninco,near,3,5,sticker,raw F,0.764743904,0.175756365,0.768537858,0.168846027
+laion_c,ninco,near,3,5,sticker,CO w0 (ORACLE),0.796996628,0.151383478,0.773374774,0.162569894
