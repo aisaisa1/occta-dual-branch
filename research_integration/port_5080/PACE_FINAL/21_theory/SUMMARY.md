@@ -18,7 +18,7 @@ jadi CI cenderung terlalu sempit dan p terkecil 1e-4 (PREREG C.2). Near = uji ta
 | C3 komposisi | COMPLETE | 36/36 | 4869 s | 1,5 → 1,6 | `518807a` |
 | C7 skala vs komposisi | COMPLETE | 36/36 | 13 s | 1,5 → 1,5 | `41c1fb0` |
 | C4 prediktor | COMPLETE | 36/36 | 13 s | 1,4 → 1,4 | `4f5b94d` |
-| C5 pasangan | COMPLETE setelah perbaikan bug (A21-2) | 36/36 | lihat `RUNLOG.tsv` | – | lihat git log |
+| C5 pasangan | COMPLETE setelah perbaikan bug (A21-2; run pertama salah, `50ea80d`) | 36/36 | ≈ 10 menit (09:48-09:58) | 0,3 → 1,7 | `726e229` |
 | C6 korolari δ | COMPLETE | 36/36 | < 1 s | 1,5 → 1,5 | `c0d03d6` |
 | C8 router per rasio | COMPLETE | 6 stream × 5 rasio, seed 1 | < 1 s | 1,4 → 1,4 | `e6cccd4` |
 | C9 closed-set | COMPLETE (tidak BLOCKED) | 5 dataset × 3 seed | 100 s | 1,4 → 1,8 | `4dece1e` |
@@ -87,7 +87,12 @@ campuran" dan "gain AF near ada di w 0 dan 1" **tidak didukung**: skala membantu
 jadi aproksimasi orde pertama meremehkan efek sekitar 10 kali. ‖JWΔ‖² dan ‖Δ‖² berkorelasi 0,95-0,97, sehingga korelasi parsial sulit dipisahkan; versi utama gagal (R5), versi
 cross-fit dan dalam-unit positif dengan CI > 0 (sensitivitas, tidak mengubah status).
 
-**C5 (pasangan P2 → P1).** Diisi setelah perbaikan A21-2: lihat `C5_pairs.csv` dan bagian C5 di bawah.
+**C5 (pasangan P2 → P1, ukuran asli, tanpa EMA; setelah perbaikan A21-2).** Aproksimasi titik tengah akurat (galat relatif 0,05-1%), dan tanda nilai terealisasi
+cocok dengan perubahan pasangan di 99,9% pasangan. IN-C: AUROC dalam batch naik +1,08 (CO) / +1,99 (AF) pp; pasangan dengan nilai teori (WΔ)ᵀ(p_u − p_k) positif (80% pasangan)
+menyumbang +0,96 dari +1,08 (CO). Hampir seluruh kenaikan G datang dari pasangan yang **tidak** berganti urutan (CC/WW: 0,095 dari 0,098 untuk CO), sedangkan AUROC hanya
+dari pasangan yang berpindah (WC 2,9% vs CW 1,8%): itulah sebabnya G dan AUROC bisa berbeda urutan. Tanda nilai teori (dengan Δ leave-one-batch-out) hanya cocok dengan arah
+perubahan pasangan di 47-72% pasangan (IN-C far CO 72%, LAION-C ≈ 50%): Δ tingkat domain hampir tidak memprediksi pasangan mana yang bergerak. LAION-C: AUROC dalam batch
+**turun** (CO −0,49, AF −0,24) walau G naik untuk CO, searah dengan C3 (P1 − P2 AUROC CO negatif di LAION-C).
 
 **C6 (korolari δ).** I < 0 di 100% domain dan raw − CO(0) positif untuk G dan AUROC di 100% domain, jadi R7 lolos, tetapi **lemah**: tanda semua konstan, sehingga kecocokan 100%
 tidak menguji banyak. Spearman (−I, ΔAUROC) per domain: LAION-C +0,72, IN-C −0,62 (semua stream, batch): besarnya tidak mengikuti I di IN-C.
@@ -109,6 +114,7 @@ tidak menguji banyak. Spearman (−I, ΔAUROC) per domain: LAION-C +0,72, IN-C �
 6. Arah −Δ yang membantu deteksi menurunkan ACC sedikit (−0,15 s.d. −0,18 pp), dan w* = 1 menurunkan ACC −0,10 s.d. −0,11 pp: trade-off kecil tapi konsisten.
 7. R7 lolos hanya karena semua tanda konstan.
 8. −δ menurunkan AUROC besar (tak diprediksi).
+9. C5: nilai teori Proposisi 1a pada tingkat pasangan hanya cocok ~50-72% dengan arah perubahan pasangan; di LAION-C P2 → P1 menurunkan AUROC dalam batch.
 
 ## Apa artinya untuk klaim mekanisme
 
