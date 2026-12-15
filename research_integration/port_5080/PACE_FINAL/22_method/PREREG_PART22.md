@@ -173,4 +173,30 @@ C.17 **Komputasi.** Satu proses, CPU, nice 19, 2 thread, cek beban `nproc --all`
 
 # D. Amandemen
 
-(belum ada)
+**A22-0 (15 Des 2026, 12:20 WIB; sesudah G1, N1, M1 dev).** Pembanding gate G-ref (C.16) dan G-N1 (C.11) adalah baris checkpoint
+PART 21 (`$VRDD_5080_ROOT/PART21/ckpt/{s0,c2,c3}`), yaitu sumber tak-dibulatkan dari CSV PART 21. CSV-nya dibulatkan ke 9 digit
+signifikan, sehingga ambang 1e-9 tidak bisa diuji terhadap CSV. Hasil: G-ref selisih 0 (15 domain dev), G-N1 selisih 0 (378 domain),
+G-P3 1,4e-14, G-lam0 0. G-ref untuk LAION-C int 1 (tidak dihitung PART 21) = `23_laion_i1_population/X7_per_domain.csv` (≤ 1e-6).
+Panel 3 figur F22_1 diganti dari porsi proyeksi (selalu berjumlah 1, jadi garis lurus) ke rasio norma kedua suku. Ini hanya
+tampilan; angka tidak berubah. Angka yang sudah terlihat: G1 (Q6 gagal: median r_u far 2,97 IN-C dan 1,10 LAION-C; median cos 0,67
+dan 0,80), N1 (D_MSP far +3,88 IN-C dan +4,56 LAION-C, CI bawah > 0), dan M1 dev (tabel di bawah).
+
+**A22-sel (15 Des 2026, 12:20 WIB; sesudah M1 dev, sebelum angka test estimator mana pun).** Pemilihan otomatis oleh kode
+(C.7), unit dev IN-C Places365 seed 1, 15 domain, H rata-rata domain (`M1_selection.json`, `M1_dev.csv`):
+
+| konfigurasi | H dev | ΔH vs P1 |
+|---|---|---|
+| **top50\|S (E-topq 50, Single) = TERPILIH** | 73,674 | +0,440 |
+| top50\|D | 73,638 | +0,403 |
+| top25\|D | 73,542 | +0,307 |
+| top25\|S | 73,535 | +0,301 |
+| rej\|S | 73,500 | +0,265 |
+| rej\|D | 73,465 | +0,231 |
+| lam0.25\|S | 73,391 | +0,157 |
+| lam0.25\|D | 73,373 | +0,139 |
+| lam0.5\|D | 73,218 | −0,016 |
+| lam0.5\|S | 73,211 | −0,023 |
+
+P1 dev 73,234; P7 Single dev 74,483 (+1,249). Konfigurasi terpilih (beku untuk Q1–Q4, H1, T1 PACE) = **top50|S**: per batch 32
+sampel dengan energi F mentah terendah, satu K2 (EMA 0,9) untuk kelas dan skor. Varian E-topq untuk transfer plug-in = **top50|S**
+(sama). Tidak ada pemilihan ulang di test.
