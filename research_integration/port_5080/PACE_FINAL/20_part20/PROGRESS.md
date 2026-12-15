@@ -1,4 +1,4 @@
-# PART 20: status sementara (14 Des 2026, bukan SUMMARY akhir)
+# PART 20: status sementara (14 Des 2026; DIGANTIKAN oleh SUMMARY.md 15 Des 2026)
 
 | stage | status | hasil singkat |
 |---|---|---|
