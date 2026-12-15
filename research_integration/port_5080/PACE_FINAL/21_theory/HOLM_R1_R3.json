@@ -1,0 +1,86 @@
+{
+ "R1|imagenet_c": {
+  "estimate": 6.7298517638906015,
+  "ci": [
+   2.350242983146255,
+   8.939794322625602
+  ],
+  "wins": 9,
+  "n_units": 9,
+  "p": 0.0001,
+  "p_holm": 0.0006000000000000001,
+  "ci_pass": true,
+  "holm_reject": true,
+  "status": "PASS"
+ },
+ "R2|imagenet_c": {
+  "estimate": -13.190976496630126,
+  "ci": [
+   -22.005320425073286,
+   -4.958333351168138
+  ],
+  "wins": 0,
+  "n_units": 9,
+  "p": 0.0001,
+  "p_holm": 0.0006000000000000001,
+  "ci_pass": true,
+  "holm_reject": true,
+  "status": "PASS"
+ },
+ "R3|imagenet_c": {
+  "estimate": 9.869369189896618,
+  "ci": [
+   3.2132419706287885,
+   15.231448932965113
+  ],
+  "wins": 9,
+  "n_units": 9,
+  "p": 0.0001,
+  "p_holm": 0.0006000000000000001,
+  "ci_pass": true,
+  "holm_reject": true,
+  "status": "PASS"
+ },
+ "R1|laion_c": {
+  "estimate": 11.329145178626616,
+  "ci": [
+   7.641848908930927,
+   15.036809044711925
+  ],
+  "wins": 12,
+  "n_units": 12,
+  "p": 0.0001,
+  "p_holm": 0.0006000000000000001,
+  "ci_pass": true,
+  "holm_reject": true,
+  "status": "PASS"
+ },
+ "R2|laion_c": {
+  "estimate": -11.678111115159611,
+  "ci": [
+   -15.74182041515713,
+   -7.614401815162093
+  ],
+  "wins": 0,
+  "n_units": 12,
+  "p": 0.0001,
+  "p_holm": 0.0006000000000000001,
+  "ci_pass": true,
+  "holm_reject": true,
+  "status": "PASS"
+ },
+ "R3|laion_c": {
+  "estimate": 22.247542014070806,
+  "ci": [
+   19.037550258030368,
+   25.753487007274316
+  ],
+  "wins": 12,
+  "n_units": 12,
+  "p": 0.0001,
+  "p_holm": 0.0006000000000000001,
+  "ci_pass": true,
+  "holm_reject": true,
+  "status": "PASS"
+ }
+}
