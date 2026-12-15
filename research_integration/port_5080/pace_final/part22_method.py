@@ -537,12 +537,6 @@ def ratio_bench(r):
     return X6.bench(X6.RK[r])
 
 
-def ratio_ok(r, st, sd):
-    b = ratio_bench(r)
-    return all(T2.load_run.__wrapped__(b, st, sd, "PO_LR", k) if hasattr(T2.load_run, "__wrapped__") else (b["runs"] / b["tags"][sd] / st / "PO_LR" / k / "outputs.npz").is_file()
-               for k in X.keys("imagenet_c"))
-
-
 def s1():
     s = selection(); sc = s["selected"]; out = {}
     cs = [(nm, sd) for nm in P.closed_sets() for sd in (1, 2, 3)]; blocked = []
@@ -619,10 +613,13 @@ def h1():
     a = next(x for x in summ if (x["group"], x["config"]) == ("all", s["selected"]))
     res = {"selected": s["selected"], "Q4": {"dH": a["dh"], "ci": [a["dh_lo"], a["dh_hi"]], "p": a["dh_p"], "wins": a["dh_wins"], "losses": a["dh_losses"], "n_units": a["n_units"],
                                            "ci_pass": a["dh_lo"] > 0, "wins_pass": a["dh_wins"] >= 12}}
-    ref = {}
-    for x in P.rd(X.MIR / "23_laion_i1_population/X7_per_domain.csv"):
-        ref.setdefault(x.get("arm") or x.get("pop"), []).append(x)
+    ref = {(x["stream"], int(x["seed"]), int(x["domain_index"]), x["arm"]): x for x in P.rd(X.MIR / "23_laion_i1_population/X7_per_domain.csv")}
+    dv = max(abs(r[f"{q}|{c}"] - float(ref[(r["stream"], r["seed"], r["domain_index"], q)][c])) for r in rows for q in ("P1", "P2", "P6", "P7")
+             if (r["stream"], r["seed"], r["domain_index"], q) in ref for c in ("acc", "auroc", "h"))
+    res["G-ref-i1"] = {"reference": "23_laion_i1_population/X7_per_domain.csv (PART 20 X7)", "max_abs_diff": dv, "pass": dv <= 1e-6}
     res["P1_mean_h"] = a["h"] - a["dh"]; dump("H1_rules.json", res)
+    if not res["G-ref-i1"]["pass"]:
+        fail(f"G-ref-i1 {dv}")
     return res["Q4"]
 
 

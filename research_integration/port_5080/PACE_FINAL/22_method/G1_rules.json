@@ -1,0 +1,18 @@
+{
+ "imagenet_c": {
+  "median_r_u_far": 2.9680834888192034,
+  "median_cos_far": 0.6733790345667948,
+  "pass_r_u": false,
+  "pass_cos": false
+ },
+ "laion_c": {
+  "median_r_u_far": 1.1006324755944257,
+  "median_cos_far": 0.7966847128933164,
+  "pass_r_u": false,
+  "pass_cos": true
+ },
+ "Q6": {
+  "pass": false,
+  "rule": "median r_u < 0.5 and median cos(JWDelta, -JWdelta) > 0.7, far, both benchmarks"
+ }
+}
