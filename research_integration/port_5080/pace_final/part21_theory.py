@@ -385,7 +385,7 @@ def s0(units):
     g["G-C1"] = {"reference": "E11 C1 (mean-only, EMA, all samples)", "max_abs_diff": dp["C1"], "pass": dp["C1"] <= 1e-6}
     u = units[0]; e = math_checks(Dom(*u, X.keys(u[0])[0]))
     g["G-math"] = {"unit": list(u), **e, "pass": e["lemma1_var"] < 1e-8 and e["lemma1_mean"] < 1e-8 and e["prop1a_rel"] < 1e-4}
-    inv["gates"] = g; dump("S0_INVENTORY.json", inv); print(json.dumps(g, indent=1))
+    inv["gates"] = g; dump("S0_INVENTORY.json", inv); print(json.dumps(g, indent=1, default=jd))
     if not all(x["pass"] for x in g.values()):
         raise SystemExit("HARD FAIL: " + ", ".join(n for n, x in g.items() if not x["pass"]))
 
