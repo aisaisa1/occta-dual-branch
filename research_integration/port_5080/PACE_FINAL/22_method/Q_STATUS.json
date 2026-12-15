@@ -1,0 +1,70 @@
+{
+ "Q1|imagenet_c": {
+  "p": 0.1158,
+  "p_holm": 0.1588,
+  "holm_reject": false,
+  "ci_pass": false,
+  "status": "FAIL"
+ },
+ "Q1|laion_c": {
+  "p": 0.0794,
+  "p_holm": 0.1588,
+  "holm_reject": false,
+  "ci_pass": false,
+  "status": "FAIL"
+ },
+ "Q4|laion_c_i1": {
+  "p": 0.0001,
+  "p_holm": 0.0005,
+  "holm_reject": true,
+  "ci_pass": true,
+  "wins_pass": true,
+  "status": "PASS"
+ },
+ "Q5|imagenet_c": {
+  "p": 0.0001,
+  "p_holm": 0.0005,
+  "holm_reject": true,
+  "ci_pass": true,
+  "status": "PASS"
+ },
+ "Q5|laion_c": {
+  "p": 0.0001,
+  "p_holm": 0.0005,
+  "holm_reject": true,
+  "ci_pass": true,
+  "status": "PASS"
+ },
+ "Q2": {
+  "imagenet_c": {
+   "HC_auroc_far": 0.16660308090957882,
+   "pass": false
+  },
+  "laion_c": {
+   "HC_auroc_far": 0.15174314277709303,
+   "pass": false
+  },
+  "status": "FAIL"
+ },
+ "Q3": {
+  "closed": 0.09317450142450265,
+  "r0.10": 0.26513994331994023,
+  "status": "PASS"
+ },
+ "Q6": {
+  "imagenet_c": {
+   "median_r_u_far": 2.9680834888192034,
+   "median_cos_far": 0.6733790345667948,
+   "pass_r_u": false,
+   "pass_cos": false
+  },
+  "laion_c": {
+   "median_r_u_far": 1.1006324755944257,
+   "median_cos_far": 0.7966847128933164,
+   "pass_r_u": false,
+   "pass_cos": true
+  },
+  "status": "FAIL"
+ },
+ "method_admissible": false
+}
