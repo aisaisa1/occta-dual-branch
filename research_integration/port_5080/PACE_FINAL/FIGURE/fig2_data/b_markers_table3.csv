@@ -1,0 +1,5 @@
+benchmark,marker,arm,unknown_share_pct,dAUROC_vs_None,source
+imagenet_c,Routed,P2,29.181509,0.880031,"20_part20/X10_T5_population.csv (Table III); x of Routed = contamination, 04_population/population_ablation.csv"
+imagenet_c,Full,P1,50.0,1.589048,"20_part20/X10_T5_population.csv (Table III); x of Routed = contamination, 04_population/population_ablation.csv"
+laion_c,Routed,P2,45.930391,0.663193,"20_part20/X10_T5_population.csv (Table III); x of Routed = contamination, 04_population/population_ablation.csv"
+laion_c,Full,P1,50.0,0.737009,"20_part20/X10_T5_population.csv (Table III); x of Routed = contamination, 04_population/population_ablation.csv"

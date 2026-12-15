@@ -1,0 +1,35 @@
+{
+ "b_X1_w1_minus_w0": {
+  "imagenet_c": {
+   "w1_minus_w0": 6.641552445451184,
+   "expected": 6.64,
+   "pass": true
+  },
+  "laion_c": {
+   "w1_minus_w0": 10.294558863923493,
+   "expected": 10.29,
+   "pass": true
+  }
+ },
+ "c_C2_D": {
+  "imagenet_c": {
+   "D_recomputed": 6.7298517638906015,
+   "D_C2_rules": 6.7298517638906015,
+   "expected_SUMMARY": 6.73,
+   "pass": true
+  },
+  "laion_c": {
+   "D_recomputed": 11.329145178626616,
+   "D_C2_rules": 11.329145178626616,
+   "expected_SUMMARY": 11.33,
+   "pass": true
+  }
+ },
+ "r050_ratio_gate": {
+  "values": 900,
+  "expected": 900,
+  "max_abs_dH": 0.0,
+  "pass": true
+ },
+ "pass": true
+}

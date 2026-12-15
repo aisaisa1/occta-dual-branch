@@ -1,0 +1,11 @@
+ratio,arm,dH_mean,dH_std,n_seeds,complete,router_precision_mean,router_precision_std
+0.1,K2 full batch,0.686374,0.046007,3,True,96.052647,0.05406
+0.1,K2 routed-known,0.285371,0.029338,3,True,96.052647,0.05406
+0.25,K2 full batch,0.787903,0.028017,3,True,88.426834,0.077815
+0.25,K2 routed-known,0.339136,0.015137,3,True,88.426834,0.077815
+0.5,K2 full batch,0.682498,0.005758,3,True,70.606533,0.14211
+0.5,K2 routed-known,0.400077,0.006318,3,True,70.606533,0.14211
+0.75,K2 full batch,0.618394,0.044723,3,True,40.720777,0.446798
+0.75,K2 routed-known,0.534351,0.028968,3,True,40.720777,0.446798
+0.9,K2 full batch,0.61556,0.067633,3,True,16.722407,0.122489
+0.9,K2 routed-known,0.608321,0.043241,3,True,16.722407,0.122489

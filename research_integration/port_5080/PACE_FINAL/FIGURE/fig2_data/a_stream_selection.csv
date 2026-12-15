@@ -1,0 +1,4 @@
+stream,seed,dAUROC_P1_minus_None_domain_mean,chosen,rule
+textures,1,2.029157,False,"IN-C far-OOD confirmatory streams (textures, inaturalist, sun); seed 1; dAUROC(P1 - None) = domain mean of AUROC(energy K2(F)) - AUROC(energy F); stream with the median value"
+inaturalist,1,0.463151,False,"IN-C far-OOD confirmatory streams (textures, inaturalist, sun); seed 1; dAUROC(P1 - None) = domain mean of AUROC(energy K2(F)) - AUROC(energy F); stream with the median value"
+sun,1,1.176983,True,"IN-C far-OOD confirmatory streams (textures, inaturalist, sun); seed 1; dAUROC(P1 - None) = domain mean of AUROC(energy K2(F)) - AUROC(energy F); stream with the median value"

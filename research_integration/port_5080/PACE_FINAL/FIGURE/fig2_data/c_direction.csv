@@ -1,0 +1,25 @@
+benchmark,direction,a,dAUROC_mean,ci_lo,ci_hi
+imagenet_c,-Delta,0.0,0.0,0.0,0.0
+imagenet_c,-Delta,0.25,2.259888,0.753803,3.348002
+imagenet_c,-Delta,0.5,3.99415,1.331171,5.649725
+imagenet_c,-Delta,1.0,6.215889,2.060033,8.487551
+imagenet_c,+Delta,0.0,0.0,0.0,0.0
+imagenet_c,+Delta,0.25,-2.782966,-4.450097,-0.942628
+imagenet_c,+Delta,0.5,-5.996186,-9.808502,-2.07616
+imagenet_c,+Delta,1.0,-13.190976,-22.00532,-4.958333
+imagenet_c,random q10-q90 of 20,0.25,-0.030441,-0.064011,-0.003596
+imagenet_c,random q10-q90 of 20,0.5,-0.130646,-0.198042,-0.07758
+imagenet_c,random q10-q90 of 20,1.0,-0.529993,-0.65952,-0.425726
+imagenet_c,random q10-q90 of 20,0.0,0.0,0.0,0.0
+laion_c,-Delta,0.0,0.0,0.0,0.0
+laion_c,-Delta,0.25,3.113312,1.95946,4.291128
+laion_c,-Delta,0.5,6.080503,3.888139,8.328362
+laion_c,-Delta,1.0,11.158511,7.501595,14.849696
+laion_c,+Delta,0.0,0.0,0.0,0.0
+laion_c,+Delta,0.25,-3.122786,-4.285744,-1.959828
+laion_c,+Delta,0.5,-6.148655,-8.401499,-3.895811
+laion_c,+Delta,1.0,-11.678111,-15.74182,-7.614402
+laion_c,random q10-q90 of 20,0.25,-0.018937,-0.059433,0.025721
+laion_c,random q10-q90 of 20,0.5,-0.054482,-0.133039,0.035999
+laion_c,random q10-q90 of 20,1.0,-0.17018,-0.320059,0.011844
+laion_c,random q10-q90 of 20,0.0,0.0,0.0,0.0
