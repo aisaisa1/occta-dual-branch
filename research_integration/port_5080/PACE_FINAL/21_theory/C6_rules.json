@@ -1,0 +1,161 @@
+{
+ "imagenet_c|far|batch": {
+  "domains": 135,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 5.768119839321261,
+  "spearman_I_dG": 0.42904594673690377,
+  "spearman_I_dAUROC": 0.05722856306701786
+ },
+ "imagenet_c|far|ema": {
+  "domains": 135,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 2.1308928984856306,
+  "spearman_I_dG": 0.6601160862354893,
+  "spearman_I_dAUROC": 0.3228172861184275
+ },
+ "imagenet_c|near|batch": {
+  "domains": 90,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 13.18744192096243,
+  "spearman_I_dG": -0.3682841503066222,
+  "spearman_I_dAUROC": -0.003416059595834876
+ },
+ "imagenet_c|near|ema": {
+  "domains": 90,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 3.1938785015426383,
+  "spearman_I_dG": 0.30835905667366337,
+  "spearman_I_dAUROC": 0.33902950981602664
+ },
+ "imagenet_c|all|batch": {
+  "domains": 225,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 8.735848671977728,
+  "spearman_I_dG": 0.29906131479140335,
+  "spearman_I_dAUROC": -0.6164833544037085
+ },
+ "imagenet_c|all|ema": {
+  "domains": 225,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 2.5560871397084335,
+  "spearman_I_dG": 0.5392435735356089,
+  "spearman_I_dAUROC": -0.12497892962494733
+ },
+ "imagenet_c|places365_dev|batch": {
+  "domains": 45,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 11.169114618289548,
+  "spearman_I_dG": -0.4322793148880106,
+  "spearman_I_dAUROC": -0.275494071146245
+ },
+ "imagenet_c|places365_dev|ema": {
+  "domains": 45,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 2.744006061407655,
+  "spearman_I_dG": 0.43807641633728595,
+  "spearman_I_dAUROC": 0.34084321475625823
+ },
+ "laion_c|far|batch": {
+  "domains": 72,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 12.456646825269434,
+  "spearman_I_dG": 0.7655797800501641,
+  "spearman_I_dAUROC": 0.7487941346710401
+ },
+ "laion_c|far|ema": {
+  "domains": 72,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 6.022750884588419,
+  "spearman_I_dG": 0.9050421248954917,
+  "spearman_I_dAUROC": 0.9138529808990933
+ },
+ "laion_c|near|batch": {
+  "domains": 36,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 9.79955170081247,
+  "spearman_I_dG": 0.5281853281853283,
+  "spearman_I_dAUROC": 0.840926640926641
+ },
+ "laion_c|near|ema": {
+  "domains": 36,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 2.45610580650551,
+  "spearman_I_dG": 0.6447876447876448,
+  "spearman_I_dAUROC": 0.8993564993564993
+ },
+ "laion_c|all|batch": {
+  "domains": 108,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 11.570948450450443,
+  "spearman_I_dG": 0.7560757190355063,
+  "spearman_I_dAUROC": 0.7181495136566729
+ },
+ "laion_c|all|ema": {
+  "domains": 108,
+  "sign_ok_G": 1.0,
+  "sign_ok_AUROC": 1.0,
+  "share_I_negative": 1.0,
+  "share_dG_positive": 1.0,
+  "share_dAUROC_positive": 1.0,
+  "mean_dAUROC": 4.833869191894116,
+  "spearman_I_dG": 0.9163070298284223,
+  "spearman_I_dAUROC": 0.9412291482084846
+ },
+ "R7": {
+  "pass": true,
+  "G_only_pass": true,
+  "AUROC_only_pass": true
+ }
+}
