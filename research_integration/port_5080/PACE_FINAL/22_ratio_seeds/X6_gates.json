@@ -1,0 +1,14 @@
+{
+ "seed1_equals_published": {
+  "values": 8100,
+  "expected": 8100,
+  "max_abs_diff": 0.0,
+  "pass": true
+ },
+ "r050_equals_01_main": {
+  "values": 2430,
+  "expected": 2430,
+  "max_abs_diff": 0.0,
+  "pass": true
+ }
+}
