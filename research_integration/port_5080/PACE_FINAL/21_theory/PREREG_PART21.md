@@ -187,3 +187,8 @@ dilaporkan terpisah. CO(0) tanpa EMA; raw = logit asli.
 **A21-1 (14 Des 2026, sebelum angka C1-C9 mana pun).** §4 R3 tidak menyebut grup. Karena R6 menaruh R3 near di uji tanda dan §3 melarang bootstrap stream untuk near,
 R3 (masuk Holm) dihitung pada **far-OOD**, sama seperti R1-R2. Nilai semua stream konfirmatori ditulis di sebelahnya, dan bila kesimpulannya berbeda hal itu ditulis di SUMMARY.
 Angka yang sudah terlihat: hanya yang tercantum di bagian B.
+
+**A21-2 (15 Des 2026, setelah angka C1–C9 terlihat).** Bug kode di C5: `lse`/`logsm` (final_system) mereduksi sumbu 1, tetapi C5 memanggilnya pada array
+3-D (batch × 64 × kelas), sehingga skor dihitung atas sampel, bukan kelas. Tanda: galat titik tengah 5–12 kali (harus ≪ 1) dan kecocokan tanda 0,50. Perbaikan: reshape ke 2-D;
+definisi C5 tidak berubah. Angka C5 yang salah sudah terlihat (`C5_pairs.csv` commit `50ea80d`); C5 deskriptif, tidak ada aturan §4 yang memakainya. Tahap lain memakai array 2-D
+(diverifikasi independen untuk C2 dan C3).
