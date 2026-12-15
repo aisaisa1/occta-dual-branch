@@ -1,0 +1,46 @@
+{
+ "closed": {
+  "selected": "top50|S",
+  "mean_5_datasets_dacc": 0.09317450142450265,
+  "per_dataset": {
+   "ImageNet-C": 0.03249643874644429,
+   "ImageNet-L": 0.0267094017093991,
+   "ImageNet-A": 0.06666666666666643,
+   "ImageNet-R": 0.21999999999999886,
+   "ImageNet-Sketch": 0.12000000000000455
+  },
+  "datasets": 5,
+  "blocked": [],
+  "pass": true
+ },
+ "ratio": {
+  "seeds_used": [
+   1,
+   2,
+   3
+  ],
+  "availability": {
+   "0.1|s1": true,
+   "0.1|s2": true,
+   "0.1|s3": true,
+   "0.25|s1": true,
+   "0.25|s2": true,
+   "0.25|s3": true,
+   "0.5|s1": true,
+   "0.5|s2": true,
+   "0.5|s3": true,
+   "0.75|s1": true,
+   "0.75|s2": true,
+   "0.75|s3": true,
+   "0.9|s1": true,
+   "0.9|s2": true,
+   "0.9|s3": true
+  },
+  "r0.10_seed1_5conf_dh": 0.26513994331994023,
+  "r0.10_seed1_6streams_dh": 0.2571476015178254,
+  "pass": true
+ },
+ "Q3": {
+  "pass": true
+ }
+}
