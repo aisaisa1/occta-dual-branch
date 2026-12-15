@@ -831,7 +831,8 @@ def c5_unit(u):
         Lp = {"CO": (zz + ((MU - m1) @ W.T)[:, None], zz + ((MU - m2) @ W.T)[:, None]),
               "AF": (d.affine(m1, s1).reshape(d.nb, 64, -1), d.affine(m2, s2).reshape(d.nb, 64, -1))}
         for tr, (L1, L2) in Lp.items():
-            sh = L1.shape; S1, S2 = (X.lse(v.reshape(-1, C)).reshape(sh[:2]) for v in (L1, L2)); mid = (L1 + L2) / 2; p = np.exp(X.logsm(mid.reshape(-1, C))).reshape(sh)  # lse/logsm reduce axis 1: 2-D only (A21-2); qv = (p * WD[:, None]).sum(-1); rv = (p * (L1 - L2)).sum(-1)
+            sh = L1.shape; S1, S2 = (X.lse(v.reshape(-1, C)).reshape(sh[:2]) for v in (L1, L2)); mid = (L1 + L2) / 2; p = np.exp(X.logsm(mid.reshape(-1, C))).reshape(sh)
+            qv = (p * WD[:, None]).sum(-1); rv = (p * (L1 - L2)).sum(-1)  # lse/logsm reduce axis 1: 2-D only (A21-2)
             acc = {}
             au1, au2 = [], []
             for t in range(d.nb):
