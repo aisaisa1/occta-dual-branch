@@ -268,6 +268,148 @@ def _d(ax, d):
     return "unknown fraction in test batch (%)\nrow 2: router precision (%)"
 
 
+# ---------------------------------------------------------------- 3-panel design v3 (15 Dec 2026): finding titles, no gradient
+V3 = {"full": "#0072B2", "routed": "#E69F00", "lo": "#D55E00", "hi": "#009E73", "in": "#000000", "laion": "#8C8C8C", "ctx": "#9E9E9E", "ink": "#222222"}
+
+
+def panel_c_std():
+    """-Delta / +Delta far-OOD dAUROC per seed (mean over far streams of the unit domain mean) from the PART 21 C2 checkpoints;
+    std over the 3 seed means (ddof 1). The seed-mean average must equal C2_summary (checked)."""
+    S = rd(P21 / "C2_summary.csv"); out = []
+    for bn in ("imagenet_c", "laion_c"):
+        sts = [st for st in X.CONF[bn] if st in X.FAR]
+        for dr in ("-Delta", "+Delta"):
+            for a in (0.25, 0.5, 1.0):
+                sm = []
+                for sd in (1, 2, 3):
+                    um = []
+                    for st in sts:
+                        with np.load(P21CK / "c2" / f"{bn}__{st}__{sd}.npz", allow_pickle=False) as z:
+                            rows = json.loads(str(z["rows"]))
+                        um.append(np.mean([r["dauroc"] for r in rows if r["moments"] == "batch" and r["direction"] == dr and r["a"] == a]))
+                    sm.append(float(np.mean(um)))
+                ref = float(next(x["mean"] for x in S if (x["benchmark"], x["group"], x["moments"], x["direction"], float(x["a"]), x["metric"]) == (bn, "far", "batch", dr, a, "dauroc")))
+                assert abs(np.mean(sm) - ref) < 1e-6, (bn, dr, a, np.mean(sm), ref)
+                out.append({"benchmark": bn, "direction": dr, "a": a, "dAUROC_mean": float(np.mean(sm)), "dAUROC_std_seeds": float(np.std(sm, ddof=1)),
+                            **{f"dAUROC_seed{sd}": v for sd, v in zip((1, 2, 3), sm)}, "far_streams": len(sts)})
+    wcsv("c_direction_seed_std.csv", out)
+    return out
+
+
+def _end(ax, x, y, which, bn):
+    big = bn == "imagenet_c"
+    if which == "lo":
+        ax.plot(x, y, "^", color=V3["lo"], ms=4.2 if big else 3.0, mec="white", mew=0.4, zorder=6, clip_on=False)
+    else:
+        ax.plot(x, y, "D", color=V3["hi"], ms=3.8 if big else 2.7, mec="white", mew=0.4, zorder=6, clip_on=False)
+
+
+def _b3(ax, b):
+    out, mk, _ = b; ends = {}
+    for bn in ("laion_c", "imagenet_c"):
+        q = sorted([r for r in out if r["benchmark"] == bn], key=lambda r: r["unknown_share_pct"]); x = np.array([r["unknown_share_pct"] for r in q])
+        m = np.array([r["dAUROC_mean"] for r in q]); s = np.array([r["dAUROC_std_seeds"] for r in q]); col = V3["in" if bn == "imagenet_c" else "laion"]
+        ax.fill_between(x, m - s, m + s, color=col, alpha=0.2, lw=0)
+        ax.plot(x, m, color=col, lw=1.6 if bn == "imagenet_c" else 1.0, solid_capstyle="round", zorder=3)
+        _end(ax, x[0], m[0], "lo", bn); _end(ax, x[-1], m[-1], "hi", bn); ends[bn] = m[-1]
+        for r in [r for r in mk if r["benchmark"] == bn]:
+            k = "routed" if r["marker"] == "Routed" else "full"
+            if bn == "imagenet_c":
+                ax.plot(r["unknown_share_pct"], r["dAUROC_vs_None"], MK[k], color=V3[k], ms=4.6, mec="white", mew=0.4, zorder=7)
+            else:
+                ax.plot(r["unknown_share_pct"], r["dAUROC_vs_None"], MK[k], mfc="none", mec=V3[k], ms=3.0, mew=0.7, zorder=7)
+    r_in = {r["marker"]: r for r in mk if r["benchmark"] == "imagenet_c"}
+    pR = (r_in["Routed"]["unknown_share_pct"], r_in["Routed"]["dAUROC_vs_None"]); pF = (r_in["Full"]["unknown_share_pct"], r_in["Full"]["dAUROC_vs_None"])
+    ax.annotate("", xy=pF, xytext=pR, arrowprops=dict(arrowstyle="-|>", lw=0.8, color=V3["ink"], shrinkA=3.5, shrinkB=3.5, mutation_scale=7,
+                                                         connectionstyle="arc3,rad=0"), zorder=8)
+    ax.text((pR[0] + pF[0]) / 2 - 1.5, (pR[1] + pF[1]) / 2 + 0.45, "PACE", ha="center", va="bottom", fontsize=7, color=V3["ink"], fontstyle="italic", rotation=0)
+    ax.text(pR[0] - 3, pR[1], "Routed", ha="right", va="center", fontsize=7, color=V3["routed"])
+    ax.text(pF[0] + 3.5, pF[1] - 0.6, "Full batch", ha="left", va="top", fontsize=7, color=V3["full"])
+    ax.axhline(0, color=V3["ctx"], lw=0.6, zorder=0); ax.text(99, -0.35, "no calibration", ha="right", va="top", fontsize=7, color=V3["ctx"])
+    ax.text(103, ends["imagenet_c"], "IN-C", ha="left", va="center", fontsize=7, color=V3["in"])
+    ax.text(103, ends["laion_c"], "LAION-C", ha="left", va="center", fontsize=7, color=V3["laion"])
+    ax.set_xlim(-3, 100); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_yticks([-5, 0, 5]); ax.set_ylabel("ΔAUROC (pp)")
+    ax.set_title("Unknowns in the reference help detection")
+    return "unknown share of reference (%)"
+
+
+def _c3(ax, c, cs, D):
+    out, _ = c; tip = {}
+    for bn in ("laion_c", "imagenet_c"):
+        big = bn == "imagenet_c"; rq = sorted([r for r in out if r["benchmark"] == bn and r["direction"].startswith("random")], key=lambda r: r["a"])
+        ax.fill_between([r["a"] for r in rq], [r["ci_lo"] for r in rq], [r["ci_hi"] for r in rq], color=V3["ctx"], alpha=0.3 if big else 0.15, lw=0)
+        ax.plot([r["a"] for r in rq], [r["dAUROC_mean"] for r in rq], color=V3["ctx"], lw=0.8, alpha=1.0 if big else 0.6)
+        tip[bn] = {"random": rq[-1]["dAUROC_mean"]}
+        for dr, k in (("-Delta", "hi"), ("+Delta", "lo")):
+            q = [{"a": 0.0, "dAUROC_mean": 0.0, "dAUROC_std_seeds": 0.0}] + sorted([r for r in cs if r["benchmark"] == bn and r["direction"] == dr], key=lambda r: r["a"])
+            x = np.array([r["a"] for r in q]); m = np.array([r["dAUROC_mean"] for r in q]); s = np.array([r["dAUROC_std_seeds"] for r in q])
+            if big:
+                ax.fill_between(x, m - s, m + s, color=V3[k], alpha=0.2, lw=0)
+            ax.plot(x, m, color=V3[k], lw=1.6 if big else 1.0, alpha=1.0 if big else 0.55, solid_capstyle="round")
+            _end(ax, x[-1], m[-1], k, bn); tip[bn][dr] = m[-1]
+    ax.text(0.03, 0.98, "away from unknown\nmean (−Δ)", transform=ax.transAxes, ha="left", va="top", fontsize=7, color=V3["hi"])
+    ax.text(0.03, 0.02, "toward unknown\nmean (+Δ)", transform=ax.transAxes, ha="left", va="bottom", fontsize=7, color=V3["lo"])
+    ax.text(0.55, tip["imagenet_c"]["random"] - 1.1, "20 random\ndirections", ha="center", va="top", fontsize=7, color="#707070")
+    y0, y1 = tip["imagenet_c"]["random"], tip["imagenet_c"]["-Delta"]; xb = 1.07
+    ax.plot([xb - 0.025, xb, xb, xb - 0.025], [y0, y0, y1, y1], color=V3["ink"], lw=0.7, clip_on=False)
+    ax.text(xb + 0.025, (y0 + y1) / 2, f"{D['imagenet_c']:+.1f} vs\nrandom", ha="left", va="center", fontsize=7, color=V3["ink"], linespacing=1.0)
+    ax.text(1.04, tip["laion_c"]["-Delta"], "LAION-C", ha="left", va="center", fontsize=7, color=V3["laion"])
+    ax.text(1.04, tip["laion_c"]["+Delta"], "LAION-C", ha="left", va="center", fontsize=7, color=V3["laion"])
+    ax.axhline(0, color=V3["ctx"], lw=0.5, zorder=0)
+    ax.set_xlim(-0.03, 1.0); ax.set_xticks([0, 0.25, 0.5, 1], ["0", "0.25", "0.5", "1"]); ax.set_ylabel("ΔAUROC (pp)")
+    ax.set_title("The effect follows the unknown direction")
+    return "shift length a (units of ‖Δ‖)"
+
+
+def _d3(ax, d):
+    lab = {}
+    for arm, k in (("K2 routed-known", "routed"), ("K2 full batch", "full")):
+        q = sorted([r for r in d if r["arm"] == arm], key=lambda r: float(r["ratio"])); x = np.array([100 * float(r["ratio"]) for r in q])
+        m = np.array([float(r["dH_mean"]) for r in q]); s = np.array([float(r["dH_std"]) for r in q])
+        ax.fill_between(x, m - s, m + s, color=V3[k], alpha=0.2, lw=0); ax.plot(x, m, color=V3[k], lw=1.6, marker=MK[k], ms=3.2, mec="white", mew=0.3)
+        lab[k] = (x, m)
+    ax.text(25, lab["full"][1][1] + 0.07, "Full batch", ha="center", va="bottom", fontsize=7, color=V3["full"])
+    ax.text(25, lab["routed"][1][1] - 0.07, "Routed", ha="center", va="top", fontsize=7, color=V3["routed"])
+    ax.annotate("routed ≈ full", xy=(90, lab["routed"][1][-1]), xytext=(66, 0.17), fontsize=7, color=V3["ink"], ha="center",
+                arrowprops=dict(arrowstyle="-|>", lw=0.6, color=V3["ink"], shrinkA=1, shrinkB=3, mutation_scale=6))
+    ax.axhline(0, color=V3["ctx"], lw=0.6, zorder=0); ax.text(12, 0.02, "no calibration", ha="left", va="bottom", fontsize=7, color=V3["ctx"])
+    pr = {float(r["ratio"]): float(r["router_precision_mean"]) for r in d if r["arm"] == "K2 full batch"}
+    ax.set_xlim(5, 95); ax.set_ylim(-0.02, max(lab["full"][1]) + 0.2); ax.set_ylabel("ΔH (pp)")
+    ax.set_xticks([10, 25, 50, 75, 90], [f"{100 * k:.0f}\n{pr[k]:.0f}" for k in sorted(pr)])
+    ax.set_title("Full batch helps at every unknown fraction")
+    return "unknown fraction in test batch (%)"
+
+
+def plt_pad():
+    import matplotlib as mpl
+    return mpl.rcParams["xtick.major.pad"] + mpl.rcParams["xtick.major.size"]  # = tick-label offset
+
+
+def figure3(b, c, cs, d, D):
+    plt = _style()
+    fig = plt.figure(figsize=(7.16, 2.0), layout="constrained"); fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.05)
+    ax = fig.subplots(1, 3, gridspec_kw={"width_ratios": [1, 0.95, 1.2]})
+    labs = [_b3(ax[0], b), _c3(ax[1], c, cs, D), _d3(ax[2], d)]
+    # one blank line reserved under every x label for the panel letter; panel (c) ticks have two rows, the others one
+    for i, (x_, lb) in enumerate(zip(ax, labs)):
+        x_.set_xlabel(lb + ("\n\n " if i < 2 else "\n "), linespacing=1.25)
+        x_.title.set_fontsize(8); x_.title.set_fontweight("bold")
+    fig.canvas.draw(); fig.set_layout_engine("none")
+    rd_ = fig.canvas.get_renderer()
+    for x_ in ax:  # left-align each finding title with the panel's y label (inside the panel's own column)
+        xl = x_.transAxes.inverted().transform((x_.yaxis.label.get_window_extent(rd_).x0, 0))[0]
+        x_.title.set_horizontalalignment("left"); x_.title.set_x(xl)
+    tl = ax[2].get_xticklabels()[0].get_window_extent(rd_); inv = fig.transFigure.inverted()  # tick "10\n96": row 2 = lower half
+    (xf, yf) = inv.transform((tl.x0 - 4, tl.y0 + tl.height / 4))
+    fig.text(xf, yf, "precision (%)", ha="right", va="center", fontsize=7, color=V3["ink"])
+    ybot = min(x_.xaxis.label.get_window_extent(rd_).y0 for x_ in ax)
+    for i, x_ in enumerate(ax):
+        bb = x_.get_position(); fig.text((bb.x0 + bb.x1) / 2, fig.transFigure.inverted().transform((0, ybot))[1] + 0.005, f"({'abc'[i]})", ha="center", va="bottom", fontsize=8)
+    geo = {f"({'abc'[i]})": [round(v, 4) for v in x_.get_position().bounds] for i, x_ in enumerate(ax)}
+    fig.savefig(OUT / "fig2_mechanism_3panel.pdf"); fig.savefig(OUT / "fig2_mechanism_3panel.png", dpi=300); plt.close(fig)
+    return geo
+
+
 def figure(a, b, c, d, D, four=True):
     plt = _style(); n = 4 if four else 3
     fig = plt.figure(figsize=(7.16, 2.0), layout="constrained"); fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.04)
@@ -287,9 +429,13 @@ def main():
     gate["pass"] = ok; (DATA / "GATES.json").write_text(json.dumps(gate, indent=1, default=lambda o: o.item()) + "\n"); print(json.dumps(gate, indent=1, default=lambda o: o.item()))
     if not ok:
         sys.exit("HARD FAIL: fig2 gate")
-    a = panel_a(); print("panel (a) stream:", a[0], "AUROC", a[4])
+    a = panel_a() if "--only3" not in sys.argv else None
+    if a:
+        print("panel (a) stream:", a[0], "AUROC", a[4])
     d = panel_d(); D = {bn: v["D_recomputed"] for bn, v in c[1].items()}
-    figure(a, b, c, d, D, four=True); figure(a, b, c, d, D, four=False)
+    if "--only3" not in sys.argv:
+        figure(a, b, c, d, D, four=True)
+    print("3-panel axes (x0, y0, w, h):", figure3(b, c, panel_c_std(), d, D))
 
 
 if __name__ == "__main__":
