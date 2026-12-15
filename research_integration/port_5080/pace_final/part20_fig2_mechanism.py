@@ -65,20 +65,23 @@ def panel_a():
         for p, m in (("P6", knb), ("P1", None), ("P7", [~q for q in knb])):
             e = X.lse(X.to_logit(K[p](f, m, m))); E[p]["known"].append(e[kn]); E[p]["unknown"].append(e[~kn])
     E = {p: {g: np.concatenate(v) for g, v in d.items()} for p, d in E.items()}
-    lo = min(v.min() for d in E.values() for v in d.values()) - 0.3; hi = max(np.percentile(v, 99.8) for d in E.values() for v in d.values())
-    grid = np.linspace(lo, hi, 400); rows, curves = [], {}
-    rng = np.random.default_rng(0)
+    # ridgeline: KDE per group, Scott bandwidth, cut = 0 (evaluated only inside the data range of that group),
+    # x axis cut at the pooled 0.5-99.5 % quantiles; KDE on a fixed random subsample of 20000 (seed 0) when larger
+    pool = np.concatenate([v for d in E.values() for v in d.values()]); xlo, xhi = np.percentile(pool, [0.5, 99.5])
+    rows, curves, rng = [], {}, np.random.default_rng(0)
     for p, d in E.items():
         for g, v in d.items():
-            s = v if len(v) <= 20000 else rng.choice(v, 20000, replace=False)  # KDE on a fixed random subsample (seed 0)
-            dens = gaussian_kde(s)(grid); curves[(p, g)] = dens
+            s = v if len(v) <= 20000 else rng.choice(v, 20000, replace=False)
+            grid = np.linspace(max(v.min(), xlo), min(v.max(), xhi), 400); dens = gaussian_kde(s, bw_method="scott")(grid); curves[(p, g)] = (grid, dens)
             rows += [{"reference": p, "group": g, "energy": float(x), "density": float(y_)} for x, y_ in zip(grid, dens)]
     summ = [{"reference": p, "group": g, "n": len(v), "mean": float(v.mean()), "std": float(v.std())} for p, d in E.items() for g, v in d.items()]
+    au = {}
     for p in E:
-        summ.append({"reference": p, "group": "AUROC known vs unknown (%)", "n": len(E[p]["known"]) + len(E[p]["unknown"]),
-                     "mean": 100 * float(X.roc_auc_score(np.r_[np.ones(len(E[p]["known"])), np.zeros(len(E[p]["unknown"]))], np.r_[E[p]["known"], E[p]["unknown"]]))})
+        au[p] = 100 * float(X.roc_auc_score(np.r_[np.ones(len(E[p]["known"])), np.zeros(len(E[p]["unknown"]))], np.r_[E[p]["known"], E[p]["unknown"]]))
+        summ.append({"reference": p, "group": "AUROC known vs unknown (%), pooled 15 domains", "n": len(E[p]["known"]) + len(E[p]["unknown"]), "mean": au[p]})
+    summ.append({"reference": "x axis", "group": "pooled 0.5 / 99.5 % quantiles", "n": len(pool), "mean": float(xlo), "std": float(xhi)})
     wcsv("a_kde.csv", rows); wcsv("a_energy_summary.csv", summ)
-    return chosen, grid, curves, sel
+    return chosen, (xlo, xhi), curves, sel, au
 
 
 # ---------------------------------------------------------------- (b)
@@ -156,70 +159,124 @@ def panel_d():
     return out
 
 
-# ---------------------------------------------------------------- figure
-def figure(a, b, c, d):
+# ---------------------------------------------------------------- figure (design v2, 15 Dec 2026)
+LW_MAIN, LW_CTX, LW_FULL = 1.6, 0.8, 2.0
+CC = {"full": "#0072B2", "routed": "#E69F00", "known": "#C0504D", "unknown": "#009E73", "ctx": "#9E9E9E", "ink": "#222222"}
+BN_STYLE = {"imagenet_c": {"lw": LW_MAIN, "alpha": 1.0}, "laion_c": {"lw": LW_CTX, "alpha": 0.5}}
+
+
+def _style():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib import font_manager as fm
-    from matplotlib.lines import Line2D
     for f in ("/usr/share/fonts/truetype/croscore/Tinos-Regular.ttf", "/usr/share/fonts/truetype/croscore/Tinos-Italic.ttf",
               "/usr/share/fonts/truetype/croscore/Tinos-Bold.ttf"):  # Tinos = TrueType, metric-compatible with Times New Roman
         if Path(f).is_file():
             fm.fontManager.addfont(f)
     plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Tinos", "STIXGeneral"], "mathtext.fontset": "stix",
-                         "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "pdf.fonttype": 42, "ps.fonttype": 42,
-                         "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-                         "xtick.major.size": 2.5, "ytick.major.size": 2.5, "axes.grid": False, "lines.linewidth": 1.2})
-    fig, ax = plt.subplots(1, 4, figsize=(7.16, 1.8))
-    # (a)
-    chosen, grid, curves, _ = a
-    for p, c_ in (("P6", "known"), ("P1", "full"), ("P7", "unknown")):
-        ax[0].plot(grid, curves[(p, "known")], color=COL[c_], ls="--", lw=1.0)
-        ax[0].plot(grid, curves[(p, "unknown")], color=COL[c_], ls="-", lw=1.0)
-    ax[0].set_xlabel("energy"); ax[0].set_ylabel("density"); ax[0].set_yticks([])
-    # (b)
-    out, mk, _ = b
-    for bn, ls in (("imagenet_c", "-"), ("laion_c", "--")):
+                         "font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.titlesize": 8, "axes.titleweight": "bold",
+                         "pdf.fonttype": 42, "ps.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": False,
+                         "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+                         "axes.labelpad": 2, "axes.titlepad": 4})
+    return plt
+
+
+def _a(ax, a):
+    chosen, (xlo, xhi), curves, _, au = a
+    rows = (("P6", "known", "Known-only ref"), ("P1", "full", "Full batch (PACE)"), ("P7", "unknown", "Unknown-only ref"))
+    for i, (p, k, nm) in enumerate(rows):
+        base = (len(rows) - 1 - i) * 1.0; top = max(curves[(p, g)][1].max() for g in ("known", "unknown")); sc = 0.92 / top
+        gk, dk = curves[(p, "known")]; gu, du = curves[(p, "unknown")]
+        ax.fill_between(gk, base, base + dk * sc, color=CC[k], alpha=0.35, lw=0)
+        ax.plot(gu, base + du * sc, color=CC[k], lw=LW_FULL if k == "full" else LW_MAIN)
+        ax.axhline(base, color=CC["ctx"], lw=0.5)
+        ax.text(0.99, base + 0.62, f"AUROC {au[p]:.1f}", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7, color=CC["ink"])
+    ax.set_yticks([(len(rows) - 1 - i) + 0.35 for i in range(len(rows))], [r[2] for r in rows]); ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False); ax.set_xlim(xlo, xhi); ax.set_ylim(-0.05, len(rows) - 0.05)
+    ax.set_title("Score distributions"); return f"energy score (higher = known)\nfilled = known, line = unknown"
+
+
+def _b(ax, b):
+    from matplotlib.collections import LineCollection
+    from matplotlib.colors import LinearSegmentedColormap
+    out, mk, _ = b; cm = LinearSegmentedColormap.from_list("ku", [CC["known"], CC["unknown"]])
+    ends = {}
+    for bn in ("laion_c", "imagenet_c"):
         q = sorted([r for r in out if r["benchmark"] == bn], key=lambda r: r["unknown_share_pct"]); x = np.array([r["unknown_share_pct"] for r in q])
-        m = np.array([r["dAUROC_mean"] for r in q]); s = np.array([r["dAUROC_std_seeds"] for r in q])
-        ax[1].fill_between(x, m - s, m + s, color=COL["ink"], alpha=0.12, lw=0); ax[1].plot(x, m, color=COL["ink"], ls=ls, lw=1.0)
-        ax[1].plot(x[0], m[0], MK["known"], color=COL["known"], ms=4.5, mec="white", mew=0.4); ax[1].plot(x[-1], m[-1], MK["unknown"], color=COL["unknown"], ms=4, mec="white", mew=0.4)
+        m = np.array([r["dAUROC_mean"] for r in q]); s = np.array([r["dAUROC_std_seeds"] for r in q]); st = BN_STYLE[bn]
+        ax.fill_between(x, m - s, m + s, color=CC["ctx"], alpha=0.2 * st["alpha"], lw=0)
+        xf = np.linspace(0, 100, 201); yf = np.interp(xf, x, m); seg = np.stack([np.c_[xf[:-1], yf[:-1]], np.c_[xf[1:], yf[1:]]], 1)
+        lc = LineCollection(seg, cmap=cm, norm=matplotlib_norm(), lw=st["lw"], alpha=st["alpha"], capstyle="round"); lc.set_array((xf[:-1] + xf[1:]) / 2); ax.add_collection(lc)
+        ends[bn] = m[-1]
         for r in [r for r in mk if r["benchmark"] == bn]:
             k = "routed" if r["marker"] == "Routed" else "full"
-            ax[1].plot(r["unknown_share_pct"], r["dAUROC_vs_None"], MK[k], color=COL[k], ms=4.5 if k == "full" else 4, mec="white", mew=0.4)
-    ax[1].axhline(0, color="#666666", lw=0.5); ax[1].set_xlabel("unknown share of reference (%)"); ax[1].set_ylabel(r"$\Delta$AUROC vs None (pp)"); ax[1].set_xticks([0, 25, 50, 75, 100])
-    # (c)
-    out, _ = c
-    for bn, ls in (("imagenet_c", "-"), ("laion_c", "--")):
-        rq = sorted([r for r in out if r["benchmark"] == bn and r["direction"].startswith("random")], key=lambda r: r["a"])
-        ax[2].fill_between([r["a"] for r in rq], [r["ci_lo"] for r in rq], [r["ci_hi"] for r in rq], color=COL["random"], alpha=0.25, lw=0)
-        ax[2].plot([r["a"] for r in rq], [r["dAUROC_mean"] for r in rq], color=COL["random"], ls=ls, lw=0.8)
+            ax.plot(r["unknown_share_pct"], r["dAUROC_vs_None"], MK[k], color=CC[k], ms=4.5 if bn == "imagenet_c" else 3.5, alpha=st["alpha"], mec="white", mew=0.4, zorder=5)
+    r_in = {r["marker"]: r for r in mk if r["benchmark"] == "imagenet_c"}
+    ax.annotate("Routed", (r_in["Routed"]["unknown_share_pct"], r_in["Routed"]["dAUROC_vs_None"]), xytext=(-5, 0), textcoords="offset points", ha="right", va="center", fontsize=7, color=CC["routed"])
+    ax.annotate("Full batch", (r_in["Full"]["unknown_share_pct"], r_in["Full"]["dAUROC_vs_None"]), xytext=(-4, 4), textcoords="offset points", ha="right", va="bottom", fontsize=7, color=CC["full"])
+    ax.axhline(0, color=CC["ctx"], lw=LW_CTX, zorder=0); ax.text(99, -0.3, "no calibration", ha="right", va="top", fontsize=7, color=CC["ctx"])
+    ax.text(101, ends["imagenet_c"] - 0.2, "IN-C", ha="left", va="top", fontsize=7, color=CC["ink"]); ax.text(101, ends["laion_c"] + 0.2, "LAION-C", ha="left", va="bottom", fontsize=7, color=CC["ink"], alpha=0.7)
+    ax.text(0.04, 0.02, "known-heavy reference hurts", transform=ax.transAxes, ha="left", va="bottom", fontsize=7, color=CC["known"])
+    ax.set_xlim(-3, 100); ax.set_ylim(-7.6, None); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_ylabel("ΔAUROC (pp)"); ax.set_title("Reference composition")
+    return "unknown share of reference (%)\n "
+
+
+def matplotlib_norm():
+    from matplotlib.colors import Normalize
+    return Normalize(0, 100)
+
+
+def _c(ax, c, D):
+    out, _ = c; mid = {}
+    for bn in ("laion_c", "imagenet_c"):
+        st = BN_STYLE[bn]; rq = sorted([r for r in out if r["benchmark"] == bn and r["direction"].startswith("random")], key=lambda r: r["a"])
+        ax.fill_between([r["a"] for r in rq], [r["ci_lo"] for r in rq], [r["ci_hi"] for r in rq], color=CC["ctx"], alpha=0.35 * st["alpha"], lw=0)
+        ax.plot([r["a"] for r in rq], [r["dAUROC_mean"] for r in rq], color=CC["ctx"], lw=LW_CTX, alpha=st["alpha"])
+        mid[bn] = {"random": rq[-1]["dAUROC_mean"]}
         for dr, k in (("-Delta", "unknown"), ("+Delta", "known")):
             q = sorted([r for r in out if r["benchmark"] == bn and r["direction"] == dr], key=lambda r: r["a"])
-            ax[2].plot([r["a"] for r in q], [r["dAUROC_mean"] for r in q], color=COL[k], ls=ls, marker=MK[k], ms=3.2, mec="white", mew=0.3)
-    ax[2].axhline(0, color="#666666", lw=0.5); ax[2].set_xticks([0, 0.25, 0.5, 1]); ax[2].set_xticklabels(["0", "0.25", "0.5", "1"])
-    ax[2].set_xlabel(r"shift length $a$ (units of $\Vert\Delta\Vert$)"); ax[2].set_ylabel(r"$\Delta$AUROC vs base (pp)")
-    # (d)
-    for arm, k in (("K2 full batch", "full"), ("K2 routed-known", "routed")):
-        q = sorted([r for r in d if r["arm"] == arm], key=lambda r: float(r["ratio"])); x = [100 * float(r["ratio"]) for r in q]
+            ax.plot([r["a"] for r in q], [r["dAUROC_mean"] for r in q], color=CC[k], lw=st["lw"], alpha=st["alpha"], solid_capstyle="round")
+            mid[bn][dr] = q[-1]["dAUROC_mean"]
+    ax.text(0.04, 0.99, "away from\nunknown mean (−Δ)", transform=ax.transAxes, ha="left", va="top", fontsize=7, color=CC["unknown"])
+    ax.text(0.04, 0.01, "toward\nunknown mean (+Δ)", transform=ax.transAxes, ha="left", va="bottom", fontsize=7, color=CC["known"])
+    ax.text(0.62, mid["imagenet_c"]["random"] - 1.0, "20 random\ndirections", ha="center", va="top", fontsize=7, color="#707070")
+    y0, y1 = mid["imagenet_c"]["random"], mid["imagenet_c"]["-Delta"]; xb = 1.06
+    ax.plot([xb - 0.02, xb, xb, xb - 0.02], [y0, y0, y1, y1], color=CC["ink"], lw=0.7, clip_on=False)
+    ax.text(xb + 0.02, (y0 + y1) / 2, f"{D['imagenet_c']:+.1f}", ha="left", va="center", fontsize=7, color=CC["ink"])
+    ax.text(1.02, mid["laion_c"]["-Delta"], "LAION-C", ha="left", va="center", fontsize=7, color=CC["ink"], alpha=0.7)
+    ax.axhline(0, color=CC["ctx"], lw=0.5, zorder=0)
+    ax.set_xlim(-0.03, 1.0); ax.set_xticks([0, 0.25, 0.5, 1], ["0", "0.25", "0.5", "1"]); ax.set_ylabel("ΔAUROC (pp)"); ax.set_title("Causal test")
+    return "shift length a (units of ‖Δ‖)\n "
+
+
+def _d(ax, d):
+    lab = {}
+    for arm, k in (("K2 routed-known", "routed"), ("K2 full batch", "full")):
+        q = sorted([r for r in d if r["arm"] == arm], key=lambda r: float(r["ratio"])); x = np.array([100 * float(r["ratio"]) for r in q])
         m = np.array([float(r["dH_mean"]) for r in q]); s = np.array([float(r["dH_std"]) for r in q])
-        ax[3].fill_between(x, m - s, m + s, color=COL[k], alpha=0.18, lw=0); ax[3].plot(x, m, color=COL[k], marker=MK[k], ms=3.5, mec="white", mew=0.3)
-    ax[3].axhline(0, color="#666666", lw=0.5); ax[3].set_xticks([10, 25, 50, 75, 90]); ax[3].set_xlabel("unknown fraction (%)"); ax[3].set_ylabel(r"$\Delta$H vs None (pp)")
-    ax[3].set_ylim(0, None); top = ax[3].get_ylim()[1]
+        ax.fill_between(x, m - s, m + s, color=CC[k], alpha=0.2, lw=0); ax.plot(x, m, color=CC[k], lw=LW_FULL if k == "full" else LW_MAIN, marker=MK[k], ms=3.2, mec="white", mew=0.3)
+        lab[k] = (x, m)
+    ax.text(25, lab["full"][1][1] + 0.07, "Full batch", ha="center", va="bottom", fontsize=7, color=CC["full"])
+    ax.text(25, lab["routed"][1][1] - 0.07, "Routed", ha="center", va="top", fontsize=7, color=CC["routed"])
+    ax.annotate("routed ≈ full", xy=(90, lab["routed"][1][-1]), xytext=(66, 0.17), fontsize=7, color=CC["ink"], ha="center",
+                arrowprops=dict(arrowstyle="-|>", lw=0.6, color=CC["ink"], shrinkA=1, shrinkB=3, mutation_scale=6))
+    ax.axhline(0, color=CC["ctx"], lw=LW_CTX, zorder=0); ax.text(12, 0.02, "no calibration", ha="left", va="bottom", fontsize=7, color=CC["ctx"])
     pr = {float(r["ratio"]): float(r["router_precision_mean"]) for r in d if r["arm"] == "K2 full batch"}
-    for r_, p_ in pr.items():
-        ax[3].text(100 * r_, 1.02, f"{p_:.0f}", transform=ax[3].get_xaxis_transform(), ha="center", va="bottom", fontsize=6.5, color="#333333")
-    ax[3].text(-0.10, 1.02, "prec. (%)", transform=ax[3].transAxes, ha="right", va="bottom", fontsize=6.5, color="#333333")
-    for i, x_ in enumerate(ax):
-        x_.text(0.5, -0.42, f"({'abcd'[i]})", transform=x_.transAxes, ha="center", va="top", fontsize=8)
-    H = [Line2D([], [], color=COL["full"], marker="o", ms=4, label="full batch (P1)"), Line2D([], [], color=COL["routed"], marker="s", ms=3.6, label="routed (P2)"),
-         Line2D([], [], color=COL["known"], marker="^", ms=4, label=r"known-only (P6) / $+\Delta$"), Line2D([], [], color=COL["unknown"], marker="D", ms=3.4, label=r"unknown-only (P7) / $-\Delta$"),
-         Line2D([], [], color=COL["random"], lw=4, alpha=0.5, label="random"), Line2D([], [], color=COL["ink"], ls="-", label="IN-C / unknown (a)"),
-         Line2D([], [], color=COL["ink"], ls="--", label="LAION-C / known (a)")]
-    fig.legend(handles=H, loc="upper center", ncol=7, frameon=False, bbox_to_anchor=(0.5, 1.0), handlelength=1.8, columnspacing=1.0, handletextpad=0.4, fontsize=7)
-    fig.subplots_adjust(left=0.055, right=0.995, top=0.78, bottom=0.30, wspace=0.42)
-    fig.savefig(OUT / "fig2_mechanism.pdf"); fig.savefig(OUT / "fig2_mechanism.png", dpi=300); plt.close(fig)
+    ax.set_xlim(5, 95); ax.set_ylim(-0.02, max(lab["full"][1]) + 0.2); ax.set_ylabel("ΔH (pp)"); ax.set_title("Unknown fraction")
+    ax.set_xticks([10, 25, 50, 75, 90], [f"{100 * k:.0f}\n{pr[k]:.0f}" for k in sorted(pr)])  # 2nd row = router precision (%)
+    return "unknown fraction in test batch (%)\nrow 2: router precision (%)"
+
+
+def figure(a, b, c, d, D, four=True):
+    plt = _style(); n = 4 if four else 3
+    fig = plt.figure(figsize=(7.16, 2.0), layout="constrained"); fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.04)
+    ax = fig.subplots(1, n, gridspec_kw={"width_ratios": [1.15, 1, 0.92, 1.35] if four else [1, 0.95, 1.25]})
+    fns = ([lambda x: _a(x, a)] if four else []) + [lambda x: _b(x, b), lambda x: _c(x, c, D), lambda x: _d(x, d)]
+    for i, (x_, fn) in enumerate(zip(ax, fns)):
+        lab = fn(x_); extra = "\n" if i < n - 1 else ""; x_.set_xlabel(f"{lab}\n{extra}({'abcd'[i]})", linespacing=1.25)
+    nm = "fig2_mechanism" if four else "fig2_mechanism_3panel"
+    fig.savefig(OUT / f"{nm}.pdf"); fig.savefig(OUT / f"{nm}.png", dpi=300); plt.close(fig)
 
 
 def main():
@@ -230,8 +287,9 @@ def main():
     gate["pass"] = ok; (DATA / "GATES.json").write_text(json.dumps(gate, indent=1, default=lambda o: o.item()) + "\n"); print(json.dumps(gate, indent=1, default=lambda o: o.item()))
     if not ok:
         sys.exit("HARD FAIL: fig2 gate")
-    a = panel_a(); print("panel (a) stream:", a[0], a[3])
-    figure(a, b, c, panel_d())
+    a = panel_a(); print("panel (a) stream:", a[0], "AUROC", a[4])
+    d = panel_d(); D = {bn: v["D_recomputed"] for bn, v in c[1].items()}
+    figure(a, b, c, d, D, four=True); figure(a, b, c, d, D, four=False)
 
 
 if __name__ == "__main__":

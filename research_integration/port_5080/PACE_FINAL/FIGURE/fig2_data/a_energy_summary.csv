@@ -5,6 +5,7 @@ P1,known,74880,9.00529,0.639414
 P1,unknown,74880,7.670582,0.557763
 P7,known,74880,10.215443,1.303795
 P7,unknown,74880,7.90009,0.880847
-P6,AUROC known vs unknown (%),149760,87.758585,
-P1,AUROC known vs unknown (%),149760,93.381828,
-P7,AUROC known vs unknown (%),149760,93.724364,
+P6,"AUROC known vs unknown (%), pooled 15 domains",149760,87.758585,
+P1,"AUROC known vs unknown (%), pooled 15 domains",149760,93.381828,
+P7,"AUROC known vs unknown (%), pooled 15 domains",149760,93.724364,
+x axis,pooled 0.5 / 99.5 % quantiles,449280,6.968615,13.178729
