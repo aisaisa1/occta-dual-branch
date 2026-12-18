@@ -483,7 +483,8 @@ def label_gate():
 def mode_test(n):
     sel = selected()
     arms = test_arms(sel)
-    jobs = [(bn, st, sd, arms, None, None, "test") for bn in ("imagenet_c", "laion_c", "laion_c_i1") for st in ST for sd in (1, 2, 3)]
+    jobs = [(bn, st, sd, {k: v}, None, None, "test", f"__{k}") for bn in ("imagenet_c", "laion_c", "laion_c_i1")
+            for st in ST if not (bn == "imagenet_c" and st == "places365") for sd in (1, 2, 3) for k, v in arms.items()]
     run_jobs(jobs, n)
     (HERE / "G_label.json").write_text(json.dumps(label_gate(), indent=1))
 
@@ -491,8 +492,8 @@ def mode_test(n):
 def mode_ratio(n):
     sel = selected()
     arms = {k: v for k, v in test_arms(sel).items() if k in ("A0", "A1", "A2", "A3", "A5")}
-    jobs = [(bn, st, sd, arms, r, None, "ratio") for r in RATIOS for bn in ("imagenet_c", "laion_c")
-            for st in TEST_STREAMS[bn] for sd in (1, 2, 3)]
+    jobs = [(bn, st, sd, {k: v}, r, None, "ratio", f"__{k}") for r in RATIOS for bn in ("imagenet_c", "laion_c")
+            for st in TEST_STREAMS[bn] for sd in (1, 2, 3) for k, v in arms.items()]
     run_jobs(jobs, n)
 
 
