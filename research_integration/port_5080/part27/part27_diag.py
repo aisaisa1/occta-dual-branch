@@ -1,7 +1,7 @@
 """PART 27 (PREREG_PART27.md): prompt-contribution and prompt-token diagnostics for TRIADE-FCS. CPU replay, one process.
 
 Calibration, fusion and RunningZ are the PART 25 engine (arm A0) for every arm; only the source of the branch logits differs.
-Labels are used for metrics only. Frozen-prompt logits (B0/B1/B4/B5) do not exist -> BLOCKED (G0_inventory.md).
+Labels are used for metrics only. Frozen-prompt logits (B0/B1/B4/B5): frozen_open.py (amendment A27-2).
 Secondary arms use the Source-only ViT (no prompt tokens at all): S0/S1 in place of B0/B1, S4/S5 in place of B4/B5.
 
   python -B -m research_integration.port_5080.part27.part27_diag d2|d1|report
@@ -27,6 +27,7 @@ from research_integration.strong_method import sm15_fcs_analyze as S15
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ["VRDD_5080_ROOT"])
 OUT = ROOT / "PART27"
+FROZEN = OUT / "frozen"
 SRC_ONLY = ROOT / "PACE_FINAL_EXPERIMENTS" / "01_main" / "source"
 P0_HASH_S1 = "f2742cce29533df08c0c681bbf3febe23b0d87b42560a6ca1d7c5717010204d3"
 P0_NORM = {2: 2.829700469970703, 3: 2.8338141441345215}          # run_state init_prompt_norm
@@ -65,14 +66,14 @@ class Calib:
         return np.concatenate(out)
 
 
-def src_pass(bn, st, mu_t, Ct):
-    """Source-only passes are identical for every seed -> computed once per stream, cached on disk."""
-    f = OUT / "src" / f"{bn}__{st}.npz"
+def static_pass(bn, st, mu_t, Ct, seed=None):
+    """Non-adaptive logits: no tokens (seed None, identical for every seed) or prompt frozen at P_0(seed). V and A share them."""
+    f = OUT / "src" / (f"{bn}__{st}.npz" if seed is None else f"{bn}__{st}__frozen_s{seed}.npz")
     if f.is_file():
         return dict(np.load(f))
     c, o = Calib(), {}
     for k in P.domains(bn):
-        z = np.load(SRC_ONLY / bn / st / f"{k}.npz"); L = z["logits"]
+        z = np.load((SRC_ONLY / bn / st if seed is None else FROZEN / bn / st / f"s{seed}") / f"{k}.npz"); L = z["logits"]
         LD = np.load(P.bench(bn)["dino"] / st / f"{k}.npz")["logits"]
         bl = [np.arange(j * 64, (j + 1) * 64) for j in range(len(L) // 64)]
         n = len(bl) * 64; lD = logsm(LD[:n]); r = logsm(L[:n]); v = c.v(L, bl)
@@ -87,7 +88,7 @@ def d1_unit(bn, st, sd, split):
     if f.is_file():
         return
     _, mu_t, Ct, _ = S15.source()
-    src = src_pass(bn, st, mu_t, Ct) if (SRC_ONLY / bn).is_dir() else None
+    static = {"s": static_pass(bn, st, mu_t, Ct), "f": static_pass(bn, st, mu_t, Ct, sd)} if (SRC_ONLY / bn).is_dir() else {}
     c, rows, rz = Calib(), [], {}
     z = lambda key, x: np.concatenate([rz.setdefault(key, P.RZ())(x[i:i + 64]) for i in range(0, len(x), 64)])  # noqa: E731
     for k in P.domains(bn):
@@ -98,16 +99,17 @@ def d1_unit(bn, st, sd, split):
         cls = {"ad_raw": (r + lD).argmax(1), "ad_cal": (v + lD).argmax(1), "ad_raw_n": r.argmax(1), "ad_cal_n": v.argmax(1)}
         sA = {"ad_raw": lse(LA[:n]), "ad_cal": c.a(LA, bl, mu_t, Ct)}
         arms = {"B2": ("ad_raw", "ad_raw"), "B3": ("ad_cal", "ad_cal")}
-        if src is not None:
+        for t, src in static.items():
             assert np.array_equal(src[f"{k}|y"], y)
             for q in ("raw", "cal", "raw_n", "cal_n"):
-                cls["s_" + q] = src[f"{k}|{q}"]
-            sA |= {"s_raw": src[f"{k}|sraw"], "s_cal": src[f"{k}|scal"]}
-            arms |= {"S0": ("s_raw", "s_raw"), "S1": ("s_cal", "s_cal"), "S4": ("ad_cal", "s_cal"), "S5": ("s_cal", "ad_cal")}
+                cls[f"{t}_{q}"] = src[f"{k}|{q}"]
+            sA |= {f"{t}_raw": src[f"{k}|sraw"], f"{t}_cal": src[f"{k}|scal"]}
+            n_ = "S" if t == "s" else "B"
+            arms |= {n_ + "0": (f"{t}_raw",) * 2, n_ + "1": (f"{t}_cal",) * 2, n_ + "4": ("ad_cal", f"{t}_cal"), n_ + "5": (f"{t}_cal", "ad_cal")}
         zA = {q: z(q, x) for q, x in sA.items()}
         for a, (cv, ca) in arms.items():
             for dino in (True, False):
-                if not dino and a in ("S4", "S5"):
+                if not dino and a[1] in "45":
                     continue
                 p = cls[cv if dino else cv + "_n"]; s = zA[ca] + zD if dino else sA[ca]
                 acc = float((p[kn] == y[kn]).mean()); u = float(roc_auc_score(kn, s))

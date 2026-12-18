@@ -82,3 +82,11 @@ Statistik: cluster bootstrap dengan unit stream × seed, B = 10000, interval per
 - Yang sudah terjadi: D2 selesai dan D1 sempat berjalan sekitar 11 menit bersamaan dengan sweep rasio PART 25. Keduanya CPU dan deterministik, jadi angkanya tidak terpengaruh; hanya waktu jalannya.
 - Tindakan: proses D1 dijeda (SIGSTOP) dan dilanjutkan otomatis setelah sweep PART 25 selesai. Tidak ada definisi, ambang, atau arm yang berubah.
 - Angka yang sudah terlihat saat amandemen ditulis: semua metrik D2. Belum ada angka arm D1.
+
+**A27-2 (19 Des 2026).** Aisya menyetujui 36 run inferensi GPU dengan prompt beku (IN-C dan LAION-C int 3, 6 stream × seed 1–3). D1 primer dibuka untuk dua benchmark itu; LAION-C int 1 tetap BLOCKED.
+- Run: `frozen_open.py`. Prompt = P_0(seed), tidak pernah di-update, mode eval, fp32; logit disimpan fp16 seperti run adaptif. Satu pass dipakai untuk V dan A.
+- Gate kesetaraan per domain (batch pertama): ViT yang sama tanpa token harus memberi logit Source-only yang tersimpan, selisih maksimum ≤ 0,05. ID sampel dan label harus sama dengan P1. Kalau gagal, berhenti.
+- B0, B1, B4, B5, P, I, T, s_P, K1–K4 dihitung persis menurut §1. Sekunder S0–S5 tetap dilaporkan dengan tanda aksen.
+- Pembacaan yang dibekukan: K1 dan K2 memakai titik estimasi s_P (H, semua stream test). Kalau s_P tidak terdefinisi di salah satu benchmark, statusnya K3. K4 dinilai per benchmark; PASS = terpenuhi di keduanya, MIXED = di satu saja.
+- Jadwal: sweep PART 25 dijeda selama run GPU, lalu dilanjutkan; D1 berjalan setelah sweep selesai. Proses D1 lama (belum menghasilkan satu unit pun) dihentikan dan diganti versi ini.
+- Angka yang sudah terlihat: metrik D2 saja. Belum ada angka arm D1.
