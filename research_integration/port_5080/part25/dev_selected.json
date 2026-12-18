@@ -1,0 +1,25 @@
+{
+ "A1_arm": "A1_q25",
+ "A1_q": 25,
+ "A2_arm": "A2_q50_res256",
+ "A2_q": 50,
+ "A2_mem": [
+  "res",
+  256
+ ],
+ "A3_arm": "A3_res256",
+ "G1_dev": {
+  "A1": "A1_q25",
+  "auroc_A0": 87.09327980324072,
+  "auroc_A1": 88.13501522307484,
+  "auroc_A5": 91.61329681978347,
+  "closed_fraction": 0.2304715703550433,
+  "PASS": false
+ },
+ "G_id_A2ema0.9_vs_A1_max_abs": {
+  "q25": 0.0,
+  "q50": 0.0
+ },
+ "dev_unit": "imagenet_c places365 seed 1 (PART 22 dev)",
+ "rule": "argmax mean H over 15 domains; ties -> list order"
+}
