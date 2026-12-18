@@ -76,3 +76,9 @@ Statistik: cluster bootstrap dengan unit stream × seed, B = 10000, interval per
 - **Spearman.** Per unit test, antar domain: c̄ dan rank efektif cabang V terhadap H; cabang A terhadap AUROC dan H. Dilaporkan median dan rentang antar unit. Urutan domain = tingkat kesulitan korupsi, jadi korelasi ini terkontaminasi dan tidak dibaca kausal.
 - **R0.** Per unit, terhadap A0 PART 25.
 - Satu proses, `nice -n 19`, 2 thread, tanpa GPU. Load dicek sebelum tiap unit.
+
+## Amandemen
+**A27-1 (19 Des 2026).** Versi lengkap prompt PART 27 diterima setelah commit `8bda436`. Isi §D1, §D2, dan aturan keputusan sama. Satu syarat baru: PART 27 tidak dijalankan bersamaan dengan PART 25.
+- Yang sudah terjadi: D2 selesai dan D1 sempat berjalan sekitar 11 menit bersamaan dengan sweep rasio PART 25. Keduanya CPU dan deterministik, jadi angkanya tidak terpengaruh; hanya waktu jalannya.
+- Tindakan: proses D1 dijeda (SIGSTOP) dan dilanjutkan otomatis setelah sweep PART 25 selesai. Tidak ada definisi, ambang, atau arm yang berubah.
+- Angka yang sudah terlihat saat amandemen ditulis: semua metrik D2. Belum ada angka arm D1.
