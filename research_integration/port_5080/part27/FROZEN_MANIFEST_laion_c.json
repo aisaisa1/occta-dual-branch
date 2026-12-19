@@ -1,0 +1,223 @@
+{
+ "checkpoint": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b",
+ "torch": "2.11.0+cu128",
+ "domains": {
+  "places365/00_mosaic": {
+   "n": 9984,
+   "seconds_3_seeds": 49.965084113006014,
+   "sample_id_sha256": "3efd5b5bb264eb41759cd23f9ce4beec1a17fa34252b14f430e32bf66cd119c8",
+   "parity_max_abs": 0.0036191940307617188
+  },
+  "places365/01_vertical_lines": {
+   "n": 9984,
+   "seconds_3_seeds": 50.06596181105124,
+   "sample_id_sha256": "071be10d2836a1a06db2dd136d3539e4c090a19f59fcb291f4982effa832c91e",
+   "parity_max_abs": 0.0037364959716796875
+  },
+  "places365/02_glitched": {
+   "n": 9984,
+   "seconds_3_seeds": 49.53642709396081,
+   "sample_id_sha256": "182500df37097758e24bf975adb2811ea23723af2da357df01a5f35124ec8b2f",
+   "parity_max_abs": 0.0032167434692382812
+  },
+  "places365/03_luminance": {
+   "n": 9984,
+   "seconds_3_seeds": 49.66987109801266,
+   "sample_id_sha256": "f067b53ed43856823b35b15ed3127d9c0463f8c24c55128f540b4b7472cc7186",
+   "parity_max_abs": 0.0019526481628417969
+  },
+  "places365/04_geometric_shapes": {
+   "n": 9984,
+   "seconds_3_seeds": 49.646589312993456,
+   "sample_id_sha256": "ddca5fab277e1c5bfb7a15911f7015555226cf44bd9ae84bd757b08266626e18",
+   "parity_max_abs": 0.001949310302734375
+  },
+  "places365/05_sticker": {
+   "n": 9984,
+   "seconds_3_seeds": 49.83887243503705,
+   "sample_id_sha256": "dbf308ea04af2b047cd1579dacc7c3be0a37a05d60c784bdc22c6fb35cb105df",
+   "parity_max_abs": 0.0034999847412109375
+  },
+  "textures/00_mosaic": {
+   "n": 9984,
+   "seconds_3_seeds": 49.792561053996906,
+   "sample_id_sha256": "6f556a1a4162b5b7a9514431fb8583b2e04c3c033119898a270fbe2b009befe9",
+   "parity_max_abs": 0.0036191940307617188
+  },
+  "textures/01_vertical_lines": {
+   "n": 9984,
+   "seconds_3_seeds": 49.75798319000751,
+   "sample_id_sha256": "15e278af61c15fab847b9fc8cbeb86f12f126126b7822076b57994fe0143ba71",
+   "parity_max_abs": 0.0037584304809570312
+  },
+  "textures/02_glitched": {
+   "n": 9984,
+   "seconds_3_seeds": 49.34727661096258,
+   "sample_id_sha256": "33bb7f0fb7ce11a8e3aa4cbe8c790ccd4667fd4fcc830cb511884fe35d3705e1",
+   "parity_max_abs": 0.0037441253662109375
+  },
+  "textures/03_luminance": {
+   "n": 9984,
+   "seconds_3_seeds": 49.469113791012205,
+   "sample_id_sha256": "df48cbc8a274c9691fbe1b9bc717b4d7a5316839989ef0a3db6344e48b206fcd",
+   "parity_max_abs": 0.0031900405883789062
+  },
+  "textures/04_geometric_shapes": {
+   "n": 9984,
+   "seconds_3_seeds": 49.62200454698177,
+   "sample_id_sha256": "84f81e4b1de91e2d0d7763202e9bdc93a22e1efe99f0359d7ac048031b972707",
+   "parity_max_abs": 0.0019435882568359375
+  },
+  "textures/05_sticker": {
+   "n": 9984,
+   "seconds_3_seeds": 49.89929650397971,
+   "sample_id_sha256": "5190c1f5013286cbc57d33710b5f5d37a4ae4ed2c3a623e182a83661abc615bf",
+   "parity_max_abs": 0.0034999847412109375
+  },
+  "inaturalist/00_mosaic": {
+   "n": 9984,
+   "seconds_3_seeds": 49.94488905800972,
+   "sample_id_sha256": "54304a70146da833588faf17bf3c57d4610a544f1632c0c49c5ddf1c74fbbc21",
+   "parity_max_abs": 0.0036191940307617188
+  },
+  "inaturalist/01_vertical_lines": {
+   "n": 9984,
+   "seconds_3_seeds": 49.892644728999585,
+   "sample_id_sha256": "608d5d4668076319a6554d8e2ce61f04fc9e608372f19b36372412d699af0400",
+   "parity_max_abs": 0.0039014816284179688
+  },
+  "inaturalist/02_glitched": {
+   "n": 9984,
+   "seconds_3_seeds": 49.74271438998403,
+   "sample_id_sha256": "240139f212c56ff6edbd1db2679d463abe18adbd81988fe2cdf3a64f672e3806",
+   "parity_max_abs": 0.0032167434692382812
+  },
+  "inaturalist/03_luminance": {
+   "n": 9984,
+   "seconds_3_seeds": 49.755775391997304,
+   "sample_id_sha256": "cbc67a87f43f3778a51fb86f3081b20ac901933f25fb27b2e7fe4554047ae329",
+   "parity_max_abs": 0.0019526481628417969
+  },
+  "inaturalist/04_geometric_shapes": {
+   "n": 9984,
+   "seconds_3_seeds": 49.58853970200289,
+   "sample_id_sha256": "acc0e0f8a0bb1f1a24a4a0324afe1f20c81c517387de948e4293d62bcb5baa7c",
+   "parity_max_abs": 0.0019407272338867188
+  },
+  "inaturalist/05_sticker": {
+   "n": 9984,
+   "seconds_3_seeds": 49.68958728999132,
+   "sample_id_sha256": "bb55de9c3bfb6e6a2917f6743baf8a1ec90bc2af0c84e1c8b86bfaccbe54375e",
+   "parity_max_abs": 0.0034999847412109375
+  },
+  "sun/00_mosaic": {
+   "n": 9984,
+   "seconds_3_seeds": 49.72543146100361,
+   "sample_id_sha256": "88f48a818ee8de820a11cd9c6414d132e18bca6daebc733420a64896bbb3497e",
+   "parity_max_abs": 0.0038137435913085938
+  },
+  "sun/01_vertical_lines": {
+   "n": 9984,
+   "seconds_3_seeds": 49.8336799480021,
+   "sample_id_sha256": "5ef53fba2f36cbecfad4285d5e08d0456f341a035cbf0e481b96d552cf264e70",
+   "parity_max_abs": 0.0037364959716796875
+  },
+  "sun/02_glitched": {
+   "n": 9984,
+   "seconds_3_seeds": 49.75462957500713,
+   "sample_id_sha256": "b19e93dc6c27052cc95785947314111344deffb31280932a9f1be05377126a46",
+   "parity_max_abs": 0.0032167434692382812
+  },
+  "sun/03_luminance": {
+   "n": 9984,
+   "seconds_3_seeds": 49.82158636400709,
+   "sample_id_sha256": "6a5e91c23fc3778fb73f742f3aa290337b17eab93e78584c0cb4e0f44c2e4b53",
+   "parity_max_abs": 0.0019526481628417969
+  },
+  "sun/04_geometric_shapes": {
+   "n": 9984,
+   "seconds_3_seeds": 49.71043363795616,
+   "sample_id_sha256": "2a51b0f22b0d1783f40ed4417ac61198da2dfa7259d8376f94ce2aa89e764439",
+   "parity_max_abs": 0.0019350051879882812
+  },
+  "sun/05_sticker": {
+   "n": 9984,
+   "seconds_3_seeds": 49.76261740602786,
+   "sample_id_sha256": "4d0b499adc20637ac83972be1015b1df30a544be1f6312e7ae5863b271944cc7",
+   "parity_max_abs": 0.0034999847412109375
+  },
+  "ssb_hard/00_mosaic": {
+   "n": 9984,
+   "seconds_3_seeds": 49.63110001204768,
+   "sample_id_sha256": "d590fc07be14a7f9e1570dfb5b18310848032f58d00a4bed913a648758475c5f",
+   "parity_max_abs": 0.0036191940307617188
+  },
+  "ssb_hard/01_vertical_lines": {
+   "n": 9984,
+   "seconds_3_seeds": 49.83328427799279,
+   "sample_id_sha256": "e165222d27377f2ad777a1930049ce76703e67ded852ccc32cd4ad31e3f4e9ec",
+   "parity_max_abs": 0.0037364959716796875
+  },
+  "ssb_hard/02_glitched": {
+   "n": 9984,
+   "seconds_3_seeds": 49.5267903059721,
+   "sample_id_sha256": "4cbf2bea767ad7b9615d451ddf94351ee78d4439d35b0018fd6d2acf8899fe40",
+   "parity_max_abs": 0.0036163330078125
+  },
+  "ssb_hard/03_luminance": {
+   "n": 9984,
+   "seconds_3_seeds": 49.73104967700783,
+   "sample_id_sha256": "d93428e61aaf0cb39e053dd4aa3fcff102facff72946e08a124a3219d1588530",
+   "parity_max_abs": 0.0019526481628417969
+  },
+  "ssb_hard/04_geometric_shapes": {
+   "n": 9984,
+   "seconds_3_seeds": 49.52366601402173,
+   "sample_id_sha256": "13bbfcd29d768d2ab43efa600f916ec8a82d6962b6847e85f99b278a52905dde",
+   "parity_max_abs": 0.0019121170043945312
+  },
+  "ssb_hard/05_sticker": {
+   "n": 9984,
+   "seconds_3_seeds": 49.62554531102069,
+   "sample_id_sha256": "3bb34459d71316784fb7e1de591237cca5dd030c28b72d1a4601fa7561fc3eb2",
+   "parity_max_abs": 0.0038347244262695312
+  },
+  "ninco/00_mosaic": {
+   "n": 9984,
+   "seconds_3_seeds": 49.70737788901897,
+   "sample_id_sha256": "c7b1b8819e9117d39d384f293b7e78ffd41baa5e55f37db5c8cbc17c6c86ccd0",
+   "parity_max_abs": 0.0038747787475585938
+  },
+  "ninco/01_vertical_lines": {
+   "n": 9984,
+   "seconds_3_seeds": 49.61245845002122,
+   "sample_id_sha256": "fd5062dbc778681e224badcec7c67997a370d7853fe8689b7114b8c55dd0a8ff",
+   "parity_max_abs": 0.0037364959716796875
+  },
+  "ninco/02_glitched": {
+   "n": 9984,
+   "seconds_3_seeds": 49.79996013903292,
+   "sample_id_sha256": "6a54c1408930d2b1f940436321add97d31871bfe2a46cf708aa502dc3d734e48",
+   "parity_max_abs": 0.0036163330078125
+  },
+  "ninco/03_luminance": {
+   "n": 9984,
+   "seconds_3_seeds": 49.7400659690029,
+   "sample_id_sha256": "84261d3c6101eb573de68c8df53a3973d9dcd96cd07b39c2416130c3d63c1139",
+   "parity_max_abs": 0.0019526481628417969
+  },
+  "ninco/04_geometric_shapes": {
+   "n": 9984,
+   "seconds_3_seeds": 49.57933475199388,
+   "sample_id_sha256": "b45fec97e0bf89cce77308086137ccd7387e15ee6a3ddd229d66e0b127025c35",
+   "parity_max_abs": 0.0019397735595703125
+  },
+  "ninco/05_sticker": {
+   "n": 9984,
+   "seconds_3_seeds": 49.87651193601778,
+   "sample_id_sha256": "b341255098a4f528e0b9acf1a5849515b0ff3308668f44702612db3de29630ca",
+   "parity_max_abs": 0.0034999847412109375
+  }
+ },
+ "peak_reserved_gib": 1.296875
+}
