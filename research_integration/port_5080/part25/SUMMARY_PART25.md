@@ -4,7 +4,7 @@
 
 - Prereg: commit `1a0b6ac`. Pemilihan dev: commit `ec71bc9`, sebelum angka test. Amandemen: tidak ada.
 - Data test: 33 unit (stream × seed), 11 klaster. CPU replay, tanpa GPU.
-- **Sweep rasio belum lengkap** saat berkas ini ditulis (lihat bagian S1). Keputusan tidak bergantung pada sweep.
+- Sweep rasio lengkap (825 job; dilanjutkan setelah pemadaman listrik 19 Des 2026, job yang sudah selesai tidak dihitung ulang). Keputusan tidak bergantung pada sweep.
 
 ## Arm × metrik di test
 
@@ -48,7 +48,20 @@ Klaim yang tidak boleh dibuat: "estimator menutup gap oracle" (G1) dan klaim kea
 - Skor cabang A sendiri turun di A1 (AUROC_A −2,28 [−4,02, −0,78]).
 
 ## S1: fraksi unknown (replay-ratio, tanpa klaim konfirmatori)
-**Sementara; angka diisi setelah 825 job selesai.** Baru r 0,10 dan 0,25 yang lengkap.
+Lengkap: 825 dari 825 job, 33 unit, 11 klaster. Tabel = ΔH terhadap A0 dengan CI 95%.
+
+| r | A1 | A2 | A3 | A5 (oracle) |
+|---|---|---|---|---|
+| 0,10 | +0,02 [−0,26, +0,29] | +0,13 [−0,08, +0,34] | −0,07 [−0,32, +0,17] | +0,20 [+0,00, +0,41] |
+| 0,25 | +0,00 [−0,41, +0,35] | +0,08 [−0,14, +0,28] | −0,06 [−0,29, +0,15] | +2,53 [+1,61, +3,63] |
+| 0,50 | −0,25 [−0,77, +0,19] | −0,00 [−0,28, +0,25] | −0,06 [−0,32, +0,15] | +1,32 [+0,90, +1,82] |
+| 0,75 | −0,40 [−0,98, +0,08] | −0,10 [−0,41, +0,18] | +0,04 [−0,14, +0,21] | +0,94 [+0,68, +1,25] |
+| 0,90 | −0,54 [−1,17, −0,01] | −0,22 [−0,55, +0,10] | +0,05 [−0,12, +0,22] | +0,72 [+0,54, +0,92] |
+
+- **S1 tidak terpenuhi:** gain A2 di r 0,10 dikurangi gain di r 0,50 = +0,132 [−0,006, +0,263], p 0,061, 25 dari 33 unit. Arahnya sesuai hipotesis, tetapi CI menyentuh nol.
+- Gain A2 turun terus saat r naik, tetapi tidak ada satu r pun yang CI-nya di atas nol.
+- A1 merugikan di r 0,90.
+- Oracle di r 0,10 hampir tanpa gain karena subset unknown rata-rata hanya 3,5 sampel per batch, di bawah minimum 8, sehingga state **tidak pernah** di-update setelah inisialisasi (aturan populasi). Angka itu tidak mengukur headroom yang sebenarnya.
 
 ## Biaya
 Waktu CPU cabang A per domain relatif terhadap A0: 0,89–0,98 (diukur saat banyak proses berjalan, jadi hanya indikatif). Bank reservoir 3 MB.
