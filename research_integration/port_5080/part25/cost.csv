@@ -1,0 +1,8 @@
+arm,sec_per_domain_branchA,extra_vs_A0_s,rel_A0,bank_mb,note
+A0,39.16268555251005,0.0,1.0,0.0,"CPU 1 thread BLAS, branch-A calibration + RZ only"
+A1,37.71278392295052,-1.4499016295595268,0.9629774718177723,0.0,"CPU 1 thread BLAS, branch-A calibration + RZ only"
+A2,37.84996483000927,-1.312720722500778,0.9664803191103772,3.0,"CPU 1 thread BLAS, branch-A calibration + RZ only"
+A3,36.096412156509494,-3.066273396000554,0.9217042102005687,3.0,"CPU 1 thread BLAS, branch-A calibration + RZ only"
+A4,38.42522233146108,-0.7374632210489693,0.9811692377413657,0.0,"CPU 1 thread BLAS, branch-A calibration + RZ only"
+A5,35.376552803955185,-3.786132748554863,0.9033229541044026,0.0,"CPU 1 thread BLAS, branch-A calibration + RZ only"
+A6,34.96922826869247,-4.19345728381758,0.8929221215385008,0.0,"CPU 1 thread BLAS, branch-A calibration + RZ only"

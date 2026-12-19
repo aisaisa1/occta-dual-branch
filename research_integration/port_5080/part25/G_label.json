@@ -1,0 +1,12 @@
+{
+ "unit": "laion_c ninco s2",
+ "arms": [
+  "A0",
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "rows": 30,
+ "identical_scores_under_label_permutation": true
+}

@@ -120,6 +120,8 @@ def main():
     s1c = defaultdict(list)
     for (bn, st, sd, arm, r), v in RU.items():
         if arm == "A2" and r == 0.10:
+            if (bn, st, sd, "A2", 0.50) not in RU:
+                continue
             d10 = v["h"] - RU[(bn, st, sd, "A0", 0.10)]["h"]
             d50 = RU[(bn, st, sd, "A2", 0.50)]["h"] - RU[(bn, st, sd, "A0", 0.50)]["h"]
             s1c[f"{bn}|{st}"].append(d10 - d50)
@@ -159,6 +161,8 @@ def figures(bs, rs):
         ax.set_ylabel(lab); ax.set_title("test primer (IN-C + LAION-C int 3), CI95", fontsize=8)
     axs[0].legend(fontsize=7, frameon=False); fig.text(0.01, 0.01, "* oracle (diagnostic)", fontsize=6)
     fig.savefig(HERE / "F25_1_arms.pdf"); fig.savefig(HERE / "F25_1_arms.png", dpi=200); plt.close(fig)
+    if not rs:
+        return
     fig, ax = plt.subplots(figsize=(3.6, 2.6), constrained_layout=True)
     for a, c in (("A1", "#E69F00"), ("A2", "#009E73"), ("A3", "#56B4E9"), ("A5", "#999999")):
         v = sorted([x for x in rs if x["comparison"] == f"{a}-A0" and x["metric"] == "h"], key=lambda x: x["ratio"])
