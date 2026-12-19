@@ -194,13 +194,13 @@
   "identical_scores_under_label_permutation": true
  },
  "S1": {
-  "mean": 0.10533161166260613,
-  "ci_lo": -0.07326584647486521,
-  "ci_hi": 0.2811408314369112,
-  "p": 0.2534,
-  "wins": 17,
-  "n_units": 25,
-  "n_clusters": 9
+  "mean": 0.13170317149837038,
+  "ci_lo": -0.005999458632396384,
+  "ci_hi": 0.2631232438597855,
+  "p": 0.0614,
+  "wins": 25,
+  "n_units": 33,
+  "n_clusters": 11
  },
  "decision": "NO-GO",
  "headroom_A5_A0": {
