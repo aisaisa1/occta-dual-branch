@@ -79,7 +79,7 @@ def static_pass(bn, st, mu_t, Ct, seed=None):
         n = len(bl) * 64; lD = logsm(LD[:n]); r = logsm(L[:n]); v = c.v(L, bl)
         o |= {f"{k}|y": z["labels"][:n], f"{k}|raw": (r + lD).argmax(1), f"{k}|cal": (v + lD).argmax(1),
               f"{k}|raw_n": r.argmax(1), f"{k}|cal_n": v.argmax(1), f"{k}|sraw": lse(L[:n]), f"{k}|scal": c.a(L, bl, mu_t, Ct)}
-    f.parent.mkdir(parents=True, exist_ok=True); np.savez(f, **o)
+    f.parent.mkdir(parents=True, exist_ok=True); t_ = f.with_name(f.stem + ".tmp.npz"); np.savez(t_, **o); t_.replace(f)
     return o
 
 
@@ -115,7 +115,7 @@ def d1_unit(bn, st, sd, split):
                 acc = float((p[kn] == y[kn]).mean()); u = float(roc_auc_score(kn, s))
                 rows.append({"benchmark": bn, "split": split, "stream": st, "group": "near" if st in P.NEAR else "far", "seed": sd,
                              "domain": k, "arm": a if dino else a + "_noDINO", "acc": 100 * acc, "auroc": 100 * u, "h": 100 * hm(acc, u)})
-    f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(rows))
+    f.parent.mkdir(parents=True, exist_ok=True); t_ = f.with_suffix(".tmp"); t_.write_text(json.dumps(rows)); t_.replace(f)
 
 
 def mode_d1():
