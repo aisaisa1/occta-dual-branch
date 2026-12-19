@@ -116,7 +116,7 @@ def figs(dec, T):
                                                              "I": "I (interaction)"}[c] if i == 0 else None)
                 a.errorbar(x, r["mean"], [[r["mean"] - r["ci_lo"]], [r["ci_hi"] - r["mean"]]], color="k", lw=.8, capsize=2)
         a.axhline(0, color="k", lw=.6); a.set_xticks([0, 1], ["IN-C", "LAION-C int 3"]); a.set_ylabel(f"Δ {'H' if m == 'h' else 'AUROC'} (points)")
-    fig.legend(*ax[0].get_legend_handles_labels(), loc="outside upper center", ncols=3, frameon=False, fontsize=7)
+    fig.legend(*ax[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, 1.), ncols=3, frameon=False, fontsize=7)
     fig.suptitle("Test, mean over streams × seeds; 95% cluster bootstrap over streams", fontsize=7, y=-.02)
     for e in ("pdf", "png"):
         fig.savefig(HERE / f"F27_1_decomp.{e}", dpi=200, bbox_inches="tight")
